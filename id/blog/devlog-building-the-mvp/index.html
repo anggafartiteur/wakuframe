@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id" data-wk-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" content="Devlog: Membangun MVP hingga v0.2.0">
+  <title>Devlog: Membangun MVP hingga v0.2.0 — Wakuframe</title>
+  <meta name="description" content="Catatan teknis hal-hal yang dibangun di Wakuframe v0.1.0 dan v0.2.0 — token, shell 960px, 34 ikon, penguatan sentuh mobile, tema @layer, serta hal yang belum diverifikasi.">
+  <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/id/blog/devlog-building-the-mvp/">
+  <meta property="og:title" content="Devlog: Membangun MVP hingga v0.2.0 — Wakuframe">
+  <meta property="og:description" content="Catatan teknis hal-hal yang dibangun di Wakuframe v0.1.0 dan v0.2.0 — token, shell 960px, 34 ikon, penguatan sentuh mobile, tema @layer, serta hal yang belum diverifikasi.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/id/blog/devlog-building-the-mvp/">
+  <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Devlog: Membangun MVP hingga v0.2.0 — Wakuframe">
+  <meta name="twitter:description" content="Catatan teknis hal-hal yang dibangun di Wakuframe v0.1.0 dan v0.2.0 — token, shell 960px, 34 ikon, penguatan sentuh mobile, tema @layer, serta hal yang belum diverifikasi.">
+  <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/">
+  <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/devlog-building-the-mvp/">
+  <link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/site/favicon.svg">
+  <link rel="stylesheet" href="../../../dist/wakuframe.min.css">
+  <link id="wk-site-theme-css" rel="stylesheet" href="../../../dist/themes/default.min.css">
+  <link rel="stylesheet" href="../../../assets/site/site.css">
+</head>
+<body data-wk-site-root="../../../">
+  <a class="wk-site-skip" href="#main-content">Langsung ke konten utama</a>
+
+  <header class="wk-site-header">
+    <div class="wk-site-nav-backdrop" data-wk-site-nav-backdrop aria-hidden="true"></div>
+    <div class="wk-site-header-inner">
+      <a class="wk-site-brand" href="../../../id/index.html">
+        <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+        <span class="wk-site-brand-meta">
+          <span class="wk-site-brand-name" data-wk-brand>Wakuframe</span>
+          <span class="wk-site-brand-ver">v<span data-wk-version>0.2.0</span></span>
+        </span>
+      </a>
+
+      <nav id="wk-site-nav" class="wk-site-nav" aria-label="Navigasi utama">
+        <div class="wk-site-nav-head">
+          <span class="wk-font-mono wk-font-black wk-text-sm wk-uppercase">Menu</span>
+          <button type="button" class="wk-site-nav-close" data-wk-site-menu-close aria-label="Tutup menu navigasi">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+          </button>
+        </div>
+        <ul class="wk-site-nav-links">
+            <li><a class="wk-site-nav-link" href="../../../id/index.html">Beranda</a></li>
+            <li><a class="wk-site-nav-link" href="../../../id/demo/index.html">Demo</a></li>
+            <li><a class="wk-site-nav-link" href="../../../id/docs/index.html">Panduan</a></li>
+            <li><a class="wk-site-nav-link wk-site-nav-link--active" href="../../../id/blog/index.html" aria-current="page">Blog</a></li>
+            <li><a class="wk-site-nav-link" href="../../../id/support/index.html">Dukungan</a></li>
+        </ul>
+        <div class="wk-site-nav-mobile-links">
+          <span class="wk-site-nav-mobile-links-label">Halaman Proyek</span>
+          <a class="wk-site-nav-link" href="../../../id/roadmap/index.html">Peta Jalan</a>
+          <a class="wk-site-nav-link" href="../../../id/about/index.html">Tentang</a>
+          <a class="wk-site-nav-link" href="../../../CHANGELOG.md">Catatan Perubahan</a>
+          <a class="wk-site-nav-link" href="../../../LICENSE">Lisensi MIT</a>
+        </div>
+        <div class="wk-site-nav-mobile-support">
+          <a class="wk-btn wk-btn--primary wk-w-full" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+            <span>Dukung di Trakteer</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="wk-site-header-actions">
+        <div class="wk-lang-switch" role="group" aria-label="Pilihan bahasa">
+          <a class="wk-lang-link" href="../../../blog/devlog-building-the-mvp/index.html" hreflang="en" lang="en">EN</a>
+          <a class="wk-lang-link wk-lang-link--active" href="index.html" hreflang="id" lang="id" aria-current="true">ID</a>
+        </div>
+        <a class="wk-btn wk-btn--sm wk-btn--secondary wk-site-header-support" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">
+          <span>Dukung di Trakteer</span>
+        </a>
+        <button type="button" class="wk-site-menu-btn" data-wk-site-menu-toggle aria-expanded="false" aria-controls="wk-site-nav" aria-label="Buka menu navigasi">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    
+    <section class="wk-site-section">
+      <div class="wk-container">
+        <div class="wk-site-section-head">
+          <nav aria-label="Breadcrumb">
+            <ol class="wk-breadcrumb-list">
+              <li><a href="../../../id/index.html">Beranda</a></li>
+              <li><a href="../../../id/blog/index.html">Blog</a></li>
+              <li aria-current="page">Devlog: Membangun MVP hingga v0.2.0</li>
+            </ol>
+          </nav>
+          <div class="wk-blog-meta">
+            <span class="wk-badge wk-badge--primary">ID</span>
+            <span>Diterbitkan: <time datetime="2026-12-14">2026-12-14</time></span>
+            <span class="wk-badge wk-badge--outline">v0.2.0</span>
+          </div>
+          <h1>Devlog: Membangun MVP hingga v0.2.0</h1>
+          <p class="wk-site-lead">Catatan teknis hal-hal yang dibangun di Wakuframe v0.1.0 dan v0.2.0 — token, shell 960px, 34 ikon, penguatan sentuh mobile, tema @layer, serta hal yang belum diverifikasi.</p>
+          <div class="wk-blog-tags">
+            <a class="wk-blog-tag" href="../../../blog/tags/devlog/index.html">#devlog</a>
+          <a class="wk-blog-tag" href="../../../blog/tags/accessibility/index.html">#accessibility</a>
+          <a class="wk-blog-tag" href="../../../blog/tags/qa/index.html">#qa</a>
+          </div>
+          <div class="wk-flex wk-flex-wrap wk-gap-3">
+            <a class="wk-btn wk-btn--secondary wk-btn--sm" href="../../../blog/devlog-building-the-mvp/index.html">Read in English</a>
+            <a class="wk-btn wk-btn--secondary wk-btn--sm" href="../../../id/blog/index.html">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+              <span>Semua Artikel</span>
+            </a>
+            <a class="wk-btn wk-btn--secondary wk-btn--sm" href="../../../blog/feed.xml">Umpan RSS</a>
+          </div>
+        </div>
+
+        <article class="wk-doc-prose">
+<p>Devlog ini merangkum pekerjaan rekayasa nyata pada <code>v0.1.0</code> dan <code>v0.2.0</code>, berdasarkan <a href="../../../DECISIONS.md">DECISIONS.md</a> dan <a href="../../../KNOWN-ISSUES.md">KNOWN-ISSUES.md</a>.</p>
+<h2 id="apa-yang-sudah-dibangun">Apa yang sudah dibangun <a class="wk-doc-anchor" href="#apa-yang-sudah-dibangun" aria-label="Link to section: Apa yang sudah dibangun">#</a></h2>
+<h3 id="1-token-dua-tingkat-kaskade-css-layer-dan-3-tema">1. Token dua tingkat, kaskade CSS <code>@layer</code>, dan 3 tema <a class="wk-doc-anchor" href="#1-token-dua-tingkat-kaskade-css-layer-dan-3-tema" aria-label="Link to section: 1. Token dua tingkat, kaskade CSS @layer, dan 3 tema">#</a></h3>
+<p>Seluruh nilai desain dipusatkan ke dalam dua tingkat token:</p>
+<ul>
+<li><code>src/css/tokens-core.css</code> mendefinisikan palet mentah dan skala literal (<code>--wk-raw-*</code>).</li>
+<li><code>src/css/tokens-semantic.css</code> memetakan peran semantik (<code>--wk-*</code>, total 79 token termasuk <code>--wk-touch-target: 2.75rem</code>) tanpa satu pun warna literal di CSS hilir.</li>
+</ul>
+<p>Setiap berkas CSS membungkus aturannya dalam urutan eksplisit: <code>@layer tokens, base, layout, components, utilities, overrides;</code>. Tiga tema (<code>themes/default.css</code>, <code>themes/dark.css</code>, dan <code>themes/mint.css</code>) berada di <code>@layer overrides</code> dan diverifikasi secara terprogram oleh <code>scripts/qa.mjs</code> untuk memenuhi WCAG AA (<code>&gt;= 4.5:1</code>), dengan rasio minimum terukur <code>5.01:1</code> (<code>default</code> dan <code>mint</code>) serta <code>5.73:1</code> (<code>dark</code>).</p>
+<h3 id="2-shell-responsif-34-ikon-geometris-dan-siklus-hidup-js-subtree">2. Shell responsif, 34 ikon geometris, dan siklus hidup JS subtree <a class="wk-doc-anchor" href="#2-shell-responsif-34-ikon-geometris-dan-siklus-hidup-js-subtree" aria-label="Link to section: 2. Shell responsif, 34 ikon geometris, dan siklus hidup JS subtree">#</a></h3>
+<ul>
+<li><strong>Breakpoint shell 960px:</strong> Viewport <code>&lt; 960px</code> merender <code>.wk-sidebar</code> sebagai drawer off-canvas lengkap dengan backdrop dan penguncian gulir; viewport <code>&gt;= 960px</code> merender rail tetap (<code>260px</code> terbuka, <code>72px</code> diciutkan) dengan penyimpanan <code>localStorage</code> berbungkus <code>try/catch</code> agar aman di <code>file://</code>.</li>
+<li><strong>34 ikon SVG geometris:</strong> <code>Wakuframe.initIcons()</code> menyuntikkan <code>#wk-icon-sprite</code> sekali ke DOM berisi 34 <code>&lt;symbol&gt;</code> geometris 24×24 agar tidak memicu error CORS saat dibuka dari <code>file://</code>.</li>
+<li><strong>Siklus hidup &amp; custom event:</strong> <code>Wakuframe.register(name, { init, destroy })</code>, <code>Wakuframe.init(root)</code> / <code>destroy(root)</code> berbasis subtree, serta event <code>wk:*</code> (<code>wk:sidebar:*</code>, <code>wk:dropdown:*</code>, <code>wk:modal:*</code>, <code>wk:tab:change</code>, <code>wk:toast:show</code>) memudahkan integrasi ulang untuk htmx, Turbo, atau mount SPA.</li>
+<li><strong>Gerbang ekstensi tanpa ubah inti:</strong> <code>extensions/callout/</code> membuktikan penambahan CSS (<code>@layer components</code>) dan JS (<code>Wakuframe.register</code>) di <code>pages/showcase.html</code> tanpa menyentuh <code>src/</code>.</li>
+</ul>
+<h3 id="3-penguatan-mobile-first-dan-qa-playwright-chromium">3. Penguatan mobile-first dan QA Playwright Chromium <a class="wk-doc-anchor" href="#3-penguatan-mobile-first-dan-qa-playwright-chromium" aria-label="Link to section: 3. Penguatan mobile-first dan QA Playwright Chromium">#</a></h3>
+<p>Pengujian Chromium headless lewat <code>scripts/qa-render.mjs</code> pada lebar <code>320</code>, <code>375</code>, <code>414</code>, <code>768</code>, <code>1024</code>, dan <code>1440</code> px menemukan lima masalah tata letak mobile yang lolos dari pemeriksaan statis: luapan off-screen pada <code>.wk-tooltip::after</code> nonaktif, pembungkusan URL <code>code</code>, <code>.wk-grid &gt; *</code> yang membutuhkan <code>min-width: 0</code>, pembungkusan kontrol pada lebar <code>&lt; 480px</code>, dan <code>pre</code> <code>max-width: 100%</code>.</p>
+<p>Penguatan mobile pada <code>v0.2.0</code> mencakup:</p>
+<ul>
+<li><code>--wk-touch-target: 2.75rem</code> (<code>44px</code>) pada kontrol interaktif, serta ukuran font input <code>16px</code> di bawah <code>@media (max-width: 767px), (pointer: coarse)</code> untuk mencegah auto-zoom iOS Safari.</li>
+<li><code>viewport-fit=cover</code>, jarak <code>env(safe-area-inset-*)</code>, dan <code>@media (prefers-reduced-motion: reduce)</code>.</li>
+<li>Tooltip ramah sentuh (<code>Wakuframe.initTooltips()</code>), tabel bertumpuk mobile (<code>.wk-table--stack</code>), dan <code>.wk-bottom-nav</code>.</li>
+<li>Batas ukuran gzip ketat di <code>scripts/qa.mjs</code> (<code>dist/wakuframe.min.css &lt;= 12 KB</code> dan <code>dist/wakuframe.min.js &lt;= 8 KB</code>).</li>
+</ul>
+<h2 id="apa-yang-sudah-terverifikasi-hari-ini">Apa yang sudah terverifikasi hari ini <a class="wk-doc-anchor" href="#apa-yang-sudah-terverifikasi-hari-ini" aria-label="Link to section: Apa yang sudah terverifikasi hari ini">#</a></h2>
+<ul>
+<li><strong>QA statis &amp; DOM tiruan (<code>scripts/qa.mjs</code>):</strong> Disiplin token, penggunaan 100% dari 79 token, kontras WCAG AA di 3 tema, integritas ID/tautan/ikon pada <code>pages/*.html</code>, validasi sintaks <code>vm.Script</code>, perilaku DOM tiruan tanpa timer menggantung, dan batas ukuran gzip.</li>
+<li><strong>Render Playwright Chromium (<code>scripts/qa-render.mjs</code>):</strong> Keenam halaman <code>pages/*.html</code> dan <code>integrations/plain-html/index.html</code> lolos pada lebar <code>320</code>, <code>375</code>, <code>414</code>, <code>768</code>, <code>1024</code>, dan <code>1440</code> px dengan <code>0</code> error konsol/halaman dan <code>0</code> luapan horizontal, ditambah uji emulasi sentuh <code>375x812</code>.</li>
+<li><strong>Uji asap paket &amp; Tier 1:</strong> Tarball <code>npm pack</code> dipasang ke proyek Vite 8 terisolasi (<code>vite build</code> berhasil), bersama <code>composer validate --strict</code>, <code>php -l</code>, <code>wakuframe-publish</code>, dan render CLI PHP <code>Wakuframe\Assets</code> + tata letak CodeIgniter.</li>
+</ul>
+<h2 id="apa-yang-belum-terverifikasi">Apa yang BELUM terverifikasi <a class="wk-doc-anchor" href="#apa-yang-belum-terverifikasi" aria-label="Link to section: Apa yang BELUM terverifikasi">#</a></h2>
+<p>Agar batasan pengujian tetap transparan (<code>KNOWN-ISSUES.md</code>):</p>
+<ul>
+<li><strong>Firefox dan WebKit/Safari:</strong> Biner Gecko dan WebKit belum terpasang di lingkungan build saat ini, sehingga tampilan pada Firefox maupun Safari/iOS belum dijalankan.</li>
+<li><strong>Runtime Tier 2 &amp; framework full-stack:</strong> Starter Python, Ruby on Rails, Go, Java, .NET, Elixir/Phoenix, dan Hugo/Jekyll di <code>integrations/</code> belum dieksekusi (runtime tidak tersedia di lingkungan ini), begitu pula server Next.js, Nuxt, SvelteKit, Astro, Express, aplikasi penuh Laravel/CodeIgniter, dan pengambilan CDN langsung sebelum paket dipublikasikan.</li>
+<li><strong>Batasan komponen statis:</strong> Tooltip CSS tidak mendeteksi tabrakan tepi viewport secara otomatis, <code>.wk-table-sort</code> menyerahkan pengurutan baris ke backend/skrip aplikasi, dan formulir demo hanya menampilkan status UI tanpa penyimpanan backend.</li>
+</ul>
+
+        </article>
+
+        <div class="wk-doc-meta-bar">
+          <a class="wk-btn wk-btn--secondary wk-btn--sm" href="https://github.com/anggafartiteur/wakuframe/blob/main/site/content/blog/id/devlog-building-the-mvp.md" target="_blank" rel="noopener noreferrer">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+            <span>Sunting di GitHub</span>
+          </a>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.2.0) &middot; MIT License</span>
+        </div>
+
+        <nav class="wk-doc-pager" aria-label="Blog post pagination">
+          <span class="wk-doc-pager-spacer" aria-hidden="true"></span>
+          <a class="wk-doc-pager-card wk-doc-pager-card--next" href="../../../id/blog/what-is-wakuframe-and-why/index.html">
+        <span class="wk-doc-pager-dir">Berikutnya <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg></span>
+        <span class="wk-doc-pager-title">Apa Itu Wakuframe dan Mengapa Membuat Kit UI Admin Baru?</span>
+      </a>
+        </nav>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer class="wk-site-footer">
+    <div class="wk-container">
+      <div class="wk-site-footer-grid">
+        <div>
+          <div class="wk-flex wk-items-center wk-gap-3 wk-mb-3">
+            <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+            <div>
+              <strong class="wk-text-lg" data-wk-brand>Wakuframe</strong>
+              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-version>0.2.0</span></div>
+            </div>
+          </div>
+          <p class="wk-text-sm wk-text-muted">Kit UI admin neo-brutalist dalam HTML, CSS, dan sedikit JS. Tetap gratis dan berlisensi MIT.</p>
+        </div>
+
+        <div>
+          <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">Kit &amp; Panduan</h2>
+          <ul class="wk-site-footer-list">
+            <li><a class="wk-site-footer-link" href="../../../id/demo/index.html">Pusat Demo</a></li>
+            <li><a class="wk-site-footer-link" href="../../../pages/showcase.html">Pameran Komponen</a></li>
+            <li><a class="wk-site-footer-link" href="../../../id/docs/index.html">Dokumentasi</a></li>
+            <li><a class="wk-site-footer-link" href="../../../docs/installation/index.html">Panduan Instalasi</a></li>
+            <li><a class="wk-site-footer-link" href="../../../id/roadmap/index.html">Peta Jalan</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">Komunitas</h2>
+          <ul class="wk-site-footer-list">
+            <li><a class="wk-site-footer-link" href="../../../id/blog/index.html">Blog</a></li>
+            <li><a class="wk-site-footer-link" href="../../../blog/feed.xml">Umpan RSS</a></li>
+            <li><a class="wk-site-footer-link" href="../../../id/about/index.html">Tentang</a></li>
+            <li><a class="wk-site-footer-link" href="../../../id/support/index.html">Dukungan</a></li>
+            <li><a class="wk-site-footer-link" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">Dukung di Trakteer</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">Proyek</h2>
+          <ul class="wk-site-footer-list">
+            <li><a class="wk-site-footer-link" href="https://github.com/anggafartiteur/wakuframe" target="_blank" rel="noopener noreferrer">Repositori GitHub</a></li>
+            <li><a class="wk-site-footer-link" href="../../../KNOWN-ISSUES.md">Isu Diketahui</a></li>
+            <li><a class="wk-site-footer-link" href="../../../CHANGELOG.md">Catatan Perubahan</a></li>
+            <li><a class="wk-site-footer-link" href="../../../LICENSE">Lisensi MIT</a></li>
+            <li><a class="wk-site-footer-link" href="../../../THIRD-PARTY-NOTICES.md">Pemberitahuan Pihak Ketiga</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wk-site-footer-bottom">
+        <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; oleh Wakuteka &middot; MIT License</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-version>0.2.0</span> (pre-1.0)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../dist/wakuframe.min.js" defer></script>
+  <script src="../../../assets/site/site.js" defer></script>
+</body>
+</html>

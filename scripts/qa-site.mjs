@@ -14,6 +14,14 @@ function discoverSitePages() {
     'id/index.html',
     'demo/index.html',
     'id/demo/index.html',
+    'blog/index.html',
+    'id/blog/index.html',
+    'support/index.html',
+    'id/support/index.html',
+    'roadmap/index.html',
+    'id/roadmap/index.html',
+    'about/index.html',
+    'id/about/index.html',
     '404.html'
   ];
 
@@ -39,6 +47,36 @@ function discoverSitePages() {
     pages.push('id/docs/index.html');
   }
 
+  for (const blogBase of ['blog', 'id/blog']) {
+    const blogDir = path.join(ROOT_DIR, blogBase);
+    if (fs.existsSync(blogDir)) {
+      const subdirs = fs.readdirSync(blogDir, { withFileTypes: true })
+        .filter((d) => d.isDirectory() && d.name !== 'tags')
+        .map((d) => d.name)
+        .sort();
+      for (const dir of subdirs) {
+        const rel = `${blogBase}/${dir}/index.html`;
+        if (fs.existsSync(path.join(ROOT_DIR, rel))) {
+          pages.push(rel);
+        }
+      }
+    }
+  }
+
+  const tagsDir = path.join(ROOT_DIR, 'blog/tags');
+  if (fs.existsSync(tagsDir)) {
+    const tagDirs = fs.readdirSync(tagsDir, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name)
+      .sort();
+    for (const tag of tagDirs) {
+      const rel = `blog/tags/${tag}/index.html`;
+      if (fs.existsSync(path.join(ROOT_DIR, rel))) {
+        pages.push(rel);
+      }
+    }
+  }
+
   return pages;
 }
 
@@ -50,6 +88,18 @@ const REPRESENTATIVE_PAGES = new Set([
   'id/index.html',
   'demo/index.html',
   'id/demo/index.html',
+  'blog/index.html',
+  'id/blog/index.html',
+  'blog/what-is-wakuframe-and-why/index.html',
+  'blog/devlog-building-the-mvp/index.html',
+  'id/blog/devlog-building-the-mvp/index.html',
+  'blog/tags/qa/index.html',
+  'support/index.html',
+  'id/support/index.html',
+  'roadmap/index.html',
+  'id/roadmap/index.html',
+  'about/index.html',
+  'id/about/index.html',
   '404.html',
   'docs/index.html',
   'docs/components-forms/index.html',
@@ -154,15 +204,42 @@ function runStaticChecks() {
     'assets/site/screenshots/login-1440px.png',
     'assets/site/screenshots/404-1440px.png',
     'assets/site/screenshots/showcase-1440px.png',
+    'blog/feed.xml',
     'robots.txt',
     'sitemap.xml'
   ]) {
     assert(fs.existsSync(path.join(ROOT_DIR, assetRel)), 'Assets', `${assetRel} exists`);
   }
 
-  // Verify discovered docs pages count
+  // Verify RSS 2.0 feed (/blog/feed.xml)
+  const feedXml = readUtf8('blog/feed.xml');
+  const hasRssHeader = /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<rss version="2\.0"[^>]*>\s*<channel>/i.test(feedXml)
+    && /<\/channel>\s*<\/rss>\s*$/i.test(feedXml);
+  assert(hasRssHeader, 'RSS feed', 'blog/feed.xml has valid XML declaration and <rss version="2.0"><channel>');
+  assert(!/\bundefined\b/i.test(feedXml) && !/Invalid Date/i.test(feedXml), 'RSS feed', 'blog/feed.xml contains no undefined or Invalid Date');
+
+  const rssItems = [...feedXml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
+  assert(rssItems.length >= 4, 'RSS feed', `blog/feed.xml contains ${rssItems.length} <item> entries`);
+  for (let i = 0; i < rssItems.length; i++) {
+    const itemXml = rssItems[i];
+    const titleOk = /<title>[^<]+<\/title>/.test(itemXml);
+    const linkMatch = itemXml.match(/<link>(https:\/\/anggafartiteur\.github\.io\/wakuframe\/[^<]+)<\/link>/);
+    const guidMatch = itemXml.match(/<guid isPermaLink="true">(https:\/\/anggafartiteur\.github\.io\/wakuframe\/[^<]+)<\/guid>/);
+    const pubDateMatch = itemXml.match(/<pubDate>([^<]+)<\/pubDate>/);
+    const descOk = /<description>[^<]+<\/description>/.test(itemXml);
+    const dateValid = pubDateMatch ? !Number.isNaN(Date.parse(pubDateMatch[1])) : false;
+    assert(
+      titleOk && Boolean(linkMatch) && Boolean(guidMatch) && dateValid && descOk,
+      'RSS item',
+      `Item #${i + 1} has valid title, canonical link/guid, pubDate, and description`
+    );
+  }
+
+  // Verify discovered docs & blog pages count
   const docsPages = SITE_PAGES.filter((p) => p.startsWith('docs/') || p === 'id/docs/index.html');
   assert(docsPages.length >= 14, 'Docs discovery', `Discovered ${docsPages.length} docs HTML pages`);
+  const blogPages = SITE_PAGES.filter((p) => p.startsWith('blog/') || p.startsWith('id/blog/'));
+  assert(blogPages.length >= 9, 'Blog discovery', `Discovered ${blogPages.length} blog & tag HTML pages`);
 
   // Verify search index content
   const searchIndexSrc = readUtf8('assets/site/search-index.js');
@@ -190,13 +267,21 @@ function runStaticChecks() {
     'https://anggafartiteur.github.io/wakuframe/id/',
     'https://anggafartiteur.github.io/wakuframe/demo/',
     'https://anggafartiteur.github.io/wakuframe/id/demo/',
+    'https://anggafartiteur.github.io/wakuframe/blog/',
+    'https://anggafartiteur.github.io/wakuframe/id/blog/',
+    'https://anggafartiteur.github.io/wakuframe/support/',
+    'https://anggafartiteur.github.io/wakuframe/id/support/',
+    'https://anggafartiteur.github.io/wakuframe/roadmap/',
+    'https://anggafartiteur.github.io/wakuframe/id/roadmap/',
+    'https://anggafartiteur.github.io/wakuframe/about/',
+    'https://anggafartiteur.github.io/wakuframe/id/about/',
     'https://anggafartiteur.github.io/wakuframe/docs/',
     'https://anggafartiteur.github.io/wakuframe/id/docs/'
   ]) {
     assert(sitemapXml.includes(`<loc>${expectedLoc}</loc>`), 'sitemap.xml', `Contains ${expectedLoc}`);
   }
-  for (const docPage of docsPages) {
-    const loc = `https://anggafartiteur.github.io/wakuframe/${docPage}`.replace(/\/index\.html$/, '/');
+  for (const subPage of [...docsPages, ...blogPages]) {
+    const loc = `https://anggafartiteur.github.io/wakuframe/${subPage}`.replace(/\/index\.html$/, '/');
     assert(sitemapXml.includes(`<loc>${loc}</loc>`), 'sitemap.xml', `Contains ${loc}`);
   }
 

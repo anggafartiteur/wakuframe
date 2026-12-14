@@ -26,6 +26,114 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/demo/" />
   </url>
   <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/blog/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/id/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/blog/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/support/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/support/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/support/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/id/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/support/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/support/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/support/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/roadmap/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/roadmap/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/roadmap/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/roadmap/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/id/roadmap/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/roadmap/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/roadmap/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/roadmap/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/about/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/about/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/id/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/about/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/about/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/devlog-building-the-mvp/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/id/blog/devlog-building-the-mvp/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/devlog-building-the-mvp/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/blog/what-is-wakuframe-and-why/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/what-is-wakuframe-and-why/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/what-is-wakuframe-and-why/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/blog/what-is-wakuframe-and-why/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/id/blog/what-is-wakuframe-and-why/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/what-is-wakuframe-and-why/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/what-is-wakuframe-and-why/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/blog/what-is-wakuframe-and-why/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/blog/tags/accessibility/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/tags/accessibility/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/blog/tags/accessibility/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/blog/tags/architecture/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/tags/architecture/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/blog/tags/architecture/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/blog/tags/devlog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/tags/devlog/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/blog/tags/devlog/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/blog/tags/neo-brutalism/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/tags/neo-brutalism/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/blog/tags/neo-brutalism/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/blog/tags/qa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/tags/qa/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/blog/tags/qa/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/blog/tags/release/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/tags/release/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/blog/tags/release/" />
+  </url>
+  <url>
     <loc>https://anggafartiteur.github.io/wakuframe/docs/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/docs/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/docs/" />
