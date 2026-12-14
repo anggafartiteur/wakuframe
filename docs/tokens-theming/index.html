@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-wk-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" content="Tokens &amp; Theming">
+  <title>Tokens &amp; Theming — Wakuframe Docs</title>
+  <meta name="description" content="CSS @layer cascade order, two-tier --wk-raw-* and --wk-* tokens, and built-in default, dark, and mint themes.">
+  <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/tokens-theming/">
+  <meta property="og:title" content="Tokens &amp; Theming — Wakuframe Docs">
+  <meta property="og:description" content="CSS @layer cascade order, two-tier --wk-raw-* and --wk-* tokens, and built-in default, dark, and mint themes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/tokens-theming/">
+  <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tokens &amp; Theming — Wakuframe Docs">
+  <meta name="twitter:description" content="CSS @layer cascade order, two-tier --wk-raw-* and --wk-* tokens, and built-in default, dark, and mint themes.">
+  <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/docs/tokens-theming/">
+  <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/docs/">
+  <link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/docs/tokens-theming/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
+  <link rel="stylesheet" href="../../dist/wakuframe.min.css">
+  <link id="wk-site-theme-css" rel="stylesheet" href="../../dist/themes/default.min.css">
+  <link rel="stylesheet" href="../../assets/site/site.css">
+</head>
+<body data-wk-site-root="../../">
+  <a class="wk-site-skip" href="#main-content">Skip to main content</a>
+
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Documentation navigation">
+      <div class="wk-sidebar-brand">
+        <a href="../../index.html" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span> Docs</span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Documentation navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Getting Started</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Introduction</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/quick-start/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Quick Start</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/installation/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Installation</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Foundations</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/layout/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Layout Shell</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/tokens-theming/index.html" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Tokens &amp; Theming</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Components</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/components-forms/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Forms &amp; Buttons</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-data/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Data Display</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-feedback/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Feedback &amp; Overlays</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">JavaScript &amp; Extending</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/javascript-api/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">JavaScript API</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/extending/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">Extending Wakuframe</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Reference</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/accessibility-browsers/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Accessibility &amp; Browsers</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/changelog-versioning/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Changelog &amp; Versioning</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/contributing-license/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Contributing &amp; License</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Site</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../demo/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Demo Hub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://trakteer.id/anggafartiteur" class="wk-nav-link" target="_blank" rel="noopener noreferrer">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+                <span class="wk-nav-text">Support</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+          <div class="wk-topbar-search wk-doc-search" role="search" data-wk-doc-search>
+            <label for="wk-doc-search-input" class="wk-sr-only">Search documentation</label>
+            <svg class="wk-icon wk-topbar-search-icon" aria-hidden="true"><use href="#wk-icon-search"></use></svg>
+            <input
+              id="wk-doc-search-input"
+              type="search"
+              class="wk-topbar-search-input"
+              placeholder="Search docs..."
+              autocomplete="off"
+              aria-controls="wk-doc-search-results"
+              aria-expanded="false"
+            >
+            <div id="wk-doc-search-results" class="wk-doc-search-results" role="region" aria-label="Documentation search results" hidden></div>
+          </div>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <div class="wk-doc-top-links">
+            <a class="wk-doc-top-link" href="../../index.html">Home</a>
+            <a class="wk-doc-top-link" href="../../demo/index.html">Demo Hub</a>
+            <a class="wk-doc-top-link" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">Support</a>
+          </div>
+          <div class="wk-lang-switch" role="group" aria-label="Language selector">
+            <a class="wk-lang-link wk-lang-link--active" href="index.html" hreflang="en" lang="en" aria-current="true">EN</a>
+            <a class="wk-lang-link" href="../../id/docs/index.html" hreflang="id" lang="id">ID</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="wk-content">
+        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb-list">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../docs/index.html">Docs</a></li>
+                <li aria-current="page">Tokens &amp; Theming</li>
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">Tokens &amp; Theming</h1>
+            <p class="wk-page-subtitle">CSS @layer cascade order, two-tier --wk-raw-* and --wk-* tokens, and built-in default, dark, and mint themes.</p>
+          </div>
+          <div class="wk-page-actions">
+            <span class="wk-badge wk-badge--primary">Foundations</span>
+            <span class="wk-badge wk-badge--outline">v0.2.0</span>
+          </div>
+        </div>
+
+        <article class="wk-doc-prose">
+<h2 id="explicit-layer-cascade-order">Explicit <code>@layer</code> Cascade Order <a class="wk-doc-anchor" href="#explicit-layer-cascade-order" aria-label="Link to section: Explicit @layer Cascade Order">#</a></h2>
+<p>Every compiled Wakuframe stylesheet begins with the deterministic <code>@layer</code> declaration:</p>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">CSS</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>@layer tokens, base, layout, components, utilities, overrides;</code></pre>
+</div>
+<ol>
+<li><code>tokens</code> (<code>src/css/tokens-core.css</code>, <code>src/css/tokens-semantic.css</code>) — raw <code>--wk-raw-*</code> values and semantic <code>--wk-*</code> roles.</li>
+<li><code>base</code> (<code>src/css/base.css</code>) — <code>box-sizing</code>, typography defaults, <code>:focus-visible</code> ring, <code>.wk-icon</code>, <code>.wk-sr-only</code>, <code>prefers-reduced-motion</code>.</li>
+<li><code>layout</code> (<code>src/css/layout.css</code>) — <code>.wk-shell</code>, <code>.wk-sidebar</code>, <code>.wk-topbar</code>, <code>.wk-content</code>, <code>.wk-footer</code>, <code>.wk-auth-shell</code>.</li>
+<li><code>components</code> (<code>src/css/components/*.css</code>, <code>extensions/*/*.css</code>) — buttons, forms, cards, tables, modals, dropdowns, tabs, toasts, tooltips, bottom navigation.</li>
+<li><code>utilities</code> (<code>src/css/utilities.css</code>) — spacing, flex, grid, typography, border, shadow, and surface helpers. Because <code>utilities</code> comes after <code>components</code>, <code>.wk-mb-4</code> or <code>.wk-hidden</code> wins cleanly without <code>!important</code>.</li>
+<li><code>overrides</code> (<code>themes/*.css</code>) — theme packs (<code>[data-wk-theme=&quot;dark&quot;]</code>, <code>[data-wk-theme=&quot;mint&quot;]</code>) and consumer overrides.</li>
+</ol>
+<h2 id="two-tier-design-tokens">Two-Tier Design Tokens <a class="wk-doc-anchor" href="#two-tier-design-tokens" aria-label="Link to section: Two-Tier Design Tokens">#</a></h2>
+<p>Wakuframe defines <code>145</code> CSS custom properties across two tiers (<code>src/css/tokens-core.css</code> and <code>src/css/tokens-semantic.css</code>), and automated QA verifies that <code>100%</code> of defined tokens are referenced.</p>
+<h3 id="tier-1-core-raw-tokens-wk-raw">Tier 1: Core Raw Tokens (<code>--wk-raw-*</code>) <a class="wk-doc-anchor" href="#tier-1-core-raw-tokens-wk-raw" aria-label="Link to section: Tier 1: Core Raw Tokens (--wk-raw-*)">#</a></h3>
+<p>Raw tokens hold literal colors, spacing steps, font families, z-index tiers, and dimensions:</p>
+<ul>
+<li><strong>Palette literals:</strong> <code>--wk-raw-cream</code> (<code>#F4F1EA</code>), <code>--wk-raw-white</code> (<code>#FFFFFF</code>), <code>--wk-raw-ink</code> (<code>#111111</code>), <code>--wk-raw-yellow</code> (<code>#FFE500</code>), <code>--wk-raw-indigo</code> (<code>#5B3DF5</code>), <code>--wk-raw-green</code> (<code>#22C55E</code>), <code>--wk-raw-amber</code> (<code>#FF9F1C</code>), <code>--wk-raw-red</code> (<code>#D62828</code>), <code>--wk-raw-sky</code> (<code>#38BDF8</code>), <code>--wk-raw-backdrop</code> (<code>rgba(17, 17, 17, 0.55)</code>).</li>
+<li><strong>Geometry &amp; layout:</strong> <code>--wk-raw-border-width: 2px</code>, <code>--wk-raw-border-width-thick: 3px</code>, <code>--wk-raw-radius: 0px</code>, <code>--wk-raw-touch-target: 2.75rem</code> (<code>44px</code>), <code>--wk-raw-sidebar-width: 260px</code>, <code>--wk-raw-sidebar-collapsed-width: 72px</code>, <code>--wk-raw-topbar-height: 64px</code>, <code>--wk-raw-container-max: 1280px</code>.</li>
+</ul>
+<h3 id="tier-2-semantic-tokens-wk">Tier 2: Semantic Tokens (<code>--wk-*</code>) <a class="wk-doc-anchor" href="#tier-2-semantic-tokens-wk" aria-label="Link to section: Tier 2: Semantic Tokens (--wk-*)">#</a></h3>
+<p>All layout, component, and utility stylesheets consume semantic tokens exclusively (zero hard-coded colors outside <code>tokens-core.css</code> and <code>themes/*.css</code>):</p>
+<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr><th scope="col">Semantic Token</th><th scope="col">Role</th></tr></thead>
+    <tbody>
+<tr><td><code>--wk-color-bg</code>, <code>--wk-color-surface</code>, <code>--wk-color-surface-subtle</code>, <code>--wk-color-surface-muted</code></td><td>Canvas and tiered surface backgrounds</td></tr>
+<tr><td><code>--wk-color-ink</code>, <code>--wk-color-ink-muted</code>, <code>--wk-color-ink-inverse</code>, <code>--wk-color-border</code></td><td>Primary ink, muted text, inverse text, crisp borders</td></tr>
+<tr><td><code>--wk-color-primary</code>, <code>--wk-color-primary-hover</code>, <code>--wk-color-primary-soft</code>, <code>--wk-color-primary-ink</code></td><td>Primary interactive brand role and soft tint</td></tr>
+<tr><td><code>--wk-color-accent</code>, <code>--wk-color-accent-hover</code>, <code>--wk-color-accent-soft</code>, <code>--wk-color-accent-ink</code></td><td>Secondary high-contrast accent role</td></tr>
+<tr><td><code>--wk-color-success*</code>, <code>--wk-color-warning*</code>, <code>--wk-color-danger*</code>, <code>--wk-color-info*</code></td><td>Semantic status pairs (<code>base</code>, <code>-hover</code>, <code>-soft</code>, <code>-ink</code>)</td></tr>
+<tr><td><code>--wk-color-focus</code>, <code>--wk-color-backdrop</code></td><td><code>:focus-visible</code> outline and overlay backdrop</td></tr>
+<tr><td><code>--wk-shadow-none</code>, <code>--wk-shadow-sm</code>, <code>--wk-shadow-md</code>, <code>--wk-shadow-lg</code></td><td>Hard-offset shadows (<code>0px</code>, <code>2px</code>, <code>4px</code>, <code>6px</code>)</td></tr>
+<tr><td><code>--wk-space-0</code> .. <code>--wk-space-12</code></td><td>Spacing scale (<code>0</code> to <code>3rem</code>)</td></tr>
+<tr><td><code>--wk-touch-target</code></td><td>Minimum <code>44px</code> (<code>2.75rem</code>) interactive target size</td></tr>
+    </tbody>
+  </table>
+</div>
+<h2 id="built-in-themes-default-dark-mint">Built-In Themes (<code>default</code>, <code>dark</code>, <code>mint</code>) <a class="wk-doc-anchor" href="#built-in-themes-default-dark-mint" aria-label="Link to section: Built-In Themes (default, dark, mint)">#</a></h2>
+<p>Wakuframe includes three WCAG AA verified (<code>&gt;= 4.5:1</code>) themes in <code>dist/themes/</code>:</p>
+<ul>
+<li><strong><code>default</code>:</strong> Warm cream canvas (<code>#F4F1EA</code>), stark white cards, primary yellow (<code>#FFE500</code>), indigo accent (<code>#5B3DF5</code>). Minimum verified contrast <code>5.01:1</code>.</li>
+<li><strong><code>dark</code>:</strong> Charcoal canvas (<code>#121212</code>), dark slate surfaces (<code>#1D1D1D</code>), cream ink (<code>#F4F1EA</code>), high-contrast yellow (<code>#FFE500</code>) and lavender (<code>#9D8AFF</code>). Minimum verified contrast <code>5.73:1</code>.</li>
+<li><strong><code>mint</code>:</strong> Mint canvas (<code>#EFFAF5</code>), crisp white surfaces, mint green primary (<code>#2EE59D</code>), cobalt accent (<code>#0F4C81</code>). Minimum verified contrast <code>5.01:1</code>.</li>
+</ul>
+<h3 id="switching-themes-in-html">Switching Themes in HTML <a class="wk-doc-anchor" href="#switching-themes-in-html" aria-label="Link to section: Switching Themes in HTML">#</a></h3>
+<p>Load the theme stylesheet <strong>after</strong> <code>dist/wakuframe.min.css</code> and set <code>data-wk-theme</code> on <code>&lt;html&gt;</code>:</p>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-wk-theme=&quot;dark&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, viewport-fit=cover&quot;&gt;
+  &lt;title&gt;Dark Admin — Wakuframe&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;dist/wakuframe.min.css&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;dist/themes/dark.min.css&quot;&gt;
+&lt;/head&gt;</code></pre>
+</div>
+<h3 id="live-theme-switcher-preview">Live Theme Switcher Preview <a class="wk-doc-anchor" href="#live-theme-switcher-preview" aria-label="Link to section: Live Theme Switcher Preview">#</a></h3>
+<p>Test all three themes live on this documentation page right now:</p>
+<div class="wk-doc-example">
+  <div class="wk-preview-frame">
+    <div class="wk-preview-bar">
+      <span class="wk-preview-label">Preview</span>
+      <span class="wk-badge wk-badge--outline">Live Wakuframe HTML</span>
+    </div>
+    <div class="wk-preview-canvas">
+<div class="wk-theme-bar">
+  <div class="wk-flex wk-items-center wk-gap-2">
+    <span class="wk-font-mono wk-text-sm wk-font-bold">Active theme:</span>
+    <span class="wk-badge wk-badge--primary" data-wk-theme-status>default</span>
+  </div>
+  <div class="wk-theme-bar-actions" role="group" aria-label="Switch documentation theme">
+    <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="default" aria-pressed="true">Default</button>
+    <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="dark" aria-pressed="false">Dark</button>
+    <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="mint" aria-pressed="false">Mint</button>
+  </div>
+</div>
+    </div>
+  </div>
+  <div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;div class=&quot;wk-theme-bar&quot;&gt;
+  &lt;div class=&quot;wk-flex wk-items-center wk-gap-2&quot;&gt;
+    &lt;span class=&quot;wk-font-mono wk-text-sm wk-font-bold&quot;&gt;Active theme:&lt;/span&gt;
+    &lt;span class=&quot;wk-badge wk-badge--primary&quot; data-wk-theme-status&gt;default&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;wk-theme-bar-actions&quot; role=&quot;group&quot; aria-label=&quot;Switch documentation theme&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-theme-btn&quot; data-wk-theme-pick=&quot;default&quot; aria-pressed=&quot;true&quot;&gt;Default&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-theme-btn&quot; data-wk-theme-pick=&quot;dark&quot; aria-pressed=&quot;false&quot;&gt;Dark&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-theme-btn&quot; data-wk-theme-pick=&quot;mint&quot; aria-pressed=&quot;false&quot;&gt;Mint&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+<h2 id="creating-a-custom-theme">Creating a Custom Theme <a class="wk-doc-anchor" href="#creating-a-custom-theme" aria-label="Link to section: Creating a Custom Theme">#</a></h2>
+<p>Override semantic <code>--wk-color-*</code> properties inside <code>@layer overrides</code> under a <code>[data-wk-theme=&quot;...&quot;]</code> selector:</p>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">CSS</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>@layer overrides {
+  [data-wk-theme=&quot;amber&quot;] {
+    --wk-color-bg: #FFF9EB;
+    --wk-color-surface: #FFFFFF;
+    --wk-color-surface-subtle: #F7ECD1;
+    --wk-color-surface-muted: #EBDCB7;
+
+    --wk-color-ink: #111111;
+    --wk-color-ink-muted: #4A4435;
+    --wk-color-ink-inverse: #FFFFFF;
+    --wk-color-border: #111111;
+
+    --wk-color-primary: #FFB703;
+    --wk-color-primary-hover: #EAA600;
+    --wk-color-primary-soft: #FFEAB8;
+    --wk-color-primary-ink: #111111;
+  }
+}</code></pre>
+</div>
+
+        </article>
+
+        <div class="wk-doc-meta-bar">
+          <a class="wk-btn wk-btn--secondary wk-btn--sm" href="https://github.com/anggafartiteur/wakuframe/blob/main/site/content/docs/05-tokens-theming.md" target="_blank" rel="noopener noreferrer">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+            <span>Edit this page on GitHub</span>
+          </a>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.2.0) &middot; MIT License</span>
+        </div>
+
+        <nav class="wk-doc-pager" aria-label="Documentation pagination">
+          <a class="wk-doc-pager-card" href="../../docs/layout/index.html">
+        <span class="wk-doc-pager-dir"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg> Previous</span>
+        <span class="wk-doc-pager-title">Layout Shell</span>
+      </a>
+          <a class="wk-doc-pager-card wk-doc-pager-card--next" href="../../docs/components-forms/index.html">
+        <span class="wk-doc-pager-dir">Next <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg></span>
+        <span class="wk-doc-pager-title">Forms &amp; Buttons</span>
+      </a>
+        </nav>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; MIT License</p>
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
+            <a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a>
+            <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
+            <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
+            <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-version>0.2.0</span> (pre-1.0)</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../dist/wakuframe.min.js" defer></script>
+  <script src="../../assets/site/search-index.js" defer></script>
+  <script src="../../assets/site/site.js" defer></script>
+</body>
+</html>

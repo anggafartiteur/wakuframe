@@ -185,11 +185,169 @@
     });
   }
 
+  function initDocSearch() {
+    var rootBox = document.querySelector('[data-wk-doc-search]');
+    var input = document.getElementById('wk-doc-search-input');
+    var resultsEl = document.getElementById('wk-doc-search-results');
+    if (!rootBox || !input || !resultsEl) {
+      return;
+    }
+
+    var indexData = Array.isArray(root.WAKUFRAME_SEARCH_INDEX) ? root.WAKUFRAME_SEARCH_INDEX : [];
+    var relRoot = getRelRoot();
+
+    function hideResults() {
+      resultsEl.hidden = true;
+      resultsEl.setAttribute('hidden', '');
+      input.setAttribute('aria-expanded', 'false');
+    }
+
+    function showResults() {
+      resultsEl.hidden = false;
+      resultsEl.removeAttribute('hidden');
+      input.setAttribute('aria-expanded', 'true');
+    }
+
+    function clearResults() {
+      while (resultsEl.firstChild) {
+        resultsEl.removeChild(resultsEl.firstChild);
+      }
+    }
+
+    function findMatch(item, queryLower) {
+      var titleLower = (item.title || '').toLowerCase();
+      var descLower = (item.description || '').toLowerCase();
+      var groupLower = (item.group || '').toLowerCase();
+      var headings = Array.isArray(item.headings) ? item.headings : [];
+      var matchedHeading = null;
+
+      for (var i = 0; i < headings.length; i++) {
+        var hText = headings[i] && headings[i].text ? headings[i].text : '';
+        if (hText.toLowerCase().indexOf(queryLower) !== -1) {
+          matchedHeading = headings[i];
+          break;
+        }
+      }
+
+      if (
+        titleLower.indexOf(queryLower) !== -1 ||
+        descLower.indexOf(queryLower) !== -1 ||
+        groupLower.indexOf(queryLower) !== -1 ||
+        matchedHeading
+      ) {
+        return { item: item, matchedHeading: matchedHeading };
+      }
+      return null;
+    }
+
+    function renderResults(rawQuery) {
+      var query = (rawQuery || '').trim();
+      clearResults();
+      if (!query) {
+        hideResults();
+        return;
+      }
+
+      var queryLower = query.toLowerCase();
+      var matches = [];
+      for (var i = 0; i < indexData.length; i++) {
+        var hit = findMatch(indexData[i], queryLower);
+        if (hit) {
+          matches.push(hit);
+          if (matches.length >= 8) {
+            break;
+          }
+        }
+      }
+
+      if (matches.length === 0) {
+        var emptyEl = document.createElement('p');
+        emptyEl.className = 'wk-doc-search-empty wk-mb-0';
+        emptyEl.textContent = 'No documentation pages matched "' + query + '".';
+        resultsEl.appendChild(emptyEl);
+        showResults();
+        return;
+      }
+
+      var list = document.createElement('ul');
+      list.className = 'wk-doc-search-list';
+
+      for (var j = 0; j < matches.length; j++) {
+        var entry = matches[j].item;
+        var heading = matches[j].matchedHeading;
+        var li = document.createElement('li');
+        li.className = 'wk-doc-search-item';
+
+        var link = document.createElement('a');
+        link.className = 'wk-doc-search-link';
+        link.setAttribute('href', relRoot + entry.url + (heading && heading.id ? '#' + heading.id : ''));
+
+        var head = document.createElement('div');
+        head.className = 'wk-doc-search-head';
+
+        var titleSpan = document.createElement('span');
+        titleSpan.className = 'wk-doc-search-title';
+        titleSpan.textContent = heading ? entry.title + ' — ' + heading.text : entry.title;
+
+        var groupBadge = document.createElement('span');
+        groupBadge.className = 'wk-badge wk-badge--outline';
+        groupBadge.textContent = entry.group || 'Docs';
+
+        head.appendChild(titleSpan);
+        head.appendChild(groupBadge);
+
+        var descSpan = document.createElement('span');
+        descSpan.className = 'wk-doc-search-desc';
+        descSpan.textContent = entry.description || '';
+
+        link.appendChild(head);
+        link.appendChild(descSpan);
+        link.addEventListener('click', function () {
+          hideResults();
+        });
+
+        li.appendChild(link);
+        list.appendChild(li);
+      }
+
+      resultsEl.appendChild(list);
+      showResults();
+    }
+
+    input.addEventListener('input', function () {
+      renderResults(input.value);
+    });
+
+    input.addEventListener('focus', function () {
+      if ((input.value || '').trim()) {
+        renderResults(input.value);
+      }
+    });
+
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' || event.key === 'Esc') {
+        if (!resultsEl.hidden) {
+          event.preventDefault();
+          hideResults();
+        } else if (input.value) {
+          input.value = '';
+        }
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!rootBox.contains(event.target)) {
+        hideResults();
+      }
+    });
+  }
+
   Wakuframe.setSiteTheme = setSiteTheme;
   Wakuframe.initSite = function () {
     initThemeSwitchers();
     initCopyButtons();
     initSiteNav();
+    initDocSearch();
   };
 
   if (typeof document !== 'undefined') {

@@ -1,0 +1,116 @@
+---
+title: Tokens & Theming
+description: CSS @layer cascade order, two-tier --wk-raw-* and --wk-* tokens, and built-in default, dark, and mint themes.
+group: Foundations
+order: 5
+slug: tokens-theming
+---
+
+## Explicit `@layer` Cascade Order
+
+Every compiled Wakuframe stylesheet begins with the deterministic `@layer` declaration:
+
+```css
+@layer tokens, base, layout, components, utilities, overrides;
+```
+
+1. `tokens` (`src/css/tokens-core.css`, `src/css/tokens-semantic.css`) — raw `--wk-raw-*` values and semantic `--wk-*` roles.
+2. `base` (`src/css/base.css`) — `box-sizing`, typography defaults, `:focus-visible` ring, `.wk-icon`, `.wk-sr-only`, `prefers-reduced-motion`.
+3. `layout` (`src/css/layout.css`) — `.wk-shell`, `.wk-sidebar`, `.wk-topbar`, `.wk-content`, `.wk-footer`, `.wk-auth-shell`.
+4. `components` (`src/css/components/*.css`, `extensions/*/*.css`) — buttons, forms, cards, tables, modals, dropdowns, tabs, toasts, tooltips, bottom navigation.
+5. `utilities` (`src/css/utilities.css`) — spacing, flex, grid, typography, border, shadow, and surface helpers. Because `utilities` comes after `components`, `.wk-mb-4` or `.wk-hidden` wins cleanly without `!important`.
+6. `overrides` (`themes/*.css`) — theme packs (`[data-wk-theme="dark"]`, `[data-wk-theme="mint"]`) and consumer overrides.
+
+## Two-Tier Design Tokens
+
+Wakuframe defines `145` CSS custom properties across two tiers (`src/css/tokens-core.css` and `src/css/tokens-semantic.css`), and automated QA verifies that `100%` of defined tokens are referenced.
+
+### Tier 1: Core Raw Tokens (`--wk-raw-*`)
+
+Raw tokens hold literal colors, spacing steps, font families, z-index tiers, and dimensions:
+
+- **Palette literals:** `--wk-raw-cream` (`#F4F1EA`), `--wk-raw-white` (`#FFFFFF`), `--wk-raw-ink` (`#111111`), `--wk-raw-yellow` (`#FFE500`), `--wk-raw-indigo` (`#5B3DF5`), `--wk-raw-green` (`#22C55E`), `--wk-raw-amber` (`#FF9F1C`), `--wk-raw-red` (`#D62828`), `--wk-raw-sky` (`#38BDF8`), `--wk-raw-backdrop` (`rgba(17, 17, 17, 0.55)`).
+- **Geometry & layout:** `--wk-raw-border-width: 2px`, `--wk-raw-border-width-thick: 3px`, `--wk-raw-radius: 0px`, `--wk-raw-touch-target: 2.75rem` (`44px`), `--wk-raw-sidebar-width: 260px`, `--wk-raw-sidebar-collapsed-width: 72px`, `--wk-raw-topbar-height: 64px`, `--wk-raw-container-max: 1280px`.
+
+### Tier 2: Semantic Tokens (`--wk-*`)
+
+All layout, component, and utility stylesheets consume semantic tokens exclusively (zero hard-coded colors outside `tokens-core.css` and `themes/*.css`):
+
+| Semantic Token | Role |
+| --- | --- |
+| `--wk-color-bg`, `--wk-color-surface`, `--wk-color-surface-subtle`, `--wk-color-surface-muted` | Canvas and tiered surface backgrounds |
+| `--wk-color-ink`, `--wk-color-ink-muted`, `--wk-color-ink-inverse`, `--wk-color-border` | Primary ink, muted text, inverse text, crisp borders |
+| `--wk-color-primary`, `--wk-color-primary-hover`, `--wk-color-primary-soft`, `--wk-color-primary-ink` | Primary interactive brand role and soft tint |
+| `--wk-color-accent`, `--wk-color-accent-hover`, `--wk-color-accent-soft`, `--wk-color-accent-ink` | Secondary high-contrast accent role |
+| `--wk-color-success*`, `--wk-color-warning*`, `--wk-color-danger*`, `--wk-color-info*` | Semantic status pairs (`base`, `-hover`, `-soft`, `-ink`) |
+| `--wk-color-focus`, `--wk-color-backdrop` | `:focus-visible` outline and overlay backdrop |
+| `--wk-shadow-none`, `--wk-shadow-sm`, `--wk-shadow-md`, `--wk-shadow-lg` | Hard-offset shadows (`0px`, `2px`, `4px`, `6px`) |
+| `--wk-space-0` .. `--wk-space-12` | Spacing scale (`0` to `3rem`) |
+| `--wk-touch-target` | Minimum `44px` (`2.75rem`) interactive target size |
+
+## Built-In Themes (`default`, `dark`, `mint`)
+
+Wakuframe includes three WCAG AA verified (`>= 4.5:1`) themes in `dist/themes/`:
+
+- **`default`:** Warm cream canvas (`#F4F1EA`), stark white cards, primary yellow (`#FFE500`), indigo accent (`#5B3DF5`). Minimum verified contrast `5.01:1`.
+- **`dark`:** Charcoal canvas (`#121212`), dark slate surfaces (`#1D1D1D`), cream ink (`#F4F1EA`), high-contrast yellow (`#FFE500`) and lavender (`#9D8AFF`). Minimum verified contrast `5.73:1`.
+- **`mint`:** Mint canvas (`#EFFAF5`), crisp white surfaces, mint green primary (`#2EE59D`), cobalt accent (`#0F4C81`). Minimum verified contrast `5.01:1`.
+
+### Switching Themes in HTML
+
+Load the theme stylesheet **after** `dist/wakuframe.min.css` and set `data-wk-theme` on `<html>`:
+
+```html
+<!DOCTYPE html>
+<html lang="en" data-wk-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dark Admin — Wakuframe</title>
+  <link rel="stylesheet" href="dist/wakuframe.min.css">
+  <link rel="stylesheet" href="dist/themes/dark.min.css">
+</head>
+```
+
+### Live Theme Switcher Preview
+
+Test all three themes live on this documentation page right now:
+
+```html preview
+<div class="wk-theme-bar">
+  <div class="wk-flex wk-items-center wk-gap-2">
+    <span class="wk-font-mono wk-text-sm wk-font-bold">Active theme:</span>
+    <span class="wk-badge wk-badge--primary" data-wk-theme-status>default</span>
+  </div>
+  <div class="wk-theme-bar-actions" role="group" aria-label="Switch documentation theme">
+    <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="default" aria-pressed="true">Default</button>
+    <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="dark" aria-pressed="false">Dark</button>
+    <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="mint" aria-pressed="false">Mint</button>
+  </div>
+</div>
+```
+
+## Creating a Custom Theme
+
+Override semantic `--wk-color-*` properties inside `@layer overrides` under a `[data-wk-theme="..."]` selector:
+
+```css
+@layer overrides {
+  [data-wk-theme="amber"] {
+    --wk-color-bg: #FFF9EB;
+    --wk-color-surface: #FFFFFF;
+    --wk-color-surface-subtle: #F7ECD1;
+    --wk-color-surface-muted: #EBDCB7;
+
+    --wk-color-ink: #111111;
+    --wk-color-ink-muted: #4A4435;
+    --wk-color-ink-inverse: #FFFFFF;
+    --wk-color-border: #111111;
+
+    --wk-color-primary: #FFB703;
+    --wk-color-primary-hover: #EAA600;
+    --wk-color-primary-soft: #FFEAB8;
+    --wk-color-primary-ink: #111111;
+  }
+}
+```

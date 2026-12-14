@@ -138,3 +138,14 @@
 - Verified directly in this environment: `npm pack` tarball installed into an isolated Vite 8 build (`vite build` succeeded), Playwright Chromium render of `integrations/plain-html/index.html`, `composer validate --strict`, `php -l` across PHP files, `wakuframe-publish`, and `Wakuframe\Assets` + CodeIgniter layout PHP CLI render.
 - Unverified in live framework servers: Next.js, Nuxt, SvelteKit, Astro, Express, full Laravel/CodeIgniter apps, and all Tier 2 ecosystems (`python`, `rails`, `go`, `java-spring`, `dotnet`, `elixir-phoenix`, `hugo`/`jekyll`), plus live CDN fetches prior to registry publish.
 - Updated `wakuframe.config.json` version to `0.2.0` so package, config, and static fallback metadata stay aligned.
+
+## Branch 2: Public Documentation & Search
+
+### 26. English-Only Deep Technical Documentation (`docs/`) with Indonesian Bridge (`id/docs/index.html`)
+- For `v0.2.0` (pre-1.0), the 13 deep technical documentation pages (`site/content/docs/*.md` compiled to `docs/index.html` and `docs/<slug>/index.html`) are authored in English only, while the landing page (`id/index.html`) and demo hub (`id/demo/index.html`) remain bilingual.
+- Maintaining a single English source of truth for `.wk-*` class references, `--wk-*` token tables, `data-wk-*` hooks, and live HTML component previews avoids drift and stale translations while pre-1.0 APIs are still evolving.
+- Added `/id/docs/index.html` as a dedicated Indonesian bridge page inside the same `.wk-shell` explaining the English-only technical docs scope, linking directly to every English documentation section (`../../docs/...`), and preserving consistent `hreflang="en"` / `hreflang="id"` / `hreflang="x-default"` metadata across `sitemap.xml` and all generated HTML pages.
+
+### 27. Zero-Network Client-Side Search & Live Markdown Component Previews
+- `scripts/site.mjs` compiles fenced ```` ```html preview ```` blocks (and `<!-- preview:start --> ... <!-- preview:end -->`) into both an interactive `.wk-preview-frame` and a copyable `.wk-code-block`, wraps Markdown tables in `.wk-table-wrap > .wk-table`, validates heading hierarchy (`h1` page title + `## h2` / `### h3` without skipped levels), and generates `assets/site/search-index.js` (`window.WAKUFRAME_SEARCH_INDEX`).
+- Client-side docs search in `site/js/site.js` uses `data-wk-site-root` relative paths and `window.WAKUFRAME_SEARCH_INDEX` so filtering works identically over `file://` and `/wakuframe/` subpaths with zero network requests.

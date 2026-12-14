@@ -1,0 +1,108 @@
+---
+title: JavaScript API
+description: window.Wakuframe lifecycle methods, data-wk-* hooks, wk:* custom events, and subtree re-initialization for htmx, Turbo, Livewire, and SPAs.
+group: JavaScript & Extending
+order: 9
+slug: javascript-api
+---
+
+## Module Architecture (`file://` & ESM)
+
+Wakuframe's JavaScript layer is written as zero-dependency IIFE modules attaching to `window.Wakuframe`:
+
+- **Browser global (`dist/wakuframe.min.js`):** Works over `file://` and HTTP without a bundler. Automatically invokes `Wakuframe.init(document)` on `DOMContentLoaded` (or immediately if the document is already parsed).
+- **ES Module (`dist/wakuframe.esm.js` + `dist/wakuframe.d.ts`):** Exports default `Wakuframe` plus named helpers `init`, `destroy`, `register`, `openModal`, `closeModal`, and `toast`.
+
+## Core Lifecycle Methods
+
+### `Wakuframe.init(root = document)`
+
+Idempotently initializes all built-in modules (`applyConfig`, `initIcons`, `initSidebar`, `initDropdowns`, `initModals`, `initTabs`, `initToasts`, `initTooltips`) and all registered plugins scoped to `root`. Safe to call multiple times because elements are guarded by `data-wk-*-bound="true"` markers.
+
+### `Wakuframe.destroy(root = document)`
+
+Tears down registered plugins (in reverse registration order) and built-in component listeners (`destroyTooltips`, `destroyToasts`, `destroyTabs`, `destroyModals`, `destroyDropdowns`, `destroySidebar`) inside `root` and removes `data-wk-*-bound` attributes before DOM removal.
+
+### `Wakuframe.register(name, { init, destroy })`
+
+Registers a custom plugin (replacing any existing entry with the same `name`). If `document.readyState !== 'loading'`, `plugin.init(document)` runs immediately.
+
+### Imperative Helpers
+
+- `Wakuframe.openModal(idOrElement)` / `Wakuframe.closeModal(optionalEl)` — opens a `.wk-modal` by ID or DOM node, or closes the top modal on the stack.
+- `Wakuframe.toast({ title, message, variant, duration })` — mounts a toast (`variant`: `'info' | 'success' | 'warning' | 'danger'`, default `duration: 4000`, pass `0` for persistent toast) and returns the `.wk-toast` element.
+
+## `data-wk-*` Attribute Reference
+
+| Attribute | Purpose |
+| --- | --- |
+| `data-wk-theme` | Placed on `<html>` (`default`, `dark`, `mint`) |
+| `data-wk-brand`, `data-wk-brand-short`, `data-wk-tagline`, `data-wk-version`, `data-wk-year` | Hydrated from `Wakuframe.config` |
+| `data-wk-sidebar-toggle`, `data-wk-sidebar-close`, `data-wk-sidebar-collapse`, `data-wk-sidebar-backdrop` | Mobile drawer open/close and desktop rail collapse hooks |
+| `data-wk-dropdown`, `data-wk-dropdown-toggle`, `data-wk-dropdown-menu`, `data-wk-dropdown-keep-open` | Dropdown container, trigger, menu, and keep-open item flag |
+| `data-wk-modal-open`, `data-wk-modal-close` | Modal opener (`id` value) and closer buttons |
+| `data-wk-tabs` | Tabbed container scoping `[role="tab"]` elements |
+| `data-wk-toast-trigger`, `data-wk-toast-title`, `data-wk-toast-message`, `data-wk-toast-variant`, `data-wk-toast-duration` | Declarative toast button trigger and options |
+| `data-wk-alert-close` | Dismiss button inside `.wk-alert` |
+| `data-wk-tooltip` | Tooltip label text on `.wk-tooltip` |
+
+## Custom DOM Events (`wk:*`)
+
+All interactive components dispatch bubbling `CustomEvent` objects (`{ bubbles: true, detail }`):
+
+| Event | Target Element | `event.detail` Payload |
+| --- | --- | --- |
+| `wk:sidebar:open` | `.wk-sidebar` | `{ sidebar, trigger }` |
+| `wk:sidebar:close` | `.wk-sidebar` | `{ sidebar }` |
+| `wk:dropdown:open` | `[data-wk-dropdown]` | `{ dropdown }` |
+| `wk:dropdown:close` | `[data-wk-dropdown]` | `{ dropdown }` |
+| `wk:modal:open` | `.wk-modal` | `{ modal }` |
+| `wk:modal:close` | `.wk-modal` | `{ modal }` |
+| `wk:tab:change` | `[role="tab"]` | `{ tab, panel, container }` |
+| `wk:toast:show` | `.wk-toast` | `{ toast, title, message, variant, duration }` |
+
+## Subtree Re-Initialization (htmx, Turbo, Livewire, Inertia, SPAs)
+
+When your application swaps HTML fragments without a full page reload, call `Wakuframe.destroy(el)` before removing nodes and `Wakuframe.init(el)` after inserting new markup:
+
+### htmx
+
+```js
+document.addEventListener('htmx:beforeSwap', function (event) {
+  if (event.detail && event.detail.target) {
+    window.Wakuframe.destroy(event.detail.target);
+  }
+});
+
+document.addEventListener('htmx:afterSwap', function (event) {
+  if (event.detail && event.detail.target) {
+    window.Wakuframe.init(event.detail.target);
+  }
+});
+```
+
+### Hotwire Turbo
+
+```js
+document.addEventListener('turbo:before-cache', function () {
+  window.Wakuframe.destroy(document.body);
+});
+
+document.addEventListener('turbo:load', function () {
+  window.Wakuframe.init(document.body);
+});
+
+document.addEventListener('turbo:frame-load', function (event) {
+  window.Wakuframe.init(event.target);
+});
+```
+
+### Livewire / Inertia / React / Vue / Svelte
+
+```js
+// Inside mount / navigation effect:
+window.Wakuframe.init(containerElement);
+
+// Inside cleanup / beforeNavigate:
+window.Wakuframe.destroy(containerElement);
+```
