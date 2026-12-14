@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+
+    <PackageId>Wakuframe.Starter</PackageId>
+    <Version>0.2.0</Version>
+    <Authors>Wakuframe Contributors</Authors>
+    <Description>Clean-room neo-brutalist admin UI kit static web assets and shared Razor layout for ASP.NET Core.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>wakuframe;admin-ui;neo-brutalist;css;razor;aspnet-core</PackageTags>
+    <StaticWebAssetBasePath>_content/Wakuframe.Starter</StaticWebAssetBasePath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+</Project>

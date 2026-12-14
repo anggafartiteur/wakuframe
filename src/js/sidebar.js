@@ -6,6 +6,34 @@
   var DESKTOP_BREAKPOINT = 960;
   var globalListenersBound = false;
   var lastToggleButton = null;
+  var boundEntries = [];
+
+  function findAll(scope, selector) {
+    var out = [];
+    if (scope && scope.nodeType === 1 && typeof scope.matches === 'function' && scope.matches(selector)) {
+      out.push(scope);
+    }
+    var list = scope.querySelectorAll(selector);
+    for (var i = 0; i < list.length; i++) {
+      out.push(list[i]);
+    }
+    return out;
+  }
+
+  function emit(target, name, detail) {
+    if (target && typeof target.dispatchEvent === 'function') {
+      target.dispatchEvent(
+        typeof root.CustomEvent === 'function'
+          ? new root.CustomEvent(name, { bubbles: true, detail: detail || {} })
+          : { type: name, bubbles: true, detail: detail || {} }
+      );
+    }
+  }
+
+  function listen(bag, target, type, fn) {
+    target.addEventListener(type, fn);
+    bag.push([target, type, fn]);
+  }
 
   function readCollapsedPreference() {
     try {
@@ -34,14 +62,9 @@
     if (!sidebar) {
       return;
     }
-    var closeBtn = sidebar.querySelector('[data-wk-sidebar-close]');
-    if (closeBtn && typeof closeBtn.focus === 'function') {
-      closeBtn.focus();
-      return;
-    }
-    var firstFocusable = sidebar.querySelector('a[href], button:not([disabled])');
-    if (firstFocusable && typeof firstFocusable.focus === 'function') {
-      firstFocusable.focus();
+    var target = sidebar.querySelector('[data-wk-sidebar-close]') || sidebar.querySelector('a[href], button:not([disabled])');
+    if (target && typeof target.focus === 'function') {
+      target.focus();
     }
   }
 
@@ -51,7 +74,6 @@
       return;
     }
     var activeBackdrop = document.querySelector('.wk-sidebar-backdrop');
-    var activeToggles = document.querySelectorAll('[data-wk-sidebar-toggle]');
     activeSidebar.classList.remove('wk-sidebar--open');
     if (activeBackdrop) {
       activeBackdrop.classList.remove('wk-sidebar-backdrop--open');
@@ -59,7 +81,8 @@
     if (document.body) {
       document.body.classList.remove('wk-body-locked');
     }
-    setExpandedAttrs(activeToggles, false);
+    setExpandedAttrs(document.querySelectorAll('[data-wk-sidebar-toggle]'), false);
+    emit(activeSidebar, 'wk:sidebar:close', { sidebar: activeSidebar });
 
     if (restoreFocus) {
       var returnFocusTarget = lastToggleButton || document.querySelector('[data-wk-sidebar-toggle]');
@@ -69,115 +92,133 @@
     }
   }
 
-  Wakuframe.initSidebar = function () {
+  Wakuframe.initSidebar = function (container) {
     if (typeof document === 'undefined') {
       return;
     }
 
-    var shell = document.querySelector('.wk-shell');
-    var sidebar = document.querySelector('.wk-sidebar');
-    var backdrop = document.querySelector('.wk-sidebar-backdrop');
-    var collapseButtons = document.querySelectorAll('[data-wk-sidebar-collapse]');
-    var toggleButtons = document.querySelectorAll('[data-wk-sidebar-toggle]');
-    var closeButtons = document.querySelectorAll('[data-wk-sidebar-close]');
+    var scope = container && typeof container.querySelectorAll === 'function' ? container : document;
+    var shellList = findAll(scope, '.wk-shell');
+    var shell = shellList[0] || document.querySelector('.wk-shell');
+    var sidebar = findAll(scope, '.wk-sidebar')[0] || document.querySelector('.wk-sidebar');
+    var backdrop = findAll(scope, '.wk-sidebar-backdrop')[0] || document.querySelector('.wk-sidebar-backdrop');
 
     function syncCollapseState(collapsed) {
       if (shell) {
-        if (collapsed) {
-          shell.classList.add('wk-shell--collapsed');
-        } else {
-          shell.classList.remove('wk-shell--collapsed');
-        }
+        shell.classList[collapsed ? 'add' : 'remove']('wk-shell--collapsed');
       }
-      setExpandedAttrs(collapseButtons, !collapsed);
+      setExpandedAttrs(document.querySelectorAll('[data-wk-sidebar-collapse]'), !collapsed);
     }
 
     function openDrawer(triggerEl) {
-      if (!sidebar) {
+      var activeSidebar = document.querySelector('.wk-sidebar') || sidebar;
+      if (!activeSidebar) {
         return;
       }
+      var activeBackdrop = document.querySelector('.wk-sidebar-backdrop') || backdrop;
       lastToggleButton = triggerEl || document.querySelector('[data-wk-sidebar-toggle]');
-      sidebar.classList.add('wk-sidebar--open');
-      if (backdrop) {
-        backdrop.classList.add('wk-sidebar-backdrop--open');
+      activeSidebar.classList.add('wk-sidebar--open');
+      if (activeBackdrop) {
+        activeBackdrop.classList.add('wk-sidebar-backdrop--open');
       }
       if (document.body) {
         document.body.classList.add('wk-body-locked');
       }
-      setExpandedAttrs(toggleButtons, true);
-      focusFirstDrawerElement(sidebar);
+      setExpandedAttrs(document.querySelectorAll('[data-wk-sidebar-toggle]'), true);
+      emit(activeSidebar, 'wk:sidebar:open', { sidebar: activeSidebar, trigger: lastToggleButton });
+      focusFirstDrawerElement(activeSidebar);
     }
 
-    if (shell) {
+    if (shellList.length > 0) {
       syncCollapseState(readCollapsedPreference());
     }
 
-    for (var i = 0; i < collapseButtons.length; i++) {
-      (function (btn) {
-        if (btn.getAttribute('data-wk-sidebar-bound') === 'true') {
-          return;
-        }
-        btn.setAttribute('data-wk-sidebar-bound', 'true');
-        btn.addEventListener('click', function () {
-          if (!shell) {
+    function bindAttr(selector, attr, handler) {
+      var list = findAll(scope, selector);
+      for (var i = 0; i < list.length; i++) {
+        (function (el) {
+          if (el.getAttribute(attr) === 'true') {
             return;
           }
-          var nextCollapsed = !shell.classList.contains('wk-shell--collapsed');
-          syncCollapseState(nextCollapsed);
-          writeCollapsedPreference(nextCollapsed);
-        });
-      })(collapseButtons[i]);
+          el.setAttribute(attr, 'true');
+          var bag = [];
+          listen(bag, el, 'click', function (event) {
+            handler(el, event);
+          });
+          boundEntries.push([el, bag, attr]);
+        })(list[i]);
+      }
     }
 
-    for (var j = 0; j < toggleButtons.length; j++) {
-      (function (btn) {
-        if (btn.getAttribute('data-wk-sidebar-bound') === 'true') {
-          return;
-        }
-        btn.setAttribute('data-wk-sidebar-bound', 'true');
-        btn.addEventListener('click', function () {
-          if (sidebar && sidebar.classList.contains('wk-sidebar--open')) {
-            closeOpenDrawer(true);
-          } else {
-            openDrawer(btn);
-          }
-        });
-      })(toggleButtons[j]);
-    }
+    bindAttr('[data-wk-sidebar-collapse]', 'data-wk-sidebar-bound', function () {
+      var targetShell = document.querySelector('.wk-shell') || shell;
+      if (!targetShell) {
+        return;
+      }
+      var nextCollapsed = !targetShell.classList.contains('wk-shell--collapsed');
+      syncCollapseState(nextCollapsed);
+      writeCollapsedPreference(nextCollapsed);
+    });
 
-    for (var k = 0; k < closeButtons.length; k++) {
-      (function (btn) {
-        if (btn.getAttribute('data-wk-sidebar-bound') === 'true') {
-          return;
-        }
-        btn.setAttribute('data-wk-sidebar-bound', 'true');
-        btn.addEventListener('click', function () {
-          closeOpenDrawer(true);
-        });
-      })(closeButtons[k]);
-    }
-
-    if (backdrop && backdrop.getAttribute('data-wk-sidebar-bound') !== 'true') {
-      backdrop.setAttribute('data-wk-sidebar-bound', 'true');
-      backdrop.addEventListener('click', function () {
+    bindAttr('[data-wk-sidebar-toggle]', 'data-wk-sidebar-bound', function (btn) {
+      var activeSidebar = document.querySelector('.wk-sidebar') || sidebar;
+      if (activeSidebar && activeSidebar.classList.contains('wk-sidebar--open')) {
         closeOpenDrawer(true);
-      });
-    }
+      } else {
+        openDrawer(btn);
+      }
+    });
+
+    bindAttr('[data-wk-sidebar-close]', 'data-wk-sidebar-bound', function () {
+      closeOpenDrawer(true);
+    });
+
+    bindAttr('.wk-sidebar-backdrop', 'data-wk-sidebar-bound', function () {
+      closeOpenDrawer(true);
+    });
+
+    bindAttr('.wk-sidebar', 'data-wk-sidebar-nav-bound', function (el, event) {
+      var target = event.target;
+      var navLink = target && typeof target.closest === 'function' ? target.closest('.wk-nav-link') : null;
+      if (navLink && el.classList.contains('wk-sidebar--open')) {
+        closeOpenDrawer(true);
+      }
+    });
 
     if (!globalListenersBound) {
       globalListenersBound = true;
-
       document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' || event.key === 'Esc') {
           closeOpenDrawer(true);
         }
       });
-
       root.addEventListener('resize', function () {
         if (root.innerWidth >= DESKTOP_BREAKPOINT) {
           closeOpenDrawer(false);
         }
       });
+    }
+  };
+
+  Wakuframe.destroySidebar = function (container) {
+    if (typeof document === 'undefined') {
+      return;
+    }
+    var scope = container && typeof container.querySelectorAll === 'function' ? container : document;
+    if (findAll(scope, '.wk-sidebar--open').length > 0) {
+      closeOpenDrawer(false);
+    }
+    for (var i = boundEntries.length - 1; i >= 0; i--) {
+      var e = boundEntries[i];
+      if (scope === document || e[0] === scope || (scope.contains && scope.contains(e[0]))) {
+        for (var j = 0; j < e[1].length; j++) {
+          if (typeof e[1][j][0].removeEventListener === 'function') {
+            e[1][j][0].removeEventListener(e[1][j][1], e[1][j][2]);
+          }
+        }
+        e[0].removeAttribute(e[2]);
+        boundEntries.splice(i, 1);
+      }
     }
   };
 })(window);

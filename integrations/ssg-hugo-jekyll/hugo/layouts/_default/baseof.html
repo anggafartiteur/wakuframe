@@ -1,0 +1,114 @@
+{{- $theme := .Params.wkTheme | default .Site.Params.wkTheme | default "default" -}}
+{{- $pageTitle := .Title | default .Site.Title | default "Home" -}}
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang | default "en" }}" data-wk-theme="{{ $theme }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" content="{{ $pageTitle }}">
+  <title>{{ $pageTitle }} — {{ .Site.Title | default "Wakuframe" }}</title>
+  <link rel="stylesheet" href="{{ "wakuframe/wakuframe.min.css" | relURL }}">
+  {{- if or (eq $theme "dark") (eq $theme "mint") }}
+  <link rel="stylesheet" href="{{ printf "wakuframe/themes/%s.min.css" $theme | relURL }}">
+  {{- end }}
+  {{- block "head" . }}{{ end }}
+</head>
+<body>
+  <a href="#wk-main-content" class="wk-sr-only">Skip to main content</a>
+
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Primary navigation">
+      <div class="wk-sidebar-brand">
+        <a href="{{ "/" | relURL }}" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>{{ .Site.Title | default "Wakuframe" }}</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span></span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Sidebar navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Navigation</span>
+          <ul class="wk-nav-list">
+            {{- range .Site.Menus.main }}
+            {{- $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) -}}
+            <li>
+              <a
+                href="{{ .URL | relURL }}"
+                class="wk-nav-link{{ if $active }} wk-nav-link--active{{ end }}"
+                {{ if $active }}aria-current="page"{{ end }}
+              >
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">{{ .Name }}</span>
+              </a>
+            </li>
+            {{- else }}
+            <li>
+              <a href="{{ "/" | relURL }}" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Home</span>
+              </a>
+            </li>
+            {{- end }}
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button
+            type="button"
+            class="wk-topbar-menu-btn"
+            data-wk-sidebar-toggle
+            aria-controls="wk-sidebar"
+            aria-expanded="false"
+            aria-label="Open navigation"
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button
+            type="button"
+            class="wk-topbar-collapse-btn"
+            data-wk-sidebar-collapse
+            aria-controls="wk-sidebar"
+            aria-expanded="true"
+            aria-label="Toggle sidebar"
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+        </div>
+
+        <div class="wk-topbar-actions">
+          {{- block "topbar_actions" . }}{{ end }}
+        </div>
+      </header>
+
+      <main class="wk-content" id="wk-main-content">
+        {{- block "main" . }}{{ end }}
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">
+            &copy; <span data-wk-year>2026</span> <strong data-wk-brand>{{ .Site.Title | default "Wakuframe" }}</strong> &mdash;
+            <span data-wk-tagline>Neo-Brutalist Admin UI Kit</span>
+          </p>
+          <p class="wk-font-mono wk-text-xs wk-mb-0">Version <span data-wk-version>0.2.0</span></p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="{{ "wakuframe/wakuframe.min.js" | relURL }}"></script>
+  {{- block "scripts" . }}{{ end }}
+</body>
+</html>

@@ -1,0 +1,93 @@
+@layer tokens, base, layout, components, utilities, overrides;
+
+@layer tokens {
+  :root {
+    /* === Raw Color Palette === */
+    --wk-raw-cream: #F4F1EA;
+    --wk-raw-cream-subtle: #EAE5D9;
+    --wk-raw-cream-muted: #DCD6C8;
+    --wk-raw-white: #FFFFFF;
+    --wk-raw-ink: #111111;
+    --wk-raw-gray-700: #4A4A4A;
+
+    --wk-raw-yellow: #FFE500;
+    --wk-raw-yellow-hover: #F2D600;
+    --wk-raw-yellow-soft: #FFF7B2;
+
+    --wk-raw-indigo: #5B3DF5;
+    --wk-raw-indigo-hover: #4829E0;
+    --wk-raw-indigo-soft: #EDE9FE;
+
+    --wk-raw-green: #22C55E;
+    --wk-raw-green-hover: #16A34A;
+    --wk-raw-green-soft: #DCFCE7;
+
+    --wk-raw-amber: #FF9F1C;
+    --wk-raw-amber-hover: #E68A00;
+    --wk-raw-amber-soft: #FEF3C7;
+
+    --wk-raw-red: #D62828;
+    --wk-raw-red-hover: #B91C1C;
+    --wk-raw-red-soft: #FEE2E2;
+
+    --wk-raw-sky: #38BDF8;
+    --wk-raw-sky-hover: #0EA5E9;
+    --wk-raw-sky-soft: #E0F2FE;
+
+    --wk-raw-backdrop: rgba(17, 17, 17, 0.55);
+
+    /* === Raw Borders & Radius === */
+    --wk-raw-border-width: 2px;
+    --wk-raw-border-width-thick: 3px;
+    --wk-raw-radius: 0px;
+
+    /* === Raw Spacing Scale === */
+    --wk-raw-space-0: 0;
+    --wk-raw-space-1: 0.25rem;
+    --wk-raw-space-2: 0.5rem;
+    --wk-raw-space-3: 0.75rem;
+    --wk-raw-space-4: 1rem;
+    --wk-raw-space-5: 1.25rem;
+    --wk-raw-space-6: 1.5rem;
+    --wk-raw-space-8: 2rem;
+    --wk-raw-space-10: 2.5rem;
+    --wk-raw-space-12: 3rem;
+
+    /* === Raw Typography Scale === */
+    --wk-raw-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --wk-raw-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+    --wk-raw-text-xs: 0.75rem;
+    --wk-raw-text-sm: 0.875rem;
+    --wk-raw-text-base: 1rem;
+    --wk-raw-text-lg: 1.125rem;
+    --wk-raw-text-xl: 1.25rem;
+    --wk-raw-text-2xl: 1.5rem;
+    --wk-raw-text-3xl: 1.875rem;
+    --wk-raw-text-4xl: 2.25rem;
+
+    --wk-raw-font-normal: 400;
+    --wk-raw-font-medium: 500;
+    --wk-raw-font-bold: 700;
+    --wk-raw-font-black: 800;
+
+    --wk-raw-leading-tight: 1.15;
+    --wk-raw-leading-normal: 1.5;
+
+    /* === Raw Z-Index Scale === */
+    --wk-raw-z-base: 1;
+    --wk-raw-z-sticky: 20;
+    --wk-raw-z-dropdown: 30;
+    --wk-raw-z-drawer: 40;
+    --wk-raw-z-modal: 50;
+    --wk-raw-z-toast: 60;
+    --wk-raw-z-tooltip: 70;
+
+    /* === Raw Layout Dimensions === */
+    --wk-raw-sidebar-width: 260px;
+    --wk-raw-sidebar-collapsed-width: 72px;
+    --wk-raw-topbar-height: 64px;
+    --wk-raw-container-max: 1280px;
+    --wk-raw-touch-target: 2.75rem;
+  }
+}

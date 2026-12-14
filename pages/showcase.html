@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="wk-page-title" content="Component Showcase">
   <title>Component Showcase — Wakuframe</title>
   <link rel="stylesheet" href="../dist/wakuframe.css">
+  <link rel="stylesheet" href="../extensions/callout/callout.css">
 </head>
 <body>
   <div class="wk-shell">
@@ -15,7 +16,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-version>0.1.0</span></span>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span></span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -983,13 +984,13 @@
 
     <!-- Data Table Section -->
     <section id="tables" class="wk-mb-10" aria-labelledby="tables-heading">
-      <div class="wk-flex wk-items-center wk-justify-between wk-flex-wrap wk-gap-2 wk-mb-4">
-        <div class="wk-flex wk-items-center wk-gap-2">
-          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
-          <h2 id="tables-heading">Data Table</h2>
+        <div class="wk-flex wk-items-center wk-justify-between wk-flex-wrap wk-gap-2 wk-mb-4">
+          <div class="wk-flex wk-items-center wk-gap-2">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+            <h2 id="tables-heading">Data Table (Pattern 1: Horizontal Scroll)</h2>
+          </div>
+          <span class="wk-pill">.wk-table-wrap / .wk-table--striped / .wk-table--hover</span>
         </div>
-        <span class="wk-pill">.wk-table-wrap / .wk-table--striped / .wk-table--hover</span>
-      </div>
 
       <div class="wk-table-wrap">
         <table class="wk-table wk-table--striped wk-table--hover">
@@ -1134,6 +1135,78 @@
           </tbody>
         </table>
       </div>
+
+      <div class="wk-flex wk-items-center wk-justify-between wk-flex-wrap wk-gap-2 wk-mt-8 wk-mb-4">
+        <div class="wk-flex wk-items-center wk-gap-2">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+          <h3 id="tables-stack-heading" class="wk-text-xl">Data Table (Pattern 2: Mobile Stacked Cards)</h3>
+        </div>
+        <span class="wk-pill">.wk-table--stack / td[data-label]</span>
+      </div>
+
+      <div class="wk-table-wrap">
+        <table class="wk-table wk-table--striped wk-table--hover wk-table--stack" aria-labelledby="tables-stack-heading">
+          <thead>
+            <tr>
+              <th scope="col">Operator</th>
+              <th scope="col">Environment</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="wk-table-cell-numeric">Throughput</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Operator">
+                <div class="wk-flex wk-items-center wk-gap-3">
+                  <span class="wk-avatar wk-avatar--sm wk-avatar--primary">AK</span>
+                  <div>
+                    <div class="wk-font-bold">Aiko Kobayashi</div>
+                    <div class="wk-text-xs wk-font-mono wk-text-muted">aiko@wakuframe.local</div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Environment" class="wk-font-mono wk-text-xs">prod-tokyo-01</td>
+              <td data-label="Status"><span class="wk-badge wk-badge--success">Healthy</span></td>
+              <td data-label="Throughput" class="wk-table-cell-numeric">12,480 req/m</td>
+              <td data-label="Actions">
+                <div class="wk-table-actions">
+                  <button type="button" class="wk-table-action-btn" aria-label="Inspect stacked row 1">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                  </button>
+                  <button type="button" class="wk-table-action-btn" aria-label="Edit stacked row 1">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Operator">
+                <div class="wk-flex wk-items-center wk-gap-3">
+                  <span class="wk-avatar wk-avatar--sm wk-avatar--accent">MR</span>
+                  <div>
+                    <div class="wk-font-bold">Mateo Rojas</div>
+                    <div class="wk-text-xs wk-font-mono wk-text-muted">mateo@wakuframe.local</div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Environment" class="wk-font-mono wk-text-xs">staging-eu-02</td>
+              <td data-label="Status"><span class="wk-badge wk-badge--warning">Degraded</span></td>
+              <td data-label="Throughput" class="wk-table-cell-numeric">4,195 req/m</td>
+              <td data-label="Actions">
+                <div class="wk-table-actions">
+                  <button type="button" class="wk-table-action-btn" aria-label="Inspect stacked row 2">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                  </button>
+                  <button type="button" class="wk-table-action-btn" aria-label="Edit stacked row 2">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Badges & Avatars Section -->
@@ -1208,6 +1281,46 @@
           </div>
         </article>
       </div>
+
+      <article class="wk-card wk-mt-6">
+        <header class="wk-card-header">
+          <h3 class="wk-card-title">Mobile Bottom Navigation</h3>
+          <span class="wk-pill">.wk-bottom-nav / .wk-bottom-nav--preview</span>
+        </header>
+        <div class="wk-card-body">
+          <p class="wk-text-sm wk-text-muted wk-mb-4">
+            Optional fixed bottom bar visible below <code>960px</code> with safe-area padding and 44px+ touch targets. Previewed inline below using <code>.wk-bottom-nav--preview</code>.
+          </p>
+          <nav class="wk-bottom-nav wk-bottom-nav--preview" aria-label="Mobile bottom navigation preview">
+            <ul class="wk-bottom-nav-list">
+              <li>
+                <a href="dashboard.html" class="wk-bottom-nav-item">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                  <span>Home</span>
+                </a>
+              </li>
+              <li>
+                <a href="list.html" class="wk-bottom-nav-item">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+                  <span>List</span>
+                </a>
+              </li>
+              <li>
+                <a href="form.html" class="wk-bottom-nav-item">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-form"></use></svg>
+                  <span>Forms</span>
+                </a>
+              </li>
+              <li>
+                <a href="showcase.html" class="wk-bottom-nav-item wk-bottom-nav-item--active" aria-current="page">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                  <span>UI</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </article>
     </section>
 
     <!-- Breadcrumbs, Pagination & Progress Bars Section -->
@@ -1355,6 +1468,46 @@
           </div>
         </article>
       </div>
+
+      <article class="wk-card wk-mt-6">
+        <header class="wk-card-header">
+          <h3 class="wk-card-title">Mobile Bottom Navigation</h3>
+          <span class="wk-pill">.wk-bottom-nav / .wk-bottom-nav--preview</span>
+        </header>
+        <div class="wk-card-body">
+          <p class="wk-text-sm wk-text-muted wk-mb-4">
+            Optional fixed bottom bar visible below <code>960px</code> with safe-area padding and 44px+ touch targets. Previewed inline below using <code>.wk-bottom-nav--preview</code>.
+          </p>
+          <nav class="wk-bottom-nav wk-bottom-nav--preview" aria-label="Mobile bottom navigation preview">
+            <ul class="wk-bottom-nav-list">
+              <li>
+                <a href="dashboard.html" class="wk-bottom-nav-item">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                  <span>Home</span>
+                </a>
+              </li>
+              <li>
+                <a href="list.html" class="wk-bottom-nav-item">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+                  <span>List</span>
+                </a>
+              </li>
+              <li>
+                <a href="form.html" class="wk-bottom-nav-item">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-form"></use></svg>
+                  <span>Forms</span>
+                </a>
+              </li>
+              <li>
+                <a href="showcase.html" class="wk-bottom-nav-item wk-bottom-nav-item--active" aria-current="page">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                  <span>UI</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </article>
     </section>
 
     <!-- Empty State & Chart Placeholder Section -->
@@ -1848,7 +2001,7 @@
 
       <div class="wk-surface wk-border wk-shadow-md wk-p-6">
         <p class="wk-text-sm wk-text-muted wk-mb-6">
-          Pure CSS tooltips rendered via <code>data-wk-tooltip</code> on hover and keyboard <code>:focus-visible</code>.
+          Tooltips rendered via <code>data-wk-tooltip</code> on <code>:hover</code>, <code>:focus-visible</code>, <code>:focus-within</code>, and tap/click toggle (<code>.wk-tooltip--open</code>).
         </p>
 
         <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
@@ -1887,6 +2040,46 @@
       </div>
     </section>
 
+    <!-- Extension Callout Section -->
+    <section id="extension-callout" class="wk-mb-10" aria-labelledby="extension-callout-heading">
+      <div class="wk-flex wk-items-center wk-justify-between wk-flex-wrap wk-gap-2 wk-mb-4">
+        <div class="wk-flex wk-items-center wk-gap-2">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+          <h2 id="extension-callout-heading">Extension: Callout (Zero-Core-Edit Plugin)</h2>
+        </div>
+        <span class="wk-pill">extensions/callout/</span>
+      </div>
+
+      <div class="wk-grid wk-grid-cols-2 wk-gap-4">
+        <aside class="wk-callout wk-callout--info" aria-label="Architecture note">
+          <div class="wk-callout-header">
+            <h3 class="wk-callout-title">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+              <span>Layered CSS &amp; Plugin Lifecycle</span>
+            </h3>
+            <button type="button" class="wk-callout-close" data-wk-callout-dismiss aria-label="Dismiss callout">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+            </button>
+          </div>
+          <p class="wk-callout-body">
+            Registered via <code>Wakuframe.register('callout', &#123; init, destroy &#125;)</code> and styled inside <code>@layer components</code> with zero edits to core CSS or JS.
+          </p>
+        </aside>
+
+        <aside class="wk-callout wk-callout--accent" aria-label="Theme compatibility">
+          <div class="wk-callout-header">
+            <h3 class="wk-callout-title">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+              <span>Token-Driven Variants</span>
+            </h3>
+          </div>
+          <p class="wk-callout-body">
+            Uses only semantic <code>--wk-*</code> custom properties, adapting automatically to <code>themes/dark.css</code> and <code>themes/mint.css</code>.
+          </p>
+        </aside>
+      </div>
+    </section>
+
       </main>
 
       <footer class="wk-footer">
@@ -1894,12 +2087,13 @@
           <p class="wk-mb-0">
             &copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &mdash; <span data-wk-tagline>Neo-Brutalist Admin UI Kit</span>
           </p>
-          <p class="wk-font-mono wk-text-xs wk-mb-0">Version <span data-wk-version>0.1.0</span></p>
+          <p class="wk-font-mono wk-text-xs wk-mb-0">Version <span data-wk-version>0.2.0</span></p>
         </div>
       </footer>
     </div>
   </div>
 
   <script src="../dist/wakuframe.js"></script>
+  <script src="../extensions/callout/callout.js"></script>
 </body>
 </html>

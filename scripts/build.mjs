@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -9,14 +10,31 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const CONFIG_PATH = path.join(ROOT_DIR, 'wakuframe.config.json');
 const GENERATED_CONFIG_JS = path.join(ROOT_DIR, 'src/js/config.js');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const THEMES_DIR = path.join(ROOT_DIR, 'themes');
 
-const CSS_FILES = [
-  'src/css/tokens.css',
+const LAYER_HEADER = '@layer tokens, base, layout, components, utilities, overrides;\n\n';
+
+const CORE_CSS_FILES = [
+  'src/css/tokens-core.css',
+  'src/css/tokens-semantic.css',
   'src/css/base.css',
   'src/css/layout.css',
+  'src/css/utilities.css'
+];
+
+const COMPONENT_CSS_FILES = [
   'src/css/components/forms.css',
   'src/css/components/data-display.css',
   'src/css/components/feedback.css',
+  'src/css/components/bottom-nav.css'
+];
+
+const CSS_FILES = [
+  'src/css/tokens-core.css',
+  'src/css/tokens-semantic.css',
+  'src/css/base.css',
+  'src/css/layout.css',
+  ...COMPONENT_CSS_FILES,
   'src/css/utilities.css'
 ];
 
@@ -45,7 +63,11 @@ function buildConfigJs(config) {
 
   Wakuframe.config = ${serialized};
 
-  Wakuframe.applyConfig = function () {
+  Wakuframe.applyConfig = function (container) {
+    if (typeof document === 'undefined') {
+      return;
+    }
+    var scope = container && typeof container.querySelectorAll === 'function' ? container : document;
     var cfg = Wakuframe.config || {};
     var bindings = [
       ['[data-wk-brand]', cfg.brandName],
@@ -61,16 +83,21 @@ function buildConfigJs(config) {
       if (typeof value !== 'string') {
         continue;
       }
-      var nodes = document.querySelectorAll(selector);
+      if (scope.nodeType === 1 && typeof scope.matches === 'function' && scope.matches(selector)) {
+        scope.textContent = value;
+      }
+      var nodes = scope.querySelectorAll(selector);
       for (var j = 0; j < nodes.length; j++) {
         nodes[j].textContent = value;
       }
     }
 
-    var pageMeta = document.querySelector('meta[name="wk-page-title"]');
-    var pageTitle = pageMeta ? (pageMeta.getAttribute('content') || '').trim() : '';
-    var brandName = cfg.brandName || 'Wakuframe';
-    document.title = pageTitle ? pageTitle + ' \\u2014 ' + brandName : brandName;
+    if (scope === document) {
+      var pageMeta = document.querySelector('meta[name="wk-page-title"]');
+      var pageTitle = pageMeta ? (pageMeta.getAttribute('content') || '').trim() : '';
+      var brandName = cfg.brandName || 'Wakuframe';
+      document.title = pageTitle ? pageTitle + ' \\u2014 ' + brandName : brandName;
+    }
   };
 })(window);
 `;
@@ -178,8 +205,6 @@ function minifyCss(css) {
 
     if (pendingSpace) {
       const last = out[out.length - 1] || '';
-      // Never strip space before ':' in selectors (e.g. "div :first-child")
-      // Only strip space after '{', '}', ';', ',', ':', '('
       const suppressAfter = last === '{' || last === '}' || last === ';' || last === ',' || last === ':' || last === '(';
       if (out.length > 0 && !suppressAfter) {
         out += ' ';
@@ -191,7 +216,6 @@ function minifyCss(css) {
     i++;
   }
 
-  // Remove redundant semicolons right before closing braces
   return out.replace(/;}/g, '}').trim();
 }
 
@@ -419,6 +443,158 @@ function minifyJs(js) {
     .join('\n') + '\n';
 }
 
+function buildEsmWrapper(bundleJs) {
+  return `/* Wakuframe ESM Wrapper — executes and re-exports the browser IIFE API */
+const _wkRoot = typeof window !== 'undefined' ? window : globalThis;
+
+(function (window) {
+${bundleJs.trimEnd()}
+})(_wkRoot);
+
+const Wakuframe = _wkRoot.Wakuframe;
+
+export default Wakuframe;
+export const {
+  config,
+  iconNames,
+  applyConfig,
+  initIcons,
+  initSidebar,
+  initDropdowns,
+  initModals,
+  openModal,
+  closeModal,
+  initTabs,
+  initToasts,
+  toast,
+  initTooltips,
+  register,
+  init,
+  destroy
+} = Wakuframe;
+`;
+}
+
+function buildTypeDefinitions() {
+  return `export interface WakuframeConfig {
+  brandName: string;
+  brandShort: string;
+  tagline: string;
+  version: string;
+  copyrightYear: string;
+  [key: string]: string;
+}
+
+export type ToastVariant = 'info' | 'success' | 'warning' | 'danger';
+
+export interface ToastOptions {
+  title?: string;
+  message?: string;
+  variant?: ToastVariant;
+  duration?: number;
+}
+
+export type WakuframeRoot = ParentNode | Document | Element;
+
+export interface WakuframePlugin {
+  init?: (root?: WakuframeRoot) => void;
+  destroy?: (root?: WakuframeRoot) => void;
+}
+
+export type WakuframeEventName =
+  | 'wk:sidebar:open'
+  | 'wk:sidebar:close'
+  | 'wk:dropdown:open'
+  | 'wk:dropdown:close'
+  | 'wk:modal:open'
+  | 'wk:modal:close'
+  | 'wk:tab:change'
+  | 'wk:toast:show';
+
+export interface WakuframeEventMap {
+  'wk:sidebar:open': CustomEvent<{ sidebar: HTMLElement; trigger: HTMLElement | null }>;
+  'wk:sidebar:close': CustomEvent<{ sidebar: HTMLElement }>;
+  'wk:dropdown:open': CustomEvent<{ dropdown: HTMLElement }>;
+  'wk:dropdown:close': CustomEvent<{ dropdown: HTMLElement }>;
+  'wk:modal:open': CustomEvent<{ modal: HTMLElement }>;
+  'wk:modal:close': CustomEvent<{ modal: HTMLElement }>;
+  'wk:tab:change': CustomEvent<{ tab: HTMLElement; panel: HTMLElement | null; container: HTMLElement }>;
+  'wk:toast:show': CustomEvent<{
+    toast: HTMLElement;
+    title: string;
+    message: string;
+    variant: ToastVariant;
+    duration: number;
+  }>;
+}
+
+export interface WakuframeApi {
+  config: WakuframeConfig;
+  iconNames: string[];
+  applyConfig: (root?: WakuframeRoot) => void;
+  initIcons: () => void;
+  initSidebar: (root?: WakuframeRoot) => void;
+  destroySidebar?: (root?: WakuframeRoot) => void;
+  initDropdowns: (root?: WakuframeRoot) => void;
+  destroyDropdowns?: (root?: WakuframeRoot) => void;
+  initModals: (root?: WakuframeRoot) => void;
+  destroyModals?: (root?: WakuframeRoot) => void;
+  openModal: (idOrEl: string | Element) => void;
+  closeModal: (el?: string | Element | null) => void;
+  initTabs: (root?: WakuframeRoot) => void;
+  destroyTabs?: (root?: WakuframeRoot) => void;
+  initToasts: (root?: WakuframeRoot) => void;
+  destroyToasts?: (root?: WakuframeRoot) => void;
+  toast: (options?: ToastOptions) => HTMLDivElement | null;
+  initTooltips: () => void;
+  destroyTooltips?: (root?: WakuframeRoot) => void;
+  register: (name: string, plugin: WakuframePlugin) => void;
+  init: (root?: WakuframeRoot) => void;
+  destroy: (root?: WakuframeRoot) => void;
+}
+
+export declare const config: WakuframeConfig;
+export declare const iconNames: string[];
+export declare const applyConfig: WakuframeApi['applyConfig'];
+export declare const initIcons: WakuframeApi['initIcons'];
+export declare const initSidebar: WakuframeApi['initSidebar'];
+export declare const initDropdowns: WakuframeApi['initDropdowns'];
+export declare const initModals: WakuframeApi['initModals'];
+export declare const openModal: WakuframeApi['openModal'];
+export declare const closeModal: WakuframeApi['closeModal'];
+export declare const initTabs: WakuframeApi['initTabs'];
+export declare const initToasts: WakuframeApi['initToasts'];
+export declare const toast: WakuframeApi['toast'];
+export declare const initTooltips: WakuframeApi['initTooltips'];
+export declare const register: WakuframeApi['register'];
+export declare const init: WakuframeApi['init'];
+export declare const destroy: WakuframeApi['destroy'];
+
+declare const Wakuframe: WakuframeApi;
+export default Wakuframe;
+
+declare global {
+  interface Window {
+    Wakuframe: WakuframeApi;
+  }
+}
+`;
+}
+
+function writeCssPair(outPath, rawContent) {
+  const minPath = outPath.replace(/\.css$/, '.min.css');
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, rawContent, 'utf8');
+  fs.writeFileSync(minPath, minifyCss(rawContent) + '\n', 'utf8');
+}
+
+function writeJsPair(outPath, rawContent) {
+  const minPath = outPath.replace(/\.js$/, '.min.js');
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, rawContent, 'utf8');
+  fs.writeFileSync(minPath, minifyJs(rawContent), 'utf8');
+}
+
 function main() {
   if (!fs.existsSync(CONFIG_PATH)) {
     throw new Error(`Missing config file: ${CONFIG_PATH}`);
@@ -430,22 +606,63 @@ function main() {
   fs.mkdirSync(path.dirname(GENERATED_CONFIG_JS), { recursive: true });
   fs.writeFileSync(GENERATED_CONFIG_JS, buildConfigJs(config), 'utf8');
 
-  // 2. Ensure dist directory exists
-  fs.mkdirSync(DIST_DIR, { recursive: true });
+  // 2. Ensure dist directories exist
+  const distComponentsDir = path.join(DIST_DIR, 'components');
+  const distThemesDir = path.join(DIST_DIR, 'themes');
+  fs.mkdirSync(distComponentsDir, { recursive: true });
+  fs.mkdirSync(distThemesDir, { recursive: true });
 
-  // 3. Build CSS bundles
+  // 3. Build full CSS & core-only CSS bundles
   const cssResult = concatFiles(CSS_FILES);
-  const cssOut = path.join(DIST_DIR, 'wakuframe.css');
-  const cssMinOut = path.join(DIST_DIR, 'wakuframe.min.css');
-  fs.writeFileSync(cssOut, cssResult.content, 'utf8');
-  fs.writeFileSync(cssMinOut, minifyCss(cssResult.content) + '\n', 'utf8');
+  const cssMinified = minifyCss(cssResult.content) + '\n';
+  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.css'), cssResult.content, 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.min.css'), cssMinified, 'utf8');
 
-  // 4. Build JS bundles
+  const coreCssResult = concatFiles(CORE_CSS_FILES);
+  writeCssPair(path.join(DIST_DIR, 'wakuframe-core.css'), coreCssResult.content);
+
+  // 4. Build per-component CSS files (with @layer order header)
+  for (const relPath of COMPONENT_CSS_FILES) {
+    const absPath = path.join(ROOT_DIR, relPath);
+    if (!fs.existsSync(absPath)) continue;
+    const raw = fs.readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');
+    const content = LAYER_HEADER + raw.trimEnd() + '\n';
+    writeCssPair(path.join(distComponentsDir, path.basename(relPath)), content);
+  }
+
+  // 5. Build themes
+  if (fs.existsSync(THEMES_DIR)) {
+    const themeFiles = fs.readdirSync(THEMES_DIR).filter((f) => f.endsWith('.css')).sort();
+    for (const fileName of themeFiles) {
+      const raw = fs.readFileSync(path.join(THEMES_DIR, fileName), 'utf8').replace(/\r\n/g, '\n');
+      writeCssPair(path.join(distThemesDir, fileName), raw.trimEnd() + '\n');
+    }
+  }
+
+  // 6. Build full JS IIFE bundle, per-component JS, ESM wrapper, and TypeScript types
   const jsResult = concatFiles(JS_FILES);
-  const jsOut = path.join(DIST_DIR, 'wakuframe.js');
-  const jsMinOut = path.join(DIST_DIR, 'wakuframe.min.js');
-  fs.writeFileSync(jsOut, jsResult.content, 'utf8');
-  fs.writeFileSync(jsMinOut, minifyJs(jsResult.content), 'utf8');
+  const jsMinified = minifyJs(jsResult.content);
+  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.js'), jsResult.content, 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.min.js'), jsMinified, 'utf8');
+
+  for (const relPath of JS_FILES) {
+    const absPath = path.join(ROOT_DIR, relPath);
+    if (!fs.existsSync(absPath)) continue;
+    const raw = fs.readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');
+    writeJsPair(path.join(distComponentsDir, path.basename(relPath)), raw.trimEnd() + '\n');
+  }
+
+  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.esm.js'), buildEsmWrapper(jsResult.content), 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.d.ts'), buildTypeDefinitions(), 'utf8');
+
+  const cssRawBytes = Buffer.byteLength(cssResult.content, 'utf8');
+  const cssMinBytes = Buffer.byteLength(cssMinified, 'utf8');
+  const cssGzipBytes = zlib.gzipSync(Buffer.from(cssMinified, 'utf8')).length;
+  const jsRawBytes = Buffer.byteLength(jsResult.content, 'utf8');
+  const jsMinBytes = Buffer.byteLength(jsMinified, 'utf8');
+  const jsGzipBytes = zlib.gzipSync(Buffer.from(jsMinified, 'utf8')).length;
+
+  const fmtKb = (bytes) => `${(bytes / 1024).toFixed(2)} KB`;
 
   console.log('Wakuframe build complete:');
   console.log(`  Generated: src/js/config.js`);
@@ -457,7 +674,9 @@ function main() {
   if (jsResult.skipped.length) {
     console.log(`  JS skipped (${jsResult.skipped.length}): ${jsResult.skipped.join(', ')}`);
   }
-  console.log(`  Outputs: dist/wakuframe.css, dist/wakuframe.min.css, dist/wakuframe.js, dist/wakuframe.min.js`);
+  console.log(`  Outputs: dist/wakuframe.{css,min.css,js,min.js,esm.js,d.ts}, dist/wakuframe-core.{css,min.css}, dist/components/*, dist/themes/*`);
+  console.log(`  dist/wakuframe.min.css: raw=${cssRawBytes} B (${fmtKb(cssRawBytes)}), min=${cssMinBytes} B (${fmtKb(cssMinBytes)}), min+gzip=${cssGzipBytes} B (${fmtKb(cssGzipBytes)})`);
+  console.log(`  dist/wakuframe.min.js:  raw=${jsRawBytes} B (${fmtKb(jsRawBytes)}), min=${jsMinBytes} B (${fmtKb(jsMinBytes)}), min+gzip=${jsGzipBytes} B (${fmtKb(jsGzipBytes)})`);
 }
 
 main();

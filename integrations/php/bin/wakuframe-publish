@@ -1,0 +1,72 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Wakuframe\Assets;
+
+$autoloadCandidates = [
+    __DIR__ . '/../vendor/autoload.php',
+    __DIR__ . '/../../../autoload.php',
+];
+
+$autoloaded = false;
+foreach ($autoloadCandidates as $candidate) {
+    if (is_file($candidate)) {
+        require $candidate;
+        $autoloaded = true;
+        break;
+    }
+}
+
+if (!$autoloaded) {
+    require __DIR__ . '/../src/Assets.php';
+}
+
+$args = array_slice($argv, 1);
+$targetDir = null;
+$sourceDir = null;
+
+foreach ($args as $arg) {
+    if ($arg === '-h' || $arg === '--help') {
+        fwrite(STDOUT, "Usage: wakuframe-publish [target-dir] [--source=path/to/dist]\n");
+        exit(0);
+    }
+    if (str_starts_with($arg, '--source=')) {
+        $sourceDir = substr($arg, strlen('--source='));
+        continue;
+    }
+    if ($targetDir === null) {
+        $targetDir = $arg;
+    }
+}
+
+$targetDir = $targetDir ?? (getcwd() . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'wakuframe');
+
+if ($sourceDir === null) {
+    $candidates = [
+        __DIR__ . '/../dist',
+        __DIR__ . '/../../../dist',
+        getcwd() . '/node_modules/wakuframe/dist',
+    ];
+    foreach ($candidates as $candidate) {
+        if (is_dir($candidate)) {
+            $sourceDir = $candidate;
+            break;
+        }
+    }
+}
+
+if ($sourceDir === null || !is_dir($sourceDir)) {
+    fwrite(STDERR, "Error: Could not locate Wakuframe dist/ directory. Pass --source=path/to/dist.\n");
+    exit(1);
+}
+
+try {
+    $copied = Assets::publish($sourceDir, $targetDir);
+    fwrite(STDOUT, sprintf("Published %d Wakuframe files to %s\n", count($copied), $targetDir));
+    exit(0);
+} catch (Throwable $e) {
+    fwrite(STDERR, 'Error: ' . $e->getMessage() . "\n");
+    exit(1);
+}

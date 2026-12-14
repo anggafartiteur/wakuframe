@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-wk-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" content="CDN Starter">
+  <title>CDN Starter — Wakuframe</title>
+  <!-- Replace integrity="sha384-..." with the hash generated from the pinned @0.2.0 asset (see README.md). -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.css"
+    crossorigin="anonymous"
+  >
+  <!-- Optional theme override (also set <html data-wk-theme="mint"> or data-wk-theme="dark"):
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/themes/mint.min.css"
+    crossorigin="anonymous"
+  >
+  -->
+</head>
+<body>
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Primary navigation">
+      <div class="wk-sidebar-brand">
+        <a href="#top" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span></span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Sidebar navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">CDN Starter</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="#top" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Dashboard</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main" id="top">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <button
+            type="button"
+            class="wk-btn wk-btn--primary wk-btn--sm"
+            data-wk-toast-trigger
+            data-wk-toast-variant="info"
+            data-wk-toast-title="CDN Ready"
+            data-wk-toast-message="Loaded Wakuframe v0.2.0 from jsDelivr."
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+            <span>Notify</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="wk-content">
+        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <h1 class="wk-page-title">Pinned CDN Starter</h1>
+            <p class="wk-page-subtitle">Zero-build HTML page using jsDelivr pinned to <code>@v0.2.0</code> via GitHub.</p>
+          </div>
+        </div>
+
+        <article class="wk-card">
+          <header class="wk-card-header">
+            <h2 class="wk-card-title">Verification Checklist</h2>
+            <span class="wk-badge wk-badge--info">@0.2.0</span>
+          </header>
+          <div class="wk-card-body">
+            <div class="wk-alert wk-alert--warning" role="status">
+              <span class="wk-alert-icon" aria-hidden="true">
+                <svg class="wk-icon"><use href="#wk-icon-alert-triangle"></use></svg>
+              </span>
+              <div class="wk-alert-body">
+                <p class="wk-alert-title">Add SRI Hashes Before Production</p>
+                <p class="wk-alert-desc">Compute <code>sha384</code> hashes for <code>wakuframe.min.css</code> and <code>wakuframe.min.js</code> and add <code>integrity="..."</code> attributes.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong></p>
+          <p class="wk-font-mono wk-text-xs wk-mb-0">v<span data-wk-version>0.2.0</span></p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Add integrity="sha384-..." when deploying to production (see README.md). -->
+  <script
+    src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.js"
+    crossorigin="anonymous"
+    defer
+  ></script>
+</body>
+</html>

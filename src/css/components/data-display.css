@@ -1,5 +1,6 @@
 /* === Wakuframe Data Display Components === */
 
+@layer components {
 /* === 1. Card === */
 .wk-card {
   display: flex;
@@ -41,7 +42,7 @@
   font-size: var(--wk-text-lg);
   font-weight: var(--wk-font-black);
   line-height: var(--wk-leading-tight);
-  color: var(--wk-color-ink);
+  color: inherit;
 }
 
 .wk-card-body {
@@ -202,6 +203,103 @@
   text-align: right;
 }
 
+@media (max-width: 767px), (pointer: coarse) {
+  .wk-table-action-btn {
+    min-width: var(--wk-touch-target);
+    min-height: var(--wk-touch-target);
+    height: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .wk-table-wrap:has(.wk-table--stack) {
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .wk-table--stack,
+  .wk-table--stack tbody,
+  .wk-table--stack tr,
+  .wk-table--stack td {
+    display: block;
+    width: 100%;
+  }
+
+  .wk-table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: var(--wk-space-0);
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .wk-table--stack tbody tr {
+    margin-bottom: var(--wk-space-4);
+    border: var(--wk-border-width) solid var(--wk-color-border);
+    box-shadow: var(--wk-shadow-sm);
+    background-color: var(--wk-color-surface);
+  }
+
+  .wk-table--stack tbody tr:last-child {
+    margin-bottom: var(--wk-space-0);
+  }
+
+  .wk-table--stack.wk-table--striped tbody tr:nth-child(even) {
+    background-color: var(--wk-color-surface);
+  }
+
+  .wk-table--stack td {
+    display: block;
+    padding: var(--wk-space-3) var(--wk-space-4);
+    border-bottom: var(--wk-border-width) solid var(--wk-color-surface-muted);
+    text-align: right;
+  }
+
+  .wk-table--stack tbody tr:last-child td {
+    border-bottom: var(--wk-border-width) solid var(--wk-color-surface-muted);
+  }
+
+  .wk-table--stack tbody tr td:last-child {
+    border-bottom: 0;
+  }
+
+  .wk-table--stack td::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  .wk-table--stack td[data-label]::before {
+    content: attr(data-label);
+    float: left;
+    margin-right: var(--wk-space-3);
+    font-family: var(--wk-font-mono);
+    font-size: var(--wk-text-xs);
+    font-weight: var(--wk-font-black);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--wk-color-ink-muted);
+    text-align: left;
+  }
+
+  .wk-table--stack td > .wk-flex {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+
+  .wk-table--stack td > .wk-table-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+}
+
 /* === 3. Badge === */
 .wk-badge {
   display: inline-flex;
@@ -282,8 +380,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--wk-space-1);
-  min-width: var(--wk-space-10);
-  height: var(--wk-space-10);
+  min-width: var(--wk-touch-target);
+  min-height: var(--wk-touch-target);
   padding: var(--wk-space-0) var(--wk-space-3);
   background-color: var(--wk-color-surface);
   color: var(--wk-color-ink);
@@ -809,9 +907,31 @@
 
 .wk-chart-axis span {
   flex: 1;
+  min-width: 0;
   text-align: center;
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-xs);
   font-weight: var(--wk-font-bold);
   color: var(--wk-color-ink-muted);
+}
+
+@media (max-width: 479px) {
+  .wk-chart-placeholder {
+    padding: var(--wk-space-3);
+  }
+
+  .wk-chart-bars {
+    gap: var(--wk-space-1);
+    padding: var(--wk-space-3) var(--wk-space-1) var(--wk-space-0);
+  }
+
+  .wk-chart-bar {
+    min-width: 0;
+  }
+
+  .wk-chart-axis {
+    gap: var(--wk-space-1);
+    padding: var(--wk-space-0) var(--wk-space-1);
+  }
+}
 }

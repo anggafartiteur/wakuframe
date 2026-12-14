@@ -73,3 +73,68 @@
   - Full HTML integrity across all 6 `pages/*.html` (34 `#wk-icon-*` references, relative `.html`/`.css`/`.js` targets, unique IDs, `for`/`aria-*`/`data-wk-modal-open`/fragment ID resolution, `wk-*` class existence against `dist/wakuframe.css`, and hydration hook consistency).
   - `vm.Script` syntax validation for every file in `src/js/` and `dist/`, plus mocked-DOM behavioral/keyboard tests on both `dist/wakuframe.js` and `dist/wakuframe.min.js` with strict zero-dangling-timer verification.
   - Single-source verification that `wakuframe.config.json` drives `src/js/config.js` and `dist/wakuframe.js`, and `--wk-color-primary` is declared solely in `src/css/tokens.css`.
+
+## Phase A: Real Rendering QA (`scripts/qa-render.mjs`)
+
+### 15. Playwright Chromium Dev-Only QA Harness
+- Added `playwright` (`^1.66.0`, Apache-2.0) strictly as a devDependency in `package.json` (`node_modules/` excluded from `dist/` and `.gitignore`, documented in `THIRD-PARTY-NOTICES.md`).
+- Created `scripts/qa-render.mjs` (wired optionally into `scripts/qa.mjs --render`) to render every page in `pages/` over `file://` across `320`, `375`, `414`, `768`, `1024`, and `1440` px widths, saving full-page screenshots to `qa/screenshots/` and asserting 0 console/page errors, 0 horizontal document overflow, 0 unintended element clipping, and 0 topbar control overlaps.
+- Real rendering caught and resolved five mobile layout defects missed by static checks: inactive `.wk-tooltip::after` off-screen horizontal overflow (changed to `display: none` when inactive), `code` URL wrapping (`overflow-wrap: anywhere`), `.wk-grid > * { min-width: 0; }`, `<320/480px` button/input-group/chart-axis wrapping (`forms.css`, `data-display.css`, `pages/404.html`), and `pre { max-width: 100%; }`.
+
+## Phase B: Mobile-First Hardening & Touch QA
+
+### 16. Touch Targets (`--wk-touch-target: 2.75rem`) & Zero iOS Auto-Zoom
+- Added `--wk-touch-target: 2.75rem` (`44px`) in `src/css/tokens.css`, bringing the total token count to 79 (all 100% referenced).
+- Enforced `min-height: var(--wk-touch-target)` (and `min-width: var(--wk-touch-target)` for square icon triggers) across `.wk-nav-link`, `.wk-dropdown-item`, `.wk-page-link`, `.wk-topbar-menu-btn`, `.wk-topbar-collapse-btn`, `.wk-topbar-icon-btn`, `.wk-sidebar-close`, `.wk-modal-close`, `.wk-alert-close`, `.wk-toast-close`, `.wk-tab`, `.wk-check`, `.wk-switch`, `.wk-btn`, `.wk-btn--md`, `.wk-btn--icon`, and `.wk-page-action-link`. Compact `.wk-btn--sm` and `.wk-table-action-btn` expand to `>= 44x44px` under `@media (max-width: 767px), (pointer: coarse)`.
+- Set `font-size: var(--wk-text-base)` (`16px`) on `.wk-input`, `.wk-textarea`, `.wk-select`, and `.wk-topbar-search-input` under `@media (max-width: 767px), (pointer: coarse)` to prevent iOS Safari focus auto-zoom while preserving compact `14px` desktop typography.
+
+### 17. Viewport Cover, Safe-Area Insets & Reduced Motion
+- Updated `<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">` across `index.html` and all 6 `pages/*.html`.
+- Applied `env(safe-area-inset-*)` padding/offsets in `src/css/layout.css` (`.wk-topbar`, `.wk-sidebar`, `.wk-footer`), `src/css/components/bottom-nav.css` (`.wk-bottom-nav`, `.wk-has-bottom-nav`), and `src/css/components/feedback.css` (`.wk-toast-stack`).
+- Added `@media (prefers-reduced-motion: reduce)` in `src/css/base.css` to collapse animation/transition durations and neutralize button translation transforms.
+
+### 18. Touch-Accessible Tooltips, Drawer Hardening, Stacked Tables & Bottom Navigation
+- Extended `.wk-tooltip[data-wk-tooltip]` to display on `:hover`, `:focus-visible`, `:focus-within`, and `.wk-tooltip--open`, backed by `Wakuframe.initTooltips()` in `src/js/index.js` for tap toggling and outside-click/`Escape` dismissal, plus mobile repositioning for `--left`/`--right` tooltips `<640px`.
+- Hardened `src/js/sidebar.js` so tapping any `.wk-nav-link` inside `.wk-sidebar` closes the open mobile drawer, clears `.wk-body-locked`, and restores focus to `[data-wk-sidebar-toggle]`.
+- Added Responsive Table Pattern 2 (`.wk-table--stack` in `src/css/components/data-display.css` using visually-clipped `thead`, card-styled `tr`, `display: block` on `td`, and `td[data-label]::before`), live on `pages/list.html` and demonstrated alongside Pattern 1 (`.wk-table-wrap`) in `pages/showcase.html`.
+- Created `src/css/components/bottom-nav.css` (`.wk-bottom-nav`, `.wk-bottom-nav-list`, `.wk-bottom-nav-item`, `.wk-bottom-nav-item--active`, `.wk-has-bottom-nav`, `.wk-bottom-nav--preview`), live on `pages/dashboard.html` (`<960px`) and previewed in `pages/showcase.html`.
+
+### 19. Mobile Performance Budgets & 375px Touch-Emulation QA
+- Extended `scripts/build.mjs` to report raw, minified, and `min+gzip` sizes via `node:zlib`.
+- Defined and enforced strict mobile gzip budgets in `scripts/qa.mjs`:
+  - `dist/wakuframe.min.css` gzip `<= 12 KB` (`12288` bytes; observed `9608` B / `9.38 KB`)
+  - `dist/wakuframe.min.js` gzip `<= 8 KB` (`8192` bytes; observed `6984` B / `6.82 KB`)
+- Extended `scripts/qa-render.mjs` with `runTouchTests(browser)` at `375x812` (`hasTouch: true, isMobile: true`) verifying drawer tap/backdrop/`Escape`/`.wk-nav-link` flows, dropdown tap/outside-tap, tab switching, modal tap/close focus restoration, tooltip tap toggle, `>= 16px` input fonts, `>= 44px` touch target bounding boxes, `.wk-table--stack` `display: block` cells, `form.html` validation feedback, and `.wk-bottom-nav` responsive visibility (`375px` visible / `1024px` hidden).
+
+## Phase C: Expandability Architecture
+
+### 20. CSS `@layer` Cascade & Two-Tier Token Split
+- Added explicit `@layer tokens, base, layout, components, utilities, overrides;` ordering at the top of `src/css/tokens-core.css`, `dist/wakuframe.css`, `dist/wakuframe-core.css`, and standalone `dist/components/*.css` bundles.
+- Wrapped all rules across `tokens-core.css` & `tokens-semantic.css` (`@layer tokens`), `base.css` (`@layer base`), `layout.css` (`@layer layout`), `components/*.css` (`@layer components`), `utilities.css` (`@layer utilities`), and `themes/*.css` (`@layer overrides`), allowing predictable overrides without `!important`.
+- Split `src/css/tokens.css` into two tiers: `src/css/tokens-core.css` (raw `--wk-raw-*` palette and scale literals) and `src/css/tokens-semantic.css` (semantic `--wk-*` roles referencing `--wk-raw-*` with zero hard-coded colors), keeping `src/css/tokens.css` as an `@import` entry file.
+- Normalized `.wk-card-title` (`color: inherit`), `.wk-feedback--valid`, and `.wk-swatch--*-soft` (`color: var(--wk-color-ink)`) so `-soft` tint backgrounds pair consistently with `--wk-color-ink` across both light and dark themes.
+
+### 21. Theme Packs (`themes/`) & Modular Distribution (`dist/`)
+- Created `themes/default.css`, `themes/dark.css` (`[data-wk-theme="dark"]`, min `5.73:1` contrast), and `themes/mint.css` (`[data-wk-theme="mint"]`, min `5.01:1` contrast), all verified programmatically against WCAG AA (`>= 4.5:1`) in `scripts/qa.mjs`.
+- Extended `scripts/build.mjs` to emit `dist/wakuframe-core.{css,min.css}`, per-component `dist/components/*.{css,min.css,js,min.js}`, compiled `dist/themes/*.{css,min.css}`, an ESM wrapper (`dist/wakuframe.esm.js`) for Vite/ESM bundlers, and TypeScript declarations (`dist/wakuframe.d.ts`), while preserving `file://` IIFE compatibility and staying under gzip budgets (`wakuframe.min.css` `10154 B` <= `12288 B`, `wakuframe.min.js` `7921 B` <= `8192 B`).
+
+### 22. JS Plugin Registry, Subtree Lifecycle & Custom Events
+- Upgraded `src/js/index.js` with `Wakuframe.register(name, { init, destroy })`, subtree-scoped `Wakuframe.init(root = document)`, and `Wakuframe.destroy(root = document)` for htmx, Turbo, Livewire, Inertia, and SPA mounts without duplicate listeners.
+- Upgraded `config.js`, `sidebar.js`, `dropdown.js`, `modal.js`, `tabs.js`, and `toast.js` to accept an optional `root` scope, unbind listeners cleanly on `destroy(root)`, and emit bubbling `CustomEvent` notifications (`wk:sidebar:open`, `wk:sidebar:close`, `wk:dropdown:open`, `wk:dropdown:close`, `wk:modal:open`, `wk:modal:close`, `wk:tab:change`, `wk:toast:show`).
+
+### 23. Zero-Core-Edit Extension Gate & Governance
+- Authored `docs/EXTENDING.md` (layers, two-tier tokens, themes, plugin lifecycle, custom events, SemVer stability policy, acceptance checklist) and `CHANGELOG.md`.
+- Added gate example `extensions/callout/` (`callout.css` in `@layer components` with zero hard-coded colors; `callout.js` registering `callout` via `Wakuframe.register` and emitting `wk:callout:dismiss`) wired into `pages/showcase.html` (`#extension-callout`) without modifying core `src/css/` or `src/js/`, verified by both mocked-DOM tests in `scripts/qa.mjs` and 375px tap emulation in `scripts/qa-render.mjs`.
+
+## Phase D & E: Universal Distribution, Smoke Testing & Documentation
+
+### 24. Thin-Adapter Universal Packaging (Zero Core Fork)
+- All ecosystems consume the exact same compiled `dist/` core (`dist/wakuframe.{css,min.css,js,min.js,esm.js,d.ts}`, `dist/wakuframe-core.*`, `dist/components/*`, `dist/themes/*`) with zero duplicated CSS/JS forks.
+- Root `package.json` defines clean `exports` (`./css`, `./css/min`, `./core.css`, `./components/*`, `./themes/*`, `./js`, `./esm`, `./types`) and a strict `files` whitelist excluding `qa/`, `integrations/`, and `node_modules/`.
+- Tier 1 adapters ship thin framework glue only where helpful (e.g., `integrations/php/src/Assets.php` + Laravel Blade components + CodeIgniter helper; SPA lifecycle `Wakuframe.init()`/`destroy()` wrappers in `integrations/node-frameworks/`).
+- Tier 2 starters (`python`, `rails`, `go`, `java-spring`, `dotnet`, `elixir-phoenix`, `ssg-hugo-jekyll`) ship minimal idiomatic layouts and re-init hooks, explicitly marked **Not verified (runtime unavailable in build environment)** in `docs/INSTALLATION.md`.
+
+### 25. Verified vs. Unverified Smoke Test Boundaries
+- Verified directly in this environment: `npm pack` tarball installed into an isolated Vite 8 build (`vite build` succeeded), Playwright Chromium render of `integrations/plain-html/index.html`, `composer validate --strict`, `php -l` across PHP files, `wakuframe-publish`, and `Wakuframe\Assets` + CodeIgniter layout PHP CLI render.
+- Unverified in live framework servers: Next.js, Nuxt, SvelteKit, Astro, Express, full Laravel/CodeIgniter apps, and all Tier 2 ecosystems (`python`, `rails`, `go`, `java-spring`, `dotnet`, `elixir-phoenix`, `hugo`/`jekyll`), plus live CDN fetches prior to registry publish.
+- Updated `wakuframe.config.json` version to `0.2.0` so package, config, and static fallback metadata stay aligned.

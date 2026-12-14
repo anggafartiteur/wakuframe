@@ -1,0 +1,33 @@
+{
+  "name": "wakuframe/wakuframe-php",
+  "description": "PHP asset helper, asset publisher CLI, and Laravel / CodeIgniter templates for the Wakuframe neo-brutalist admin UI kit.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "wakuframe",
+    "admin",
+    "ui",
+    "neo-brutalist",
+    "laravel",
+    "codeigniter"
+  ],
+  "authors": [
+    {
+      "name": "Wakuframe Contributors"
+    }
+  ],
+  "require": {
+    "php": ">=8.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Wakuframe\\": "src/"
+    }
+  },
+  "bin": [
+    "bin/wakuframe-publish"
+  ],
+  "scripts": {
+    "publish-assets": "php bin/wakuframe-publish public/vendor/wakuframe"
+  }
+}

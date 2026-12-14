@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-wk-theme={assigns[:wk_theme] || "default"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <meta name="wk-page-title" content={assigns[:page_title] || "Dashboard"} />
+    <title><%= assigns[:page_title] || "Dashboard" %> — Wakuframe</title>
+    <link phx-track-static rel="stylesheet" href={~p"/assets/wakuframe/wakuframe.min.css"} />
+    <link
+      :if={assigns[:wk_theme] in ["dark", "mint"]}
+      phx-track-static
+      rel="stylesheet"
+      href={~p"/assets/wakuframe/themes/#{@wk_theme}.min.css"}
+    />
+    <script defer phx-track-static src={~p"/assets/wakuframe/wakuframe.min.js"}></script>
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/app.js"}></script>
+  </head>
+  <body>
+    <a href="#wk-main-content" class="wk-sr-only">Skip to main content</a>
+
+    <div class="wk-shell">
+      <aside class="wk-sidebar" id="wk-sidebar" aria-label="Primary navigation">
+        <div class="wk-sidebar-brand">
+          <.link navigate={~p"/"} class="wk-brand-link">
+            <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+            <span class="wk-brand-text">
+              <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+              <span class="wk-brand-version">v<span data-wk-version>0.2.0</span></span>
+            </span>
+          </.link>
+          <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+          </button>
+        </div>
+
+        <nav class="wk-sidebar-nav" aria-label="Sidebar navigation">
+          <div class="wk-nav-group">
+            <span class="wk-nav-label">Workspace</span>
+            <ul class="wk-nav-list">
+              <li>
+                <.link
+                  navigate={~p"/"}
+                  class={["wk-nav-link", assigns[:active_nav] == :dashboard && "wk-nav-link--active"]}
+                  aria-current={assigns[:active_nav] == :dashboard && "page"}
+                >
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                  <span class="wk-nav-text">Dashboard</span>
+                </.link>
+              </li>
+              <li>
+                <.link
+                  navigate={~p"/records"}
+                  class={["wk-nav-link", assigns[:active_nav] == :records && "wk-nav-link--active"]}
+                  aria-current={assigns[:active_nav] == :records && "page"}
+                >
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+                  <span class="wk-nav-text">Records</span>
+                </.link>
+              </li>
+              <li>
+                <.link
+                  navigate={~p"/settings"}
+                  class={["wk-nav-link", assigns[:active_nav] == :settings && "wk-nav-link--active"]}
+                  aria-current={assigns[:active_nav] == :settings && "page"}
+                >
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                  <span class="wk-nav-text">Settings</span>
+                </.link>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </aside>
+
+      <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+      <div class="wk-main">
+        <header class="wk-topbar">
+          <div class="wk-topbar-left">
+            <button
+              type="button"
+              class="wk-topbar-menu-btn"
+              data-wk-sidebar-toggle
+              aria-controls="wk-sidebar"
+              aria-expanded="false"
+              aria-label="Open navigation"
+            >
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+            </button>
+            <button
+              type="button"
+              class="wk-topbar-collapse-btn"
+              data-wk-sidebar-collapse
+              aria-controls="wk-sidebar"
+              aria-expanded="true"
+              aria-label="Toggle sidebar"
+            >
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+            </button>
+          </div>
+
+          <div class="wk-topbar-actions">
+            <button
+              type="button"
+              class="wk-topbar-icon-btn"
+              aria-label="Send notification"
+              data-wk-toast-trigger
+              data-wk-toast-variant="info"
+              data-wk-toast-title="Phoenix LiveView"
+              data-wk-toast-message="Wakuframe v0.2.0 initialized inside LiveView layout."
+            >
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="wk-content" id="wk-main-content" phx-hook="WakuframeHook">
+          <div
+            :if={msg = Phoenix.Flash.get(@flash, :info)}
+            class="wk-alert wk-alert--info wk-mb-4"
+            role="status"
+          >
+            <div class="wk-alert-body">
+              <p class="wk-alert-message"><%= msg %></p>
+            </div>
+            <button type="button" class="wk-alert-close" data-wk-alert-close aria-label="Dismiss alert">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+            </button>
+          </div>
+
+          <div
+            :if={msg = Phoenix.Flash.get(@flash, :error)}
+            class="wk-alert wk-alert--danger wk-mb-4"
+            role="alert"
+          >
+            <div class="wk-alert-body">
+              <p class="wk-alert-message"><%= msg %></p>
+            </div>
+            <button type="button" class="wk-alert-close" data-wk-alert-close aria-label="Dismiss alert">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+            </button>
+          </div>
+
+          <%= @inner_content %>
+        </main>
+
+        <footer class="wk-footer">
+          <div class="wk-footer-inner">
+            <p class="wk-mb-0">
+              &copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &mdash;
+              <span data-wk-tagline>Neo-Brutalist Admin UI Kit</span>
+            </p>
+            <p class="wk-font-mono wk-text-xs wk-mb-0">Version <span data-wk-version>0.2.0</span></p>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

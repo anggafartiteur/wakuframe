@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(pageTitle, activeNav, wkTheme, content)"
+      th:attr="data-wk-theme=${wkTheme != null ? wkTheme : 'default'}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" th:content="${pageTitle != null ? pageTitle : 'Dashboard'}">
+  <title th:text="${(pageTitle != null ? pageTitle : 'Dashboard') + ' — Wakuframe'}">Dashboard — Wakuframe</title>
+  <link rel="stylesheet" th:href="@{/wakuframe/wakuframe.min.css}">
+  <link rel="stylesheet"
+        th:if="${wkTheme == 'dark' or wkTheme == 'mint'}"
+        th:href="@{'/wakuframe/themes/' + ${wkTheme} + '.min.css'}">
+</head>
+<body>
+  <a href="#wk-main-content" class="wk-sr-only">Skip to main content</a>
+
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Primary navigation">
+      <div class="wk-sidebar-brand">
+        <a th:href="@{/}" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span></span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Sidebar navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Workspace</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a th:href="@{/}"
+                 th:classappend="${activeNav == 'dashboard'} ? ' wk-nav-link--active' : ''"
+                 th:attr="aria-current=${activeNav == 'dashboard'} ? 'page' : null"
+                 class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a th:href="@{/records}"
+                 th:classappend="${activeNav == 'records'} ? ' wk-nav-link--active' : ''"
+                 th:attr="aria-current=${activeNav == 'records'} ? 'page' : null"
+                 class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+                <span class="wk-nav-text">Records</span>
+              </a>
+            </li>
+            <li>
+              <a th:href="@{/settings}"
+                 th:classappend="${activeNav == 'settings'} ? ' wk-nav-link--active' : ''"
+                 th:attr="aria-current=${activeNav == 'settings'} ? 'page' : null"
+                 class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">Settings</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button
+            type="button"
+            class="wk-topbar-menu-btn"
+            data-wk-sidebar-toggle
+            aria-controls="wk-sidebar"
+            aria-expanded="false"
+            aria-label="Open navigation"
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button
+            type="button"
+            class="wk-topbar-collapse-btn"
+            data-wk-sidebar-collapse
+            aria-controls="wk-sidebar"
+            aria-expanded="true"
+            aria-label="Toggle sidebar"
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <button
+            type="button"
+            class="wk-topbar-icon-btn"
+            aria-label="Send notification"
+            data-wk-toast-trigger
+            data-wk-toast-variant="info"
+            data-wk-toast-title="Spring Boot Ready"
+            data-wk-toast-message="Thymeleaf layout rendered with Wakuframe v0.2.0."
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="wk-content" id="wk-main-content">
+        <th:block th:replace="${content}"></th:block>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">
+            &copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &mdash;
+            <span data-wk-tagline>Neo-Brutalist Admin UI Kit</span>
+          </p>
+          <p class="wk-font-mono wk-text-xs wk-mb-0">Version <span data-wk-version>0.2.0</span></p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script th:src="@{/wakuframe/wakuframe.min.js}"></script>
+</body>
+</html>

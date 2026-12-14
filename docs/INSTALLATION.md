@@ -1,0 +1,137 @@
+# Installing Wakuframe (`v0.2.0`)
+
+Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runtime dependencies. Choose the tier that matches your stack.
+
+---
+
+## Ecosystem Decision Matrix
+
+| Ecosystem | Tier | Recommended Install Method | Starter / Guide Link | Verification Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Plain HTML / Static (`file://`)** | Tier 1 | Download from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.2.0) and copy `dist/wakuframe.min.css` + `dist/wakuframe.min.js` | [`integrations/plain-html/README.md`](../integrations/plain-html/README.md) | Verified (`qa.mjs`, `qa-render.mjs`, and `integrations/plain-html/index.html` Playwright Chromium smoke test) |
+| **CDN (jsDelivr via GitHub)** | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/...` with `sha384` SRI integrity | [`integrations/cdn/README.md`](../integrations/cdn/README.md) | Verified starter HTML & docs (`cdn.jsdelivr.net/npm` coming soon) |
+| **npm (Package Manager)** | Tier 1 | **Coming soon** (not yet published to npm; local tarball tested with `npm pack`) | [`integrations/npm/README.md`](../integrations/npm/README.md) | Verified via local `npm pack` + Vite 8 build; registry publish coming soon |
+| **Node Frameworks** (Vite, Next.js, Nuxt, SvelteKit, Astro, Express) | Tier 1 | Local tarball / copied `dist/` (npm package coming soon) | [`integrations/node-frameworks/README.md`](../integrations/node-frameworks/README.md) | Vite build verified via local tarball; Next.js, Nuxt, SvelteKit, Astro, Express starters not verified |
+| **PHP / Laravel / CodeIgniter** | Tier 1 | Copy `dist/` or Composer path repo (`integrations/php/`; Packagist coming soon) | [`integrations/php/README.md`](../integrations/php/README.md) | Verified (`composer validate --strict`, `php -l`, `wakuframe-publish`, `Assets` + CI layout PHP CLI render); Laravel/CI full apps not verified |
+| **Python (Django / Flask / FastAPI)** | Tier 2 | Local `pip install` / copy `dist/` into `static/wakuframe/` | [`integrations/python/`](../integrations/python/README.md) | Not verified (runtime unavailable in build environment) |
+| **Ruby on Rails** | Tier 2 | Propshaft / Sprockets / Importmap + `wakuframe_turbo.js` | [`integrations/rails/`](../integrations/rails/README.md) | Not verified (runtime unavailable in build environment) |
+| **Go (`embed.FS` + `html/template`)** | Tier 2 | Copy `dist/` to `static/wakuframe/` + `//go:embed` | [`integrations/go/`](../integrations/go/README.md) | Not verified (runtime unavailable in build environment) |
+| **Java / Spring Boot (Thymeleaf)** | Tier 2 | `static/wakuframe/` or WebJar `META-INF/resources` | [`integrations/java-spring/`](../integrations/java-spring/README.md) | Not verified (runtime unavailable in build environment) |
+| **.NET (ASP.NET Core Razor / Blazor)** | Tier 2 | Razor Class Library (`wwwroot/wakuframe/`) + `_WakuframeLayout.cshtml` | [`integrations/dotnet/`](../integrations/dotnet/README.md) | Not verified (runtime unavailable in build environment) |
+| **Elixir / Phoenix (LiveView)** | Tier 2 | `priv/static/assets/wakuframe/` + `WakuframeHook` | [`integrations/elixir-phoenix/`](../integrations/elixir-phoenix/README.md) | Not verified (runtime unavailable in build environment) |
+| **SSG (Hugo / Jekyll)** | Tier 2 | Copy `dist/` to `static/wakuframe/` or `assets/wakuframe/` | [`integrations/ssg-hugo-jekyll/`](../integrations/ssg-hugo-jekyll/README.md) | Not verified (runtime unavailable in build environment) |
+| **Any Other Stack** (Rust, Perl, Rust/Actix, ColdFusion, etc.) | Tier 3 | Copy `dist/` into public webroot or load via CDN | [Tier 3 Universal Fallback](#tier-3-any-other-stack) + [`docs/EXTENDING.md`](EXTENDING.md) | Stack-agnostic HTML/CSS/JS |
+
+---
+
+## Tier 1 Installation Guides
+
+### Plain HTML / `file://`
+
+Wakuframe works directly over `file://` or any static web server with zero build tools:
+
+```html
+<!DOCTYPE html>
+<html lang="en" data-wk-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Admin — Wakuframe</title>
+  <link rel="stylesheet" href="dist/wakuframe.min.css">
+</head>
+<body>
+  <!-- App shell (.wk-shell > .wk-sidebar + .wk-main) -->
+  <script src="dist/wakuframe.min.js"></script>
+</body>
+</html>
+```
+
+Available theme overrides (`dist/themes/`):
+- `default` (built into `wakuframe.min.css`)
+- `dark` (`dist/themes/dark.min.css`, `<html data-wk-theme="dark">`)
+- `mint` (`dist/themes/mint.min.css`, `<html data-wk-theme="mint">`)
+
+### npm Setup (Coming Soon)
+
+> The `wakuframe` package is **coming soon** to the public npm registry (not yet published). Today, you can test or consume it from a local tarball built with `npm pack`:
+
+```sh
+# Inside a local clone of https://github.com/anggafartiteur/wakuframe
+npm pack
+# Then install the generated wakuframe-0.2.0.tgz in your project
+```
+
+Import the compiled CSS and either the IIFE global bundle or the typed ESM module (`dist/wakuframe.esm.js` + `dist/wakuframe.d.ts`):
+
+```ts
+import "wakuframe/css";
+// Optional theme:
+// import "wakuframe/themes/dark.css";
+
+import Wakuframe, { init, destroy, register, toast } from "wakuframe";
+```
+
+### CDN Setup (jsDelivr via GitHub)
+
+Load pinned `v0.2.0` assets directly from the GitHub repository via jsDelivr with Subresource Integrity (`integrity="sha384-..."`):
+
+```html
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.css"
+  integrity="sha384-REPLACE_WITH_RELEASE_SHA384"
+  crossorigin="anonymous"
+>
+<script
+  src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.js"
+  integrity="sha384-REPLACE_WITH_RELEASE_SHA384"
+  crossorigin="anonymous"
+></script>
+```
+
+Generate the exact `sha384` hashes during release using the commands in [`docs/RELEASE-CHECKLIST.md`](RELEASE-CHECKLIST.md).
+
+### PHP / Laravel / CodeIgniter
+
+See [`integrations/php/README.md`](../integrations/php/README.md) for the Composer package (`wakuframe/wakuframe-php`), `vendor/bin/wakuframe-publish` asset publisher, Laravel Blade layout, and CodeIgniter 4 view helpers.
+
+1. Or manually copy `dist/*` to your webroot (e.g., `public/assets/wakuframe/`).
+2. Load `/assets/wakuframe/wakuframe.min.css` in `<head>` and `/assets/wakuframe/wakuframe.min.js` before `</body>`.
+3. Escape dynamic text with `{{ ... }}` / `esc()` and render the `.wk-shell` layout shown in [`README.md`](../README.md#php-backend-integration-layoutphp).
+
+### Node Frameworks (Vite, Next.js, Nuxt, SvelteKit, Astro, Express)
+
+See [`integrations/node-frameworks/README.md`](../integrations/node-frameworks/README.md) for ready-to-use templates across Vite, Next.js, Nuxt, SvelteKit, Astro, and Express (EJS).
+
+- **Vite / Astro:** Import `wakuframe/dist/wakuframe.min.css` in your root stylesheet/layout and call `Wakuframe.init(document)` in a client script (Astro view transitions: run `Wakuframe.init(document)` on `astro:page-load` and `Wakuframe.destroy(document.body)` on `astro:before-swap`).
+- **Next.js (App Router / Pages):** Import CSS in `app/layout.tsx`, then initialize inside a `'use client'` effect (`useEffect(() => { Wakuframe.init(document); return () => Wakuframe.destroy(document.body); }, [pathname])`).
+- **Nuxt 3 / Vue:** Register CSS in `nuxt.config.ts` (`css: ['wakuframe/dist/wakuframe.min.css']`) and run `Wakuframe.init(document)` on `onMounted` / `page:finish`.
+- **SvelteKit:** Import CSS in `+layout.svelte`, call `Wakuframe.init(document)` inside `onMount` / `afterNavigate`, and `Wakuframe.destroy(document.body)` on `beforeNavigate`.
+- **Express:** Serve `dist/` via `express.static(..., { maxAge: '1y', immutable: true })` and reference it in EJS/Pug/Handlebars layouts.
+
+---
+
+## Tier 2 Integration Starters
+
+> All Tier 2 starters are **Not verified (runtime unavailable in build environment)** — run each ecosystem's build/test command in its native runtime before shipping to production.
+
+- **Python (Django / Flask / FastAPI):** [`integrations/python/README.md`](../integrations/python/README.md) — PEP 621 `pyproject.toml`, `get_static_dir()`, Django `wakuframe_tags`, Flask/FastAPI Jinja2 factories, `htmx`/`Turbo` hooks.
+- **Ruby on Rails:** [`integrations/rails/README.md`](../integrations/rails/README.md) — Propshaft/Sprockets/Importmap setup, `wakuframe.html.erb`, `wakuframe_turbo.js` (`turbo:load`, `turbo:frame-load`, `turbo:before-cache`).
+- **Go:** [`integrations/go/README.md`](../integrations/go/README.md) — Single-binary `//go:embed static templates` server with `html/template`.
+- **Java / Spring Boot:** [`integrations/java-spring/README.md`](../integrations/java-spring/README.md) — Maven `pom.xml`, Spring static / WebJar-style `META-INF/resources`, Thymeleaf fragment `layout.html`.
+- **.NET (ASP.NET Core):** [`integrations/dotnet/README.md`](../integrations/dotnet/README.md) — Razor Class Library (`Wakuframe.Starter.csproj`) with `_content/Wakuframe.Starter` static web assets and `_WakuframeLayout.cshtml`.
+- **Elixir / Phoenix:** [`integrations/elixir-phoenix/README.md`](../integrations/elixir-phoenix/README.md) — Phoenix HEEx layout and LiveView `WakuframeHook` (`mounted`, `beforeUpdate`, `updated`, `destroyed`).
+- **Hugo & Jekyll:** [`integrations/ssg-hugo-jekyll/README.md`](../integrations/ssg-hugo-jekyll/README.md) — Hugo `baseof.html` and Jekyll `_layouts/default.html`.
+
+---
+
+## Tier 3: Any Other Stack
+
+Any server or static pipeline that can output HTML can use Wakuframe without an official starter:
+
+1. **Serve static files:** Copy `dist/wakuframe.min.css`, `dist/themes/*.min.css`, and `dist/wakuframe.min.js` to your server's public static folder (or reference the pinned CDN URLs with SRI hashes).
+2. **Render the semantic shell:** Wrap your page body in `.wk-shell` (`.wk-sidebar` + `.wk-sidebar-backdrop` + `.wk-main` containing `.wk-topbar`, `<main class="wk-content">`, and `.wk-footer`), or use `.wk-auth-shell` for standalone auth/error screens.
+3. **Handle dynamic DOM swaps (optional):** If your stack replaces HTML fragments without a full page reload, call:
+   - `window.Wakuframe.destroy(container)` before removing old DOM nodes.
+   - `window.Wakuframe.init(container)` after inserting new DOM nodes.
+4. **Customize safely:** Follow [`docs/EXTENDING.md`](EXTENDING.md) to override `--wk-*` semantic tokens under `@layer overrides` or register custom JS plugins via `Wakuframe.register(name, { init, destroy })` without modifying core `src/` files.

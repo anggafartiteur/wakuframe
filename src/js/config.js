@@ -7,11 +7,15 @@
   "brandName": "Wakuframe",
   "brandShort": "WK",
   "tagline": "Neo-Brutalist Admin UI Kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "copyrightYear": "2026"
 };
 
-  Wakuframe.applyConfig = function () {
+  Wakuframe.applyConfig = function (container) {
+    if (typeof document === 'undefined') {
+      return;
+    }
+    var scope = container && typeof container.querySelectorAll === 'function' ? container : document;
     var cfg = Wakuframe.config || {};
     var bindings = [
       ['[data-wk-brand]', cfg.brandName],
@@ -27,15 +31,20 @@
       if (typeof value !== 'string') {
         continue;
       }
-      var nodes = document.querySelectorAll(selector);
+      if (scope.nodeType === 1 && typeof scope.matches === 'function' && scope.matches(selector)) {
+        scope.textContent = value;
+      }
+      var nodes = scope.querySelectorAll(selector);
       for (var j = 0; j < nodes.length; j++) {
         nodes[j].textContent = value;
       }
     }
 
-    var pageMeta = document.querySelector('meta[name="wk-page-title"]');
-    var pageTitle = pageMeta ? (pageMeta.getAttribute('content') || '').trim() : '';
-    var brandName = cfg.brandName || 'Wakuframe';
-    document.title = pageTitle ? pageTitle + ' \u2014 ' + brandName : brandName;
+    if (scope === document) {
+      var pageMeta = document.querySelector('meta[name="wk-page-title"]');
+      var pageTitle = pageMeta ? (pageMeta.getAttribute('content') || '').trim() : '';
+      var brandName = cfg.brandName || 'Wakuframe';
+      document.title = pageTitle ? pageTitle + ' \u2014 ' + brandName : brandName;
+    }
   };
 })(window);

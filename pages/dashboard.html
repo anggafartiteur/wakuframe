@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="wk-page-title" content="Dashboard">
   <title>Dashboard — Wakuframe</title>
   <link rel="stylesheet" href="../dist/wakuframe.css">
@@ -15,7 +15,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-version>0.1.0</span></span>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span></span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -76,7 +76,7 @@
 
     <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
 
-    <div class="wk-main">
+    <div class="wk-main wk-has-bottom-nav">
       <header class="wk-topbar">
         <div class="wk-topbar-left">
           <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
@@ -644,10 +644,39 @@
           <p class="wk-mb-0">
             &copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &mdash; <span data-wk-tagline>Neo-Brutalist Admin UI Kit</span>
           </p>
-          <p class="wk-font-mono wk-text-xs wk-mb-0">Version <span data-wk-version>0.1.0</span></p>
+          <p class="wk-font-mono wk-text-xs wk-mb-0">Version <span data-wk-version>0.2.0</span></p>
         </div>
       </footer>
     </div>
+
+    <nav class="wk-bottom-nav" aria-label="Mobile quick navigation">
+      <ul class="wk-bottom-nav-list">
+        <li>
+          <a href="dashboard.html" class="wk-bottom-nav-item wk-bottom-nav-item--active" aria-current="page">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="list.html" class="wk-bottom-nav-item">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+            <span>List</span>
+          </a>
+        </li>
+        <li>
+          <a href="form.html" class="wk-bottom-nav-item">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-form"></use></svg>
+            <span>Forms</span>
+          </a>
+        </li>
+        <li>
+          <a href="showcase.html" class="wk-bottom-nav-item">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+            <span>UI</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
   </div>
 
   <script src="../dist/wakuframe.js"></script>

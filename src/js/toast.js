@@ -4,6 +4,7 @@
   var Wakuframe = root.Wakuframe = root.Wakuframe || {};
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var DEFAULT_DURATION = 4000;
+  var boundEntries = [];
 
   var VARIANT_ICONS = {
     info: 'info',
@@ -12,15 +13,40 @@
     danger: 'x-circle'
   };
 
+  function findAll(scope, selector) {
+    var out = [];
+    if (scope && scope.nodeType === 1 && typeof scope.matches === 'function' && scope.matches(selector)) {
+      out.push(scope);
+    }
+    var list = scope.querySelectorAll(selector);
+    for (var i = 0; i < list.length; i++) {
+      out.push(list[i]);
+    }
+    return out;
+  }
+
+  function emit(target, name, detail) {
+    if (target && typeof target.dispatchEvent === 'function') {
+      target.dispatchEvent(
+        typeof root.CustomEvent === 'function'
+          ? new root.CustomEvent(name, { bubbles: true, detail: detail || {} })
+          : { type: name, bubbles: true, detail: detail || {} }
+      );
+    }
+  }
+
+  function listen(bag, target, type, fn) {
+    target.addEventListener(type, fn);
+    bag.push([target, type, fn]);
+  }
+
   function createIconSvg(iconName) {
     var svg = document.createElementNS(SVG_NS, 'svg');
     svg.setAttribute('class', 'wk-icon');
     svg.setAttribute('aria-hidden', 'true');
-
     var use = document.createElementNS(SVG_NS, 'use');
     use.setAttribute('href', '#wk-icon-' + iconName);
     svg.appendChild(use);
-
     return svg;
   }
 
@@ -35,12 +61,10 @@
       }
       return stack;
     }
-
     var target = document.body || document.documentElement;
     if (!target) {
       return null;
     }
-
     stack = document.createElement('div');
     stack.className = 'wk-toast-stack';
     stack.setAttribute('aria-live', 'polite');
@@ -62,15 +86,12 @@
     if (typeof document === 'undefined') {
       return null;
     }
-
     var opts = options || {};
     var title = opts.title != null ? String(opts.title) : 'Notification';
     var message = opts.message != null ? String(opts.message) : '';
     var rawVariant = opts.variant ? String(opts.variant).toLowerCase() : 'info';
     var variant = VARIANT_ICONS[rawVariant] ? rawVariant : 'info';
-    var duration = typeof opts.duration === 'number' && !isNaN(opts.duration)
-      ? opts.duration
-      : DEFAULT_DURATION;
+    var duration = typeof opts.duration === 'number' && !isNaN(opts.duration) ? opts.duration : DEFAULT_DURATION;
 
     var stack = ensureToastStack();
     if (!stack) {
@@ -109,62 +130,84 @@
       toastEl.appendChild(bodyEl);
     }
 
-    var timerId = null;
-    if (duration > 0) {
-      timerId = root.setTimeout(function () {
-        removeToastElement(toastEl, null);
-      }, duration);
-    }
+    var timerId = duration > 0 ? root.setTimeout(function () {
+      removeToastElement(toastEl, null);
+    }, duration) : null;
 
     closeBtn.addEventListener('click', function () {
       removeToastElement(toastEl, timerId);
     });
 
     stack.appendChild(toastEl);
+    emit(toastEl, 'wk:toast:show', {
+      toast: toastEl,
+      title: title,
+      message: message,
+      variant: variant,
+      duration: duration
+    });
     return toastEl;
   }
 
   Wakuframe.toast = showToast;
 
-  Wakuframe.initToasts = function () {
+  Wakuframe.initToasts = function (container) {
     if (typeof document === 'undefined') {
       return;
     }
+    var scope = container && typeof container.querySelectorAll === 'function' ? container : document;
 
-    var triggers = document.querySelectorAll('[data-wk-toast-trigger]');
-    for (var i = 0; i < triggers.length; i++) {
-      (function (trigger) {
-        if (trigger.getAttribute('data-wk-toast-bound') === 'true') {
-          return;
-        }
-        trigger.setAttribute('data-wk-toast-bound', 'true');
-        trigger.addEventListener('click', function () {
-          var rawDuration = trigger.getAttribute('data-wk-toast-duration');
-          var parsedDuration = rawDuration !== null && rawDuration !== '' ? Number(rawDuration) : DEFAULT_DURATION;
-          showToast({
-            title: trigger.getAttribute('data-wk-toast-title') || 'Notification',
-            message: trigger.getAttribute('data-wk-toast-message') || '',
-            variant: trigger.getAttribute('data-wk-toast-variant') || 'info',
-            duration: parsedDuration
+    function bindAttr(selector, attr, handler) {
+      var list = findAll(scope, selector);
+      for (var i = 0; i < list.length; i++) {
+        (function (el) {
+          if (el.getAttribute(attr) === 'true') {
+            return;
+          }
+          el.setAttribute(attr, 'true');
+          var bag = [];
+          listen(bag, el, 'click', function () {
+            handler(el);
           });
-        });
-      })(triggers[i]);
+          boundEntries.push([el, bag, attr]);
+        })(list[i]);
+      }
     }
 
-    var alertCloseButtons = document.querySelectorAll('[data-wk-alert-close]');
-    for (var j = 0; j < alertCloseButtons.length; j++) {
-      (function (btn) {
-        if (btn.getAttribute('data-wk-alert-bound') === 'true') {
-          return;
-        }
-        btn.setAttribute('data-wk-alert-bound', 'true');
-        btn.addEventListener('click', function () {
-          var alertEl = typeof btn.closest === 'function' ? btn.closest('.wk-alert') : null;
-          if (alertEl && alertEl.parentNode) {
-            alertEl.parentNode.removeChild(alertEl);
+    bindAttr('[data-wk-toast-trigger]', 'data-wk-toast-bound', function (trigger) {
+      var rawDuration = trigger.getAttribute('data-wk-toast-duration');
+      showToast({
+        title: trigger.getAttribute('data-wk-toast-title') || 'Notification',
+        message: trigger.getAttribute('data-wk-toast-message') || '',
+        variant: trigger.getAttribute('data-wk-toast-variant') || 'info',
+        duration: rawDuration !== null && rawDuration !== '' ? Number(rawDuration) : DEFAULT_DURATION
+      });
+    });
+
+    bindAttr('[data-wk-alert-close]', 'data-wk-alert-bound', function (btn) {
+      var alertEl = typeof btn.closest === 'function' ? btn.closest('.wk-alert') : null;
+      if (alertEl && alertEl.parentNode) {
+        alertEl.parentNode.removeChild(alertEl);
+      }
+    });
+  };
+
+  Wakuframe.destroyToasts = function (container) {
+    if (typeof document === 'undefined') {
+      return;
+    }
+    var scope = container && typeof container.querySelectorAll === 'function' ? container : document;
+    for (var i = boundEntries.length - 1; i >= 0; i--) {
+      var e = boundEntries[i];
+      if (scope === document || e[0] === scope || (scope.contains && scope.contains(e[0]))) {
+        for (var j = 0; j < e[1].length; j++) {
+          if (typeof e[1][j][0].removeEventListener === 'function') {
+            e[1][j][0].removeEventListener(e[1][j][1], e[1][j][2]);
           }
-        });
-      })(alertCloseButtons[j]);
+        }
+        e[0].removeAttribute(e[2]);
+        boundEntries.splice(i, 1);
+      }
     }
   };
 })(window);

@@ -1,0 +1,52 @@
+/*
+ * Wakuframe Mint Theme (High-Contrast Neo-Brutalist Mint & Cobalt)
+ * Usage: Load after wakuframe.css and set <html data-wk-theme="mint">.
+ * All semantic foreground/surface pairs verified >= 4.5:1 (min 5.01:1).
+ */
+
+@layer overrides {
+  [data-wk-theme="mint"] {
+    --wk-color-bg: #EFFAF5;
+    --wk-color-surface: #FFFFFF;
+    --wk-color-surface-subtle: #DCF2E8;
+    --wk-color-surface-muted: #C5E8D8;
+
+    --wk-color-ink: #111111;
+    --wk-color-ink-muted: #2F4F43;
+    --wk-color-ink-inverse: #FFFFFF;
+    --wk-color-border: #111111;
+
+    --wk-color-primary: #2EE59D;
+    --wk-color-primary-hover: #1FD48C;
+    --wk-color-primary-soft: #C8FBE5;
+    --wk-color-primary-ink: #111111;
+
+    --wk-color-accent: #0F4C81;
+    --wk-color-accent-hover: #0A375E;
+    --wk-color-accent-soft: #D6E9FA;
+    --wk-color-accent-ink: #FFFFFF;
+
+    --wk-color-success: #22C55E;
+    --wk-color-success-hover: #16A34A;
+    --wk-color-success-soft: #DCFCE7;
+    --wk-color-success-ink: #111111;
+
+    --wk-color-warning: #FF9F1C;
+    --wk-color-warning-hover: #E68A00;
+    --wk-color-warning-soft: #FEF3C7;
+    --wk-color-warning-ink: #111111;
+
+    --wk-color-danger: #D62828;
+    --wk-color-danger-hover: #B91C1C;
+    --wk-color-danger-soft: #FEE2E2;
+    --wk-color-danger-ink: #FFFFFF;
+
+    --wk-color-info: #38BDF8;
+    --wk-color-info-hover: #0EA5E9;
+    --wk-color-info-soft: #E0F2FE;
+    --wk-color-info-ink: #111111;
+
+    --wk-color-focus: #0F4C81;
+    --wk-color-backdrop: rgba(17, 34, 27, 0.55);
+  }
+}

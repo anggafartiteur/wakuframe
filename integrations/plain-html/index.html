@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" content="Plain HTML Starter">
+  <title>Plain HTML Starter — Wakuframe</title>
+  <link rel="stylesheet" href="../../dist/wakuframe.min.css">
+</head>
+<body>
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Primary navigation">
+      <div class="wk-sidebar-brand">
+        <a href="#top" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span></span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Sidebar navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Workspace</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="#top" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Overview</span>
+              </a>
+            </li>
+            <li>
+              <a href="#records" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+                <span class="wk-nav-text">Records</span>
+              </a>
+            </li>
+            <li>
+              <a href="#alerts" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+                <span class="wk-nav-text">Alerts</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main" id="top">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <button
+            type="button"
+            class="wk-btn wk-btn--primary wk-btn--sm"
+            data-wk-toast-trigger
+            data-wk-toast-variant="success"
+            data-wk-toast-title="Static Mode Active"
+            data-wk-toast-message="Wakuframe initialized cleanly with zero build steps."
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-check-circle"></use></svg>
+            <span>Trigger Toast</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="wk-content">
+        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb-list">
+                <li><a href="#top">Home</a></li>
+                <li aria-current="page">Plain HTML</li>
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">Plain HTML Workspace</h1>
+            <p class="wk-page-subtitle">Works directly from <code>file://</code> or any static web server.</p>
+          </div>
+          <div class="wk-page-actions">
+            <button type="button" class="wk-btn wk-btn--primary" data-wk-modal-open="wk-plain-modal">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-plus"></use></svg>
+              <span>Inspect Modal</span>
+            </button>
+          </div>
+        </div>
+
+        <section id="alerts" class="wk-mb-6" aria-label="Status notification">
+          <div class="wk-alert wk-alert--info" role="status">
+            <span class="wk-alert-icon" aria-hidden="true">
+              <svg class="wk-icon"><use href="#wk-icon-info"></use></svg>
+            </span>
+            <div class="wk-alert-body">
+              <p class="wk-alert-title">Relative Asset Links</p>
+              <p class="wk-alert-desc">This page loads <code>../../dist/wakuframe.min.css</code> and <code>../../dist/wakuframe.min.js</code> with zero inline styles.</p>
+            </div>
+            <button type="button" class="wk-alert-close" data-wk-alert-close aria-label="Dismiss alert">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+            </button>
+          </div>
+        </section>
+
+        <section id="records" class="wk-grid wk-grid-cols-2 wk-gap-6" aria-label="Sample cards">
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h2 class="wk-card-title">Static Asset Bundle</h2>
+              <span class="wk-badge wk-badge--success">Verified</span>
+            </header>
+            <div class="wk-card-body">
+              <div class="wk-table-wrap">
+                <table class="wk-table wk-table--striped">
+                  <thead>
+                    <tr>
+                      <th scope="col">Asset</th>
+                      <th scope="col">Purpose</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>wakuframe.min.css</code></td>
+                      <td>Tokens, shell, utilities, and all components</td>
+                    </tr>
+                    <tr>
+                      <td><code>wakuframe.min.js</code></td>
+                      <td>Icons sprite, sidebar, modals, dropdowns, tabs, toasts</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <footer class="wk-card-footer">
+              <span class="wk-text-xs wk-font-mono">IIFE + CSS Custom Properties</span>
+              <div class="wk-card-actions">
+                <button type="button" class="wk-btn wk-btn--secondary wk-btn--sm" data-wk-modal-open="wk-plain-modal">Details</button>
+              </div>
+            </footer>
+          </article>
+
+          <article class="wk-card wk-card--accent">
+            <header class="wk-card-header">
+              <h2 class="wk-card-title">Interactive Widgets</h2>
+              <span class="wk-badge wk-badge--outline">Vanilla JS</span>
+            </header>
+            <div class="wk-card-body">
+              <p class="wk-mb-4">
+                All interactive states use clean-room <code>data-wk-*</code> attributes and keyboard navigation without external runtime dependencies.
+              </p>
+              <div class="wk-dropdown" data-wk-dropdown>
+                <button
+                  type="button"
+                  class="wk-btn wk-btn--secondary"
+                  data-wk-dropdown-toggle
+                  aria-haspopup="menu"
+                  aria-expanded="false"
+                >
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                  <span>Actions Menu</span>
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-down"></use></svg>
+                </button>
+                <div class="wk-dropdown-menu" data-wk-dropdown-menu role="menu" aria-label="Sample actions">
+                  <button
+                    type="button"
+                    class="wk-dropdown-item"
+                    role="menuitem"
+                    data-wk-toast-trigger
+                    data-wk-toast-variant="info"
+                    data-wk-toast-title="Export Queued"
+                    data-wk-toast-message="Preparing static snapshot."
+                  >
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-download"></use></svg>
+                    <span>Export Snapshot</span>
+                  </button>
+                  <button type="button" class="wk-dropdown-item" role="menuitem" data-wk-modal-open="wk-plain-modal">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                    <span>Open Manifest</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <div id="wk-plain-modal" class="wk-modal" role="dialog" aria-modal="true" aria-labelledby="wk-plain-modal-title" aria-hidden="true">
+          <div class="wk-modal-dialog">
+            <div class="wk-modal-header">
+              <h3 id="wk-plain-modal-title" class="wk-modal-title">Static Starter Manifest</h3>
+              <button type="button" class="wk-modal-close" data-wk-modal-close aria-label="Close modal">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+              </button>
+            </div>
+            <div class="wk-modal-body">
+              <p class="wk-mb-0">
+                Wakuframe modals trap focus, lock background scrolling, and restore focus to the trigger when closed via Escape, backdrop click, or the close button.
+              </p>
+            </div>
+            <div class="wk-modal-footer">
+              <button type="button" class="wk-btn wk-btn--secondary" data-wk-modal-close>Close</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &mdash; <span data-wk-tagline>Neo-Brutalist Admin UI Kit</span></p>
+          <p class="wk-font-mono wk-text-xs wk-mb-0">v<span data-wk-version>0.2.0</span></p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../dist/wakuframe.min.js"></script>
+</body>
+</html>

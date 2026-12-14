@@ -4,6 +4,7 @@
   var Wakuframe = root.Wakuframe = root.Wakuframe || {};
   var globalListenersBound = false;
   var openStack = [];
+  var boundEntries = [];
 
   var FOCUSABLE_SELECTOR = [
     'a[href]',
@@ -15,28 +16,41 @@
     '[tabindex]:not([tabindex="-1"])'
   ].join(', ');
 
+  function findAll(scope, selector) {
+    var out = [];
+    if (scope && scope.nodeType === 1 && typeof scope.matches === 'function' && scope.matches(selector)) {
+      out.push(scope);
+    }
+    var list = scope.querySelectorAll(selector);
+    for (var i = 0; i < list.length; i++) {
+      out.push(list[i]);
+    }
+    return out;
+  }
+
+  function emit(target, name, detail) {
+    if (target && typeof target.dispatchEvent === 'function') {
+      target.dispatchEvent(
+        typeof root.CustomEvent === 'function'
+          ? new root.CustomEvent(name, { bubbles: true, detail: detail || {} })
+          : { type: name, bubbles: true, detail: detail || {} }
+      );
+    }
+  }
+
+  function listen(bag, target, type, fn) {
+    target.addEventListener(type, fn);
+    bag.push([target, type, fn]);
+  }
+
   function resolveModal(idOrEl) {
     if (!idOrEl || typeof document === 'undefined') {
       return null;
     }
     if (typeof idOrEl === 'string') {
-      var cleanId = idOrEl.charAt(0) === '#' ? idOrEl.slice(1) : idOrEl;
-      return document.getElementById(cleanId);
+      return document.getElementById(idOrEl.charAt(0) === '#' ? idOrEl.slice(1) : idOrEl);
     }
-    if (idOrEl.nodeType === 1) {
-      return idOrEl;
-    }
-    return null;
-  }
-
-  function isElementVisible(el) {
-    if (!el) {
-      return false;
-    }
-    if (el.hasAttribute('hidden')) {
-      return false;
-    }
-    return el.offsetParent !== null || el.getClientRects().length > 0;
+    return idOrEl.nodeType === 1 ? idOrEl : null;
   }
 
   function getFocusableElements(container) {
@@ -46,18 +60,16 @@
     var candidates = container.querySelectorAll(FOCUSABLE_SELECTOR);
     var result = [];
     for (var i = 0; i < candidates.length; i++) {
-      if (isElementVisible(candidates[i])) {
-        result.push(candidates[i]);
+      var el = candidates[i];
+      if (!el.hasAttribute('hidden') && (el.offsetParent !== null || el.getClientRects().length > 0)) {
+        result.push(el);
       }
     }
     return result;
   }
 
   function getTopOpenModal() {
-    if (openStack.length > 0) {
-      return openStack[openStack.length - 1].modal;
-    }
-    return document.querySelector('.wk-modal--open');
+    return openStack.length > 0 ? openStack[openStack.length - 1].modal : document.querySelector('.wk-modal--open');
   }
 
   function removeStackEntry(modal) {
@@ -70,15 +82,8 @@
   }
 
   function syncBodyLock() {
-    if (!document.body) {
-      return;
-    }
-    var hasOpenModal = !!document.querySelector('.wk-modal--open');
-    var hasOpenSidebar = !!document.querySelector('.wk-sidebar--open');
-    if (hasOpenModal || hasOpenSidebar) {
-      document.body.classList.add('wk-body-locked');
-    } else {
-      document.body.classList.remove('wk-body-locked');
+    if (document.body) {
+      document.body.classList[document.querySelector('.wk-modal--open, .wk-sidebar--open') ? 'add' : 'remove']('wk-body-locked');
     }
   }
 
@@ -102,19 +107,18 @@
     if (!modal) {
       return;
     }
-
     var previousFocus = document.activeElement;
-    if (!modal.classList.contains('wk-modal--open')) {
-      openStack.push({
-        modal: modal,
-        previousFocus: previousFocus
-      });
+    var wasOpen = modal.classList.contains('wk-modal--open');
+    if (!wasOpen) {
+      openStack.push({ modal: modal, previousFocus: previousFocus });
       modal.classList.add('wk-modal--open');
     }
-
     modal.setAttribute('aria-hidden', 'false');
     syncBodyLock();
     focusModalDialog(modal);
+    if (!wasOpen) {
+      emit(modal, 'wk:modal:open', { modal: modal });
+    }
   }
 
   function closeModal(el) {
@@ -125,16 +129,13 @@
     if (!modal || !modal.classList.contains('wk-modal--open')) {
       return;
     }
-
     modal.classList.remove('wk-modal--open');
     modal.setAttribute('aria-hidden', 'true');
     var entry = removeStackEntry(modal);
     syncBodyLock();
-
-    if (entry && entry.previousFocus && typeof entry.previousFocus.focus === 'function') {
-      if (document.documentElement.contains(entry.previousFocus)) {
-        entry.previousFocus.focus();
-      }
+    emit(modal, 'wk:modal:close', { modal: modal });
+    if (entry && entry.previousFocus && typeof entry.previousFocus.focus === 'function' && document.documentElement.contains(entry.previousFocus)) {
+      entry.previousFocus.focus();
     }
   }
 
@@ -145,11 +146,9 @@
       event.preventDefault();
       return;
     }
-
     var first = focusables[0];
     var last = focusables[focusables.length - 1];
     var active = document.activeElement;
-
     if (event.shiftKey) {
       if (active === first || !dialog.contains(active)) {
         event.preventDefault();
@@ -164,69 +163,56 @@
   Wakuframe.openModal = openModal;
   Wakuframe.closeModal = closeModal;
 
-  Wakuframe.initModals = function () {
+  Wakuframe.initModals = function (container) {
     if (typeof document === 'undefined') {
       return;
     }
 
-    var modals = document.querySelectorAll('.wk-modal');
-    for (var i = 0; i < modals.length; i++) {
-      (function (modal) {
-        if (!modal.hasAttribute('aria-hidden')) {
-          modal.setAttribute('aria-hidden', modal.classList.contains('wk-modal--open') ? 'false' : 'true');
-        }
-        if (modal.getAttribute('data-wk-modal-bound') === 'true') {
-          return;
-        }
-        modal.setAttribute('data-wk-modal-bound', 'true');
+    var scope = container && typeof container.querySelectorAll === 'function' ? container : document;
 
-        modal.addEventListener('click', function (event) {
-          if (event.target === modal) {
-            closeModal(modal);
+    function bindList(selector, handler) {
+      var list = findAll(scope, selector);
+      for (var i = 0; i < list.length; i++) {
+        (function (el) {
+          if (selector === '.wk-modal' && !el.hasAttribute('aria-hidden')) {
+            el.setAttribute('aria-hidden', el.classList.contains('wk-modal--open') ? 'false' : 'true');
           }
-        });
-      })(modals[i]);
+          if (el.getAttribute('data-wk-modal-bound') === 'true') {
+            return;
+          }
+          el.setAttribute('data-wk-modal-bound', 'true');
+          var bag = [];
+          listen(bag, el, 'click', function (event) {
+            handler(el, event);
+          });
+          boundEntries.push([el, bag]);
+        })(list[i]);
+      }
     }
 
-    var openTriggers = document.querySelectorAll('[data-wk-modal-open]');
-    for (var j = 0; j < openTriggers.length; j++) {
-      (function (trigger) {
-        if (trigger.getAttribute('data-wk-modal-bound') === 'true') {
-          return;
-        }
-        trigger.setAttribute('data-wk-modal-bound', 'true');
-        trigger.addEventListener('click', function (event) {
-          event.preventDefault();
-          var targetId = trigger.getAttribute('data-wk-modal-open');
-          openModal(targetId);
-        });
-      })(openTriggers[j]);
-    }
+    bindList('.wk-modal', function (modal, event) {
+      if (event.target === modal) {
+        closeModal(modal);
+      }
+    });
 
-    var closeTriggers = document.querySelectorAll('[data-wk-modal-close]');
-    for (var k = 0; k < closeTriggers.length; k++) {
-      (function (trigger) {
-        if (trigger.getAttribute('data-wk-modal-bound') === 'true') {
-          return;
-        }
-        trigger.setAttribute('data-wk-modal-bound', 'true');
-        trigger.addEventListener('click', function (event) {
-          event.preventDefault();
-          var parentModal = typeof trigger.closest === 'function' ? trigger.closest('.wk-modal') : null;
-          closeModal(parentModal);
-        });
-      })(closeTriggers[k]);
-    }
+    bindList('[data-wk-modal-open]', function (trigger, event) {
+      event.preventDefault();
+      openModal(trigger.getAttribute('data-wk-modal-open'));
+    });
+
+    bindList('[data-wk-modal-close]', function (trigger, event) {
+      event.preventDefault();
+      closeModal(typeof trigger.closest === 'function' ? trigger.closest('.wk-modal') : null);
+    });
 
     if (!globalListenersBound) {
       globalListenersBound = true;
-
       document.addEventListener('keydown', function (event) {
         var activeModal = getTopOpenModal();
         if (!activeModal) {
           return;
         }
-
         if (event.key === 'Escape' || event.key === 'Esc') {
           event.preventDefault();
           closeModal(activeModal);
@@ -234,6 +220,28 @@
           handleTabTrap(event, activeModal);
         }
       });
+    }
+  };
+
+  Wakuframe.destroyModals = function (container) {
+    if (typeof document === 'undefined') {
+      return;
+    }
+    var scope = container && typeof container.querySelectorAll === 'function' ? container : document;
+    for (var i = boundEntries.length - 1; i >= 0; i--) {
+      var e = boundEntries[i];
+      if (scope === document || e[0] === scope || (scope.contains && scope.contains(e[0]))) {
+        if (e[0].classList && e[0].classList.contains('wk-modal--open')) {
+          closeModal(e[0]);
+        }
+        for (var j = 0; j < e[1].length; j++) {
+          if (typeof e[1][j][0].removeEventListener === 'function') {
+            e[1][j][0].removeEventListener(e[1][j][1], e[1][j][2]);
+          }
+        }
+        e[0].removeAttribute('data-wk-modal-bound');
+        boundEntries.splice(i, 1);
+      }
     }
   };
 })(window);

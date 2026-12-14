@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wakuframe"
+version = "0.2.0"
+description = "Clean-room, zero-dependency neo-brutalist admin UI kit static assets for Python web frameworks."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "Wakuframe Contributors" }
+]
+keywords = [
+  "wakuframe",
+  "admin-ui",
+  "neo-brutalist",
+  "css",
+  "django",
+  "flask",
+  "fastapi"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Web Environment",
+  "Framework :: Django",
+  "Framework :: FastAPI",
+  "Framework :: Flask",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet :: WWW/HTTP :: Dynamic Content"
+]
+dependencies = []
+
+[project.urls]
+Documentation = "https://github.com/wakuframe/wakuframe"
+Source = "https://github.com/wakuframe/wakuframe"
+
+[tool.setuptools.packages.find]
+include = ["wakuframe_static*"]
+
+[tool.setuptools.package-data]
+wakuframe_static = [
+  "static/wakuframe/*.css",
+  "static/wakuframe/*.js",
+  "static/wakuframe/*.d.ts",
+  "static/wakuframe/components/*.css",
+  "static/wakuframe/components/*.js",
+  "static/wakuframe/themes/*.css"
+]

@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -59,16 +60,20 @@ function walkFiles(dirAbs, results = []) {
 }
 
 /* ==========================================================================
-   1. Zero hard-coded colors outside tokens.css
+   1. Zero hard-coded colors outside tokens-core.css & themes/*.css
    ========================================================================== */
 function checkNoHardcodedColors() {
-  console.log('\n[1] Checking zero hard-coded colors outside src/css/tokens.css...');
-  const cssFiles = walkFiles(path.join(ROOT_DIR, 'src/css'))
-    .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
-    .filter((rel) => rel.endsWith('.css') && rel !== 'src/css/tokens.css')
-    .sort();
+  console.log('\n[1] Checking zero hard-coded colors outside src/css/tokens-core.css & themes/*.css...');
+  const cssFiles = [
+    ...walkFiles(path.join(ROOT_DIR, 'src/css'))
+      .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
+      .filter((rel) => rel.endsWith('.css') && rel !== 'src/css/tokens-core.css'),
+    ...walkFiles(path.join(ROOT_DIR, 'extensions'))
+      .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
+      .filter((rel) => rel.endsWith('.css'))
+  ].sort();
 
-  assert(cssFiles.length >= 5, 'CSS scan', `Found ${cssFiles.length} non-token CSS files`);
+  assert(cssFiles.length >= 8, 'CSS scan', `Found ${cssFiles.length} non-core CSS files`);
 
   const hexRe = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g;
   const funcRe = /\b(?:rgba?|hsla?)\s*\(/gi;
@@ -92,15 +97,19 @@ function checkNoHardcodedColors() {
    ========================================================================== */
 function checkNoUnusedTokens() {
   console.log('\n[2] Checking zero unused --wk-* tokens...');
-  const tokensCss = stripCssComments(readUtf8('src/css/tokens.css'));
+  const coreCss = stripCssComments(readUtf8('src/css/tokens-core.css'));
+  const semanticCss = stripCssComments(readUtf8('src/css/tokens-semantic.css'));
   const declaredTokens = new Set();
   const declRe = /(--wk-[a-z0-9-]+)\s*:/g;
   let match;
-  while ((match = declRe.exec(tokensCss)) !== null) {
+  while ((match = declRe.exec(coreCss)) !== null) {
+    declaredTokens.add(match[1]);
+  }
+  while ((match = declRe.exec(semanticCss)) !== null) {
     declaredTokens.add(match[1]);
   }
 
-  assert(declaredTokens.size > 0, 'Tokens', `Extracted ${declaredTokens.size} --wk-* declarations from tokens.css`);
+  assert(declaredTokens.size > 0, 'Tokens', `Extracted ${declaredTokens.size} --wk-* declarations from tokens-core.css & tokens-semantic.css`);
 
   const allCssFiles = walkFiles(path.join(ROOT_DIR, 'src/css'))
     .filter((abs) => abs.endsWith('.css'));
@@ -150,14 +159,18 @@ function checkNoInlineOrExtraCss() {
     .filter((rel) => rel.endsWith('.css'));
 
   const unexpectedCss = allCss.filter(
-    (rel) => !rel.startsWith('src/css/') && !rel.startsWith('dist/')
+    (rel) =>
+      !rel.startsWith('src/css/') &&
+      !rel.startsWith('dist/') &&
+      !rel.startsWith('themes/') &&
+      !rel.startsWith('extensions/')
   );
   assert(
     unexpectedCss.length === 0,
     'CSS locations',
     unexpectedCss.length === 0
-      ? `All ${allCss.length} CSS files live inside src/css/ or dist/`
-      : `Unexpected CSS files outside src/css/ and dist/: ${unexpectedCss.join(', ')}`
+      ? `All ${allCss.length} CSS files live inside src/css/, dist/, themes/, or extensions/`
+      : `Unexpected CSS files outside allowed folders: ${unexpectedCss.join(', ')}`
   );
 }
 
@@ -189,16 +202,40 @@ function contrastRatio(hexA, hexB) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-function checkWcagContrast() {
-  console.log('\n[4] Checking programmatic WCAG AA contrast ratios (>= 4.5:1)...');
-  const tokensCss = stripCssComments(readUtf8('src/css/tokens.css'));
+function resolveDefaultColorMap() {
+  const coreCss = stripCssComments(readUtf8('src/css/tokens-core.css'));
+  const semanticCss = stripCssComments(readUtf8('src/css/tokens-semantic.css'));
+  const rawMap = new Map();
+  const rawRe = /(--wk-raw-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,6})\s*;/g;
+  let match;
+  while ((match = rawRe.exec(coreCss)) !== null) {
+    rawMap.set(match[1], match[2]);
+  }
+
+  const colorMap = new Map();
+  const varDeclRe = /(--wk-color-[a-z0-9-]+)\s*:\s*var\(\s*(--wk-raw-[a-z0-9-]+)\s*\)\s*;/g;
+  while ((match = varDeclRe.exec(semanticCss)) !== null) {
+    const resolved = rawMap.get(match[2]);
+    if (resolved) {
+      colorMap.set(match[1], resolved);
+    }
+  }
+  return colorMap;
+}
+
+function extractThemeColorMap(relPath) {
+  const css = stripCssComments(readUtf8(relPath));
   const colorMap = new Map();
   const hexDeclRe = /(--wk-color-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,6})\s*;/g;
   let match;
-  while ((match = hexDeclRe.exec(tokensCss)) !== null) {
+  while ((match = hexDeclRe.exec(css)) !== null) {
     colorMap.set(match[1], match[2]);
   }
+  return colorMap;
+}
 
+function checkWcagContrast() {
+  console.log('\n[4] Checking programmatic WCAG AA contrast ratios (>= 4.5:1) across core & themes...');
   const pairs = [
     ['ink', 'bg'],
     ['ink', 'surface'],
@@ -209,7 +246,7 @@ function checkWcagContrast() {
     ['ink-muted', 'surface-subtle'],
     ['primary-ink', 'primary'],
     ['primary-ink', 'primary-hover'],
-    ['primary-ink', 'primary-soft'],
+    ['ink', 'primary-soft'],
     ['accent-ink', 'accent'],
     ['accent-ink', 'accent-hover'],
     ['ink', 'accent-soft'],
@@ -228,18 +265,36 @@ function checkWcagContrast() {
     ['ink-inverse', 'ink']
   ];
 
-  for (const [fgName, bgName] of pairs) {
-    const fgHex = colorMap.get(`--wk-color-${fgName}`);
-    const bgHex = colorMap.get(`--wk-color-${bgName}`);
-    if (!fgHex || !bgHex) {
-      fail('WCAG AA', `Missing hex token for pair ${fgName} on ${bgName}`);
-      continue;
+  const themeSets = [
+    ['core', resolveDefaultColorMap()],
+    ['themes/default.css', extractThemeColorMap('themes/default.css')],
+    ['themes/dark.css', extractThemeColorMap('themes/dark.css')],
+    ['themes/mint.css', extractThemeColorMap('themes/mint.css')]
+  ];
+
+  for (const [label, colorMap] of themeSets) {
+    let minRatio = Infinity;
+    let failedPair = null;
+    for (const [fgName, bgName] of pairs) {
+      const fgHex = colorMap.get(`--wk-color-${fgName}`);
+      const bgHex = colorMap.get(`--wk-color-${bgName}`);
+      if (!fgHex || !bgHex) {
+        failedPair = `Missing hex token for ${fgName} on ${bgName}`;
+        break;
+      }
+      const ratio = contrastRatio(fgHex, bgHex);
+      if (ratio < minRatio) {
+        minRatio = ratio;
+      }
+      if (ratio < 4.5) {
+        failedPair = `${fgName} (${fgHex}) on ${bgName} (${bgHex}) = ${ratio.toFixed(2)}:1 < 4.5:1`;
+        break;
+      }
     }
-    const ratio = contrastRatio(fgHex, bgHex);
     assert(
-      ratio >= 4.5,
-      'WCAG AA',
-      `${fgName} (${fgHex}) on ${bgName} (${bgHex}) = ${ratio.toFixed(2)}:1`
+      !failedPair,
+      `WCAG AA (${label})`,
+      failedPair || `All ${pairs.length} pairs >= 4.5:1 (min ${minRatio.toFixed(2)}:1)`
     );
   }
 }
@@ -247,9 +302,8 @@ function checkWcagContrast() {
 /* ==========================================================================
    5. HTML integrity across all 6 pages/*.html
    ========================================================================== */
-function extractCssClassesFromDist() {
-  const css = stripCssComments(readUtf8('dist/wakuframe.css'));
-  // Strip quoted strings so attribute selectors or content don't confuse class extraction
+function extractCssClassesFromFile(relPath) {
+  const css = stripCssComments(readUtf8(relPath));
   const noStrings = css.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '');
   const classSet = new Set();
   const classRe = /\.(wk-[a-zA-Z0-9_-]+)/g;
@@ -258,6 +312,10 @@ function extractCssClassesFromDist() {
     classSet.add(match[1]);
   }
   return classSet;
+}
+
+function extractCssClassesFromDist() {
+  return extractCssClassesFromFile('dist/wakuframe.css');
 }
 
 function extractIconNames() {
@@ -314,6 +372,25 @@ function checkHtmlIntegrity() {
     let hasPageTitleMeta = false;
     let hasShell = false;
 
+    const linkedStylesheets = [];
+    const linkRe = /<link\b([^>]*)>/gi;
+    let linkMatch;
+    while ((linkMatch = linkRe.exec(html)) !== null) {
+      const linkAttrs = parseAttributes(linkMatch[1]);
+      if ((linkAttrs.rel || '').toLowerCase() === 'stylesheet' && linkAttrs.href) {
+        const resolvedCss = path.resolve(ROOT_DIR, path.dirname(rel), linkAttrs.href.trim());
+        if (fs.existsSync(resolvedCss)) {
+          linkedStylesheets.push(path.relative(ROOT_DIR, resolvedCss).replace(/\\/g, '/'));
+        }
+      }
+    }
+    const pageValidClasses = new Set(validClasses);
+    for (const cssRel of linkedStylesheets) {
+      for (const cls of extractCssClassesFromFile(cssRel)) {
+        pageValidClasses.add(cls);
+      }
+    }
+
     const tagRe = /<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g;
     let tagMatch;
     while ((tagMatch = tagRe.exec(html)) !== null) {
@@ -335,7 +412,7 @@ function checkHtmlIntegrity() {
           if (cls === 'wk-shell') {
             hasShell = true;
           }
-          if (cls.startsWith('wk-') && !validClasses.has(cls)) {
+          if (cls.startsWith('wk-') && !pageValidClasses.has(cls)) {
             undefinedClasses.push(cls);
           }
         }
@@ -430,12 +507,18 @@ function checkHtmlIntegrity() {
 /* ==========================================================================
    6. JS syntax & mocked-DOM behavioral/keyboard tests
    ========================================================================== */
-function checkJsSyntax() {
-  console.log('\n[6] Checking JS syntax with vm.Script...');
+async function checkJsSyntax() {
+  console.log('\n[6] Checking JS syntax, @layer headers, ESM & TypeScript artifacts...');
+  const componentJs = fs.existsSync(path.join(ROOT_DIR, 'dist/components'))
+    ? fs.readdirSync(path.join(ROOT_DIR, 'dist/components')).filter((f) => f.endsWith('.js')).sort().map((f) => `dist/components/${f}`)
+    : [];
+
   const jsFiles = [
     ...fs.readdirSync(path.join(ROOT_DIR, 'src/js')).filter((f) => f.endsWith('.js')).sort().map((f) => `src/js/${f}`),
+    'extensions/callout/callout.js',
     'dist/wakuframe.js',
-    'dist/wakuframe.min.js'
+    'dist/wakuframe.min.js',
+    ...componentJs
   ];
 
   for (const rel of jsFiles) {
@@ -445,6 +528,49 @@ function checkJsSyntax() {
     } catch (err) {
       fail('JS syntax', `${rel}: ${err.message}`);
     }
+  }
+
+  const esmText = fs.existsSync(path.join(ROOT_DIR, 'dist/wakuframe.esm.js')) ? readUtf8('dist/wakuframe.esm.js') : '';
+  let esmMod = null;
+  try {
+    esmMod = await import(pathToFileURL(path.join(ROOT_DIR, 'dist/wakuframe.esm.js')).href);
+  } catch (err) {
+    fail('ESM wrapper', `Failed to import dist/wakuframe.esm.js: ${err.message}`);
+  }
+  const esmExpected = [
+    'init', 'destroy', 'register', 'initSidebar', 'initDropdowns',
+    'initModals', 'initTabs', 'initToasts', 'toast', 'openModal',
+    'closeModal', 'initIcons', 'applyConfig'
+  ];
+  assert(
+    esmText.length > 0 &&
+      !!esmMod &&
+      !!esmMod.default &&
+      esmExpected.every((fn) => typeof esmMod[fn] === 'function'),
+    'ESM wrapper',
+    'dist/wakuframe.esm.js imports cleanly and exports default Wakuframe + all named APIs'
+  );
+  delete globalThis.Wakuframe;
+
+  const dtsText = fs.existsSync(path.join(ROOT_DIR, 'dist/wakuframe.d.ts')) ? readUtf8('dist/wakuframe.d.ts') : '';
+  const dtsChecks = ['WakuframeApi', 'WakuframePlugin', 'ToastOptions', 'WakuframeConfig', 'wk:modal:open', 'wk:tab:change'];
+  assert(
+    dtsText.length > 0 && dtsChecks.every((token) => dtsText.includes(token)),
+    'TypeScript types',
+    'dist/wakuframe.d.ts declares WakuframeApi, WakuframePlugin, ToastOptions, WakuframeConfig, and custom events'
+  );
+
+  const layerHeader = '@layer tokens, base, layout, components, utilities, overrides;';
+  for (const rel of [
+    'dist/wakuframe.css',
+    'dist/wakuframe-core.css',
+    'dist/components/forms.css',
+    'dist/components/data-display.css',
+    'dist/components/feedback.css',
+    'dist/components/bottom-nav.css'
+  ]) {
+    const css = fs.existsSync(path.join(ROOT_DIR, rel)) ? readUtf8(rel) : '';
+    assert(css.includes(layerHeader), '@layer header', `${rel} declares full @layer ordering`);
   }
 }
 
@@ -754,6 +880,9 @@ function createMockEnvironment() {
       }
       return null;
     }
+    matches(selector) {
+      return matchesSelector(this, selector);
+    }
     querySelectorAll(selector) {
       const out = [];
       const visit = (node) => {
@@ -776,6 +905,12 @@ function createMockEnvironment() {
     addEventListener(type, fn) {
       if (!this._listeners.has(type)) this._listeners.set(type, []);
       this._listeners.get(type).push(fn);
+    }
+    removeEventListener(type, fn) {
+      const list = this._listeners.get(type);
+      if (!list) return;
+      const idx = list.indexOf(fn);
+      if (idx >= 0) list.splice(idx, 1);
     }
     dispatchEvent(event) {
       if (!event.target) event.target = this;
@@ -886,6 +1021,12 @@ function createMockEnvironment() {
   };
   win.window = win;
   win.MockEvent = MockEvent;
+  win.CustomEvent = class MockCustomEvent extends MockEvent {
+    constructor(type, init = {}) {
+      super(type, init);
+      this.detail = init.detail || {};
+    }
+  };
 
   return { win, doc, MockEvent, activeTimers };
 }
@@ -928,7 +1069,8 @@ function checkBehavioralDom() {
   const collapseBtn = el(doc, 'button', { type: 'button', 'data-wk-sidebar-collapse': '', 'aria-expanded': 'true' });
   const toggleBtn = el(doc, 'button', { type: 'button', 'data-wk-sidebar-toggle': '', 'aria-expanded': 'false' });
   const closeSidebarBtn = el(doc, 'button', { type: 'button', 'data-wk-sidebar-close': '' });
-  const sidebar = el(doc, 'aside', { class: 'wk-sidebar', id: 'wk-sidebar' }, [closeSidebarBtn]);
+  const sidebarNavLink = el(doc, 'a', { href: '#qa', class: 'wk-nav-link', text: 'QA Link' });
+  const sidebar = el(doc, 'aside', { class: 'wk-sidebar', id: 'wk-sidebar' }, [closeSidebarBtn, sidebarNavLink]);
   const backdrop = el(doc, 'div', { class: 'wk-sidebar-backdrop' });
 
   const ddToggle = el(doc, 'button', { type: 'button', 'data-wk-dropdown-toggle': '' });
@@ -969,6 +1111,8 @@ function checkBehavioralDom() {
   const alertCloseBtn = el(doc, 'button', { type: 'button', 'data-wk-alert-close': '' });
   const alertBox = el(doc, 'div', { class: 'wk-alert' }, [alertCloseBtn]);
 
+  const tooltipBtn = el(doc, 'button', { type: 'button', class: 'wk-btn wk-tooltip', 'data-wk-tooltip': 'Helpful hint' });
+
   const outsideArea = el(doc, 'div', { class: 'wk-outside' });
 
   const shell = el(doc, 'div', { class: 'wk-shell' }, [
@@ -987,14 +1131,33 @@ function checkBehavioralDom() {
     tabsWrap,
     toastTrigger,
     alertBox,
+    tooltipBtn,
     outsideArea
   ]);
   doc.body.appendChild(shell);
 
-  // Execute dist/wakuframe.js in clean VM context
+  // Track custom wk:* events bubbling to document
+  const capturedEvents = new Map();
+  for (const evtName of [
+    'wk:sidebar:open',
+    'wk:sidebar:close',
+    'wk:dropdown:open',
+    'wk:dropdown:close',
+    'wk:modal:open',
+    'wk:modal:close',
+    'wk:tab:change',
+    'wk:toast:show',
+    'wk:callout:dismiss'
+  ]) {
+    capturedEvents.set(evtName, []);
+    doc.addEventListener(evtName, (e) => capturedEvents.get(evtName).push(e.detail));
+  }
+
+  // Execute dist/wakuframe.js + extensions/callout/callout.js in clean VM context
   const context = vm.createContext(win);
   const bundleCode = readUtf8('dist/wakuframe.js');
   vm.runInContext(bundleCode, context, { filename: 'dist/wakuframe.js' });
+  vm.runInContext(readUtf8('extensions/callout/callout.js'), context, { filename: 'extensions/callout/callout.js' });
 
   // 7.1 Config & brand hydration
   assert(
@@ -1062,6 +1225,16 @@ function checkBehavioralDom() {
     !sidebar.classList.contains('wk-sidebar--open') && !doc.body.classList.contains('wk-body-locked'),
     'Sidebar drawer',
     'Backdrop click closes mobile drawer and unlocks body'
+  );
+
+  toggleBtn.dispatchEvent(new MockEvent('click'));
+  sidebarNavLink.dispatchEvent(new MockEvent('click'));
+  assert(
+    !sidebar.classList.contains('wk-sidebar--open') &&
+      !doc.body.classList.contains('wk-body-locked') &&
+      doc.activeElement === toggleBtn,
+    'Sidebar drawer',
+    'Clicking .wk-nav-link closes mobile drawer, unlocks body, and restores focus to toggle'
   );
   win.innerWidth = 1280;
 
@@ -1207,7 +1380,129 @@ function checkBehavioralDom() {
     'Clicking [data-wk-alert-close] removes alert element'
   );
 
+  // 7.7b Tooltip tap toggle & outside/Escape close
+  tooltipBtn.dispatchEvent(new MockEvent('click'));
+  assert(
+    tooltipBtn.classList.contains('wk-tooltip--open'),
+    'Tooltip tap',
+    'Clicking .wk-tooltip[data-wk-tooltip] adds .wk-tooltip--open'
+  );
+  outsideArea.dispatchEvent(new MockEvent('click'));
+  assert(
+    !tooltipBtn.classList.contains('wk-tooltip--open'),
+    'Tooltip outside click',
+    'Outside click closes .wk-tooltip--open'
+  );
+  tooltipBtn.dispatchEvent(new MockEvent('click'));
+  doc.dispatchEvent(new MockEvent('keydown', { key: 'Escape' }));
+  assert(
+    !tooltipBtn.classList.contains('wk-tooltip--open'),
+    'Tooltip Escape',
+    'Escape closes .wk-tooltip--open'
+  );
+
   assert(activeTimers.size === 0, 'Timer hygiene', 'Zero dangling timers remain after mocked-DOM suite');
+
+  // 7.7c Custom wk:* events verification
+  for (const evtName of [
+    'wk:sidebar:open',
+    'wk:sidebar:close',
+    'wk:dropdown:open',
+    'wk:dropdown:close',
+    'wk:modal:open',
+    'wk:modal:close',
+    'wk:tab:change',
+    'wk:toast:show'
+  ]) {
+    const list = capturedEvents.get(evtName);
+    assert(list && list.length > 0, 'Custom events', `${evtName} fired (${list ? list.length : 0}x)`);
+  }
+
+  // 7.7d Wakuframe.register, subtree init(el), and destroy(el)
+  let pluginInits = 0;
+  let pluginDestroys = 0;
+  let lastInitRoot = null;
+  let lastDestroyRoot = null;
+  win.Wakuframe.register('qa-lifecycle-probe', {
+    init(r) {
+      pluginInits++;
+      lastInitRoot = r;
+    },
+    destroy(r) {
+      pluginDestroys++;
+      lastDestroyRoot = r;
+    }
+  });
+  assert(
+    pluginInits === 1 && lastInitRoot === doc,
+    'Wakuframe.register',
+    'register() auto-runs init(document) when DOM is ready'
+  );
+
+  const subDdToggle = el(doc, 'button', { type: 'button', 'data-wk-dropdown-toggle': '' });
+  const subDdItem = el(doc, 'button', { type: 'button', class: 'wk-dropdown-item', text: 'Sub Item' });
+  const subDdMenu = el(doc, 'div', { class: 'wk-dropdown-menu', 'data-wk-dropdown-menu': '' }, [subDdItem]);
+  const subDd = el(doc, 'div', { class: 'wk-dropdown', 'data-wk-dropdown': '' }, [subDdToggle, subDdMenu]);
+
+  const subCalloutDismiss = el(doc, 'button', { type: 'button', class: 'wk-callout-close', 'data-wk-callout-dismiss': '' });
+  const subCallout = el(doc, 'aside', { class: 'wk-callout' }, [subCalloutDismiss]);
+  const subtree = el(doc, 'div', { class: 'wk-subtree-host' }, [subDd, subCallout]);
+  doc.body.appendChild(subtree);
+
+  win.Wakuframe.init(subtree);
+  win.Wakuframe.init(subtree); // idempotent second call
+  assert(
+    lastInitRoot === subtree && pluginInits === 3,
+    'Subtree init',
+    'Wakuframe.init(subtree) runs registered plugin scoped to subtree'
+  );
+
+  subDdToggle.dispatchEvent(new MockEvent('click'));
+  assert(
+    subDd.classList.contains('wk-dropdown--open'),
+    'Subtree dropdown',
+    'Dynamically inserted dropdown opens after Wakuframe.init(subtree)'
+  );
+
+  subCalloutDismiss.dispatchEvent(new MockEvent('click'));
+  assert(
+    capturedEvents.get('wk:callout:dismiss').length === 1 && subtree.querySelectorAll('.wk-callout').length === 0,
+    'Extension callout',
+    'extensions/callout/callout.js dispatches wk:callout:dismiss and removes callout on click'
+  );
+
+  // Test destroy(subtree) tears down listeners cleanly
+  const subCallout2Dismiss = el(doc, 'button', { type: 'button', class: 'wk-callout-close', 'data-wk-callout-dismiss': '' });
+  const subCallout2 = el(doc, 'aside', { class: 'wk-callout' }, [subCallout2Dismiss]);
+  subtree.appendChild(subCallout2);
+  win.Wakuframe.init(subCallout2);
+  win.Wakuframe.destroy(subtree);
+  assert(
+    pluginDestroys === 1 && lastDestroyRoot === subtree,
+    'Subtree destroy',
+    'Wakuframe.destroy(subtree) invokes registered plugin destroy(subtree)'
+  );
+
+  subDdToggle.dispatchEvent(new MockEvent('click'));
+  subCallout2Dismiss.dispatchEvent(new MockEvent('click'));
+  assert(
+    !subDd.classList.contains('wk-dropdown--open') &&
+      subtree.querySelectorAll('.wk-callout').length === 1 &&
+      capturedEvents.get('wk:callout:dismiss').length === 1,
+    'Subtree teardown',
+    'Destroyed dropdown and callout ignore clicks after Wakuframe.destroy(subtree)'
+  );
+
+  win.Wakuframe.init(subtree);
+  subDdToggle.dispatchEvent(new MockEvent('click'));
+  subCallout2Dismiss.dispatchEvent(new MockEvent('click'));
+  assert(
+    subDd.classList.contains('wk-dropdown--open') &&
+      subtree.querySelectorAll('.wk-callout').length === 0 &&
+      capturedEvents.get('wk:callout:dismiss').length === 2,
+    'Subtree re-init',
+    'Re-calling Wakuframe.init(subtree) after destroy() cleanly rebinds controls'
+  );
 
   // 7.8 Minified bundle smoke test in fresh mocked DOM
   const minEnv = createMockEnvironment();
@@ -1263,22 +1558,134 @@ function checkSingleSourceConfigAndTokens() {
     }
   }
   assert(
-    primaryDefs.length === 1 && primaryDefs[0] === 'src/css/tokens.css',
+    primaryDefs.length === 1 && primaryDefs[0] === 'src/css/tokens-semantic.css',
     'Primary recolor',
     `--wk-color-primary defined only in ${primaryDefs.join(', ')}`
   );
 }
 
-function main() {
+/* ==========================================================================
+   9. Mobile performance budget (min+gzip) & viewport-fit=cover check
+   ========================================================================== */
+function checkMobileBudgetsAndMeta() {
+  console.log('\n[9] Checking mobile performance budgets (gzip) & viewport-fit=cover...');
+  const CSS_GZIP_BUDGET = 12 * 1024; // 12 KB = 12288 bytes
+  const JS_GZIP_BUDGET = 8 * 1024;   // 8 KB = 8192 bytes
+
+  const cssMinBuf = fs.readFileSync(path.join(ROOT_DIR, 'dist/wakuframe.min.css'));
+  const jsMinBuf = fs.readFileSync(path.join(ROOT_DIR, 'dist/wakuframe.min.js'));
+  const cssGzipBytes = zlib.gzipSync(cssMinBuf).length;
+  const jsGzipBytes = zlib.gzipSync(jsMinBuf).length;
+
+  assert(
+    cssGzipBytes <= CSS_GZIP_BUDGET,
+    'CSS gzip budget',
+    `dist/wakuframe.min.css gzip = ${cssGzipBytes} B (${(cssGzipBytes / 1024).toFixed(2)} KB) <= ${CSS_GZIP_BUDGET} B (12.00 KB)`
+  );
+  assert(
+    jsGzipBytes <= JS_GZIP_BUDGET,
+    'JS gzip budget',
+    `dist/wakuframe.min.js gzip = ${jsGzipBytes} B (${(jsGzipBytes / 1024).toFixed(2)} KB) <= ${JS_GZIP_BUDGET} B (8.00 KB)`
+  );
+
+  const expectedArtifacts = [
+    'dist/wakuframe-core.css',
+    'dist/wakuframe-core.min.css',
+    'dist/wakuframe.esm.js',
+    'dist/wakuframe.d.ts',
+    'dist/components/forms.css',
+    'dist/components/forms.min.css',
+    'dist/components/data-display.css',
+    'dist/components/data-display.min.css',
+    'dist/components/feedback.css',
+    'dist/components/feedback.min.css',
+    'dist/components/bottom-nav.css',
+    'dist/components/bottom-nav.min.css',
+    'dist/components/config.js',
+    'dist/components/icons.js',
+    'dist/components/sidebar.js',
+    'dist/components/dropdown.js',
+    'dist/components/modal.js',
+    'dist/components/tabs.js',
+    'dist/components/toast.js',
+    'dist/components/index.js',
+    'dist/themes/default.css',
+    'dist/themes/default.min.css',
+    'dist/themes/dark.css',
+    'dist/themes/dark.min.css',
+    'dist/themes/mint.css',
+    'dist/themes/mint.min.css'
+  ];
+  const missingArtifacts = expectedArtifacts.filter((rel) => !fs.existsSync(path.join(ROOT_DIR, rel)));
+  assert(
+    missingArtifacts.length === 0,
+    'Build artifacts',
+    missingArtifacts.length === 0
+      ? `All ${expectedArtifacts.length} modular CSS/JS/theme/ESM/DTS artifacts exist`
+      : `Missing build artifacts: ${missingArtifacts.join(', ')}`
+  );
+
+  const htmlPages = [
+    'index.html',
+    ...fs.readdirSync(path.join(ROOT_DIR, 'pages'))
+      .filter((name) => name.endsWith('.html'))
+      .sort()
+      .map((name) => `pages/${name}`)
+  ];
+  for (const rel of htmlPages) {
+    const html = readUtf8(rel);
+    assert(
+      /<meta\s+name="viewport"\s+content="width=device-width,\s*initial-scale=1\.0,\s*viewport-fit=cover"\s*>/i.test(html),
+      'Viewport meta',
+      `${rel} includes viewport-fit=cover`
+    );
+  }
+}
+
+/* ==========================================================================
+   10. Playwright visual & responsive render QA (--render)
+   ========================================================================== */
+async function checkRenderQa() {
+  console.log('\n[10] Running Playwright visual, responsive & touch render QA...');
+  try {
+    const { runRenderQa } = await import('./qa-render.mjs');
+    const allBrowsers = process.argv.includes('--all-browsers');
+    const summary = await runRenderQa({ allBrowsers, silent: true });
+
+    if (!summary || summary.results.length === 0) {
+      fail('Render QA', 'No render checks executed');
+      return;
+    }
+
+    for (const item of summary.results) {
+      assert(
+        item.defects.length === 0,
+        `Render (${item.browser})`,
+        item.defects.length === 0
+          ? `${item.page} @ ${item.width}px`
+          : `${item.page} @ ${item.width}px: ${item.defects.join('; ')}`
+      );
+    }
+  } catch (err) {
+    fail('Render QA', err.message || String(err));
+  }
+}
+
+async function main() {
   console.log('Running Wakuframe QA Audit...');
   checkNoHardcodedColors();
   checkNoUnusedTokens();
   checkNoInlineOrExtraCss();
   checkWcagContrast();
   checkHtmlIntegrity();
-  checkJsSyntax();
+  await checkJsSyntax();
   checkBehavioralDom();
   checkSingleSourceConfigAndTokens();
+  checkMobileBudgetsAndMeta();
+
+  if (process.argv.includes('--render')) {
+    await checkRenderQa();
+  }
 
   console.log(`\nQA Summary: ${passedCount} passed, ${failedCount} failed.`);
   if (failedCount > 0) {
@@ -1290,4 +1697,7 @@ function main() {
   }
 }
 
-main();
+main().catch((err) => {
+  console.error(`\nQA Audit crashed: ${err.message || err}`);
+  process.exit(1);
+});

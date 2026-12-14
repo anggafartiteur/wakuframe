@@ -1,3 +1,4 @@
+@layer base {
 *,
 *::before,
 *::after {
@@ -116,6 +117,8 @@ code {
   border: var(--wk-border-width) solid var(--wk-color-border);
   border-radius: var(--wk-radius);
   padding: var(--wk-space-0) var(--wk-space-1);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 pre {
@@ -127,6 +130,7 @@ pre {
   border-radius: var(--wk-radius);
   box-shadow: var(--wk-shadow-sm);
   padding: var(--wk-space-4);
+  max-width: 100%;
   overflow-x: auto;
 }
 
@@ -194,4 +198,21 @@ textarea {
   height: 0;
   overflow: hidden;
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .wk-btn:hover:not(:disabled):not(.wk-btn--disabled),
+  .wk-btn:active:not(:disabled):not(.wk-btn--disabled) {
+    transform: none;
+  }
+}
 }

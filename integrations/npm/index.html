@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-wk-theme="mint">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" content="Dashboard">
+  <title>Dashboard — Wakuframe</title>
+</head>
+<body>
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Primary navigation">
+      <div class="wk-sidebar-brand">
+        <a href="#top" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span></span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Sidebar navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Workspace</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="#top" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Overview</span>
+              </a>
+            </li>
+            <li>
+              <a href="#alerts" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+                <span class="wk-nav-text">Alerts</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main" id="top">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <button
+            type="button"
+            class="wk-btn wk-btn--primary wk-btn--sm"
+            data-wk-toast-trigger
+            data-wk-toast-variant="success"
+            data-wk-toast-title="Vite Connected"
+            data-wk-toast-message="Wakuframe ESM bundle initialized cleanly."
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+            <span>Test Toast</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="wk-content">
+        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <h1 class="wk-page-title">Vite + Wakuframe</h1>
+            <p class="wk-page-subtitle">Bundled via npm exports with Mint theme overrides.</p>
+          </div>
+        </div>
+
+        <div class="wk-grid wk-grid-cols-2 wk-gap-6">
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h2 class="wk-card-title">ESM Package Exports</h2>
+              <span class="wk-badge wk-badge--success">Ready</span>
+            </header>
+            <div class="wk-card-body">
+              <p class="wk-mb-4">
+                Imports <code>wakuframe/css</code>, <code>wakuframe/themes/mint.css</code>, and <code>wakuframe</code> directly from <code>package.json</code> exports.
+              </p>
+              <button type="button" class="wk-btn wk-btn--primary" data-wk-modal-open="wk-npm-modal">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span>Open Modal</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="wk-card wk-card--accent" id="alerts">
+            <header class="wk-card-header">
+              <h2 class="wk-card-title">Status Banner</h2>
+            </header>
+            <div class="wk-card-body">
+              <div class="wk-alert wk-alert--info" role="status">
+                <span class="wk-alert-icon" aria-hidden="true">
+                  <svg class="wk-icon"><use href="#wk-icon-info"></use></svg>
+                </span>
+                <div class="wk-alert-body">
+                  <p class="wk-alert-title">Theme Active</p>
+                  <p class="wk-alert-desc">The <code>data-wk-theme="mint"</code> attribute swaps semantic tokens at zero runtime cost.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="wk-npm-modal" class="wk-modal" role="dialog" aria-modal="true" aria-labelledby="wk-npm-modal-title" aria-hidden="true">
+          <div class="wk-modal-dialog">
+            <div class="wk-modal-header">
+              <h3 id="wk-npm-modal-title" class="wk-modal-title">Starter Modal</h3>
+              <button type="button" class="wk-modal-close" data-wk-modal-close aria-label="Close modal">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+              </button>
+            </div>
+            <div class="wk-modal-body">
+              <p class="wk-mb-0">Keyboard focus trap and Escape dismissal are active.</p>
+            </div>
+            <div class="wk-modal-footer">
+              <button type="button" class="wk-btn wk-btn--secondary" data-wk-modal-close>Close</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong></p>
+          <p class="wk-font-mono wk-text-xs wk-mb-0">v<span data-wk-version>0.2.0</span></p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

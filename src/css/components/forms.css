@@ -1,12 +1,13 @@
 /* === Wakuframe Buttons & Form Controls === */
 
+@layer components {
 /* === Buttons === */
 .wk-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--wk-space-2);
-  min-height: 2.5rem;
+  min-height: var(--wk-touch-target);
   padding: var(--wk-space-2) var(--wk-space-4);
   background-color: var(--wk-color-surface);
   color: var(--wk-color-ink);
@@ -32,6 +33,13 @@
 .wk-btn:active:not(:disabled):not(.wk-btn--disabled) {
   transform: translate(4px, 4px);
   box-shadow: var(--wk-shadow-none);
+}
+
+@media (max-width: 479px) {
+  .wk-btn {
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 /* Button Variants */
@@ -148,7 +156,7 @@
 }
 
 .wk-btn--md {
-  min-height: 2.5rem;
+  min-height: var(--wk-touch-target);
   padding: var(--wk-space-2) var(--wk-space-4);
   font-size: var(--wk-text-sm);
 }
@@ -160,8 +168,9 @@
 }
 
 .wk-btn--icon {
-  width: 2.5rem;
-  min-height: 2.5rem;
+  width: var(--wk-touch-target);
+  min-width: var(--wk-touch-target);
+  min-height: var(--wk-touch-target);
   padding: var(--wk-space-0);
 }
 
@@ -173,6 +182,19 @@
 .wk-btn--icon.wk-btn--lg {
   width: 3rem;
   min-height: 3rem;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .wk-btn,
+  .wk-btn--sm {
+    min-height: var(--wk-touch-target);
+  }
+
+  .wk-btn--icon.wk-btn--sm {
+    width: var(--wk-touch-target);
+    min-width: var(--wk-touch-target);
+    min-height: var(--wk-touch-target);
+  }
 }
 
 /* Button Group */
@@ -375,6 +397,22 @@
   box-shadow: var(--wk-shadow-none);
 }
 
+@media (max-width: 479px) {
+  .wk-input-group {
+    flex-wrap: wrap;
+  }
+
+  .wk-input-group > .wk-input,
+  .wk-input-group > .wk-select {
+    min-width: 8rem;
+  }
+
+  .wk-input-group > .wk-input-addon {
+    padding: var(--wk-space-1) var(--wk-space-2);
+    font-size: var(--wk-text-xs);
+  }
+}
+
 /* Checkboxes & Radios */
 .wk-check-group {
   display: flex;
@@ -384,8 +422,9 @@
 
 .wk-check {
   display: inline-flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--wk-space-2);
+  min-height: var(--wk-touch-target);
   font-size: var(--wk-text-sm);
   font-weight: var(--wk-font-medium);
   color: var(--wk-color-ink);
@@ -402,7 +441,7 @@
   flex-shrink: 0;
   width: 1.25rem;
   height: 1.25rem;
-  margin: 0.125rem var(--wk-space-0) var(--wk-space-0) var(--wk-space-0);
+  margin: var(--wk-space-0);
   background-color: var(--wk-color-surface);
   border: var(--wk-border-width) solid var(--wk-color-border);
   cursor: pointer;
@@ -476,6 +515,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--wk-space-3);
+  min-height: var(--wk-touch-target);
   font-size: var(--wk-text-sm);
   font-weight: var(--wk-font-medium);
   color: var(--wk-color-ink);
@@ -574,7 +614,7 @@
 
 .wk-feedback--valid {
   background-color: var(--wk-color-success-soft);
-  color: var(--wk-color-success-ink);
+  color: var(--wk-color-ink);
   border-color: var(--wk-color-success-hover);
 }
 
@@ -588,4 +628,18 @@
   font-size: var(--wk-text-xs);
   color: var(--wk-color-ink-muted);
   line-height: var(--wk-leading-normal);
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .wk-input,
+  .wk-textarea,
+  .wk-select {
+    font-size: var(--wk-text-base);
+  }
+
+  .wk-input,
+  .wk-select {
+    min-height: var(--wk-touch-target);
+  }
+}
 }

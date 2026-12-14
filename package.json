@@ -1,0 +1,57 @@
+{
+  "name": "wakuframe",
+  "version": "0.2.0",
+  "description": "Clean-room neo-brutalist admin UI kit in plain HTML, CSS custom properties, and vanilla JS.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/wakuframe.js",
+  "module": "./dist/wakuframe.esm.js",
+  "types": "./dist/wakuframe.d.ts",
+  "style": "./dist/wakuframe.css",
+  "sideEffects": [
+    "**/*.css",
+    "./dist/wakuframe.js",
+    "./dist/wakuframe.min.js",
+    "./dist/wakuframe.esm.js"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "themes",
+    "LICENSE",
+    "README.md",
+    "THIRD-PARTY-NOTICES.md",
+    "CHANGELOG.md",
+    "wakuframe.config.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/wakuframe.d.ts",
+      "import": "./dist/wakuframe.esm.js",
+      "default": "./dist/wakuframe.js"
+    },
+    "./css": "./dist/wakuframe.css",
+    "./css/min": "./dist/wakuframe.min.css",
+    "./core.css": "./dist/wakuframe-core.css",
+    "./core.css/min": "./dist/wakuframe-core.min.css",
+    "./components/*": "./dist/components/*",
+    "./themes/*": "./dist/themes/*",
+    "./js": "./dist/wakuframe.js",
+    "./js/min": "./dist/wakuframe.min.js",
+    "./esm": {
+      "types": "./dist/wakuframe.d.ts",
+      "default": "./dist/wakuframe.esm.js"
+    },
+    "./types": "./dist/wakuframe.d.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "qa": "node scripts/qa.mjs",
+    "qa:render": "node scripts/qa-render.mjs",
+    "qa:all": "node scripts/qa.mjs --render"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}

@@ -1,0 +1,93 @@
+/* === Wakuframe Mobile Bottom Navigation === */
+
+@layer components {
+.wk-bottom-nav {
+  display: none;
+  position: fixed;
+  left: var(--wk-space-0);
+  right: var(--wk-space-0);
+  bottom: var(--wk-space-0);
+  z-index: var(--wk-z-sticky);
+  background-color: var(--wk-color-surface);
+  color: var(--wk-color-ink);
+  border-top: var(--wk-border-width-thick) solid var(--wk-color-border);
+  padding: var(--wk-space-0) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.wk-bottom-nav-list {
+  list-style: none;
+  margin: var(--wk-space-0);
+  padding: var(--wk-space-0);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.wk-bottom-nav-list > li {
+  display: flex;
+  min-width: 0;
+}
+
+.wk-bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wk-space-1);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--wk-touch-target);
+  padding: var(--wk-space-2) var(--wk-space-1);
+  background-color: var(--wk-color-surface);
+  color: var(--wk-color-ink);
+  border-right: var(--wk-border-width) solid var(--wk-color-border);
+  font-family: var(--wk-font-mono);
+  font-size: var(--wk-text-xs);
+  font-weight: var(--wk-font-bold);
+  line-height: var(--wk-leading-tight);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wk-bottom-nav-list > li:last-child .wk-bottom-nav-item,
+.wk-bottom-nav-list > .wk-bottom-nav-item:last-child {
+  border-right: 0;
+}
+
+.wk-bottom-nav-item:hover {
+  background-color: var(--wk-color-surface-subtle);
+  color: var(--wk-color-ink);
+}
+
+.wk-bottom-nav-item--active {
+  background-color: var(--wk-color-primary);
+  color: var(--wk-color-primary-ink);
+  font-weight: var(--wk-font-black);
+}
+
+.wk-bottom-nav-item--active:hover {
+  background-color: var(--wk-color-primary-hover);
+  color: var(--wk-color-primary-ink);
+}
+
+.wk-bottom-nav.wk-bottom-nav--preview {
+  display: block;
+  position: static;
+  border: var(--wk-border-width-thick) solid var(--wk-color-border);
+  box-shadow: var(--wk-shadow-md);
+  padding: var(--wk-space-0);
+}
+
+@media (max-width: 959px) {
+  .wk-bottom-nav {
+    display: block;
+  }
+
+  .wk-has-bottom-nav {
+    padding-bottom: calc(var(--wk-space-12) + var(--wk-space-6) + env(safe-area-inset-bottom));
+  }
+}
+}

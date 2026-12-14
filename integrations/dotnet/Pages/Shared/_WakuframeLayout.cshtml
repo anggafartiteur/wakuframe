@@ -1,0 +1,134 @@
+@{
+    var pageTitle = ViewData["Title"]?.ToString() ?? "Dashboard";
+    var activeNav = ViewData["ActiveNav"]?.ToString() ?? "dashboard";
+    var rawTheme = (ViewData["WkTheme"]?.ToString() ?? "default").Trim().ToLowerInvariant();
+    var wkTheme = (rawTheme == "dark" || rawTheme == "mint") ? rawTheme : "default";
+    var assetBase = "/_content/Wakuframe.Starter/wakuframe";
+}
+<!DOCTYPE html>
+<html lang="en" data-wk-theme="@wkTheme">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="wk-page-title" content="@pageTitle" />
+  <title>@pageTitle — Wakuframe</title>
+  <link rel="stylesheet" href="@($"{assetBase}/wakuframe.min.css")" asp-append-version="true" />
+  @if (wkTheme == "dark" || wkTheme == "mint")
+  {
+      <link rel="stylesheet" href="@($"{assetBase}/themes/{wkTheme}.min.css")" asp-append-version="true" />
+  }
+  @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+  <a href="#wk-main-content" class="wk-sr-only">Skip to main content</a>
+
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Primary navigation">
+      <div class="wk-sidebar-brand">
+        <a href="~/" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span></span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Sidebar navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Workspace</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="~/"
+                 class="wk-nav-link @(activeNav == "dashboard" ? "wk-nav-link--active" : null)"
+                 aria-current="@(activeNav == "dashboard" ? "page" : null)">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="~/records"
+                 class="wk-nav-link @(activeNav == "records" ? "wk-nav-link--active" : null)"
+                 aria-current="@(activeNav == "records" ? "page" : null)">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+                <span class="wk-nav-text">Records</span>
+              </a>
+            </li>
+            <li>
+              <a href="~/settings"
+                 class="wk-nav-link @(activeNav == "settings" ? "wk-nav-link--active" : null)"
+                 aria-current="@(activeNav == "settings" ? "page" : null)">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">Settings</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button
+            type="button"
+            class="wk-topbar-menu-btn"
+            data-wk-sidebar-toggle
+            aria-controls="wk-sidebar"
+            aria-expanded="false"
+            aria-label="Open navigation"
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button
+            type="button"
+            class="wk-topbar-collapse-btn"
+            data-wk-sidebar-collapse
+            aria-controls="wk-sidebar"
+            aria-expanded="true"
+            aria-label="Toggle sidebar"
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <button
+            type="button"
+            class="wk-topbar-icon-btn"
+            aria-label="Send notification"
+            data-wk-toast-trigger
+            data-wk-toast-variant="info"
+            data-wk-toast-title="ASP.NET Core Ready"
+            data-wk-toast-message="Wakuframe v0.2.0 layout rendered via RCL static web assets."
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="wk-content" id="wk-main-content">
+        @RenderBody()
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">
+            &copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &mdash;
+            <span data-wk-tagline>Neo-Brutalist Admin UI Kit</span>
+          </p>
+          <p class="wk-font-mono wk-text-xs wk-mb-0">Version <span data-wk-version>0.2.0</span></p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="@($"{assetBase}/wakuframe.min.js")" asp-append-version="true"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
