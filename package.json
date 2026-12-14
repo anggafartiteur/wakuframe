@@ -47,11 +47,14 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "site:build": "node scripts/site.mjs",
     "qa": "node scripts/qa.mjs",
     "qa:render": "node scripts/qa-render.mjs",
+    "qa:site": "node scripts/qa-site.mjs",
     "qa:all": "node scripts/qa.mjs --render"
   },
   "devDependencies": {
+    "marked": "^18.4.1",
     "playwright": "^1.66.0"
   }
 }

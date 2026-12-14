@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anggafartiteur.github.io/wakuframe/sitemap.xml

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/id/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/demo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/demo/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/demo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/demo/" />
+  </url>
+  <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/id/demo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/demo/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/demo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/demo/" />
+  </url>
+</urlset>

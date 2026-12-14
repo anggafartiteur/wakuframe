@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wakuframe WK logo">
+  <rect x="10" y="10" width="48" height="48" fill="#111111"/>
+  <rect x="4" y="4" width="48" height="48" fill="#FFE500" stroke="#111111" stroke-width="4"/>
+  <path d="M9 18h4.5l2.1 11.5L18.8 18h3.4l3.2 11.5L27.5 18H32l-4.8 20h-3.8l-2.9-10.2L17.6 38h-3.8L9 18z" fill="#111111"/>
+  <path d="M34 18h4.2v8.2l5.2-8.2h5l-6 9.2L48.6 38h-5.2l-5.2-8.4V38H34V18z" fill="#111111"/>
+</svg>

@@ -1,53 +1,558 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-wk-theme="default">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="wk-page-title" content="Dashboard">
-  <meta http-equiv="refresh" content="0; url=pages/dashboard.html">
-  <link rel="canonical" href="pages/dashboard.html">
-  <title>Dashboard — Wakuframe</title>
-  <link rel="stylesheet" href="dist/wakuframe.css">
+  <meta name="wk-page-title" content="Neo-Brutalist Admin UI Kit">
+  <title>Neo-Brutalist Admin UI Kit — Wakuframe</title>
+  <meta name="description" content="A neo-brutalist admin UI kit in plain HTML, CSS, and a little JavaScript. No framework required.">
+  <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/">
+  <meta property="og:title" content="Neo-Brutalist Admin UI Kit — Wakuframe">
+  <meta property="og:description" content="A neo-brutalist admin UI kit in plain HTML, CSS, and a little JavaScript. No framework required.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/">
+  <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Neo-Brutalist Admin UI Kit — Wakuframe">
+  <meta name="twitter:description" content="A neo-brutalist admin UI kit in plain HTML, CSS, and a little JavaScript. No framework required.">
+  <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/">
+  <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/">
+  <link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/">
+  <link rel="icon" type="image/svg+xml" href="assets/site/favicon.svg">
+  <link rel="stylesheet" href="dist/wakuframe.min.css">
+  <link id="wk-site-theme-css" rel="stylesheet" href="dist/themes/default.min.css">
+  <link rel="stylesheet" href="assets/site/site.css">
 </head>
-<body>
-  <div class="wk-auth-shell">
-    <main class="wk-auth-card">
-      <div class="wk-card">
-        <header class="wk-card-header">
-          <div class="wk-flex wk-items-center wk-gap-3">
-            <span class="wk-brand-mark" data-wk-brand-short>WK</span>
-            <div>
-              <h1 class="wk-card-title" data-wk-brand>Wakuframe</h1>
-              <p class="wk-text-xs wk-font-mono wk-text-muted wk-mb-0" data-wk-tagline>Neo-Brutalist Admin UI Kit</p>
+<body data-wk-site-root="">
+  <a class="wk-site-skip" href="#main-content">Skip to main content</a>
+
+  <header class="wk-site-header">
+    <div class="wk-site-nav-backdrop" data-wk-site-nav-backdrop aria-hidden="true"></div>
+    <div class="wk-site-header-inner">
+      <a class="wk-site-brand" href="index.html">
+        <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+        <span class="wk-site-brand-meta">
+          <span class="wk-site-brand-name" data-wk-brand>Wakuframe</span>
+          <span class="wk-site-brand-ver">v<span data-wk-version>0.2.0</span></span>
+        </span>
+      </a>
+
+      <nav id="wk-site-nav" class="wk-site-nav" aria-label="Primary navigation">
+        <div class="wk-site-nav-head">
+          <span class="wk-font-mono wk-font-black wk-text-sm wk-uppercase">Menu</span>
+          <button type="button" class="wk-site-nav-close" data-wk-site-menu-close aria-label="Close navigation menu">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+          </button>
+        </div>
+        <ul class="wk-site-nav-links">
+            <li><a class="wk-site-nav-link wk-site-nav-link--active" href="index.html" aria-current="page">Home</a></li>
+            <li><a class="wk-site-nav-link" href="demo/index.html">Live Demo</a></li>
+            <li><a class="wk-site-nav-link" href="#install">Install</a></li>
+            <li><a class="wk-site-nav-link" href="docs/INSTALLATION.md">Docs</a></li>
+        </ul>
+        <div class="wk-site-nav-mobile-support">
+          <a class="wk-btn wk-btn--primary wk-w-full" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+            <span>Support on Trakteer</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="wk-site-header-actions">
+        <div class="wk-lang-switch" role="group" aria-label="Language selector">
+          <a class="wk-lang-link wk-lang-link--active" href="index.html" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a class="wk-lang-link" href="id/index.html" hreflang="id" lang="id">ID</a>
+        </div>
+        <a class="wk-btn wk-btn--sm wk-btn--secondary wk-site-header-support" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">
+          <span>Support on Trakteer</span>
+        </a>
+        <button type="button" class="wk-site-menu-btn" data-wk-site-menu-toggle aria-expanded="false" aria-controls="wk-site-nav" aria-label="Open navigation menu">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    
+    <section class="wk-hero">
+      <div class="wk-container">
+        <div class="wk-hero-grid">
+          <div class="wk-hero-copy">
+            <span class="wk-site-kicker">Pre-1.0 (v0.2.0) · MIT License</span>
+            <h1 class="wk-hero-title">A neo-brutalist admin UI kit in plain HTML, CSS, and a little JavaScript. No framework required.</h1>
+            <p class="wk-hero-desc">Built clean-room with wk- prefixed classes and @layer CSS custom properties. Works directly over file://, on any static host, or behind any server-rendered backend.</p>
+            <div class="wk-hero-actions">
+              <a class="wk-btn wk-btn--lg wk-btn--primary" href="demo/index.html">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span>View live demo</span>
+              </a>
+              <a class="wk-btn wk-btn--lg wk-btn--secondary" href="#install">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-download"></use></svg>
+                <span>Get started</span>
+              </a>
+              <a class="wk-btn wk-btn--md wk-btn--ghost" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">
+                <span>Support on Trakteer</span>
+              </a>
+            </div>
+            <div class="wk-hero-meta">
+              <span class="wk-badge wk-badge--outline">0 Runtime Deps</span>
+              <span class="wk-badge wk-badge--outline">file:// Ready</span>
+              <span class="wk-badge wk-badge--outline">3 Built-in Themes</span>
             </div>
           </div>
-          <span class="wk-badge wk-badge--primary">v<span data-wk-version>0.2.0</span></span>
-        </header>
-        <div class="wk-card-body">
-          <p class="wk-mb-4">
-            Redirecting to the Wakuframe Dashboard. If your browser does not redirect automatically, choose a destination below.
-          </p>
-          <div class="wk-flex wk-flex-wrap wk-gap-3">
-            <a href="pages/dashboard.html" class="wk-btn wk-btn--primary">
-              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
-              <span>Open Dashboard</span>
-            </a>
-            <a href="pages/showcase.html" class="wk-btn wk-btn--secondary">
-              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
-              <span>Component Showcase</span>
-            </a>
+
+          <figure class="wk-site-shot">
+            <div class="wk-site-shot-bar" aria-hidden="true">
+              <span class="wk-site-shot-dots">
+                <span class="wk-site-shot-dot"></span>
+                <span class="wk-site-shot-dot wk-site-shot-dot--accent"></span>
+                <span class="wk-site-shot-dot wk-site-shot-dot--success"></span>
+              </span>
+              <span class="wk-site-shot-label">pages/dashboard.html · 1440px</span>
+            </div>
+            <img class="wk-site-shot-img" src="assets/site/screenshots/dashboard-1440px.png" alt="Screenshot of the Wakuframe dashboard demo page at 1440px desktop width showing sidebar navigation, stat cards, table, and status badges." width="1440" height="900">
+            <figcaption class="wk-site-shot-caption">Real screenshot from pages/dashboard.html (Playwright headless Chromium, 1440px).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wk-site-section wk-site-section--subtle" id="components">
+      <div class="wk-container">
+        <div class="wk-site-section-head">
+          <span class="wk-site-kicker">01 · What you get</span>
+          <h2>Admin UI building blocks rendered with real Wakuframe components</h2>
+          <p class="wk-site-lead">Responsive layout shell, form controls, stacked mobile tables, feedback overlays, 6 demo pages, and semantic design tokens. Everything below is live Wakuframe markup.</p>
+        </div>
+
+        <div class="wk-grid wk-grid-cols-3 wk-gap-5 wk-mb-6">
+          <div class="wk-stat-card">
+            <div class="wk-stat-header">
+              <span class="wk-stat-label">Runtime Dependencies</span>
+              <span class="wk-stat-icon"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-check-circle"></use></svg></span>
+            </div>
+            <div class="wk-stat-value">0</div>
+            <div class="wk-stat-footer">
+              <span class="wk-stat-delta wk-stat-delta--up">Plain HTML + CSS + JS</span>
+            </div>
+          </div>
+
+          <div class="wk-stat-card">
+            <div class="wk-stat-header">
+              <span class="wk-stat-label">CSS Payload (gzip)</span>
+              <span class="wk-stat-icon"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-download"></use></svg></span>
+            </div>
+            <div class="wk-stat-value">~10 KB</div>
+            <div class="wk-stat-footer">
+              <span class="wk-stat-delta">QA budget &lt;= 12 KB</span>
+            </div>
+          </div>
+
+          <div class="wk-stat-card">
+            <div class="wk-stat-header">
+              <span class="wk-stat-label">Built-in SVG Icons</span>
+              <span class="wk-stat-icon"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg></span>
+            </div>
+            <div class="wk-stat-value">34</div>
+            <div class="wk-stat-footer">
+              <span class="wk-stat-delta">Geometric wk-icon-* symbols</span>
+            </div>
           </div>
         </div>
-        <footer class="wk-card-footer">
-          <p class="wk-text-xs wk-text-muted wk-mb-0">
-            &copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong>
-          </p>
-          <a href="pages/login.html" class="wk-text-xs wk-font-mono">Sign In</a>
-        </footer>
-      </div>
-    </main>
-  </div>
 
-  <script src="dist/wakuframe.js"></script>
+        <div class="wk-tabs" data-wk-tabs>
+          <div class="wk-tab-list" role="tablist" aria-label="Admin UI building blocks rendered with real Wakuframe components">
+            <button type="button" class="wk-tab wk-tab--active" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="tab-panel-1">Shell &amp; Feedback</button>
+            <button type="button" class="wk-tab" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="tab-panel-2" tabindex="-1">Forms &amp; Progress</button>
+            <button type="button" class="wk-tab" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="tab-panel-3" tabindex="-1">Tokens &amp; Demo Pages</button>
+          </div>
+
+          <div class="wk-tab-panel" role="tabpanel" id="tab-panel-1" aria-labelledby="tab-btn-1">
+            <div class="wk-flex wk-flex-col wk-gap-5">
+              <div class="wk-alert wk-alert--info">
+                <span class="wk-alert-icon"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg></span>
+                <div class="wk-alert-body">
+                  <h3 class="wk-alert-title">Interactive UI with zero framework runtime</h3>
+                  <p class="wk-alert-desc">Tabs, modals, dropdowns, toasts, and the mobile sidebar drawer initialize via Wakuframe.init() and support dynamic subtrees.</p>
+                </div>
+              </div>
+              <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-3">
+                <span class="wk-font-mono wk-text-xs wk-font-bold">Quick actions:</span>
+                <button type="button" class="wk-btn wk-btn--primary">Primary Action</button>
+                <button type="button" class="wk-btn wk-btn--secondary">Secondary</button>
+                <button type="button" class="wk-btn wk-btn--accent">Accent</button>
+                <span class="wk-badge wk-badge--primary">Active</span>
+                <span class="wk-badge wk-badge--warning">Warning</span>
+                <span class="wk-badge wk-badge--success">Verified</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wk-tab-panel" role="tabpanel" id="tab-panel-2" aria-labelledby="tab-btn-2" hidden>
+            <div class="wk-grid wk-grid-cols-2 wk-gap-5">
+              <div class="wk-field">
+                <label class="wk-label" for="demo-input">Sample Text Input</label>
+                <input id="demo-input" class="wk-input" type="text" placeholder="e.g. internal-admin-portal">
+                <span class="wk-help">Automatically switches to 16px font size on mobile viewports for comfortable input.</span>
+              </div>
+              <div class="wk-field">
+                <span class="wk-label">Sample Rollout Progress (75%)</span>
+                <div class="wk-progress wk-progress--lg" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Sample Rollout Progress (75%)">
+                  <div class="wk-progress-bar wk-progress-bar--primary wk-progress-bar--75">75%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wk-tab-panel" role="tabpanel" id="tab-panel-3" aria-labelledby="tab-btn-3" hidden>
+            <div class="wk-flex wk-flex-col wk-gap-4">
+              <p>Every color, spacing step, border, and hard-offset shadow comes from --wk-raw-* and --wk-* tokens. Six demo pages cover dashboard, list, form, login, 404, and showcase.</p>
+              <div>
+                <a class="wk-btn wk-btn--primary" href="pages/showcase.html">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                  <span>Open Component Showcase</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wk-site-section" id="why">
+      <div class="wk-container">
+        <div class="wk-site-section-head">
+          <span class="wk-site-kicker">02 · Why it exists &amp; who it is for</span>
+          <h2>Built for server-rendered backends and internal tools</h2>
+          <p class="wk-site-lead">Most internal dashboards do not need a heavy single-page app or complex bundler setup. Wakuframe drops straight into plain HTML or server templates.</p>
+        </div>
+
+        <div class="wk-grid wk-grid-cols-3 wk-gap-5">
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">Server-Rendered Apps</h3>
+              <span class="wk-badge wk-badge--outline">Backend Friendly</span>
+            </header>
+            <div class="wk-card-body">
+              <p>Drop dist/wakuframe.min.css and dist/wakuframe.min.js into PHP (Laravel, CodeIgniter), Python (Django, Flask, FastAPI), Go, Rails, Java, or .NET templates.</p>
+            </div>
+          </article>
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">Plain HTML &amp; file://</h3>
+              <span class="wk-badge wk-badge--outline">No Build Step</span>
+            </header>
+            <div class="wk-card-body">
+              <p>Open pages directly from disk without a local dev server or build step. Useful for fast prototypes, internal tools, and offline admin views.</p>
+            </div>
+          </article>
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">Extend Without Editing Core</h3>
+              <span class="wk-badge wk-badge--outline">@layer Cascade</span>
+            </header>
+            <div class="wk-card-body">
+              <p>An explicit @layer tokens, base, layout, components, utilities, overrides cascade lets you retheme --wk-* tokens or add plugins cleanly.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wk-site-section wk-site-section--subtle" id="install">
+      <div class="wk-container">
+        <div class="wk-site-section-head">
+          <span class="wk-site-kicker">03 · Install anywhere</span>
+          <h2>Use distribution channels that work today</h2>
+          <p class="wk-site-lead">Only currently active install paths are listed below. Public package registry releases are not published yet.</p>
+        </div>
+
+        <div class="wk-grid wk-grid-cols-2 wk-gap-6 wk-mb-6">
+          <div class="wk-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">2. jsDelivr CDN (GitHub Path)</h3>
+              <span class="wk-badge wk-badge--primary">v0.2.0</span>
+            </header>
+            <div class="wk-card-body">
+              <div class="wk-code-block">
+                <div class="wk-code-header">
+                  <span class="wk-code-title">HTML · jsDelivr GitHub CDN v0.2.0</span>
+                  <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+                    <span data-wk-copy-label>Copy</span>
+                  </button>
+                </div>
+                <pre class="wk-code-pre"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.js" defer&gt;&lt;/script&gt;</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="wk-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">3. Plain HTML Copy (dist/)</h3>
+              <span class="wk-badge wk-badge--success">file://</span>
+            </header>
+            <div class="wk-card-body">
+              <div class="wk-code-block">
+                <div class="wk-code-header">
+                  <span class="wk-code-title">HTML · Minimal file:// Template</span>
+                  <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+                    <span data-wk-copy-label>Copy</span>
+                  </button>
+                </div>
+                <pre class="wk-code-pre"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en" data-wk-theme="default"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"&gt;
+  &lt;title&gt;Admin — Wakuframe&lt;/title&gt;
+  &lt;link rel="stylesheet" href="dist/wakuframe.min.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="wk-shell"&gt;...&lt;/div&gt;
+  &lt;script src="dist/wakuframe.min.js" defer&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wk-grid wk-grid-cols-2 wk-gap-6">
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">1. GitHub Release Download</h3>
+            </header>
+            <div class="wk-card-body">
+              <p class="wk-mb-4">Download the v0.2.0 release archive from GitHub Releases and copy dist/ into your project.</p>
+              <div class="wk-flex wk-flex-wrap wk-gap-3">
+                <a class="wk-btn wk-btn--primary" href="https://github.com/anggafartiteur/wakuframe/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-download"></use></svg>
+                  <span>Download v0.2.0 Release</span>
+                </a>
+                <a class="wk-btn wk-btn--secondary" href="docs/INSTALLATION.md">Installation Guide</a>
+                <a class="wk-btn wk-btn--secondary" href="integrations/plain-html/index.html">Plain HTML Starter</a>
+                <a class="wk-btn wk-btn--secondary" href="integrations/cdn/README.md">CDN &amp; SRI Notes</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">Package Registry Status (Not Yet Published)</h3>
+              <span class="wk-badge wk-badge--warning">Pre-1.0</span>
+            </header>
+            <div class="wk-card-body">
+              <p class="wk-mb-3">Do not run registry install commands yet — the following packages are coming soon and not yet published:</p>
+              <ul class="wk-site-list">
+                <li>npm (wakuframe) — Coming soon (not yet published to npmjs.com)</li>
+                <li>Packagist (wakuframe/wakuframe-php) — Coming soon (not yet published to Packagist)</li>
+                <li>PyPI (wakuframe-static) — Coming soon (not yet published to PyPI)</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wk-site-section" id="accessibility">
+      <div class="wk-container">
+        <div class="wk-site-section-head">
+          <span class="wk-site-kicker">04 · Mobile friendly &amp; accessible</span>
+          <h2>Chromium verified, transparent about what is not checked yet</h2>
+          <p class="wk-site-lead">All compatibility claims below reflect automated checks executed by qa.mjs and qa-render.mjs in headless Chromium.</p>
+        </div>
+
+        <div class="wk-grid wk-grid-cols-2 wk-gap-6">
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">Verified today (Chromium)</h3>
+              <span class="wk-badge wk-badge--success">Chromium</span>
+            </header>
+            <div class="wk-card-body">
+              <ul class="wk-site-list">
+                <li>0 horizontal overflow in headless Playwright Chromium across 320px, 375px, 414px, 768px, 1024px, and 1440px viewports.</li>
+                <li>375px touch emulation checks pass: &gt;= 44x44px interactive touch targets, 16px mobile inputs, .wk-table--stack, and .wk-bottom-nav.</li>
+                <li>Programmatic WCAG AA contrast &gt;= 4.5:1 verified across default, dark, and mint semantic color pairs.</li>
+                <li>Keyboard :focus-visible outlines, semantic landmarks, and prefers-reduced-motion support.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="wk-card wk-card--accent">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">Current verification boundaries</h3>
+              <span class="wk-badge wk-badge--warning">Scope</span>
+            </header>
+            <div class="wk-card-body">
+              <p class="wk-mb-4">Firefox and WebKit/Safari are not yet verified because those browser binaries are not installed in the current QA environment. No real-device iOS/Safari testing is claimed.</p>
+              <div class="wk-flex wk-flex-wrap wk-gap-3">
+                <a class="wk-btn wk-btn--secondary" href="KNOWN-ISSUES.md">Read Known Issues</a>
+                <a class="wk-btn wk-btn--secondary" href="pages/showcase.html">View Component Showcase</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wk-site-section wk-site-section--subtle" id="themes">
+      <div class="wk-container">
+        <div class="wk-site-section-head">
+          <span class="wk-site-kicker">05 · Themeable</span>
+          <h2>Test the live theme switcher on this page</h2>
+          <p class="wk-site-lead">Wakuframe ships with 3 high-contrast themes: Default, Dark, and Mint. Click a theme below to swap the active theme stylesheet live.</p>
+        </div>
+
+        <div class="wk-theme-bar wk-mb-6">
+          <div class="wk-flex wk-items-center wk-gap-2">
+            <span class="wk-font-mono wk-text-sm wk-font-bold">Active theme:</span>
+            <span class="wk-badge wk-badge--primary" data-wk-theme-status>default</span>
+          </div>
+          <div class="wk-theme-bar-actions" role="group" aria-label="Test the live theme switcher on this page">
+            <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="default" aria-pressed="true">Default</button>
+            <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="mint" aria-pressed="false">Mint</button>
+          </div>
+        </div>
+
+        <article class="wk-card">
+          <header class="wk-card-header">
+            <h3 class="wk-card-title">Live Theme Preview</h3>
+            <div class="wk-flex wk-flex-wrap wk-gap-2">
+              <span class="wk-badge wk-badge--primary">Primary</span>
+              <span class="wk-badge wk-badge--accent">Accent</span>
+              <span class="wk-badge wk-badge--success">Success</span>
+            </div>
+          </header>
+          <div class="wk-card-body">
+            <p class="wk-mb-4">This card, its badges, alert box, and buttons immediately reflect the active theme tokens.</p>
+            <div class="wk-alert wk-alert--success">
+              <span class="wk-alert-icon"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-check-circle"></use></svg></span>
+              <div class="wk-alert-body">
+                <h3 class="wk-alert-title">Consistent contrast across themes</h3>
+                <p class="wk-alert-desc">All Default, Dark, and Mint foreground/surface pairs are verified &gt;= 4.5:1 WCAG AA contrast.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wk-site-section" id="roadmap">
+      <div class="wk-container">
+        <div class="wk-site-section-head">
+          <span class="wk-site-kicker">06 · Status &amp; roadmap</span>
+          <h2>Pre-1.0 status and upcoming milestones</h2>
+          <p class="wk-site-lead">Wakuframe is currently at v0.2.0 (pre-1.0). CSS classes, token names, and JavaScript APIs may still change before v1.0.0.</p>
+        </div>
+
+        <div class="wk-grid wk-grid-cols-3 wk-gap-5 wk-mb-6">
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">Public site &amp; bilingual documentation</h3>
+              <span class="wk-badge wk-badge--primary">In Progress</span>
+            </header>
+            <div class="wk-card-body">
+              <p>Expanding EN/ID guides, demo hub, component references, and framework integration pages.</p>
+            </div>
+          </article>
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">Public registry publishing</h3>
+              <span class="wk-badge wk-badge--primary">Next</span>
+            </header>
+            <div class="wk-card-body">
+              <p>Publishing verified packages to npm, Packagist, and PyPI.</p>
+            </div>
+          </article>
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">Firefox &amp; WebKit CI checks</h3>
+              <span class="wk-badge wk-badge--primary">Planned</span>
+            </header>
+            <div class="wk-card-body">
+              <p>Adding Gecko and WebKit visual render verification to automated QA.</p>
+            </div>
+          </article>
+        </div>
+
+        <div>
+          <a class="wk-btn wk-btn--secondary" href="CHANGELOG.md">Read CHANGELOG.md</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wk-site-section wk-site-section--subtle" id="support">
+      <div class="wk-container">
+        <div class="wk-support-box">
+          <div class="wk-support-grid">
+            <div class="wk-flex wk-flex-col wk-gap-3">
+              <span class="wk-site-kicker">07 · Support the project</span>
+              <h2>Help keep Wakuframe free and MIT-licensed</h2>
+              <p>Wakuframe is built in the open with zero runtime dependencies. If it saves you time, voluntary support on Trakteer helps fund development time, real-device testing across browsers, and documentation.</p>
+              <p class="wk-text-sm wk-text-muted">No tracking widgets or third-party scripts — just a plain link to Trakteer. Wakuframe stays free and MIT-licensed.</p>
+            </div>
+            <div class="wk-flex wk-flex-col wk-items-start wk-gap-3">
+              <a class="wk-btn wk-btn--lg wk-btn--primary" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+                <span>Support on Trakteer</span>
+              </a>
+              <span class="wk-font-mono wk-text-xs wk-text-muted">trakteer.id/anggafartiteur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer class="wk-site-footer">
+    <div class="wk-container">
+      <div class="wk-site-footer-grid">
+        <div>
+          <div class="wk-flex wk-items-center wk-gap-3 wk-mb-3">
+            <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+            <div>
+              <strong class="wk-text-lg" data-wk-brand>Wakuframe</strong>
+              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-version>0.2.0</span></div>
+            </div>
+          </div>
+          <p class="wk-text-sm wk-text-muted">A neo-brutalist admin UI kit in plain HTML, CSS, and a little JavaScript. Free and MIT-licensed.</p>
+        </div>
+
+        <div>
+          <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">Kit &amp; Demos</h2>
+          <ul class="wk-site-footer-list">
+            <li><a class="wk-site-footer-link" href="demo/index.html">Demo Hub</a></li>
+            <li><a class="wk-site-footer-link" href="pages/showcase.html">Component Showcase</a></li>
+            <li><a class="wk-site-footer-link" href="docs/INSTALLATION.md">Installation Guide</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">Project</h2>
+          <ul class="wk-site-footer-list">
+            <li><a class="wk-site-footer-link" href="https://github.com/anggafartiteur/wakuframe" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+            <li><a class="wk-site-footer-link" href="KNOWN-ISSUES.md">Known Issues</a></li>
+            <li><a class="wk-site-footer-link" href="CHANGELOG.md">Changelog</a></li>
+            <li><a class="wk-site-footer-link" href="LICENSE">MIT License</a></li>
+            <li><a class="wk-site-footer-link" href="THIRD-PARTY-NOTICES.md">Third-Party Notices</a></li>
+            <li><a class="wk-site-footer-link" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">Support on Trakteer</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wk-site-footer-bottom">
+        <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; by Wakuteka &middot; MIT License</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-version>0.2.0</span> (pre-1.0)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="dist/wakuframe.min.js" defer></script>
+  <script src="assets/site/site.js" defer></script>
 </body>
 </html>

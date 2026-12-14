@@ -6,8 +6,9 @@ Wakuframe is an original, clean-room UI kit authored from scratch.
 
 - **Runtime Dependencies:** None (`0`). Nothing in `dist/` depends on any third-party package.
 - **Build Dependencies:** None (`0`). `scripts/build.mjs` uses only Node.js built-in standard library modules (`node:fs`, `node:path`, `node:url`, `node:zlib`).
-- **QA / Dev Dependencies (Not Shipped in `dist/`):**
-  - **Playwright** (`playwright`, `^1.66.0`) — Apache License 2.0 (`https://github.com/microsoft/playwright/blob/main/LICENSE`). Used exclusively as a dev dependency by `scripts/qa-render.mjs` for headless Chromium layout, overflow, and touch-emulation QA. Not included in `dist/` or any production bundle.
+- **QA / Site Build Dev Dependencies (Not Shipped in `dist/`):**
+  - **Playwright** (`playwright`, `^1.66.0`) — Apache License 2.0 (`https://github.com/microsoft/playwright/blob/main/LICENSE`). Used exclusively as a dev dependency by `scripts/qa-render.mjs`, `scripts/qa-site.mjs`, and `scripts/site.mjs` (OG image generation) for headless Chromium QA. Not included in `dist/` or any production bundle.
+  - **marked** (`marked`, `^18.4.1`) — MIT License (`https://github.com/markedjs/marked/blob/master/LICENSE.md`). Used exclusively as a build-time static site generator dependency by `scripts/site.mjs` to render Markdown documentation and blog posts to HTML. Not included in `dist/` or shipped at runtime.
 
 ## Clean-Room Code & Design Origin
 
