@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-wk-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" content="Contributing &amp; License">
+  <title>Contributing &amp; License — Wakuframe Docs</title>
+  <meta name="description" content="Clean-room contribution rules, automated QA commands, MIT license terms, and third-party notices.">
+  <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/contributing-license/">
+  <meta property="og:title" content="Contributing &amp; License — Wakuframe Docs">
+  <meta property="og:description" content="Clean-room contribution rules, automated QA commands, MIT license terms, and third-party notices.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/contributing-license/">
+  <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contributing &amp; License — Wakuframe Docs">
+  <meta name="twitter:description" content="Clean-room contribution rules, automated QA commands, MIT license terms, and third-party notices.">
+  <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/docs/contributing-license/">
+  <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/docs/">
+  <link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/docs/contributing-license/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
+  <link rel="stylesheet" href="../../dist/wakuframe.min.css">
+  <link id="wk-site-theme-css" rel="stylesheet" href="../../dist/themes/default.min.css">
+  <link rel="stylesheet" href="../../assets/site/site.css">
+</head>
+<body data-wk-site-root="../../">
+  <a class="wk-site-skip" href="#main-content">Skip to main content</a>
+
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Documentation navigation">
+      <div class="wk-sidebar-brand">
+        <a href="../../index.html" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span> Docs</span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Documentation navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Getting Started</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Introduction</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/quick-start/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Quick Start</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/installation/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Installation</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Foundations</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/layout/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Layout Shell</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/tokens-theming/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Tokens &amp; Theming</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Components</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/components-forms/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Forms &amp; Buttons</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-data/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Data Display</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-feedback/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Feedback &amp; Overlays</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">JavaScript &amp; Extending</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/javascript-api/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">JavaScript API</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/extending/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">Extending Wakuframe</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Reference</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/accessibility-browsers/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Accessibility &amp; Browsers</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/changelog-versioning/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Changelog &amp; Versioning</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/contributing-license/index.html" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Contributing &amp; License</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Site</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../demo/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Demo Hub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://trakteer.id/anggafartiteur" class="wk-nav-link" target="_blank" rel="noopener noreferrer">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+                <span class="wk-nav-text">Support</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+          <div class="wk-topbar-search wk-doc-search" role="search" data-wk-doc-search>
+            <label for="wk-doc-search-input" class="wk-sr-only">Search documentation</label>
+            <svg class="wk-icon wk-topbar-search-icon" aria-hidden="true"><use href="#wk-icon-search"></use></svg>
+            <input
+              id="wk-doc-search-input"
+              type="search"
+              class="wk-topbar-search-input"
+              placeholder="Search docs..."
+              autocomplete="off"
+              aria-controls="wk-doc-search-results"
+              aria-expanded="false"
+            >
+            <div id="wk-doc-search-results" class="wk-doc-search-results" role="region" aria-label="Documentation search results" hidden></div>
+          </div>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <div class="wk-doc-top-links">
+            <a class="wk-doc-top-link" href="../../index.html">Home</a>
+            <a class="wk-doc-top-link" href="../../demo/index.html">Demo Hub</a>
+            <a class="wk-doc-top-link" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">Support</a>
+          </div>
+          <div class="wk-lang-switch" role="group" aria-label="Language selector">
+            <a class="wk-lang-link wk-lang-link--active" href="index.html" hreflang="en" lang="en" aria-current="true">EN</a>
+            <a class="wk-lang-link" href="../../id/docs/index.html" hreflang="id" lang="id">ID</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="wk-content">
+        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb-list">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../docs/index.html">Docs</a></li>
+                <li aria-current="page">Contributing &amp; License</li>
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">Contributing &amp; License</h1>
+            <p class="wk-page-subtitle">Clean-room contribution rules, automated QA commands, MIT license terms, and third-party notices.</p>
+          </div>
+          <div class="wk-page-actions">
+            <span class="wk-badge wk-badge--primary">Reference</span>
+            <span class="wk-badge wk-badge--outline">v0.2.0</span>
+          </div>
+        </div>
+
+        <article class="wk-doc-prose">
+<h2 id="clean-room-contribution-rule">Clean-Room Contribution Rule <a class="wk-doc-anchor" href="#clean-room-contribution-rule" aria-label="Link to section: Clean-Room Contribution Rule">#</a></h2>
+<p>All contributions to Wakuframe must follow the project&#39;s clean-room engineering policy:</p>
+<ol>
+<li><strong>Original authorship only:</strong> Never copy, paste, or adapt CSS, JavaScript, HTML markup, class names, or SVG path data from Tabler, Brutopia, Bootstrap, Tailwind, Heroicons, Lucide, or any external UI kit.</li>
+<li><strong>Namespace discipline:</strong> Use only <code>wk-</code>, <code>--wk-</code>, <code>data-wk-</code>, <code>#wk-icon-*</code>, and <code>wk:*</code> identifiers.</li>
+<li><strong>Token discipline:</strong> Never hard-code hex, <code>rgb()</code>, <code>rgba()</code>, or <code>hsl()</code> colors outside <code>src/css/tokens-core.css</code> and <code>themes/*.css</code>. Every token in <code>tokens-core.css</code> and <code>tokens-semantic.css</code> must be referenced.</li>
+<li><strong>Zero inline styles:</strong> Demo pages, site templates, and documentation previews must contain zero <code>style=&quot;...&quot;</code> attributes and zero <code>&lt;style&gt;</code> tags.</li>
+<li><strong>Honest documentation:</strong> Never claim untested browsers, unpublished registries, or unverified framework runtimes as verified.</li>
+</ol>
+<h2 id="build-qa-commands">Build &amp; QA Commands <a class="wk-doc-anchor" href="#build-qa-commands" aria-label="Link to section: Build &amp; QA Commands">#</a></h2>
+<p>Run the full build and verification pipeline locally before opening a pull request:</p>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">SH</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code># 1. Compile CSS, JS, themes, component splits, ESM wrapper, and TypeScript types
+node scripts/build.mjs
+
+# 2. Run static CSS/token/HTML/WCAG AA/mocked-DOM/gzip budget QA
+node scripts/qa.mjs
+
+# 3. Run core QA plus Playwright Chromium multi-viewport &amp; touch-emulation render QA
+node scripts/qa.mjs --render
+
+# 4. Build the public website &amp; documentation pages
+node scripts/site.mjs
+
+# 5. Run public website static, accessibility, multi-viewport, search, and preview QA
+node scripts/qa-site.mjs</code></pre>
+</div>
+<h2 id="mit-license">MIT License <a class="wk-doc-anchor" href="#mit-license" aria-label="Link to section: MIT License">#</a></h2>
+<p>Wakuframe is free and open-source software released under the <a href="../../LICENSE">MIT License</a>:</p>
+<ul>
+<li>Free to use in personal, internal, and commercial projects.</li>
+<li>No runtime dependencies, no telemetry, and no paid tiers.</li>
+</ul>
+<h2 id="third-party-notices">Third-Party Notices <a class="wk-doc-anchor" href="#third-party-notices" aria-label="Link to section: Third-Party Notices">#</a></h2>
+<p>See <a href="../../THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES.md</a> for the full dependency audit:</p>
+<ul>
+<li><strong>Runtime dependencies:</strong> <code>0</code> — nothing in <code>dist/</code> depends on any third-party package.</li>
+<li><strong>Build dependencies (<code>scripts/build.mjs</code>):</strong> <code>0</code> — uses only Node.js built-in modules (<code>node:fs</code>, <code>node:path</code>, <code>node:url</code>, <code>node:zlib</code>).</li>
+<li><strong>Dev-only QA &amp; site generator dependencies (not shipped in <code>dist/</code>):</strong><ul>
+<li><code>playwright</code> (<code>^1.66.0</code>, Apache-2.0) — used by <code>scripts/qa-render.mjs</code>, <code>scripts/qa-site.mjs</code>, and OG image generation in <code>scripts/site.mjs</code>.</li>
+<li><code>marked</code> (<code>^18.4.1</code>, MIT) — used at build time by <code>scripts/site.mjs</code> to compile Markdown documentation to static HTML.</li>
+</ul>
+</li>
+</ul>
+
+        </article>
+
+        <div class="wk-doc-meta-bar">
+          <a class="wk-btn wk-btn--secondary wk-btn--sm" href="https://github.com/anggafartiteur/wakuframe/blob/main/site/content/docs/13-contributing-license.md" target="_blank" rel="noopener noreferrer">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+            <span>Edit this page on GitHub</span>
+          </a>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.2.0) &middot; MIT License</span>
+        </div>
+
+        <nav class="wk-doc-pager" aria-label="Documentation pagination">
+          <a class="wk-doc-pager-card" href="../../docs/changelog-versioning/index.html">
+        <span class="wk-doc-pager-dir"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg> Previous</span>
+        <span class="wk-doc-pager-title">Changelog &amp; Versioning</span>
+      </a>
+          <span class="wk-doc-pager-spacer" aria-hidden="true"></span>
+        </nav>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; MIT License</p>
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
+            <a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a>
+            <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
+            <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
+            <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-version>0.2.0</span> (pre-1.0)</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../dist/wakuframe.min.js" defer></script>
+  <script src="../../assets/site/search-index.js" defer></script>
+  <script src="../../assets/site/site.js" defer></script>
+</body>
+</html>

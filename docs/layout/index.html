@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" data-wk-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" content="Layout Shell">
+  <title>Layout Shell — Wakuframe Docs</title>
+  <meta name="description" content="Responsive app shell, collapsible sidebar, sticky topbar, page header, footer, mobile bottom nav, and auth shell.">
+  <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/layout/">
+  <meta property="og:title" content="Layout Shell — Wakuframe Docs">
+  <meta property="og:description" content="Responsive app shell, collapsible sidebar, sticky topbar, page header, footer, mobile bottom nav, and auth shell.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/layout/">
+  <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Layout Shell — Wakuframe Docs">
+  <meta name="twitter:description" content="Responsive app shell, collapsible sidebar, sticky topbar, page header, footer, mobile bottom nav, and auth shell.">
+  <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/docs/layout/">
+  <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/docs/">
+  <link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/docs/layout/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
+  <link rel="stylesheet" href="../../dist/wakuframe.min.css">
+  <link id="wk-site-theme-css" rel="stylesheet" href="../../dist/themes/default.min.css">
+  <link rel="stylesheet" href="../../assets/site/site.css">
+</head>
+<body data-wk-site-root="../../">
+  <a class="wk-site-skip" href="#main-content">Skip to main content</a>
+
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Documentation navigation">
+      <div class="wk-sidebar-brand">
+        <a href="../../index.html" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span> Docs</span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Documentation navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Getting Started</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Introduction</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/quick-start/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Quick Start</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/installation/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Installation</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Foundations</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/layout/index.html" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Layout Shell</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/tokens-theming/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Tokens &amp; Theming</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Components</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/components-forms/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Forms &amp; Buttons</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-data/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Data Display</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-feedback/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Feedback &amp; Overlays</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">JavaScript &amp; Extending</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/javascript-api/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">JavaScript API</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/extending/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">Extending Wakuframe</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Reference</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/accessibility-browsers/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Accessibility &amp; Browsers</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/changelog-versioning/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Changelog &amp; Versioning</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/contributing-license/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Contributing &amp; License</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Site</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../demo/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Demo Hub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://trakteer.id/anggafartiteur" class="wk-nav-link" target="_blank" rel="noopener noreferrer">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+                <span class="wk-nav-text">Support</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+          <div class="wk-topbar-search wk-doc-search" role="search" data-wk-doc-search>
+            <label for="wk-doc-search-input" class="wk-sr-only">Search documentation</label>
+            <svg class="wk-icon wk-topbar-search-icon" aria-hidden="true"><use href="#wk-icon-search"></use></svg>
+            <input
+              id="wk-doc-search-input"
+              type="search"
+              class="wk-topbar-search-input"
+              placeholder="Search docs..."
+              autocomplete="off"
+              aria-controls="wk-doc-search-results"
+              aria-expanded="false"
+            >
+            <div id="wk-doc-search-results" class="wk-doc-search-results" role="region" aria-label="Documentation search results" hidden></div>
+          </div>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <div class="wk-doc-top-links">
+            <a class="wk-doc-top-link" href="../../index.html">Home</a>
+            <a class="wk-doc-top-link" href="../../demo/index.html">Demo Hub</a>
+            <a class="wk-doc-top-link" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">Support</a>
+          </div>
+          <div class="wk-lang-switch" role="group" aria-label="Language selector">
+            <a class="wk-lang-link wk-lang-link--active" href="index.html" hreflang="en" lang="en" aria-current="true">EN</a>
+            <a class="wk-lang-link" href="../../id/docs/index.html" hreflang="id" lang="id">ID</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="wk-content">
+        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb-list">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../docs/index.html">Docs</a></li>
+                <li aria-current="page">Layout Shell</li>
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">Layout Shell</h1>
+            <p class="wk-page-subtitle">Responsive app shell, collapsible sidebar, sticky topbar, page header, footer, mobile bottom nav, and auth shell.</p>
+          </div>
+          <div class="wk-page-actions">
+            <span class="wk-badge wk-badge--primary">Foundations</span>
+            <span class="wk-badge wk-badge--outline">v0.2.0</span>
+          </div>
+        </div>
+
+        <article class="wk-doc-prose">
+<h2 id="app-shell-architecture">App Shell Architecture <a class="wk-doc-anchor" href="#app-shell-architecture" aria-label="Link to section: App Shell Architecture">#</a></h2>
+<p>Wakuframe provides a two-column admin layout via <code>.wk-shell</code> (<code>display: flex; min-height: 100vh</code>) wrapping:</p>
+<ol>
+<li><code>.wk-sidebar</code> — sticky <code>260px</code> navigation rail on <code>&gt;= 960px</code> viewports; off-canvas drawer on <code>&lt; 960px</code> viewports.</li>
+<li><code>.wk-sidebar-backdrop</code> — mobile drawer scrim (<code>data-wk-sidebar-backdrop</code>).</li>
+<li><code>.wk-main</code> — flexible content column containing <code>.wk-topbar</code>, <code>&lt;main class=&quot;wk-content&quot;&gt;</code>, and <code>.wk-footer</code>.</li>
+</ol>
+<h3 id="minimal-wk-shell-structure">Minimal <code>.wk-shell</code> Structure <a class="wk-doc-anchor" href="#minimal-wk-shell-structure" aria-label="Link to section: Minimal .wk-shell Structure">#</a></h3>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;div class=&quot;wk-shell&quot;&gt;
+  &lt;aside class=&quot;wk-sidebar&quot; id=&quot;wk-sidebar&quot; aria-label=&quot;Primary navigation&quot;&gt;
+    &lt;div class=&quot;wk-sidebar-brand&quot;&gt;
+      &lt;a href=&quot;dashboard.html&quot; class=&quot;wk-brand-link&quot;&gt;
+        &lt;span class=&quot;wk-brand-mark&quot; data-wk-brand-short&gt;WK&lt;/span&gt;
+        &lt;span class=&quot;wk-brand-text&quot;&gt;
+          &lt;strong class=&quot;wk-brand-name&quot; data-wk-brand&gt;Wakuframe&lt;/strong&gt;
+          &lt;span class=&quot;wk-brand-version&quot;&gt;v&lt;span data-wk-version&gt;0.2.0&lt;/span&gt;&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/a&gt;
+      &lt;button type=&quot;button&quot; class=&quot;wk-sidebar-close&quot; data-wk-sidebar-close aria-label=&quot;Close navigation&quot;&gt;
+        &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-x&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;nav class=&quot;wk-sidebar-nav&quot; aria-label=&quot;Sidebar navigation&quot;&gt;
+      &lt;div class=&quot;wk-nav-group&quot;&gt;
+        &lt;span class=&quot;wk-nav-label&quot;&gt;Workspace&lt;/span&gt;
+        &lt;ul class=&quot;wk-nav-list&quot;&gt;
+          &lt;li&gt;
+            &lt;a href=&quot;dashboard.html&quot; class=&quot;wk-nav-link wk-nav-link--active&quot; aria-current=&quot;page&quot;&gt;
+              &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-dashboard&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+              &lt;span class=&quot;wk-nav-text&quot;&gt;Dashboard&lt;/span&gt;
+            &lt;/a&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/aside&gt;
+
+  &lt;div class=&quot;wk-sidebar-backdrop&quot; data-wk-sidebar-backdrop aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;wk-main&quot;&gt;
+    &lt;header class=&quot;wk-topbar&quot;&gt;
+      &lt;div class=&quot;wk-topbar-left&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;wk-topbar-menu-btn&quot; data-wk-sidebar-toggle aria-controls=&quot;wk-sidebar&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Open navigation&quot;&gt;
+          &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-menu&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+        &lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;wk-topbar-collapse-btn&quot; data-wk-sidebar-collapse aria-controls=&quot;wk-sidebar&quot; aria-expanded=&quot;true&quot; aria-label=&quot;Toggle sidebar&quot;&gt;
+          &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-chevron-left&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+        &lt;/button&gt;
+        &lt;div class=&quot;wk-topbar-search&quot; role=&quot;search&quot;&gt;
+          &lt;label for=&quot;wk-topbar-search-input&quot; class=&quot;wk-sr-only&quot;&gt;Search&lt;/label&gt;
+          &lt;svg class=&quot;wk-icon wk-topbar-search-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-search&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+          &lt;input id=&quot;wk-topbar-search-input&quot; type=&quot;search&quot; class=&quot;wk-topbar-search-input&quot; placeholder=&quot;Search...&quot;&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;wk-topbar-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;wk-topbar-icon-btn&quot; aria-label=&quot;Notifications&quot;&gt;
+          &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-bell&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;main class=&quot;wk-content&quot;&gt;
+      &lt;!-- Page header and cards --&gt;
+    &lt;/main&gt;
+
+    &lt;footer class=&quot;wk-footer&quot;&gt;
+      &lt;div class=&quot;wk-footer-inner&quot;&gt;
+        &lt;span&gt;&amp;copy; &lt;span data-wk-year&gt;2026&lt;/span&gt; &lt;strong data-wk-brand&gt;Wakuframe&lt;/strong&gt;&lt;/span&gt;
+        &lt;span class=&quot;wk-font-mono wk-text-xs&quot;&gt;v&lt;span data-wk-version&gt;0.2.0&lt;/span&gt;&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+<h2 id="sidebar-behavior-960px-breakpoint">Sidebar Behavior (<code>960px</code> Breakpoint) <a class="wk-doc-anchor" href="#sidebar-behavior-960px-breakpoint" aria-label="Link to section: Sidebar Behavior (960px Breakpoint)">#</a></h2>
+<p><code>Wakuframe.initSidebar()</code> manages both desktop and mobile modes automatically:</p>
+<ul>
+<li><strong>Desktop (<code>&gt;= 960px</code>):</strong> <code>.wk-sidebar</code> is sticky (<code>--wk-sidebar-width: 260px</code>). Clicking <code>[data-wk-sidebar-collapse]</code> toggles <code>.wk-shell--collapsed</code> (<code>--wk-sidebar-collapsed-width: 72px</code>) and persists preference under <code>&#39;wk-sidebar-collapsed&#39;</code> in <code>localStorage</code> inside a <code>try/catch</code> block so restricted <code>file://</code> contexts never throw.</li>
+<li><strong>Mobile (<code>&lt; 960px</code>):</strong> <code>.wk-sidebar</code> slides in as a fixed off-canvas drawer (<code>--wk-z-drawer</code>). Clicking <code>[data-wk-sidebar-toggle]</code> adds <code>.wk-sidebar--open</code>, <code>.wk-sidebar-backdrop--open</code>, and <code>.wk-body-locked</code>. Pressing <code>Escape</code>, tapping the backdrop, tapping <code>.wk-sidebar-close</code>, or tapping any <code>.wk-nav-link</code> closes the drawer and restores focus to the toggle button.</li>
+</ul>
+<h2 id="page-header-content-container">Page Header &amp; Content Container <a class="wk-doc-anchor" href="#page-header-content-container" aria-label="Link to section: Page Header &amp; Content Container">#</a></h2>
+<p>Inside <code>&lt;main class=&quot;wk-content&quot;&gt;</code> (<code>max-width: var(--wk-container-max)</code>), place <code>.wk-page-header</code> at the top of the view:</p>
+<div class="wk-doc-example">
+  <div class="wk-preview-frame">
+    <div class="wk-preview-bar">
+      <span class="wk-preview-label">Preview</span>
+      <span class="wk-badge wk-badge--outline">Live Wakuframe HTML</span>
+    </div>
+    <div class="wk-preview-canvas">
+<div class="wk-page-header">
+  <div class="wk-page-header-main">
+    <nav aria-label="Breadcrumb">
+      <ol class="wk-breadcrumb-list">
+        <li><a href="#app-shell-architecture">Console</a></li>
+        <li aria-current="page">Deployments</li>
+      </ol>
+    </nav>
+    <h3 class="wk-page-title">Deployments</h3>
+    <p class="wk-page-subtitle">Manage regional rollouts and service health.</p>
+  </div>
+  <div class="wk-page-actions">
+    <a href="#app-shell-architecture" class="wk-page-action-link">
+      <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-plus"></use></svg>
+      <span>New Release</span>
+    </a>
+  </div>
+</div>
+    </div>
+  </div>
+  <div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;div class=&quot;wk-page-header&quot;&gt;
+  &lt;div class=&quot;wk-page-header-main&quot;&gt;
+    &lt;nav aria-label=&quot;Breadcrumb&quot;&gt;
+      &lt;ol class=&quot;wk-breadcrumb-list&quot;&gt;
+        &lt;li&gt;&lt;a href=&quot;#app-shell-architecture&quot;&gt;Console&lt;/a&gt;&lt;/li&gt;
+        &lt;li aria-current=&quot;page&quot;&gt;Deployments&lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/nav&gt;
+    &lt;h3 class=&quot;wk-page-title&quot;&gt;Deployments&lt;/h3&gt;
+    &lt;p class=&quot;wk-page-subtitle&quot;&gt;Manage regional rollouts and service health.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;wk-page-actions&quot;&gt;
+    &lt;a href=&quot;#app-shell-architecture&quot; class=&quot;wk-page-action-link&quot;&gt;
+      &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-plus&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+      &lt;span&gt;New Release&lt;/span&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+<h2 id="mobile-bottom-navigation-wk-bottom-nav">Mobile Bottom Navigation (<code>.wk-bottom-nav</code>) <a class="wk-doc-anchor" href="#mobile-bottom-navigation-wk-bottom-nav" aria-label="Link to section: Mobile Bottom Navigation (.wk-bottom-nav)">#</a></h2>
+<p>For dashboards that benefit from persistent thumb-reach navigation on <code>&lt; 960px</code> screens, add <code>.wk-bottom-nav</code> and apply <code>.wk-has-bottom-nav</code> to <code>.wk-content</code> (or <code>.wk-main</code>) so bottom padding clears the fixed bar with <code>env(safe-area-inset-bottom)</code>. Use <code>.wk-bottom-nav--preview</code> to render it inline:</p>
+<div class="wk-doc-example">
+  <div class="wk-preview-frame">
+    <div class="wk-preview-bar">
+      <span class="wk-preview-label">Preview</span>
+      <span class="wk-badge wk-badge--outline">Live Wakuframe HTML</span>
+    </div>
+    <div class="wk-preview-canvas">
+<nav class="wk-bottom-nav wk-bottom-nav--preview" aria-label="Mobile bottom navigation preview">
+  <ul class="wk-bottom-nav-list">
+    <li>
+      <a href="#app-shell-architecture" class="wk-bottom-nav-item wk-bottom-nav-item--active" aria-current="page">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+        <span>Home</span>
+      </a>
+    </li>
+    <li>
+      <a href="#sidebar-behavior-960px-breakpoint" class="wk-bottom-nav-item">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+        <span>Orders</span>
+      </a>
+    </li>
+    <li>
+      <a href="#page-header-content-container" class="wk-bottom-nav-item">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-form"></use></svg>
+        <span>Forms</span>
+      </a>
+    </li>
+    <li>
+      <a href="#standalone-auth-error-shell-wk-auth-shell" class="wk-bottom-nav-item">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+        <span>Settings</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+    </div>
+  </div>
+  <div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;nav class=&quot;wk-bottom-nav wk-bottom-nav--preview&quot; aria-label=&quot;Mobile bottom navigation preview&quot;&gt;
+  &lt;ul class=&quot;wk-bottom-nav-list&quot;&gt;
+    &lt;li&gt;
+      &lt;a href=&quot;#app-shell-architecture&quot; class=&quot;wk-bottom-nav-item wk-bottom-nav-item--active&quot; aria-current=&quot;page&quot;&gt;
+        &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-dashboard&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+        &lt;span&gt;Home&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;a href=&quot;#sidebar-behavior-960px-breakpoint&quot; class=&quot;wk-bottom-nav-item&quot;&gt;
+        &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-list&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+        &lt;span&gt;Orders&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;a href=&quot;#page-header-content-container&quot; class=&quot;wk-bottom-nav-item&quot;&gt;
+        &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-form&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+        &lt;span&gt;Forms&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;a href=&quot;#standalone-auth-error-shell-wk-auth-shell&quot; class=&quot;wk-bottom-nav-item&quot;&gt;
+        &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-settings&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+        &lt;span&gt;Settings&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+</div>
+</div>
+<h2 id="standalone-auth-error-shell-wk-auth-shell">Standalone Auth &amp; Error Shell (<code>.wk-auth-shell</code>) <a class="wk-doc-anchor" href="#standalone-auth-error-shell-wk-auth-shell" aria-label="Link to section: Standalone Auth &amp; Error Shell (.wk-auth-shell)">#</a></h2>
+<p>Login, password reset, and standalone error screens omit the sidebar and topbar by centering a <code>.wk-auth-card</code> inside <code>.wk-auth-shell</code>:</p>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;main class=&quot;wk-auth-shell&quot;&gt;
+  &lt;div class=&quot;wk-auth-card&quot;&gt;
+    &lt;div class=&quot;wk-flex wk-items-center wk-gap-3 wk-mb-5&quot;&gt;
+      &lt;span class=&quot;wk-brand-mark&quot; data-wk-brand-short&gt;WK&lt;/span&gt;
+      &lt;div&gt;
+        &lt;strong class=&quot;wk-brand-name&quot; data-wk-brand&gt;Wakuframe&lt;/strong&gt;
+        &lt;p class=&quot;wk-text-xs wk-font-mono wk-text-muted wk-mb-0&quot; data-wk-tagline&gt;Neo-Brutalist Admin UI Kit&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;h1&gt;Sign in&lt;/h1&gt;
+    &lt;!-- .wk-form fields --&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+</div>
+<p>See live full-page examples in <a href="../../pages/dashboard.html">pages/dashboard.html</a>, <a href="../../pages/login.html">pages/login.html</a>, and <a href="../../pages/404.html">pages/404.html</a>.</p>
+
+        </article>
+
+        <div class="wk-doc-meta-bar">
+          <a class="wk-btn wk-btn--secondary wk-btn--sm" href="https://github.com/anggafartiteur/wakuframe/blob/main/site/content/docs/04-layout.md" target="_blank" rel="noopener noreferrer">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+            <span>Edit this page on GitHub</span>
+          </a>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.2.0) &middot; MIT License</span>
+        </div>
+
+        <nav class="wk-doc-pager" aria-label="Documentation pagination">
+          <a class="wk-doc-pager-card" href="../../docs/installation/index.html">
+        <span class="wk-doc-pager-dir"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg> Previous</span>
+        <span class="wk-doc-pager-title">Installation</span>
+      </a>
+          <a class="wk-doc-pager-card wk-doc-pager-card--next" href="../../docs/tokens-theming/index.html">
+        <span class="wk-doc-pager-dir">Next <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg></span>
+        <span class="wk-doc-pager-title">Tokens &amp; Theming</span>
+      </a>
+        </nav>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; MIT License</p>
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
+            <a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a>
+            <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
+            <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
+            <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-version>0.2.0</span> (pre-1.0)</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../dist/wakuframe.min.js" defer></script>
+  <script src="../../assets/site/search-index.js" defer></script>
+  <script src="../../assets/site/site.js" defer></script>
+</body>
+</html>

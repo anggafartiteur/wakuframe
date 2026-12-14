@@ -8,15 +8,55 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const SCREENSHOTS_DIR = path.join(ROOT_DIR, 'qa', 'site-screenshots');
 
-const SITE_PAGES = [
+function discoverSitePages() {
+  const pages = [
+    'index.html',
+    'id/index.html',
+    'demo/index.html',
+    'id/demo/index.html',
+    '404.html'
+  ];
+
+  if (fs.existsSync(path.join(ROOT_DIR, 'docs/index.html'))) {
+    pages.push('docs/index.html');
+  }
+
+  const docsDir = path.join(ROOT_DIR, 'docs');
+  if (fs.existsSync(docsDir)) {
+    const subdirs = fs.readdirSync(docsDir, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name)
+      .sort();
+    for (const dir of subdirs) {
+      const rel = `docs/${dir}/index.html`;
+      if (fs.existsSync(path.join(ROOT_DIR, rel))) {
+        pages.push(rel);
+      }
+    }
+  }
+
+  if (fs.existsSync(path.join(ROOT_DIR, 'id/docs/index.html'))) {
+    pages.push('id/docs/index.html');
+  }
+
+  return pages;
+}
+
+const SITE_PAGES = discoverSitePages();
+
+const VIEWPORT_WIDTHS = [320, 375, 768, 1024, 1440];
+const REPRESENTATIVE_PAGES = new Set([
   'index.html',
   'id/index.html',
   'demo/index.html',
   'id/demo/index.html',
-  '404.html'
-];
-
-const VIEWPORT_WIDTHS = [320, 375, 768, 1024, 1440];
+  '404.html',
+  'docs/index.html',
+  'docs/components-forms/index.html',
+  'docs/components-data/index.html',
+  'docs/components-feedback/index.html',
+  'id/docs/index.html'
+]);
 
 let passedCount = 0;
 let failedCount = 0;
@@ -106,6 +146,7 @@ function runStaticChecks() {
     'assets/site/og-wakuframe.png',
     'assets/site/site.css',
     'assets/site/site.js',
+    'assets/site/search-index.js',
     'assets/site/screenshots/dashboard-1440px.png',
     'assets/site/screenshots/dashboard-375px.png',
     'assets/site/screenshots/list-1440px.png',
@@ -119,6 +160,27 @@ function runStaticChecks() {
     assert(fs.existsSync(path.join(ROOT_DIR, assetRel)), 'Assets', `${assetRel} exists`);
   }
 
+  // Verify discovered docs pages count
+  const docsPages = SITE_PAGES.filter((p) => p.startsWith('docs/') || p === 'id/docs/index.html');
+  assert(docsPages.length >= 14, 'Docs discovery', `Discovered ${docsPages.length} docs HTML pages`);
+
+  // Verify search index content
+  const searchIndexSrc = readUtf8('assets/site/search-index.js');
+  const searchJsonMatch = searchIndexSrc.match(/window\.WAKUFRAME_SEARCH_INDEX\s*=\s*(\[[\s\S]*\]);/);
+  let parsedIndex = [];
+  if (searchJsonMatch) {
+    try {
+      parsedIndex = JSON.parse(searchJsonMatch[1]);
+    } catch {
+      parsedIndex = [];
+    }
+  }
+  assert(
+    Array.isArray(parsedIndex) && parsedIndex.length >= 13,
+    'Search index',
+    `assets/site/search-index.js contains ${parsedIndex.length} doc entries`
+  );
+
   // 4. sitemap.xml & robots.txt checks
   const robotsTxt = readUtf8('robots.txt');
   const sitemapXml = readUtf8('sitemap.xml');
@@ -127,9 +189,15 @@ function runStaticChecks() {
     'https://anggafartiteur.github.io/wakuframe/',
     'https://anggafartiteur.github.io/wakuframe/id/',
     'https://anggafartiteur.github.io/wakuframe/demo/',
-    'https://anggafartiteur.github.io/wakuframe/id/demo/'
+    'https://anggafartiteur.github.io/wakuframe/id/demo/',
+    'https://anggafartiteur.github.io/wakuframe/docs/',
+    'https://anggafartiteur.github.io/wakuframe/id/docs/'
   ]) {
     assert(sitemapXml.includes(`<loc>${expectedLoc}</loc>`), 'sitemap.xml', `Contains ${expectedLoc}`);
+  }
+  for (const docPage of docsPages) {
+    const loc = `https://anggafartiteur.github.io/wakuframe/${docPage}`.replace(/\/index\.html$/, '/');
+    assert(sitemapXml.includes(`<loc>${loc}</loc>`), 'sitemap.xml', `Contains ${loc}`);
   }
 
   const validIcons = extractValidIcons();
@@ -208,7 +276,7 @@ function runStaticChecks() {
         if (!attrs.alt || !attrs.alt.trim()) {
           missingAlt.push(attrs.src || '(img)');
         }
-        if (attrs.src && !/^https?:\/\//i.test(attrs.src)) {
+        if (attrs.src && !/^https?:\/\//i.test(attrs.src) && !/^data:/i.test(attrs.src)) {
           const resolved = path.resolve(ROOT_DIR, path.dirname(rel), attrs.src);
           if (!fs.existsSync(resolved)) brokenLinks.push(`img[src="${attrs.src}"]`);
         }
@@ -277,8 +345,9 @@ async function runBrowserChecks() {
     for (const rel of SITE_PAGES) {
       const pageUrl = pathToFileURL(path.join(ROOT_DIR, rel)).href;
       const slug = rel.replace(/\.html$/i, '').replace(/[\\/]+/g, '-');
+      const widthsForPage = REPRESENTATIVE_PAGES.has(rel) ? VIEWPORT_WIDTHS : [320, 1440];
 
-      for (const width of VIEWPORT_WIDTHS) {
+      for (const width of widthsForPage) {
         const height = width < 768 ? 812 : 900;
         const context = await browser.newContext({ viewport: { width, height } });
         try {
@@ -301,11 +370,11 @@ async function runBrowserChecks() {
             const scrollWidth = document.documentElement.scrollWidth;
             const hasOverflow = scrollWidth > innerWidth;
 
-            // Check header items overlap
-            const headerInner = document.querySelector('.wk-site-header-inner');
+            // Check header or topbar items overlap
+            const headerBar = document.querySelector('.wk-site-header-inner') || document.querySelector('.wk-topbar');
             const headerOverlaps = [];
-            if (headerInner) {
-              const items = Array.from(headerInner.children).filter((el) => {
+            if (headerBar) {
+              const items = Array.from(headerBar.children).filter((el) => {
                 const s = window.getComputedStyle(el);
                 return s.display !== 'none' && s.visibility !== 'hidden' && el.getBoundingClientRect().width > 0;
               });
@@ -428,6 +497,110 @@ async function runBrowserChecks() {
         await page.locator('[data-wk-site-menu-close]').tap();
         const isClosed = await page.evaluate(() => !document.getElementById('wk-site-nav')?.classList.contains('wk-site-nav--open'));
         assert(Boolean(isClosed), 'Mobile drawer', 'Closes on close button tap');
+      } finally {
+        await context.close();
+      }
+    }
+
+    // Docs client-side search & interactive preview checks
+    {
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      try {
+        const page = await context.newPage();
+        await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/index.html')).href, { waitUntil: 'load' });
+
+        await page.fill('#wk-doc-search-input', 'modal');
+        const searchState = await page.evaluate(() => {
+          const results = document.getElementById('wk-doc-search-results');
+          const links = Array.from(document.querySelectorAll('.wk-doc-search-link')).map((a) => ({
+            text: a.textContent || '',
+            href: a.getAttribute('href') || ''
+          }));
+          return {
+            visible: Boolean(results && !results.hidden),
+            count: links.length,
+            hasFeedbackMatch: links.some((l) => l.href.includes('components-feedback/index.html'))
+          };
+        });
+        assert(
+          searchState.visible && searchState.count > 0 && searchState.hasFeedbackMatch,
+          'Docs search',
+          'Client-side search filters docs and resolves relative URLs'
+        );
+
+        await page.fill('#wk-doc-search-input', 'zzzz-no-such-doc-term');
+        const emptyText = await page.locator('.wk-doc-search-empty').textContent();
+        assert(
+          Boolean(emptyText && emptyText.includes('No documentation pages matched')),
+          'Docs search empty',
+          'Shows empty state message for unmatched query'
+        );
+
+        await page.press('#wk-doc-search-input', 'Escape');
+        const searchHidden = await page.evaluate(() => Boolean(document.getElementById('wk-doc-search-results')?.hidden));
+        assert(searchHidden, 'Docs search Escape', 'Closes results panel on Escape');
+
+        // Live component preview interactions on docs/components-feedback/index.html
+        await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/components-feedback/index.html')).href, { waitUntil: 'load' });
+
+        await page.click('.wk-preview-canvas [data-wk-dropdown-toggle]');
+        const dropdownOpen = await page.evaluate(() => {
+          const dd = document.querySelector('.wk-preview-canvas [data-wk-dropdown]');
+          const toggle = document.querySelector('.wk-preview-canvas [data-wk-dropdown-toggle]');
+          return Boolean(dd && dd.classList.contains('wk-dropdown--open') && toggle?.getAttribute('aria-expanded') === 'true');
+        });
+        assert(dropdownOpen, 'Docs preview dropdown', 'Live dropdown preview opens interactively');
+
+        await page.click('#doc-tab-btn-2');
+        const docTab2Open = await page.evaluate(() => {
+          const btn = document.getElementById('doc-tab-btn-2');
+          const panel = document.getElementById('doc-tab-panel-2');
+          return btn?.getAttribute('aria-selected') === 'true' && Boolean(panel && !panel.hidden);
+        });
+        assert(docTab2Open, 'Docs preview tabs', 'Live tabs preview switches panels interactively');
+
+        await page.click('[data-wk-modal-open="doc-modal-sample"]');
+        const modalOpen = await page.evaluate(() => Boolean(document.getElementById('doc-modal-sample')?.classList.contains('wk-modal--open')));
+        assert(modalOpen, 'Docs preview modal', 'Live modal preview opens interactively');
+        await page.keyboard.press('Escape');
+        const modalClosed = await page.evaluate(() => !document.getElementById('doc-modal-sample')?.classList.contains('wk-modal--open'));
+        assert(modalClosed, 'Docs preview modal', 'Closes on Escape');
+
+        await page.click('.wk-copy-btn');
+        const copyLabel = await page.locator('.wk-copy-btn [data-wk-copy-label]').first().textContent();
+        assert(copyLabel === 'Copied', 'Docs preview copy', `Copy button updates label to "${copyLabel}"`);
+
+        // Live theme switcher preview on docs/tokens-theming/index.html
+        await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/tokens-theming/index.html')).href, { waitUntil: 'load' });
+        await page.click('[data-wk-theme-pick="dark"]');
+        const docThemeAttr = await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'));
+        assert(docThemeAttr === 'dark', 'Docs theme preview', 'Live theme switcher switches docs page to dark theme');
+      } finally {
+        await context.close();
+      }
+    }
+
+    // Mobile docs sidebar drawer check @ 375px
+    {
+      const context = await browser.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
+      try {
+        const page = await context.newPage();
+        await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/index.html')).href, { waitUntil: 'load' });
+
+        const docToggleBox = await page.locator('[data-wk-sidebar-toggle]').boundingBox();
+        assert(
+          Boolean(docToggleBox && docToggleBox.width >= 44 && docToggleBox.height >= 44),
+          'Docs mobile toggle target',
+          `Docs drawer toggle size = ${docToggleBox ? `${docToggleBox.width.toFixed(1)}x${docToggleBox.height.toFixed(1)}` : 'missing'}`
+        );
+
+        await page.locator('[data-wk-sidebar-toggle]').tap();
+        const sidebarOpen = await page.evaluate(() => document.getElementById('wk-sidebar')?.classList.contains('wk-sidebar--open'));
+        assert(Boolean(sidebarOpen), 'Docs mobile drawer', 'Opens on tap');
+
+        await page.locator('[data-wk-sidebar-close]').tap();
+        const sidebarClosed = await page.evaluate(() => !document.getElementById('wk-sidebar')?.classList.contains('wk-sidebar--open'));
+        assert(Boolean(sidebarClosed), 'Docs mobile drawer', 'Closes on close button tap');
       } finally {
         await context.close();
       }

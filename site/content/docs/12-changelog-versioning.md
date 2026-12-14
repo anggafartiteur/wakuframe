@@ -1,0 +1,34 @@
+---
+title: Changelog & Versioning
+description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 and v0.2.0 releases.
+group: Reference
+order: 12
+slug: changelog-versioning
+---
+
+## Pre-1.0 Semantic Versioning Policy
+
+Wakuframe follows Semantic Versioning (`0.MINOR.PATCH` while pre-1.0) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) formatting in [CHANGELOG.md]({{root}}CHANGELOG.md).
+
+- **Pre-1.0 status (`v0.2.0`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
+- **API stability surface:** Within a `0.x` minor series (and across `1.x+` major releases), public `.wk-*` class names, semantic `--wk-*` tokens, `data-wk-*` attribute hooks, `window.Wakuframe` methods, and `wk:*` custom event names are treated as public API and will not be changed without a deprecation notice in `CHANGELOG.md`.
+- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.2.0`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
+
+## Release Summary
+
+### `v0.2.0` (2026-12-14)
+
+- **Playwright Visual & Touch QA (`scripts/qa-render.mjs`):** Automated Chromium rendering across `320`, `375`, `414`, `768`, `1024`, and `1440` px viewports plus `375x812` touch-emulation tests.
+- **Mobile-First Hardening:** Enforced `--wk-touch-target: 2.75rem` (`44px`), `16px` mobile inputs, `viewport-fit=cover` + `env(safe-area-inset-*)`, `prefers-reduced-motion`, tap-accessible tooltips (`Wakuframe.initTooltips()`), `.wk-table--stack`, `.wk-bottom-nav`, and strict gzip budgets (`<= 12 KB` CSS, `<= 8 KB` JS).
+- **CSS `@layer` & Two-Tier Tokens:** Added `@layer tokens, base, layout, components, utilities, overrides;` and split `tokens.css` into `tokens-core.css` (`--wk-raw-*`) and `tokens-semantic.css` (`--wk-*`).
+- **Themes & Modular Bundles:** Added `default`, `dark`, and `mint` themes (`dist/themes/`), `dist/wakuframe-core.*`, per-component `dist/components/*`, `dist/wakuframe.esm.js`, and `dist/wakuframe.d.ts`.
+- **JS Lifecycle & Custom Events:** Added `Wakuframe.register()`, subtree-scoped `Wakuframe.init(root)` and `Wakuframe.destroy(root)`, and bubbling `wk:*` custom events.
+- **Extension Gate & Starters:** Added `docs/EXTENDING.md`, `extensions/callout/`, `docs/INSTALLATION.md`, `docs/RELEASE-CHECKLIST.md`, `LICENSE` (MIT), and Tier 1 & Tier 2 starters under `integrations/`.
+
+### `v0.1.0` (2026-12-13)
+
+- Initial clean-room MVP of Wakuframe neo-brutalist admin UI kit.
+- Core tokens, base reset, responsive `.wk-shell` layout, form/data-display/feedback components, and utilities.
+- Zero-dependency `file://`-compatible IIFE modules (`config.js`, `icons.js` with 34 SVG symbols, `sidebar.js`, `dropdown.js`, `modal.js`, `tabs.js`, `toast.js`, `index.js`).
+- Six standalone demo pages (`pages/dashboard.html`, `list.html`, `form.html`, `showcase.html`, `login.html`, `404.html`).
+- Zero-dependency Node.js build (`scripts/build.mjs`) and static/mocked-DOM QA audit (`scripts/qa.mjs`).

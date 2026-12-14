@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-wk-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" content="Extending Wakuframe">
+  <title>Extending Wakuframe — Wakuframe Docs</title>
+  <meta name="description" content="Extend Wakuframe with custom themes, components, and JavaScript plugins without editing core src/ files.">
+  <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/extending/">
+  <meta property="og:title" content="Extending Wakuframe — Wakuframe Docs">
+  <meta property="og:description" content="Extend Wakuframe with custom themes, components, and JavaScript plugins without editing core src/ files.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/extending/">
+  <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Extending Wakuframe — Wakuframe Docs">
+  <meta name="twitter:description" content="Extend Wakuframe with custom themes, components, and JavaScript plugins without editing core src/ files.">
+  <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/docs/extending/">
+  <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/docs/">
+  <link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/docs/extending/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
+  <link rel="stylesheet" href="../../dist/wakuframe.min.css">
+  <link id="wk-site-theme-css" rel="stylesheet" href="../../dist/themes/default.min.css">
+  <link rel="stylesheet" href="../../assets/site/site.css">
+</head>
+<body data-wk-site-root="../../">
+  <a class="wk-site-skip" href="#main-content">Skip to main content</a>
+
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Documentation navigation">
+      <div class="wk-sidebar-brand">
+        <a href="../../index.html" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span> Docs</span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Documentation navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Getting Started</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Introduction</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/quick-start/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Quick Start</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/installation/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Installation</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Foundations</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/layout/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Layout Shell</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/tokens-theming/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Tokens &amp; Theming</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Components</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/components-forms/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Forms &amp; Buttons</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-data/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Data Display</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-feedback/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Feedback &amp; Overlays</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">JavaScript &amp; Extending</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/javascript-api/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">JavaScript API</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/extending/index.html" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">Extending Wakuframe</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Reference</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/accessibility-browsers/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Accessibility &amp; Browsers</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/changelog-versioning/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Changelog &amp; Versioning</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/contributing-license/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Contributing &amp; License</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Site</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../demo/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Demo Hub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://trakteer.id/anggafartiteur" class="wk-nav-link" target="_blank" rel="noopener noreferrer">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+                <span class="wk-nav-text">Support</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+          <div class="wk-topbar-search wk-doc-search" role="search" data-wk-doc-search>
+            <label for="wk-doc-search-input" class="wk-sr-only">Search documentation</label>
+            <svg class="wk-icon wk-topbar-search-icon" aria-hidden="true"><use href="#wk-icon-search"></use></svg>
+            <input
+              id="wk-doc-search-input"
+              type="search"
+              class="wk-topbar-search-input"
+              placeholder="Search docs..."
+              autocomplete="off"
+              aria-controls="wk-doc-search-results"
+              aria-expanded="false"
+            >
+            <div id="wk-doc-search-results" class="wk-doc-search-results" role="region" aria-label="Documentation search results" hidden></div>
+          </div>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <div class="wk-doc-top-links">
+            <a class="wk-doc-top-link" href="../../index.html">Home</a>
+            <a class="wk-doc-top-link" href="../../demo/index.html">Demo Hub</a>
+            <a class="wk-doc-top-link" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">Support</a>
+          </div>
+          <div class="wk-lang-switch" role="group" aria-label="Language selector">
+            <a class="wk-lang-link wk-lang-link--active" href="index.html" hreflang="en" lang="en" aria-current="true">EN</a>
+            <a class="wk-lang-link" href="../../id/docs/index.html" hreflang="id" lang="id">ID</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="wk-content">
+        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb-list">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../docs/index.html">Docs</a></li>
+                <li aria-current="page">Extending Wakuframe</li>
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">Extending Wakuframe</h1>
+            <p class="wk-page-subtitle">Extend Wakuframe with custom themes, components, and JavaScript plugins without editing core src/ files.</p>
+          </div>
+          <div class="wk-page-actions">
+            <span class="wk-badge wk-badge--primary">JavaScript &amp; Extending</span>
+            <span class="wk-badge wk-badge--outline">v0.2.0</span>
+          </div>
+        </div>
+
+        <article class="wk-doc-prose">
+<h2 id="zero-core-edit-architecture">Zero-Core-Edit Architecture <a class="wk-doc-anchor" href="#zero-core-edit-architecture" aria-label="Link to section: Zero-Core-Edit Architecture">#</a></h2>
+<p>Wakuframe is engineered so you can add themes, custom UI components, and interactive behaviors without modifying any file inside <code>src/css/</code> or <code>src/js/</code>. For the canonical repository guide, see <a href="../../docs/EXTENDING.md">docs/EXTENDING.md</a>.</p>
+<h2 id="1-override-cascade-via-layer">1. Override Cascade via <code>@layer</code> <a class="wk-doc-anchor" href="#1-override-cascade-via-layer" aria-label="Link to section: 1. Override Cascade via @layer">#</a></h2>
+<p>Because Wakuframe declares:</p>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">CSS</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>@layer tokens, base, layout, components, utilities, overrides;</code></pre>
+</div>
+<p>your stylesheets always slot cleanly into the right specificity tier:</p>
+<ul>
+<li>Place custom components inside <code>@layer components { ... }</code> so utility classes (<code>.wk-mb-4</code>, <code>.wk-hidden</code>, <code>.wk-flex</code>) still override component spacing/display without <code>!important</code>.</li>
+<li>Place theme overrides or project-wide adjustments inside <code>@layer overrides { ... }</code>.</li>
+</ul>
+<h2 id="2-token-only-component-css">2. Token-Only Component CSS <a class="wk-doc-anchor" href="#2-token-only-component-css" aria-label="Link to section: 2. Token-Only Component CSS">#</a></h2>
+<p>Every custom component stylesheet must reference semantic <code>--wk-*</code> tokens instead of hard-coded hex, <code>rgb()</code>, or <code>hsl()</code> color literals. That ensures automatic support across <code>default</code>, <code>dark</code>, and <code>mint</code> themes.</p>
+<h2 id="3-reference-extension-extensions-callout">3. Reference Extension: <code>extensions/callout/</code> <a class="wk-doc-anchor" href="#3-reference-extension-extensions-callout" aria-label="Link to section: 3. Reference Extension: extensions/callout/">#</a></h2>
+<p>The repository includes a working gate extension in <code>extensions/callout/</code> (wired into <a href="../../pages/showcase.html">pages/showcase.html</a> without touching core CSS or JS).</p>
+<h3 id="extensions-callout-callout-css"><code>extensions/callout/callout.css</code> <a class="wk-doc-anchor" href="#extensions-callout-callout-css" aria-label="Link to section: extensions/callout/callout.css">#</a></h3>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">CSS</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>@layer components {
+  .wk-callout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wk-space-2);
+    padding: var(--wk-space-4);
+    background-color: var(--wk-color-surface);
+    color: var(--wk-color-ink);
+    border: var(--wk-border-width-thick) solid var(--wk-color-border);
+    border-left-width: calc(var(--wk-border-width-thick) * 2);
+    border-radius: var(--wk-radius);
+    box-shadow: var(--wk-shadow-md);
+  }
+
+  .wk-callout--info {
+    background-color: var(--wk-color-info-soft);
+  }
+}</code></pre>
+</div>
+<h3 id="extensions-callout-callout-js"><code>extensions/callout/callout.js</code> <a class="wk-doc-anchor" href="#extensions-callout-callout-js" aria-label="Link to section: extensions/callout/callout.js">#</a></h3>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">JS</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>(function (root) {
+  &#39;use strict&#39;;
+
+  var Wakuframe = root.Wakuframe = root.Wakuframe || {};
+  var boundEntries = [];
+
+  function initCallouts(container) {
+    var scope = container &amp;&amp; typeof container.querySelectorAll === &#39;function&#39; ? container : document;
+    var triggers = scope.querySelectorAll(&#39;[data-wk-callout-dismiss]&#39;);
+    for (var i = 0; i &lt; triggers.length; i++) {
+      (function (btn) {
+        if (btn.getAttribute(&#39;data-wk-callout-bound&#39;) === &#39;true&#39;) {
+          return;
+        }
+        btn.setAttribute(&#39;data-wk-callout-bound&#39;, &#39;true&#39;);
+        function onClick() {
+          var el = btn.closest(&#39;.wk-callout&#39;);
+          if (!el) return;
+          el.dispatchEvent(new CustomEvent(&#39;wk:callout:dismiss&#39;, { bubbles: true, detail: { callout: el, trigger: btn } }));
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }
+        btn.addEventListener(&#39;click&#39;, onClick);
+        boundEntries.push([btn, onClick]);
+      })(triggers[i]);
+    }
+  }
+
+  function destroyCallouts(container) {
+    var scope = container &amp;&amp; typeof container.querySelectorAll === &#39;function&#39; ? container : document;
+    for (var i = boundEntries.length - 1; i &gt;= 0; i--) {
+      var btn = boundEntries[i][0];
+      if (scope === document || btn === scope || (scope.contains &amp;&amp; scope.contains(btn))) {
+        btn.removeEventListener(&#39;click&#39;, boundEntries[i][1]);
+        btn.removeAttribute(&#39;data-wk-callout-bound&#39;);
+        boundEntries.splice(i, 1);
+      }
+    }
+  }
+
+  if (typeof Wakuframe.register === &#39;function&#39;) {
+    Wakuframe.register(&#39;callout&#39;, {
+      init: initCallouts,
+      destroy: destroyCallouts
+    });
+  }
+})(window);</code></pre>
+</div>
+<h3 id="loading-order-in-html">Loading Order in HTML <a class="wk-doc-anchor" href="#loading-order-in-html" aria-label="Link to section: Loading Order in HTML">#</a></h3>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;dist/wakuframe.min.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;extensions/callout/callout.css&quot;&gt;
+...
+&lt;script src=&quot;dist/wakuframe.min.js&quot; defer&gt;&lt;/script&gt;
+&lt;script src=&quot;extensions/callout/callout.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+</div>
+<h2 id="4-extension-acceptance-checklist">4. Extension Acceptance Checklist <a class="wk-doc-anchor" href="#4-extension-acceptance-checklist" aria-label="Link to section: 4. Extension Acceptance Checklist">#</a></h2>
+<p>Before shipping a theme or extension component:</p>
+<ul>
+<li>Uses only <code>wk-</code>, <code>data-wk-</code>, and <code>wk:*</code> identifiers authored clean-room.</li>
+<li>CSS lives inside <code>@layer components</code> or <code>@layer overrides</code> with zero hard-coded colors in component rules.</li>
+<li>WCAG AA contrast (<code>&gt;= 4.5:1</code>) verified across <code>default</code>, <code>dark</code>, and <code>mint</code> themes.</li>
+<li>Interactive targets meet <code>&gt;= 44x44px</code> (<code>var(--wk-touch-target)</code>) and cause zero horizontal overflow from <code>320px</code> to <code>1440px</code>.</li>
+<li>JS module is an IIFE compatible with <code>file://</code>, idempotent under <code>Wakuframe.init(subtree)</code>, and cleans up listeners under <code>Wakuframe.destroy(subtree)</code>.</li>
+</ul>
+
+        </article>
+
+        <div class="wk-doc-meta-bar">
+          <a class="wk-btn wk-btn--secondary wk-btn--sm" href="https://github.com/anggafartiteur/wakuframe/blob/main/site/content/docs/10-extending.md" target="_blank" rel="noopener noreferrer">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+            <span>Edit this page on GitHub</span>
+          </a>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.2.0) &middot; MIT License</span>
+        </div>
+
+        <nav class="wk-doc-pager" aria-label="Documentation pagination">
+          <a class="wk-doc-pager-card" href="../../docs/javascript-api/index.html">
+        <span class="wk-doc-pager-dir"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg> Previous</span>
+        <span class="wk-doc-pager-title">JavaScript API</span>
+      </a>
+          <a class="wk-doc-pager-card wk-doc-pager-card--next" href="../../docs/accessibility-browsers/index.html">
+        <span class="wk-doc-pager-dir">Next <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg></span>
+        <span class="wk-doc-pager-title">Accessibility &amp; Browsers</span>
+      </a>
+        </nav>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; MIT License</p>
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
+            <a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a>
+            <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
+            <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
+            <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-version>0.2.0</span> (pre-1.0)</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../dist/wakuframe.min.js" defer></script>
+  <script src="../../assets/site/search-index.js" defer></script>
+  <script src="../../assets/site/site.js" defer></script>
+</body>
+</html>

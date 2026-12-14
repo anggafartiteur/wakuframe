@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en" data-wk-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" content="Feedback &amp; Overlays">
+  <title>Feedback &amp; Overlays — Wakuframe Docs</title>
+  <meta name="description" content="Live interactive previews, keyboard matrices, and accessibility notes for alerts, modals, dropdowns, tabs, toasts, and tooltips.">
+  <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/components-feedback/">
+  <meta property="og:title" content="Feedback &amp; Overlays — Wakuframe Docs">
+  <meta property="og:description" content="Live interactive previews, keyboard matrices, and accessibility notes for alerts, modals, dropdowns, tabs, toasts, and tooltips.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/components-feedback/">
+  <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Feedback &amp; Overlays — Wakuframe Docs">
+  <meta name="twitter:description" content="Live interactive previews, keyboard matrices, and accessibility notes for alerts, modals, dropdowns, tabs, toasts, and tooltips.">
+  <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/docs/components-feedback/">
+  <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/docs/">
+  <link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/docs/components-feedback/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
+  <link rel="stylesheet" href="../../dist/wakuframe.min.css">
+  <link id="wk-site-theme-css" rel="stylesheet" href="../../dist/themes/default.min.css">
+  <link rel="stylesheet" href="../../assets/site/site.css">
+</head>
+<body data-wk-site-root="../../">
+  <a class="wk-site-skip" href="#main-content">Skip to main content</a>
+
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Documentation navigation">
+      <div class="wk-sidebar-brand">
+        <a href="../../index.html" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span> Docs</span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Documentation navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Getting Started</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Introduction</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/quick-start/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Quick Start</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/installation/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Installation</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Foundations</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/layout/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Layout Shell</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/tokens-theming/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Tokens &amp; Theming</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Components</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/components-forms/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Forms &amp; Buttons</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-data/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Data Display</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-feedback/index.html" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Feedback &amp; Overlays</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">JavaScript &amp; Extending</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/javascript-api/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">JavaScript API</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/extending/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">Extending Wakuframe</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Reference</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/accessibility-browsers/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Accessibility &amp; Browsers</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/changelog-versioning/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Changelog &amp; Versioning</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/contributing-license/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Contributing &amp; License</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Site</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../demo/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Demo Hub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://trakteer.id/anggafartiteur" class="wk-nav-link" target="_blank" rel="noopener noreferrer">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+                <span class="wk-nav-text">Support</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+          <div class="wk-topbar-search wk-doc-search" role="search" data-wk-doc-search>
+            <label for="wk-doc-search-input" class="wk-sr-only">Search documentation</label>
+            <svg class="wk-icon wk-topbar-search-icon" aria-hidden="true"><use href="#wk-icon-search"></use></svg>
+            <input
+              id="wk-doc-search-input"
+              type="search"
+              class="wk-topbar-search-input"
+              placeholder="Search docs..."
+              autocomplete="off"
+              aria-controls="wk-doc-search-results"
+              aria-expanded="false"
+            >
+            <div id="wk-doc-search-results" class="wk-doc-search-results" role="region" aria-label="Documentation search results" hidden></div>
+          </div>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <div class="wk-doc-top-links">
+            <a class="wk-doc-top-link" href="../../index.html">Home</a>
+            <a class="wk-doc-top-link" href="../../demo/index.html">Demo Hub</a>
+            <a class="wk-doc-top-link" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">Support</a>
+          </div>
+          <div class="wk-lang-switch" role="group" aria-label="Language selector">
+            <a class="wk-lang-link wk-lang-link--active" href="index.html" hreflang="en" lang="en" aria-current="true">EN</a>
+            <a class="wk-lang-link" href="../../id/docs/index.html" hreflang="id" lang="id">ID</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="wk-content">
+        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb-list">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../docs/index.html">Docs</a></li>
+                <li aria-current="page">Feedback &amp; Overlays</li>
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">Feedback &amp; Overlays</h1>
+            <p class="wk-page-subtitle">Live interactive previews, keyboard matrices, and accessibility notes for alerts, modals, dropdowns, tabs, toasts, and tooltips.</p>
+          </div>
+          <div class="wk-page-actions">
+            <span class="wk-badge wk-badge--primary">Components</span>
+            <span class="wk-badge wk-badge--outline">v0.2.0</span>
+          </div>
+        </div>
+
+        <article class="wk-doc-prose">
+<h2 id="alert">Alert <a class="wk-doc-anchor" href="#alert" aria-label="Link to section: Alert">#</a></h2>
+<p><code>.wk-alert</code> supports four semantic variants (<code>--info</code>, <code>--success</code>, <code>--warning</code>, <code>--danger</code>) and optional <code>[data-wk-alert-close]</code> dismiss buttons initialized by <code>Wakuframe.initToasts()</code>. Use <code>role=&quot;status&quot;</code> for informational/success notices and <code>role=&quot;alert&quot;</code> for urgent warning/danger messages.</p>
+<div class="wk-doc-example">
+  <div class="wk-preview-frame">
+    <div class="wk-preview-bar">
+      <span class="wk-preview-label">Preview</span>
+      <span class="wk-badge wk-badge--outline">Live Wakuframe HTML</span>
+    </div>
+    <div class="wk-preview-canvas">
+<div class="wk-flex wk-flex-col wk-gap-3">
+  <div class="wk-alert wk-alert--info" role="status">
+    <span class="wk-alert-icon" aria-hidden="true">
+      <svg class="wk-icon"><use href="#wk-icon-info"></use></svg>
+    </span>
+    <div class="wk-alert-body">
+      <p class="wk-alert-title">Scheduled Maintenance</p>
+      <p class="wk-alert-desc">Read replicas cycle at 02:00 UTC without dropping active sessions.</p>
+    </div>
+  </div>
+
+  <div class="wk-alert wk-alert--success" role="status">
+    <span class="wk-alert-icon" aria-hidden="true">
+      <svg class="wk-icon"><use href="#wk-icon-check-circle"></use></svg>
+    </span>
+    <div class="wk-alert-body">
+      <p class="wk-alert-title">Deployment Verified</p>
+      <p class="wk-alert-desc">Bundle passed all health checks and was promoted.</p>
+    </div>
+    <button type="button" class="wk-alert-close" data-wk-alert-close aria-label="Dismiss alert">
+      <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+    </button>
+  </div>
+
+  <div class="wk-alert wk-alert--warning" role="alert">
+    <span class="wk-alert-icon" aria-hidden="true">
+      <svg class="wk-icon"><use href="#wk-icon-alert-triangle"></use></svg>
+    </span>
+    <div class="wk-alert-body">
+      <p class="wk-alert-title">Quota Approaching 85%</p>
+      <p class="wk-alert-desc">Consider enabling request batching before peak traffic.</p>
+    </div>
+  </div>
+
+  <div class="wk-alert wk-alert--danger" role="alert">
+    <span class="wk-alert-icon" aria-hidden="true">
+      <svg class="wk-icon"><use href="#wk-icon-x-circle"></use></svg>
+    </span>
+    <div class="wk-alert-body">
+      <p class="wk-alert-title">Webhook Delivery Failed</p>
+      <p class="wk-alert-desc">Endpoint returned HTTP 503 after 3 retry attempts.</p>
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+  <div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;div class=&quot;wk-flex wk-flex-col wk-gap-3&quot;&gt;
+  &lt;div class=&quot;wk-alert wk-alert--info&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;wk-alert-icon&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;svg class=&quot;wk-icon&quot;&gt;&lt;use href=&quot;#wk-icon-info&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+    &lt;div class=&quot;wk-alert-body&quot;&gt;
+      &lt;p class=&quot;wk-alert-title&quot;&gt;Scheduled Maintenance&lt;/p&gt;
+      &lt;p class=&quot;wk-alert-desc&quot;&gt;Read replicas cycle at 02:00 UTC without dropping active sessions.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;wk-alert wk-alert--success&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;wk-alert-icon&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;svg class=&quot;wk-icon&quot;&gt;&lt;use href=&quot;#wk-icon-check-circle&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+    &lt;div class=&quot;wk-alert-body&quot;&gt;
+      &lt;p class=&quot;wk-alert-title&quot;&gt;Deployment Verified&lt;/p&gt;
+      &lt;p class=&quot;wk-alert-desc&quot;&gt;Bundle passed all health checks and was promoted.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button type=&quot;button&quot; class=&quot;wk-alert-close&quot; data-wk-alert-close aria-label=&quot;Dismiss alert&quot;&gt;
+      &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-x&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;wk-alert wk-alert--warning&quot; role=&quot;alert&quot;&gt;
+    &lt;span class=&quot;wk-alert-icon&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;svg class=&quot;wk-icon&quot;&gt;&lt;use href=&quot;#wk-icon-alert-triangle&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+    &lt;div class=&quot;wk-alert-body&quot;&gt;
+      &lt;p class=&quot;wk-alert-title&quot;&gt;Quota Approaching 85%&lt;/p&gt;
+      &lt;p class=&quot;wk-alert-desc&quot;&gt;Consider enabling request batching before peak traffic.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;wk-alert wk-alert--danger&quot; role=&quot;alert&quot;&gt;
+    &lt;span class=&quot;wk-alert-icon&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;svg class=&quot;wk-icon&quot;&gt;&lt;use href=&quot;#wk-icon-x-circle&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+    &lt;div class=&quot;wk-alert-body&quot;&gt;
+      &lt;p class=&quot;wk-alert-title&quot;&gt;Webhook Delivery Failed&lt;/p&gt;
+      &lt;p class=&quot;wk-alert-desc&quot;&gt;Endpoint returned HTTP 503 after 3 retry attempts.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+<h2 id="modal">Modal <a class="wk-doc-anchor" href="#modal" aria-label="Link to section: Modal">#</a></h2>
+<p><code>.wk-modal</code> dialogs lock background scroll (<code>.wk-body-locked</code>), trap <code>Tab</code> and <code>Shift+Tab</code> inside visible focusable elements, close on <code>Escape</code> or backdrop click, dispatch <code>wk:modal:open</code> / <code>wk:modal:close</code>, and restore focus to the opener button on close. Dialog sizing modifiers: <code>.wk-modal-dialog--sm</code> (380px), default (520px), <code>.wk-modal-dialog--lg</code> (720px).</p>
+<div class="wk-doc-example">
+  <div class="wk-preview-frame">
+    <div class="wk-preview-bar">
+      <span class="wk-preview-label">Preview</span>
+      <span class="wk-badge wk-badge--outline">Live Wakuframe HTML</span>
+    </div>
+    <div class="wk-preview-canvas">
+<div class="wk-flex wk-flex-wrap wk-gap-3">
+  <button type="button" class="wk-btn wk-btn--primary" data-wk-modal-open="doc-modal-sample">
+    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-plus"></use></svg>
+    <span>Open Modal</span>
+  </button>
+</div>
+
+<div id="doc-modal-sample" class="wk-modal" role="dialog" aria-modal="true" aria-labelledby="doc-modal-sample-title" aria-hidden="true">
+  <div class="wk-modal-dialog">
+    <div class="wk-modal-header">
+      <h3 id="doc-modal-sample-title" class="wk-modal-title">Create API Credential</h3>
+      <button type="button" class="wk-modal-close" data-wk-modal-close aria-label="Close modal">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+      </button>
+    </div>
+    <div class="wk-modal-body">
+      <p>Press <code>Escape</code>, click outside this dialog, or choose Cancel to close and restore focus to the trigger button.</p>
+    </div>
+    <div class="wk-modal-footer">
+      <button type="button" class="wk-btn wk-btn--secondary" data-wk-modal-close>Cancel</button>
+      <button type="button" class="wk-btn wk-btn--primary" data-wk-modal-close>Generate Token</button>
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+  <div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;div class=&quot;wk-flex wk-flex-wrap wk-gap-3&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-btn--primary&quot; data-wk-modal-open=&quot;doc-modal-sample&quot;&gt;
+    &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-plus&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+    &lt;span&gt;Open Modal&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;doc-modal-sample&quot; class=&quot;wk-modal&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;doc-modal-sample-title&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;div class=&quot;wk-modal-dialog&quot;&gt;
+    &lt;div class=&quot;wk-modal-header&quot;&gt;
+      &lt;h3 id=&quot;doc-modal-sample-title&quot; class=&quot;wk-modal-title&quot;&gt;Create API Credential&lt;/h3&gt;
+      &lt;button type=&quot;button&quot; class=&quot;wk-modal-close&quot; data-wk-modal-close aria-label=&quot;Close modal&quot;&gt;
+        &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-x&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;wk-modal-body&quot;&gt;
+      &lt;p&gt;Press &lt;code&gt;Escape&lt;/code&gt;, click outside this dialog, or choose Cancel to close and restore focus to the trigger button.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;wk-modal-footer&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-btn--secondary&quot; data-wk-modal-close&gt;Cancel&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-btn--primary&quot; data-wk-modal-close&gt;Generate Token&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+<h2 id="dropdown">Dropdown <a class="wk-doc-anchor" href="#dropdown" aria-label="Link to section: Dropdown">#</a></h2>
+<p>Wrap <code>.wk-dropdown</code> with <code>[data-wk-dropdown]</code>, <code>[data-wk-dropdown-toggle]</code>, and <code>[data-wk-dropdown-menu]</code>. Supports <code>ArrowDown</code>, <code>ArrowUp</code>, <code>Home</code>, <code>End</code>, <code>Escape</code>, <code>Tab</code>, and outside-click dismissal. Add <code>.wk-dropdown-menu--right</code> to align right-edge menus.</p>
+<div class="wk-doc-example">
+  <div class="wk-preview-frame">
+    <div class="wk-preview-bar">
+      <span class="wk-preview-label">Preview</span>
+      <span class="wk-badge wk-badge--outline">Live Wakuframe HTML</span>
+    </div>
+    <div class="wk-preview-canvas">
+<div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
+  <div class="wk-dropdown" data-wk-dropdown>
+    <button type="button" class="wk-btn wk-btn--primary" data-wk-dropdown-toggle aria-haspopup="menu" aria-expanded="false">
+      <span>Row Actions</span>
+      <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-down"></use></svg>
+    </button>
+    <div class="wk-dropdown-menu" data-wk-dropdown-menu role="menu" aria-label="Row actions">
+      <button type="button" class="wk-dropdown-item" role="menuitem">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+        <span>Inspect Record</span>
+      </button>
+      <button type="button" class="wk-dropdown-item" role="menuitem">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+        <span>Edit Metadata</span>
+      </button>
+      <hr class="wk-dropdown-divider">
+      <button type="button" class="wk-dropdown-item wk-dropdown-item--danger" role="menuitem">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+        <span>Delete Entry</span>
+      </button>
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+  <div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;div class=&quot;wk-flex wk-flex-wrap wk-items-center wk-gap-4&quot;&gt;
+  &lt;div class=&quot;wk-dropdown&quot; data-wk-dropdown&gt;
+    &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-btn--primary&quot; data-wk-dropdown-toggle aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot;&gt;
+      &lt;span&gt;Row Actions&lt;/span&gt;
+      &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-chevron-down&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;div class=&quot;wk-dropdown-menu&quot; data-wk-dropdown-menu role=&quot;menu&quot; aria-label=&quot;Row actions&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;wk-dropdown-item&quot; role=&quot;menuitem&quot;&gt;
+        &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-eye&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+        &lt;span&gt;Inspect Record&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;wk-dropdown-item&quot; role=&quot;menuitem&quot;&gt;
+        &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-edit&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+        &lt;span&gt;Edit Metadata&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;hr class=&quot;wk-dropdown-divider&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;wk-dropdown-item wk-dropdown-item--danger&quot; role=&quot;menuitem&quot;&gt;
+        &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-trash&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+        &lt;span&gt;Delete Entry&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+<h2 id="tabs">Tabs <a class="wk-doc-anchor" href="#tabs" aria-label="Link to section: Tabs">#</a></h2>
+<p><code>.wk-tabs[data-wk-tabs]</code> uses roving <code>tabindex</code> (<code>0</code> on active tab, <code>-1</code> on inactive tabs), <code>ArrowLeft</code> / <code>ArrowRight</code> / <code>Home</code> / <code>End</code> keyboard switching, <code>aria-selected</code>, <code>aria-controls</code>, and <code>[hidden]</code> panels.</p>
+<div class="wk-doc-example">
+  <div class="wk-preview-frame">
+    <div class="wk-preview-bar">
+      <span class="wk-preview-label">Preview</span>
+      <span class="wk-badge wk-badge--outline">Live Wakuframe HTML</span>
+    </div>
+    <div class="wk-preview-canvas">
+<div class="wk-tabs" data-wk-tabs>
+  <div class="wk-tab-list" role="tablist" aria-label="Cluster inspection tabs">
+    <button type="button" class="wk-tab wk-tab--active" id="doc-tab-btn-1" role="tab" aria-selected="true" aria-controls="doc-tab-panel-1" tabindex="0">Overview</button>
+    <button type="button" class="wk-tab" id="doc-tab-btn-2" role="tab" aria-selected="false" aria-controls="doc-tab-panel-2" tabindex="-1">Audit Log</button>
+    <button type="button" class="wk-tab" id="doc-tab-btn-3" role="tab" aria-selected="false" aria-controls="doc-tab-panel-3" tabindex="-1">Webhooks</button>
+  </div>
+
+  <div id="doc-tab-panel-1" class="wk-tab-panel" role="tabpanel" aria-labelledby="doc-tab-btn-1">
+    <p class="wk-mb-0">Use <code>ArrowLeft</code>, <code>ArrowRight</code>, <code>Home</code>, and <code>End</code> to navigate tabs.</p>
+  </div>
+  <div id="doc-tab-panel-2" class="wk-tab-panel" role="tabpanel" aria-labelledby="doc-tab-btn-2" hidden>
+    <p class="wk-mb-0">09:14 UTC — Operator rotated signing key <code>wk_live_04</code>.</p>
+  </div>
+  <div id="doc-tab-panel-3" class="wk-tab-panel" role="tabpanel" aria-labelledby="doc-tab-btn-3" hidden>
+    <p class="wk-mb-0">3 active endpoints subscribed to deployment events.</p>
+  </div>
+</div>
+    </div>
+  </div>
+  <div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;div class=&quot;wk-tabs&quot; data-wk-tabs&gt;
+  &lt;div class=&quot;wk-tab-list&quot; role=&quot;tablist&quot; aria-label=&quot;Cluster inspection tabs&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;wk-tab wk-tab--active&quot; id=&quot;doc-tab-btn-1&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;doc-tab-panel-1&quot; tabindex=&quot;0&quot;&gt;Overview&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;wk-tab&quot; id=&quot;doc-tab-btn-2&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;doc-tab-panel-2&quot; tabindex=&quot;-1&quot;&gt;Audit Log&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;wk-tab&quot; id=&quot;doc-tab-btn-3&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;doc-tab-panel-3&quot; tabindex=&quot;-1&quot;&gt;Webhooks&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div id=&quot;doc-tab-panel-1&quot; class=&quot;wk-tab-panel&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;doc-tab-btn-1&quot;&gt;
+    &lt;p class=&quot;wk-mb-0&quot;&gt;Use &lt;code&gt;ArrowLeft&lt;/code&gt;, &lt;code&gt;ArrowRight&lt;/code&gt;, &lt;code&gt;Home&lt;/code&gt;, and &lt;code&gt;End&lt;/code&gt; to navigate tabs.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div id=&quot;doc-tab-panel-2&quot; class=&quot;wk-tab-panel&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;doc-tab-btn-2&quot; hidden&gt;
+    &lt;p class=&quot;wk-mb-0&quot;&gt;09:14 UTC — Operator rotated signing key &lt;code&gt;wk_live_04&lt;/code&gt;.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div id=&quot;doc-tab-panel-3&quot; class=&quot;wk-tab-panel&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;doc-tab-btn-3&quot; hidden&gt;
+    &lt;p class=&quot;wk-mb-0&quot;&gt;3 active endpoints subscribed to deployment events.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+<h2 id="toast">Toast <a class="wk-doc-anchor" href="#toast" aria-label="Link to section: Toast">#</a></h2>
+<p>Trigger live notifications declaratively with <code>[data-wk-toast-trigger]</code> attributes or imperatively via <code>Wakuframe.toast({ title, message, variant, duration })</code>. Toasts mount into an <code>aria-live=&quot;polite&quot;</code> <code>.wk-toast-stack</code> and clear any pending <code>setTimeout</code> when closed manually.</p>
+<div class="wk-doc-example">
+  <div class="wk-preview-frame">
+    <div class="wk-preview-bar">
+      <span class="wk-preview-label">Preview</span>
+      <span class="wk-badge wk-badge--outline">Live Wakuframe HTML</span>
+    </div>
+    <div class="wk-preview-canvas">
+<div class="wk-flex wk-flex-col wk-gap-4">
+  <div class="wk-flex wk-flex-wrap wk-gap-2">
+    <button type="button" class="wk-btn wk-btn--secondary" data-wk-toast-trigger data-wk-toast-variant="info" data-wk-toast-title="Sync Queued" data-wk-toast-message="Background refresh scheduled.">Trigger Info</button>
+    <button type="button" class="wk-btn wk-btn--success" data-wk-toast-trigger data-wk-toast-variant="success" data-wk-toast-title="Saved" data-wk-toast-message="Snapshot written.">Trigger Success</button>
+    <button type="button" class="wk-btn wk-btn--warning" data-wk-toast-trigger data-wk-toast-variant="warning" data-wk-toast-title="Cache Stale" data-wk-toast-message="Edge TTL expired.">Trigger Warning</button>
+    <button type="button" class="wk-btn wk-btn--danger" data-wk-toast-trigger data-wk-toast-variant="danger" data-wk-toast-title="Connection Lost" data-wk-toast-message="Broker unreachable.">Trigger Danger</button>
+  </div>
+
+  <div class="wk-toast-preview">
+    <div class="wk-toast wk-toast--info" role="status">
+      <div class="wk-toast-header">
+        <span class="wk-toast-title">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+          <span>Static Toast Preview</span>
+        </span>
+      </div>
+      <div class="wk-toast-body">Use <code>.wk-toast--info|success|warning|danger</code> for live or inline status cards.</div>
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+  <div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;div class=&quot;wk-flex wk-flex-col wk-gap-4&quot;&gt;
+  &lt;div class=&quot;wk-flex wk-flex-wrap wk-gap-2&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-btn--secondary&quot; data-wk-toast-trigger data-wk-toast-variant=&quot;info&quot; data-wk-toast-title=&quot;Sync Queued&quot; data-wk-toast-message=&quot;Background refresh scheduled.&quot;&gt;Trigger Info&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-btn--success&quot; data-wk-toast-trigger data-wk-toast-variant=&quot;success&quot; data-wk-toast-title=&quot;Saved&quot; data-wk-toast-message=&quot;Snapshot written.&quot;&gt;Trigger Success&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-btn--warning&quot; data-wk-toast-trigger data-wk-toast-variant=&quot;warning&quot; data-wk-toast-title=&quot;Cache Stale&quot; data-wk-toast-message=&quot;Edge TTL expired.&quot;&gt;Trigger Warning&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-btn--danger&quot; data-wk-toast-trigger data-wk-toast-variant=&quot;danger&quot; data-wk-toast-title=&quot;Connection Lost&quot; data-wk-toast-message=&quot;Broker unreachable.&quot;&gt;Trigger Danger&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;wk-toast-preview&quot;&gt;
+    &lt;div class=&quot;wk-toast wk-toast--info&quot; role=&quot;status&quot;&gt;
+      &lt;div class=&quot;wk-toast-header&quot;&gt;
+        &lt;span class=&quot;wk-toast-title&quot;&gt;
+          &lt;svg class=&quot;wk-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#wk-icon-info&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+          &lt;span&gt;Static Toast Preview&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;wk-toast-body&quot;&gt;Use &lt;code&gt;.wk-toast--info|success|warning|danger&lt;/code&gt; for live or inline status cards.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+<h2 id="tooltip">Tooltip <a class="wk-doc-anchor" href="#tooltip" aria-label="Link to section: Tooltip">#</a></h2>
+<p>Attach <code>.wk-tooltip</code> + <code>data-wk-tooltip=&quot;...&quot;</code> and directional modifiers (<code>--top</code>, <code>--bottom</code>, <code>--left</code>, <code>--right</code>). Tooltips display on <code>:hover</code>, <code>:focus-visible</code>, <code>:focus-within</code>, and tap/click toggle (<code>.wk-tooltip--open</code>). Below <code>640px</code>, <code>--left</code> and <code>--right</code> tooltips reposition above the trigger.</p>
+<blockquote>
+<p><strong>Known Boundary:</strong> Tooltips use CSS <code>::after</code> pseudo-elements without runtime collision detection; avoid placing triggers directly flush against viewport edges.</p>
+</blockquote>
+<div class="wk-doc-example">
+  <div class="wk-preview-frame">
+    <div class="wk-preview-bar">
+      <span class="wk-preview-label">Preview</span>
+      <span class="wk-badge wk-badge--outline">Live Wakuframe HTML</span>
+    </div>
+    <div class="wk-preview-canvas">
+<div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
+  <button type="button" class="wk-btn wk-btn--primary wk-tooltip wk-tooltip--top" data-wk-tooltip="Tooltip on top">Top</button>
+  <button type="button" class="wk-btn wk-btn--secondary wk-tooltip wk-tooltip--bottom" data-wk-tooltip="Tooltip on bottom">Bottom</button>
+  <button type="button" class="wk-btn wk-btn--secondary wk-tooltip wk-tooltip--left" data-wk-tooltip="Tooltip on left">Left</button>
+  <button type="button" class="wk-btn wk-btn--accent wk-tooltip wk-tooltip--right" data-wk-tooltip="Tooltip on right">Right</button>
+</div>
+    </div>
+  </div>
+  <div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;div class=&quot;wk-flex wk-flex-wrap wk-items-center wk-gap-4&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-btn--primary wk-tooltip wk-tooltip--top&quot; data-wk-tooltip=&quot;Tooltip on top&quot;&gt;Top&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-btn--secondary wk-tooltip wk-tooltip--bottom&quot; data-wk-tooltip=&quot;Tooltip on bottom&quot;&gt;Bottom&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-btn--secondary wk-tooltip wk-tooltip--left&quot; data-wk-tooltip=&quot;Tooltip on left&quot;&gt;Left&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;wk-btn wk-btn--accent wk-tooltip wk-tooltip--right&quot; data-wk-tooltip=&quot;Tooltip on right&quot;&gt;Right&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+<h2 id="keyboard-interaction-summary">Keyboard Interaction Summary <a class="wk-doc-anchor" href="#keyboard-interaction-summary" aria-label="Link to section: Keyboard Interaction Summary">#</a></h2>
+<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr><th scope="col">Component</th><th scope="col">Supported Keys</th></tr></thead>
+    <tbody>
+<tr><td>Dropdown</td><td><code>ArrowDown</code>, <code>ArrowUp</code>, <code>Home</code>, <code>End</code>, <code>Escape</code> (restores focus to toggle), <code>Tab</code></td></tr>
+<tr><td>Modal</td><td><code>Tab</code> / <code>Shift+Tab</code> focus trap, <code>Escape</code> close (restores focus to opener)</td></tr>
+<tr><td>Tabs</td><td><code>ArrowRight</code>, <code>ArrowLeft</code>, <code>Home</code>, <code>End</code> (skips disabled tabs)</td></tr>
+<tr><td>Sidebar Drawer</td><td><code>Escape</code> closes mobile drawer and restores focus to toggle</td></tr>
+<tr><td>Tooltip</td><td><code>:focus-visible</code> shows tooltip; <code>Escape</code> or outside click closes <code>.wk-tooltip--open</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+        </article>
+
+        <div class="wk-doc-meta-bar">
+          <a class="wk-btn wk-btn--secondary wk-btn--sm" href="https://github.com/anggafartiteur/wakuframe/blob/main/site/content/docs/08-components-feedback.md" target="_blank" rel="noopener noreferrer">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+            <span>Edit this page on GitHub</span>
+          </a>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.2.0) &middot; MIT License</span>
+        </div>
+
+        <nav class="wk-doc-pager" aria-label="Documentation pagination">
+          <a class="wk-doc-pager-card" href="../../docs/components-data/index.html">
+        <span class="wk-doc-pager-dir"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg> Previous</span>
+        <span class="wk-doc-pager-title">Data Display</span>
+      </a>
+          <a class="wk-doc-pager-card wk-doc-pager-card--next" href="../../docs/javascript-api/index.html">
+        <span class="wk-doc-pager-dir">Next <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg></span>
+        <span class="wk-doc-pager-title">JavaScript API</span>
+      </a>
+        </nav>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; MIT License</p>
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
+            <a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a>
+            <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
+            <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
+            <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-version>0.2.0</span> (pre-1.0)</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../dist/wakuframe.min.js" defer></script>
+  <script src="../../assets/site/search-index.js" defer></script>
+  <script src="../../assets/site/site.js" defer></script>
+</body>
+</html>

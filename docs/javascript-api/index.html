@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-wk-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" content="JavaScript API">
+  <title>JavaScript API — Wakuframe Docs</title>
+  <meta name="description" content="window.Wakuframe lifecycle methods, data-wk-* hooks, wk:* custom events, and subtree re-initialization for htmx, Turbo, Livewire, and SPAs.">
+  <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/javascript-api/">
+  <meta property="og:title" content="JavaScript API — Wakuframe Docs">
+  <meta property="og:description" content="window.Wakuframe lifecycle methods, data-wk-* hooks, wk:* custom events, and subtree re-initialization for htmx, Turbo, Livewire, and SPAs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/javascript-api/">
+  <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JavaScript API — Wakuframe Docs">
+  <meta name="twitter:description" content="window.Wakuframe lifecycle methods, data-wk-* hooks, wk:* custom events, and subtree re-initialization for htmx, Turbo, Livewire, and SPAs.">
+  <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/docs/javascript-api/">
+  <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/docs/">
+  <link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/docs/javascript-api/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
+  <link rel="stylesheet" href="../../dist/wakuframe.min.css">
+  <link id="wk-site-theme-css" rel="stylesheet" href="../../dist/themes/default.min.css">
+  <link rel="stylesheet" href="../../assets/site/site.css">
+</head>
+<body data-wk-site-root="../../">
+  <a class="wk-site-skip" href="#main-content">Skip to main content</a>
+
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Documentation navigation">
+      <div class="wk-sidebar-brand">
+        <a href="../../index.html" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.2.0</span> Docs</span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Documentation navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Getting Started</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Introduction</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/quick-start/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Quick Start</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/installation/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Installation</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Foundations</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/layout/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Layout Shell</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/tokens-theming/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Tokens &amp; Theming</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Components</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/components-forms/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Forms &amp; Buttons</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-data/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Data Display</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-feedback/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Feedback &amp; Overlays</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">JavaScript &amp; Extending</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/javascript-api/index.html" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">JavaScript API</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/extending/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">Extending Wakuframe</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Reference</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/accessibility-browsers/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Accessibility &amp; Browsers</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/changelog-versioning/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Changelog &amp; Versioning</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/contributing-license/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Contributing &amp; License</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Site</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../demo/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Demo Hub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://trakteer.id/anggafartiteur" class="wk-nav-link" target="_blank" rel="noopener noreferrer">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+                <span class="wk-nav-text">Support</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+          <div class="wk-topbar-search wk-doc-search" role="search" data-wk-doc-search>
+            <label for="wk-doc-search-input" class="wk-sr-only">Search documentation</label>
+            <svg class="wk-icon wk-topbar-search-icon" aria-hidden="true"><use href="#wk-icon-search"></use></svg>
+            <input
+              id="wk-doc-search-input"
+              type="search"
+              class="wk-topbar-search-input"
+              placeholder="Search docs..."
+              autocomplete="off"
+              aria-controls="wk-doc-search-results"
+              aria-expanded="false"
+            >
+            <div id="wk-doc-search-results" class="wk-doc-search-results" role="region" aria-label="Documentation search results" hidden></div>
+          </div>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <div class="wk-doc-top-links">
+            <a class="wk-doc-top-link" href="../../index.html">Home</a>
+            <a class="wk-doc-top-link" href="../../demo/index.html">Demo Hub</a>
+            <a class="wk-doc-top-link" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">Support</a>
+          </div>
+          <div class="wk-lang-switch" role="group" aria-label="Language selector">
+            <a class="wk-lang-link wk-lang-link--active" href="index.html" hreflang="en" lang="en" aria-current="true">EN</a>
+            <a class="wk-lang-link" href="../../id/docs/index.html" hreflang="id" lang="id">ID</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="wk-content">
+        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb-list">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../docs/index.html">Docs</a></li>
+                <li aria-current="page">JavaScript API</li>
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">JavaScript API</h1>
+            <p class="wk-page-subtitle">window.Wakuframe lifecycle methods, data-wk-* hooks, wk:* custom events, and subtree re-initialization for htmx, Turbo, Livewire, and SPAs.</p>
+          </div>
+          <div class="wk-page-actions">
+            <span class="wk-badge wk-badge--primary">JavaScript &amp; Extending</span>
+            <span class="wk-badge wk-badge--outline">v0.2.0</span>
+          </div>
+        </div>
+
+        <article class="wk-doc-prose">
+<h2 id="module-architecture-file-esm">Module Architecture (<code>file://</code> &amp; ESM) <a class="wk-doc-anchor" href="#module-architecture-file-esm" aria-label="Link to section: Module Architecture (file:// &amp; ESM)">#</a></h2>
+<p>Wakuframe&#39;s JavaScript layer is written as zero-dependency IIFE modules attaching to <code>window.Wakuframe</code>:</p>
+<ul>
+<li><strong>Browser global (<code>dist/wakuframe.min.js</code>):</strong> Works over <code>file://</code> and HTTP without a bundler. Automatically invokes <code>Wakuframe.init(document)</code> on <code>DOMContentLoaded</code> (or immediately if the document is already parsed).</li>
+<li><strong>ES Module (<code>dist/wakuframe.esm.js</code> + <code>dist/wakuframe.d.ts</code>):</strong> Exports default <code>Wakuframe</code> plus named helpers <code>init</code>, <code>destroy</code>, <code>register</code>, <code>openModal</code>, <code>closeModal</code>, and <code>toast</code>.</li>
+</ul>
+<h2 id="core-lifecycle-methods">Core Lifecycle Methods <a class="wk-doc-anchor" href="#core-lifecycle-methods" aria-label="Link to section: Core Lifecycle Methods">#</a></h2>
+<h3 id="wakuframe-init-root-document"><code>Wakuframe.init(root = document)</code> <a class="wk-doc-anchor" href="#wakuframe-init-root-document" aria-label="Link to section: Wakuframe.init(root = document)">#</a></h3>
+<p>Idempotently initializes all built-in modules (<code>applyConfig</code>, <code>initIcons</code>, <code>initSidebar</code>, <code>initDropdowns</code>, <code>initModals</code>, <code>initTabs</code>, <code>initToasts</code>, <code>initTooltips</code>) and all registered plugins scoped to <code>root</code>. Safe to call multiple times because elements are guarded by <code>data-wk-*-bound=&quot;true&quot;</code> markers.</p>
+<h3 id="wakuframe-destroy-root-document"><code>Wakuframe.destroy(root = document)</code> <a class="wk-doc-anchor" href="#wakuframe-destroy-root-document" aria-label="Link to section: Wakuframe.destroy(root = document)">#</a></h3>
+<p>Tears down registered plugins (in reverse registration order) and built-in component listeners (<code>destroyTooltips</code>, <code>destroyToasts</code>, <code>destroyTabs</code>, <code>destroyModals</code>, <code>destroyDropdowns</code>, <code>destroySidebar</code>) inside <code>root</code> and removes <code>data-wk-*-bound</code> attributes before DOM removal.</p>
+<h3 id="wakuframe-register-name-init-destroy"><code>Wakuframe.register(name, { init, destroy })</code> <a class="wk-doc-anchor" href="#wakuframe-register-name-init-destroy" aria-label="Link to section: Wakuframe.register(name, { init, destroy })">#</a></h3>
+<p>Registers a custom plugin (replacing any existing entry with the same <code>name</code>). If <code>document.readyState !== &#39;loading&#39;</code>, <code>plugin.init(document)</code> runs immediately.</p>
+<h3 id="imperative-helpers">Imperative Helpers <a class="wk-doc-anchor" href="#imperative-helpers" aria-label="Link to section: Imperative Helpers">#</a></h3>
+<ul>
+<li><code>Wakuframe.openModal(idOrElement)</code> / <code>Wakuframe.closeModal(optionalEl)</code> — opens a <code>.wk-modal</code> by ID or DOM node, or closes the top modal on the stack.</li>
+<li><code>Wakuframe.toast({ title, message, variant, duration })</code> — mounts a toast (<code>variant</code>: <code>&#39;info&#39; | &#39;success&#39; | &#39;warning&#39; | &#39;danger&#39;</code>, default <code>duration: 4000</code>, pass <code>0</code> for persistent toast) and returns the <code>.wk-toast</code> element.</li>
+</ul>
+<h2 id="data-wk-attribute-reference"><code>data-wk-*</code> Attribute Reference <a class="wk-doc-anchor" href="#data-wk-attribute-reference" aria-label="Link to section: data-wk-* Attribute Reference">#</a></h2>
+<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr><th scope="col">Attribute</th><th scope="col">Purpose</th></tr></thead>
+    <tbody>
+<tr><td><code>data-wk-theme</code></td><td>Placed on <code>&lt;html&gt;</code> (<code>default</code>, <code>dark</code>, <code>mint</code>)</td></tr>
+<tr><td><code>data-wk-brand</code>, <code>data-wk-brand-short</code>, <code>data-wk-tagline</code>, <code>data-wk-version</code>, <code>data-wk-year</code></td><td>Hydrated from <code>Wakuframe.config</code></td></tr>
+<tr><td><code>data-wk-sidebar-toggle</code>, <code>data-wk-sidebar-close</code>, <code>data-wk-sidebar-collapse</code>, <code>data-wk-sidebar-backdrop</code></td><td>Mobile drawer open/close and desktop rail collapse hooks</td></tr>
+<tr><td><code>data-wk-dropdown</code>, <code>data-wk-dropdown-toggle</code>, <code>data-wk-dropdown-menu</code>, <code>data-wk-dropdown-keep-open</code></td><td>Dropdown container, trigger, menu, and keep-open item flag</td></tr>
+<tr><td><code>data-wk-modal-open</code>, <code>data-wk-modal-close</code></td><td>Modal opener (<code>id</code> value) and closer buttons</td></tr>
+<tr><td><code>data-wk-tabs</code></td><td>Tabbed container scoping <code>[role=&quot;tab&quot;]</code> elements</td></tr>
+<tr><td><code>data-wk-toast-trigger</code>, <code>data-wk-toast-title</code>, <code>data-wk-toast-message</code>, <code>data-wk-toast-variant</code>, <code>data-wk-toast-duration</code></td><td>Declarative toast button trigger and options</td></tr>
+<tr><td><code>data-wk-alert-close</code></td><td>Dismiss button inside <code>.wk-alert</code></td></tr>
+<tr><td><code>data-wk-tooltip</code></td><td>Tooltip label text on <code>.wk-tooltip</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<h2 id="custom-dom-events-wk">Custom DOM Events (<code>wk:*</code>) <a class="wk-doc-anchor" href="#custom-dom-events-wk" aria-label="Link to section: Custom DOM Events (wk:*)">#</a></h2>
+<p>All interactive components dispatch bubbling <code>CustomEvent</code> objects (<code>{ bubbles: true, detail }</code>):</p>
+<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr><th scope="col">Event</th><th scope="col">Target Element</th><th scope="col"><code>event.detail</code> Payload</th></tr></thead>
+    <tbody>
+<tr><td><code>wk:sidebar:open</code></td><td><code>.wk-sidebar</code></td><td><code>{ sidebar, trigger }</code></td></tr>
+<tr><td><code>wk:sidebar:close</code></td><td><code>.wk-sidebar</code></td><td><code>{ sidebar }</code></td></tr>
+<tr><td><code>wk:dropdown:open</code></td><td><code>[data-wk-dropdown]</code></td><td><code>{ dropdown }</code></td></tr>
+<tr><td><code>wk:dropdown:close</code></td><td><code>[data-wk-dropdown]</code></td><td><code>{ dropdown }</code></td></tr>
+<tr><td><code>wk:modal:open</code></td><td><code>.wk-modal</code></td><td><code>{ modal }</code></td></tr>
+<tr><td><code>wk:modal:close</code></td><td><code>.wk-modal</code></td><td><code>{ modal }</code></td></tr>
+<tr><td><code>wk:tab:change</code></td><td><code>[role=&quot;tab&quot;]</code></td><td><code>{ tab, panel, container }</code></td></tr>
+<tr><td><code>wk:toast:show</code></td><td><code>.wk-toast</code></td><td><code>{ toast, title, message, variant, duration }</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<h2 id="subtree-re-initialization-htmx-turbo-livewire-inertia-spas">Subtree Re-Initialization (htmx, Turbo, Livewire, Inertia, SPAs) <a class="wk-doc-anchor" href="#subtree-re-initialization-htmx-turbo-livewire-inertia-spas" aria-label="Link to section: Subtree Re-Initialization (htmx, Turbo, Livewire, Inertia, SPAs)">#</a></h2>
+<p>When your application swaps HTML fragments without a full page reload, call <code>Wakuframe.destroy(el)</code> before removing nodes and <code>Wakuframe.init(el)</code> after inserting new markup:</p>
+<h3 id="htmx">htmx <a class="wk-doc-anchor" href="#htmx" aria-label="Link to section: htmx">#</a></h3>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">JS</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>document.addEventListener(&#39;htmx:beforeSwap&#39;, function (event) {
+  if (event.detail &amp;&amp; event.detail.target) {
+    window.Wakuframe.destroy(event.detail.target);
+  }
+});
+
+document.addEventListener(&#39;htmx:afterSwap&#39;, function (event) {
+  if (event.detail &amp;&amp; event.detail.target) {
+    window.Wakuframe.init(event.detail.target);
+  }
+});</code></pre>
+</div>
+<h3 id="hotwire-turbo">Hotwire Turbo <a class="wk-doc-anchor" href="#hotwire-turbo" aria-label="Link to section: Hotwire Turbo">#</a></h3>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">JS</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>document.addEventListener(&#39;turbo:before-cache&#39;, function () {
+  window.Wakuframe.destroy(document.body);
+});
+
+document.addEventListener(&#39;turbo:load&#39;, function () {
+  window.Wakuframe.init(document.body);
+});
+
+document.addEventListener(&#39;turbo:frame-load&#39;, function (event) {
+  window.Wakuframe.init(event.target);
+});</code></pre>
+</div>
+<h3 id="livewire-inertia-react-vue-svelte">Livewire / Inertia / React / Vue / Svelte <a class="wk-doc-anchor" href="#livewire-inertia-react-vue-svelte" aria-label="Link to section: Livewire / Inertia / React / Vue / Svelte">#</a></h3>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">JS</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>// Inside mount / navigation effect:
+window.Wakuframe.init(containerElement);
+
+// Inside cleanup / beforeNavigate:
+window.Wakuframe.destroy(containerElement);</code></pre>
+</div>
+
+        </article>
+
+        <div class="wk-doc-meta-bar">
+          <a class="wk-btn wk-btn--secondary wk-btn--sm" href="https://github.com/anggafartiteur/wakuframe/blob/main/site/content/docs/09-javascript-api.md" target="_blank" rel="noopener noreferrer">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+            <span>Edit this page on GitHub</span>
+          </a>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.2.0) &middot; MIT License</span>
+        </div>
+
+        <nav class="wk-doc-pager" aria-label="Documentation pagination">
+          <a class="wk-doc-pager-card" href="../../docs/components-feedback/index.html">
+        <span class="wk-doc-pager-dir"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg> Previous</span>
+        <span class="wk-doc-pager-title">Feedback &amp; Overlays</span>
+      </a>
+          <a class="wk-doc-pager-card wk-doc-pager-card--next" href="../../docs/extending/index.html">
+        <span class="wk-doc-pager-dir">Next <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg></span>
+        <span class="wk-doc-pager-title">Extending Wakuframe</span>
+      </a>
+        </nav>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; MIT License</p>
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
+            <a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a>
+            <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
+            <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
+            <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-version>0.2.0</span> (pre-1.0)</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../dist/wakuframe.min.js" defer></script>
+  <script src="../../assets/site/search-index.js" defer></script>
+  <script src="../../assets/site/site.js" defer></script>
+</body>
+</html>

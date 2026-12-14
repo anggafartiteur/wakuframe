@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { marked } from 'marked';
+import { marked, Marked } from 'marked';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -231,7 +231,7 @@ function renderLayout(opts) {
   const homeHref = isId ? `${relRoot}id/index.html` : `${relRoot}index.html`;
   const demoHref = isId ? `${relRoot}id/demo/index.html` : `${relRoot}demo/index.html`;
   const installHref = navBase === 'landing' ? '#install' : `${homeHref}#install`;
-  const docsHref = `${relRoot}docs/INSTALLATION.md`;
+  const docsHref = isId ? `${relRoot}id/docs/index.html` : `${relRoot}docs/index.html`;
 
   const navItems = [
     { key: 'home', label: labels.home, href: homeHref },
@@ -347,7 +347,7 @@ function renderLayout(opts) {
           <ul class="wk-site-footer-list">
             <li><a class="wk-site-footer-link" href="${escapeHtml(demoHref)}">${escapeHtml(labels.footerDemoHub)}</a></li>
             <li><a class="wk-site-footer-link" href="${relRoot}pages/showcase.html">${escapeHtml(labels.footerShowcase)}</a></li>
-            <li><a class="wk-site-footer-link" href="${relRoot}docs/INSTALLATION.md">${escapeHtml(labels.footerInstallDoc)}</a></li>
+            <li><a class="wk-site-footer-link" href="${relRoot}docs/installation/index.html">${escapeHtml(labels.footerInstallDoc)}</a></li>
           </ul>
         </div>
 
@@ -891,7 +891,7 @@ function renderLandingPage(cfg, lang, relRoot) {
                   ${icon('download')}
                   <span>${escapeHtml(copyText.installGhBtn)}</span>
                 </a>
-                <a class="wk-btn wk-btn--secondary" href="${relRoot}docs/INSTALLATION.md">${escapeHtml(copyText.installLinkGuide)}</a>
+                <a class="wk-btn wk-btn--secondary" href="${relRoot}docs/installation/index.html">${escapeHtml(copyText.installLinkGuide)}</a>
                 <a class="wk-btn wk-btn--secondary" href="${relRoot}integrations/plain-html/index.html">${escapeHtml(copyText.installLinkPlain)}</a>
                 <a class="wk-btn wk-btn--secondary" href="${relRoot}integrations/cdn/README.md">${escapeHtml(copyText.installLinkCdn)}</a>
               </div>
@@ -1258,6 +1258,7 @@ function render404Page(cfg, relRoot) {
                 <span>Wakuframe Home (EN)</span>
               </a>
               <a class="wk-btn wk-btn--secondary" href="${relRoot}id/index.html">Beranda (ID)</a>
+              <a class="wk-btn wk-btn--secondary" href="${relRoot}docs/index.html">Documentation</a>
               <a class="wk-btn wk-btn--secondary" href="${relRoot}demo/index.html">Demo Hub</a>
               <a class="wk-btn wk-btn--secondary" href="${relRoot}pages/showcase.html">Component Showcase</a>
             </div>
@@ -1271,7 +1272,602 @@ function render404Page(cfg, relRoot) {
   `;
 }
 
-function generateRobotsAndSitemap() {
+const DOC_GROUP_ICONS = {
+  'Getting Started': 'home',
+  Foundations: 'dashboard',
+  Components: 'components',
+  'JavaScript & Extending': 'settings',
+  Reference: 'info'
+};
+
+function parseFrontMatter(rawContent, fileName) {
+  const normalized = rawContent.replace(/\r\n/g, '\n');
+  const match = normalized.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!match) {
+    throw new Error(`Missing YAML front matter in site/content/docs/${fileName}`);
+  }
+  const meta = {};
+  for (const line of match[1].split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) {
+      continue;
+    }
+    const colonIdx = trimmed.indexOf(':');
+    if (colonIdx === -1) {
+      continue;
+    }
+    const key = trimmed.slice(0, colonIdx).trim();
+    let val = trimmed.slice(colonIdx + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    if (key === 'order') {
+      meta[key] = Number(val);
+    } else {
+      meta[key] = val;
+    }
+  }
+  for (const reqKey of ['title', 'description', 'group', 'order']) {
+    if (meta[reqKey] === undefined || meta[reqKey] === '') {
+      throw new Error(`Missing front matter "${reqKey}" in site/content/docs/${fileName}`);
+    }
+  }
+  if (meta.slug === undefined) {
+    throw new Error(`Missing front matter "slug" in site/content/docs/${fileName}`);
+  }
+  return { meta, body: match[2].trim() };
+}
+
+function slugifyHeading(text) {
+  return String(text)
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/<[^>]+>/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'section';
+}
+
+function preprocessPreviewComments(markdown) {
+  return markdown.replace(
+    /<!--\s*preview:start\s*-->\n([\s\S]*?)\n<!--\s*preview:end\s*-->/g,
+    (_, html) => `\`\`\`html preview\n${html}\n\`\`\``
+  );
+}
+
+function renderDocMarkdown(rawBody, relRoot, fileName) {
+  const headings = [];
+  const usedIds = new Set([
+    'main-content',
+    'wk-sidebar',
+    'wk-doc-search-input',
+    'wk-doc-search-results',
+    'wk-site-theme-css'
+  ]);
+  let prevDepth = 1;
+
+  const md = new Marked({ gfm: true, breaks: false });
+  md.use({
+    renderer: {
+      heading({ tokens, depth, text }) {
+        if (depth < 2) {
+          throw new Error(`site/content/docs/${fileName}: Markdown headings must start at ## (h2), found h${depth}`);
+        }
+        if (depth - prevDepth > 1) {
+          throw new Error(`site/content/docs/${fileName}: Skipped heading level h${prevDepth} -> h${depth} ("${text}")`);
+        }
+        prevDepth = depth;
+
+        const baseSlug = slugifyHeading(text);
+        let id = baseSlug;
+        let suffix = 2;
+        while (usedIds.has(id)) {
+          id = `${baseSlug}-${suffix++}`;
+        }
+        usedIds.add(id);
+
+        const cleanText = String(text).replace(/`([^`]*)`/g, '$1').trim();
+        if (depth === 2 || depth === 3) {
+          headings.push({ depth, id, text: cleanText });
+        }
+
+        const inlineHtml = this.parser.parseInline(tokens);
+        return `<h${depth} id="${escapeHtml(id)}">${inlineHtml} <a class="wk-doc-anchor" href="#${escapeHtml(id)}" aria-label="Link to section: ${escapeHtml(cleanText)}">#</a></h${depth}>\n`;
+      },
+
+      code({ text, lang }) {
+        const cleanLang = (lang || '').trim();
+        const isPreview = /^html(?:\s+|:)preview$/i.test(cleanLang);
+        const langLabel = isPreview ? 'HTML' : (cleanLang || 'TEXT').toUpperCase();
+        const codeBlockHtml = `<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">${escapeHtml(langLabel)}</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>${escapeHtml(text)}</code></pre>
+</div>`;
+
+        if (!isPreview) {
+          return `${codeBlockHtml}\n`;
+        }
+
+        return `<div class="wk-doc-example">
+  <div class="wk-preview-frame">
+    <div class="wk-preview-bar">
+      <span class="wk-preview-label">Preview</span>
+      <span class="wk-badge wk-badge--outline">Live Wakuframe HTML</span>
+    </div>
+    <div class="wk-preview-canvas">
+${text}
+    </div>
+  </div>
+  ${codeBlockHtml}
+</div>\n`;
+      },
+
+      table(token) {
+        const ths = token.header
+          .map((cell) => {
+            const alignCls = cell.align === 'right' ? ' class="wk-table-cell-numeric"' : '';
+            return `<th scope="col"${alignCls}>${this.parser.parseInline(cell.tokens)}</th>`;
+          })
+          .join('');
+        const rowsHtml = token.rows
+          .map((row) => {
+            const tds = row
+              .map((cell) => {
+                const alignCls = cell.align === 'right' ? ' class="wk-table-cell-numeric"' : '';
+                return `<td${alignCls}>${this.parser.parseInline(cell.tokens)}</td>`;
+              })
+              .join('');
+            return `<tr>${tds}</tr>`;
+          })
+          .join('\n');
+
+        return `<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr>${ths}</tr></thead>
+    <tbody>
+${rowsHtml}
+    </tbody>
+  </table>
+</div>\n`;
+      },
+
+      link(token) {
+        const rawHref = String(token.href || '');
+        const resolvedHref = rawHref.replace(/\{\{root\}\}/g, relRoot);
+        const titleAttr = token.title ? ` title="${escapeHtml(token.title)}"` : '';
+        const isExternal = /^https?:\/\//i.test(resolvedHref);
+        const externalAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a href="${escapeHtml(resolvedHref)}"${titleAttr}${externalAttrs}>${this.parser.parseInline(token.tokens)}</a>`;
+      }
+    }
+  });
+
+  const preprocessed = preprocessPreviewComments(rawBody);
+  const html = md.parse(preprocessed);
+  return { html, headings };
+}
+
+function loadDocs() {
+  const docsDir = path.join(ROOT_DIR, 'site/content/docs');
+  if (!fs.existsSync(docsDir)) {
+    throw new Error('Missing site/content/docs directory');
+  }
+  const files = fs.readdirSync(docsDir)
+    .filter((f) => f.endsWith('.md'))
+    .sort();
+
+  const docs = files.map((fileName) => {
+    const raw = fs.readFileSync(path.join(docsDir, fileName), 'utf8');
+    const { meta, body } = parseFrontMatter(raw, fileName);
+    const slug = String(meta.slug).replace(/^\/+|\/+$/g, '');
+    const out = slug === '' ? 'docs/index.html' : `docs/${slug}/index.html`;
+    return {
+      fileName,
+      title: String(meta.title),
+      description: String(meta.description),
+      group: String(meta.group),
+      order: Number(meta.order),
+      slug,
+      out,
+      canonicalPath: out,
+      url: out,
+      rawBody: body
+    };
+  });
+
+  docs.sort((a, b) => a.order - b.order || a.fileName.localeCompare(b.fileName));
+  return docs;
+}
+
+function groupDocsForSidebar(docs) {
+  const groups = [];
+  const map = new Map();
+  for (const doc of docs) {
+    if (!map.has(doc.group)) {
+      const entry = { name: doc.group, items: [] };
+      map.set(doc.group, entry);
+      groups.push(entry);
+    }
+    map.get(doc.group).items.push(doc);
+  }
+  return groups;
+}
+
+function renderDocsShellPage(opts) {
+  const {
+    cfg,
+    lang,
+    relRoot,
+    pageTitle,
+    description,
+    canonicalPath,
+    enHref,
+    idHref,
+    enCanonicalPath,
+    idCanonicalPath,
+    groups,
+    activeOut,
+    mainHtml
+  } = opts;
+
+  const isId = lang === 'id';
+  const toCanonicalUrl = (p) => `${SITE_BASE_URL}/${p}`.replace(/\/index\.html$/, '/');
+  const canonicalUrl = toCanonicalUrl(canonicalPath);
+  const enFullUrl = toCanonicalUrl(enCanonicalPath);
+  const idFullUrl = toCanonicalUrl(idCanonicalPath);
+  const ogImageUrl = `${SITE_BASE_URL}/assets/site/og-wakuframe.png`;
+
+  const labels = isId
+    ? {
+        skip: 'Langsung ke konten utama',
+        brandHref: `${relRoot}id/index.html`,
+        home: 'Beranda',
+        demo: 'Demo Langsung',
+        support: 'Dukung di Trakteer',
+        sidebarLabel: 'Navigasi dokumentasi',
+        sidebarClose: 'Tutup navigasi',
+        drawerOpen: 'Buka navigasi',
+        collapseLabel: 'Ciutkan bilah samping',
+        searchLabel: 'Cari dokumentasi',
+        searchPlaceholder: 'Cari dokumentasi (EN)...',
+        searchResultsLabel: 'Hasil pencarian dokumentasi',
+        siteGroup: 'Situs',
+        langSwitchLabel: 'Pilihan bahasa',
+        footerKnownIssues: 'Isu Diketahui',
+        footerChangelog: 'Catatan Perubahan',
+        footerLicense: 'Lisensi MIT',
+        footerNotices: 'Pihak Ketiga'
+      }
+    : {
+        skip: 'Skip to main content',
+        brandHref: `${relRoot}index.html`,
+        home: 'Home',
+        demo: 'Demo Hub',
+        support: 'Support',
+        sidebarLabel: 'Documentation navigation',
+        sidebarClose: 'Close navigation',
+        drawerOpen: 'Open navigation',
+        collapseLabel: 'Toggle sidebar',
+        searchLabel: 'Search documentation',
+        searchPlaceholder: 'Search docs...',
+        searchResultsLabel: 'Documentation search results',
+        siteGroup: 'Site',
+        langSwitchLabel: 'Language selector',
+        footerKnownIssues: 'Known Issues',
+        footerChangelog: 'Changelog',
+        footerLicense: 'MIT License',
+        footerNotices: 'Third-Party Notices'
+      };
+
+  const homeHref = isId ? `${relRoot}id/index.html` : `${relRoot}index.html`;
+  const demoHref = isId ? `${relRoot}id/demo/index.html` : `${relRoot}demo/index.html`;
+
+  const sidebarGroupsHtml = groups
+    .map((group) => {
+      const iconName = DOC_GROUP_ICONS[group.name] || 'components';
+      const itemsHtml = group.items
+        .map((item) => {
+          const isActive = item.out === activeOut;
+          const activeCls = isActive ? ' wk-nav-link--active' : '';
+          const currentAttr = isActive ? ' aria-current="page"' : '';
+          return `            <li>
+              <a href="${relRoot}${escapeHtml(item.url)}" class="wk-nav-link${activeCls}"${currentAttr}>
+                ${icon(iconName)}
+                <span class="wk-nav-text">${escapeHtml(item.title)}</span>
+              </a>
+            </li>`;
+        })
+        .join('\n');
+
+      return `        <div class="wk-nav-group">
+          <span class="wk-nav-label">${escapeHtml(group.name)}</span>
+          <ul class="wk-nav-list">
+${itemsHtml}
+          </ul>
+        </div>`;
+    })
+    .join('\n\n');
+
+  const enActiveCls = !isId ? ' wk-lang-link--active' : '';
+  const idActiveCls = isId ? ' wk-lang-link--active' : '';
+
+  return `<!DOCTYPE html>
+<html lang="${lang}" data-wk-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" content="${escapeHtml(pageTitle)}">
+  <title>${escapeHtml(pageTitle)} — ${escapeHtml(cfg.brandName)} Docs</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+  <meta property="og:title" content="${escapeHtml(pageTitle)} — ${escapeHtml(cfg.brandName)} Docs">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+  <meta property="og:image" content="${escapeHtml(ogImageUrl)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(pageTitle)} — ${escapeHtml(cfg.brandName)} Docs">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
+  <link rel="alternate" hreflang="en" href="${escapeHtml(enFullUrl)}">
+  <link rel="alternate" hreflang="id" href="${escapeHtml(idFullUrl)}">
+  <link rel="alternate" hreflang="x-default" href="${escapeHtml(enFullUrl)}">
+  <link rel="icon" type="image/svg+xml" href="${relRoot}assets/site/favicon.svg">
+  <link rel="stylesheet" href="${relRoot}dist/wakuframe.min.css">
+  <link id="wk-site-theme-css" rel="stylesheet" href="${relRoot}dist/themes/default.min.css">
+  <link rel="stylesheet" href="${relRoot}assets/site/site.css">
+</head>
+<body data-wk-site-root="${relRoot}">
+  <a class="wk-site-skip" href="#main-content">${escapeHtml(labels.skip)}</a>
+
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="${escapeHtml(labels.sidebarLabel)}">
+      <div class="wk-sidebar-brand">
+        <a href="${escapeHtml(labels.brandHref)}" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>${escapeHtml(cfg.brandShort)}</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>${escapeHtml(cfg.brandName)}</strong>
+            <span class="wk-brand-version">v<span data-wk-version>${escapeHtml(cfg.version)}</span> Docs</span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="${escapeHtml(labels.sidebarClose)}">
+          ${icon('x')}
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="${escapeHtml(labels.sidebarLabel)}">
+${sidebarGroupsHtml}
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">${escapeHtml(labels.siteGroup)}</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="${escapeHtml(homeHref)}" class="wk-nav-link">
+                ${icon('home')}
+                <span class="wk-nav-text">${escapeHtml(labels.home)}</span>
+              </a>
+            </li>
+            <li>
+              <a href="${escapeHtml(demoHref)}" class="wk-nav-link">
+                ${icon('dashboard')}
+                <span class="wk-nav-text">${escapeHtml(labels.demo)}</span>
+              </a>
+            </li>
+            <li>
+              <a href="${TRAKTEER_URL}" class="wk-nav-link" target="_blank" rel="noopener noreferrer">
+                ${icon('bell')}
+                <span class="wk-nav-text">${escapeHtml(labels.support)}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="${escapeHtml(labels.drawerOpen)}">
+            ${icon('menu')}
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="${escapeHtml(labels.collapseLabel)}">
+            ${icon('chevron-left')}
+          </button>
+          <div class="wk-topbar-search wk-doc-search" role="search" data-wk-doc-search>
+            <label for="wk-doc-search-input" class="wk-sr-only">${escapeHtml(labels.searchLabel)}</label>
+            <svg class="wk-icon wk-topbar-search-icon" aria-hidden="true"><use href="#wk-icon-search"></use></svg>
+            <input
+              id="wk-doc-search-input"
+              type="search"
+              class="wk-topbar-search-input"
+              placeholder="${escapeHtml(labels.searchPlaceholder)}"
+              autocomplete="off"
+              aria-controls="wk-doc-search-results"
+              aria-expanded="false"
+            >
+            <div id="wk-doc-search-results" class="wk-doc-search-results" role="region" aria-label="${escapeHtml(labels.searchResultsLabel)}" hidden></div>
+          </div>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <div class="wk-doc-top-links">
+            <a class="wk-doc-top-link" href="${escapeHtml(homeHref)}">${escapeHtml(labels.home)}</a>
+            <a class="wk-doc-top-link" href="${escapeHtml(demoHref)}">${escapeHtml(labels.demo)}</a>
+            <a class="wk-doc-top-link" href="${TRAKTEER_URL}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels.support)}</a>
+          </div>
+          <div class="wk-lang-switch" role="group" aria-label="${escapeHtml(labels.langSwitchLabel)}">
+            <a class="wk-lang-link${enActiveCls}" href="${escapeHtml(enHref)}" hreflang="en" lang="en"${!isId ? ' aria-current="true"' : ''}>EN</a>
+            <a class="wk-lang-link${idActiveCls}" href="${escapeHtml(idHref)}" hreflang="id" lang="id"${isId ? ' aria-current="true"' : ''}>ID</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="wk-content">
+${mainHtml}
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">&copy; <span data-wk-year>${escapeHtml(cfg.copyrightYear)}</span> <strong data-wk-brand>${escapeHtml(cfg.brandName)}</strong> &middot; MIT License</p>
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
+            <a class="wk-site-footer-link" href="${relRoot}KNOWN-ISSUES.md">${escapeHtml(labels.footerKnownIssues)}</a>
+            <a class="wk-site-footer-link" href="${relRoot}CHANGELOG.md">${escapeHtml(labels.footerChangelog)}</a>
+            <a class="wk-site-footer-link" href="${relRoot}LICENSE">${escapeHtml(labels.footerLicense)}</a>
+            <a class="wk-site-footer-link" href="${relRoot}THIRD-PARTY-NOTICES.md">${escapeHtml(labels.footerNotices)}</a>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-version>${escapeHtml(cfg.version)}</span> (pre-1.0)</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="${relRoot}dist/wakuframe.min.js" defer></script>
+  <script src="${relRoot}assets/site/search-index.js" defer></script>
+  <script src="${relRoot}assets/site/site.js" defer></script>
+</body>
+</html>
+`;
+}
+
+function renderDocPageMain(cfg, doc, prevDoc, nextDoc, relRoot, bodyHtml) {
+  const editUrl = `${REPO_URL}/blob/main/site/content/docs/${doc.fileName}`;
+  const isRootDoc = doc.slug === '';
+  const breadcrumbLast = isRootDoc
+    ? `<li aria-current="page">${escapeHtml(doc.title)}</li>`
+    : `<li><a href="${relRoot}docs/index.html">Docs</a></li>
+                <li aria-current="page">${escapeHtml(doc.title)}</li>`;
+
+  const prevHtml = prevDoc
+    ? `<a class="wk-doc-pager-card" href="${relRoot}${escapeHtml(prevDoc.url)}">
+        <span class="wk-doc-pager-dir">${icon('chevron-left')} Previous</span>
+        <span class="wk-doc-pager-title">${escapeHtml(prevDoc.title)}</span>
+      </a>`
+    : '<span class="wk-doc-pager-spacer" aria-hidden="true"></span>';
+
+  const nextHtml = nextDoc
+    ? `<a class="wk-doc-pager-card wk-doc-pager-card--next" href="${relRoot}${escapeHtml(nextDoc.url)}">
+        <span class="wk-doc-pager-dir">Next ${icon('chevron-right')}</span>
+        <span class="wk-doc-pager-title">${escapeHtml(nextDoc.title)}</span>
+      </a>`
+    : '<span class="wk-doc-pager-spacer" aria-hidden="true"></span>';
+
+  return `        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb-list">
+                <li><a href="${relRoot}index.html">Home</a></li>
+                ${breadcrumbLast}
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">${escapeHtml(doc.title)}</h1>
+            <p class="wk-page-subtitle">${escapeHtml(doc.description)}</p>
+          </div>
+          <div class="wk-page-actions">
+            <span class="wk-badge wk-badge--primary">${escapeHtml(doc.group)}</span>
+            <span class="wk-badge wk-badge--outline">v${escapeHtml(cfg.version)}</span>
+          </div>
+        </div>
+
+        <article class="wk-doc-prose">
+${bodyHtml}
+        </article>
+
+        <div class="wk-doc-meta-bar">
+          <a class="wk-btn wk-btn--secondary wk-btn--sm" href="${escapeHtml(editUrl)}" target="_blank" rel="noopener noreferrer">
+            ${icon('edit')}
+            <span>Edit this page on GitHub</span>
+          </a>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v${escapeHtml(cfg.version)}) &middot; MIT License</span>
+        </div>
+
+        <nav class="wk-doc-pager" aria-label="Documentation pagination">
+          ${prevHtml}
+          ${nextHtml}
+        </nav>`;
+}
+
+function renderIdDocsBridgeMain(cfg, groups, relRoot) {
+  const groupCardsHtml = groups
+    .map((group) => {
+      const linksHtml = group.items
+        .map(
+          (item) => `<li>
+                <a class="wk-site-footer-link" href="${relRoot}${escapeHtml(item.url)}">${escapeHtml(item.title)}</a>
+                <p class="wk-text-xs wk-text-muted wk-mb-0">${escapeHtml(item.description)}</p>
+              </li>`
+        )
+        .join('\n              ');
+
+      return `<article class="wk-card">
+            <header class="wk-card-header">
+              <h2 class="wk-card-title">${escapeHtml(group.name)}</h2>
+              <span class="wk-badge wk-badge--outline">English</span>
+            </header>
+            <div class="wk-card-body">
+              <ul class="wk-site-footer-list">
+              ${linksHtml}
+              </ul>
+            </div>
+          </article>`;
+    })
+    .join('\n          ');
+
+  return `        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb-list">
+                <li><a href="${relRoot}id/index.html">Beranda</a></li>
+                <li aria-current="page">Dokumentasi</li>
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">Dokumentasi Wakuframe (Jembatan Bahasa)</h1>
+            <p class="wk-page-subtitle">Panduan teknis lengkap saat ini tersedia dalam bahasa Inggris sambil mempertahankan beranda dan pusat demo berbahasa Indonesia.</p>
+          </div>
+          <div class="wk-page-actions">
+            <a class="wk-btn wk-btn--primary" href="${relRoot}docs/index.html">
+              ${icon('chevron-right')}
+              <span>Buka Dokumentasi (EN)</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="wk-alert wk-alert--info wk-mb-6" role="status">
+          <span class="wk-alert-icon" aria-hidden="true">${icon('info')}</span>
+          <div class="wk-alert-body">
+            <p class="wk-alert-title">Dokumentasi Teknis Saat Ini Berbahasa Inggris</p>
+            <p class="wk-alert-desc">
+              Untuk menjaga keakuratan referensi kelas <code>.wk-*</code>, token <code>--wk-*</code>, dan API JavaScript selama masa pra-1.0 (<code>v${escapeHtml(cfg.version)}</code>), halaman dokumentasi mendalam ditulis dalam bahasa Inggris. Beranda (<a href="${relRoot}id/index.html">Beranda ID</a>) dan <a href="${relRoot}id/demo/index.html">Pusat Demo ID</a> tetap tersedia dalam bahasa Indonesia.
+            </p>
+          </div>
+        </div>
+
+        <div class="wk-grid wk-grid-cols-2 wk-gap-6 wk-mb-6">
+          ${groupCardsHtml}
+        </div>
+
+        <article class="wk-card wk-card--accent">
+          <header class="wk-card-header">
+            <h2 class="wk-card-title">Tautan Cepat Repositori</h2>
+            <span class="wk-badge wk-badge--primary">v${escapeHtml(cfg.version)}</span>
+          </header>
+          <div class="wk-card-body">
+            <div class="wk-flex wk-flex-wrap wk-gap-3">
+              <a class="wk-btn wk-btn--primary" href="${relRoot}docs/quick-start/index.html">Quick Start (EN)</a>
+              <a class="wk-btn wk-btn--secondary" href="${relRoot}docs/installation/index.html">Installation Matrix (EN)</a>
+              <a class="wk-btn wk-btn--secondary" href="${relRoot}id/demo/index.html">Pusat Demo (ID)</a>
+              <a class="wk-btn wk-btn--secondary" href="${relRoot}KNOWN-ISSUES.md">KNOWN-ISSUES.md</a>
+            </div>
+          </div>
+        </article>`;
+}
+
+function generateRobotsAndSitemap(docs) {
   const robots = `User-agent: *
 Allow: /
 
@@ -1296,6 +1892,24 @@ Sitemap: ${SITE_BASE_URL}/sitemap.xml
     }
   }
 
+  const idDocsUrl = `${SITE_BASE_URL}/id/docs/`;
+  for (const doc of docs) {
+    const enDocUrl = `${SITE_BASE_URL}/${doc.canonicalPath}`.replace(/\/index\.html$/, '/');
+    entries.push(`  <url>
+    <loc>${enDocUrl}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${enDocUrl}" />
+    <xhtml:link rel="alternate" hreflang="id" href="${idDocsUrl}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${enDocUrl}" />
+  </url>`);
+  }
+
+  entries.push(`  <url>
+    <loc>${idDocsUrl}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE_BASE_URL}/docs/" />
+    <xhtml:link rel="alternate" hreflang="id" href="${idDocsUrl}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_BASE_URL}/docs/" />
+  </url>`);
+
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -1314,6 +1928,9 @@ async function main() {
   const cfg = readJson('wakuframe.config.json');
   copySiteAssets();
   await generateOgBanner(cfg);
+
+  const docs = loadDocs();
+  const docGroups = groupDocsForSidebar(docs);
 
   const pages = [
     {
@@ -1409,7 +2026,63 @@ async function main() {
     written.push(writeOutput(page.out, html));
   }
 
-  generateRobotsAndSitemap();
+  const searchIndex = [];
+  for (let i = 0; i < docs.length; i++) {
+    const doc = docs[i];
+    const relRoot = getRelRoot(doc.out);
+    const prevDoc = i > 0 ? docs[i - 1] : null;
+    const nextDoc = i < docs.length - 1 ? docs[i + 1] : null;
+    const { html: bodyHtml, headings } = renderDocMarkdown(doc.rawBody, relRoot, doc.fileName);
+
+    searchIndex.push({
+      title: doc.title,
+      description: doc.description,
+      group: doc.group,
+      url: doc.url,
+      headings: headings.map((h) => ({ id: h.id, text: h.text }))
+    });
+
+    const pageHtml = renderDocsShellPage({
+      cfg,
+      lang: 'en',
+      relRoot,
+      pageTitle: doc.title,
+      description: doc.description,
+      canonicalPath: doc.canonicalPath,
+      enHref: 'index.html',
+      idHref: `${relRoot}id/docs/index.html`,
+      enCanonicalPath: doc.canonicalPath,
+      idCanonicalPath: 'id/docs/index.html',
+      groups: docGroups,
+      activeOut: doc.out,
+      mainHtml: renderDocPageMain(cfg, doc, prevDoc, nextDoc, relRoot, bodyHtml)
+    });
+    written.push(writeOutput(doc.out, pageHtml));
+  }
+
+  // Indonesian docs bridge page (/id/docs/index.html)
+  const idDocsRelRoot = getRelRoot('id/docs/index.html');
+  const idDocsHtml = renderDocsShellPage({
+    cfg,
+    lang: 'id',
+    relRoot: idDocsRelRoot,
+    pageTitle: 'Dokumentasi (Jembatan Bahasa)',
+    description: 'Dokumentasi teknis Wakuframe saat ini tersedia dalam bahasa Inggris, dengan indeks tautan lengkap dalam bahasa Indonesia.',
+    canonicalPath: 'id/docs/index.html',
+    enHref: `${idDocsRelRoot}docs/index.html`,
+    idHref: 'index.html',
+    enCanonicalPath: 'docs/index.html',
+    idCanonicalPath: 'id/docs/index.html',
+    groups: docGroups,
+    activeOut: '',
+    mainHtml: renderIdDocsBridgeMain(cfg, docGroups, idDocsRelRoot)
+  });
+  written.push(writeOutput('id/docs/index.html', idDocsHtml));
+
+  const searchIndexJs = `window.WAKUFRAME_SEARCH_INDEX = ${JSON.stringify(searchIndex, null, 2)};\n`;
+  written.push(writeOutput('assets/site/search-index.js', searchIndexJs));
+
+  generateRobotsAndSitemap(docs);
   written.push('robots.txt', 'sitemap.xml', 'assets/site/site.css', 'assets/site/site.js', 'assets/site/og-wakuframe.png');
 
   console.log(`Site build complete (${written.length} outputs):`);
