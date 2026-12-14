@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="wk-page-title" content="Component Showcase">
+  <title>Component Showcase — Wakuframe</title>
+  <link rel="stylesheet" href="../dist/wakuframe.css">
+</head>
+<body>
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Primary navigation">
+      <div class="wk-sidebar-brand">
+        <a href="dashboard.html" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.1.0</span></span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Sidebar navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Workspace</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="dashboard.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="list.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+                <span class="wk-nav-text">Data List</span>
+              </a>
+            </li>
+            <li>
+              <a href="form.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-form"></use></svg>
+                <span class="wk-nav-text">Forms</span>
+              </a>
+            </li>
+            <li>
+              <a href="showcase.html" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Showcase</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Standalone</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="login.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-login"></use></svg>
+                <span class="wk-nav-text">Login</span>
+              </a>
+            </li>
+            <li>
+              <a href="404.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-alert-triangle"></use></svg>
+                <span class="wk-nav-text">404 Error</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+          <div class="wk-topbar-search" role="search">
+            <label for="wk-topbar-search-input" class="wk-sr-only">Search showcase</label>
+            <svg class="wk-icon wk-topbar-search-icon" aria-hidden="true"><use href="#wk-icon-search"></use></svg>
+            <input id="wk-topbar-search-input" type="search" class="wk-topbar-search-input" placeholder="Search tokens, icons...">
+          </div>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <button
+            type="button"
+            class="wk-topbar-icon-btn"
+            aria-label="Send test notification"
+            data-wk-toast-trigger
+            data-wk-toast-variant="info"
+            data-wk-toast-title="Inbox Up to Date"
+            data-wk-toast-message="No unread system alerts in the last 15 minutes."
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+          </button>
+          <div class="wk-dropdown" data-wk-dropdown>
+            <button
+              type="button"
+              class="wk-topbar-icon-btn"
+              data-wk-dropdown-toggle
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-label="Account menu"
+            >
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-user"></use></svg>
+              <span class="wk-topbar-user-label">Admin</span>
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-down"></use></svg>
+            </button>
+            <div class="wk-dropdown-menu wk-dropdown-menu--right" data-wk-dropdown-menu role="menu" aria-label="Account menu">
+              <a href="dashboard.html" class="wk-dropdown-item" role="menuitem">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span>Dashboard</span>
+              </a>
+              <a href="form.html" class="wk-dropdown-item" role="menuitem">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span>Workspace Settings</span>
+              </a>
+              <hr class="wk-dropdown-divider">
+              <a href="login.html" class="wk-dropdown-item wk-dropdown-item--danger" role="menuitem">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-logout"></use></svg>
+                <span>Sign Out</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="wk-content">
+        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb-list">
+                <li><a href="dashboard.html">Home</a></li>
+                <li aria-current="page">Showcase</li>
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">Component Showcase</h1>
+            <p class="wk-page-subtitle">Design tokens, typography, responsive layout shell, and every library component and variant.</p>
+          </div>
+          <div class="wk-page-actions">
+            <a href="#buttons" class="wk-btn wk-btn--primary wk-btn--sm">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+              <span>Browse Components</span>
+            </a>
+          </div>
+        </div>
+
+        <nav aria-label="Showcase sections" class="wk-flex wk-flex-wrap wk-items-center wk-gap-2 wk-mb-6">
+          <a href="#typography" class="wk-pill">Typography</a>
+          <a href="#icons" class="wk-pill">Icons</a>
+          <a href="#borders-shadows" class="wk-pill">Borders &amp; Shadows</a>
+          <a href="#colors" class="wk-pill">Colors</a>
+          <a href="#buttons" class="wk-pill">Buttons</a>
+          <a href="#forms" class="wk-pill">Forms</a>
+          <a href="#cards" class="wk-pill">Cards</a>
+          <a href="#stats" class="wk-pill">Stat Cards</a>
+          <a href="#tables" class="wk-pill">Tables</a>
+          <a href="#badges-avatars" class="wk-pill">Badges &amp; Avatars</a>
+          <a href="#navigation-progress" class="wk-pill">Breadcrumbs &amp; Progress</a>
+          <a href="#empty-chart" class="wk-pill">Empty &amp; Chart</a>
+          <a href="#alerts" class="wk-pill">Alerts</a>
+          <a href="#dropdowns-tabs" class="wk-pill">Dropdowns &amp; Tabs</a>
+          <a href="#modals-toasts" class="wk-pill">Modals &amp; Toasts</a>
+          <a href="#tooltips" class="wk-pill">Tooltips</a>
+        </nav>
+
+        <section class="wk-mb-10 wk-surface wk-border-thick wk-shadow-md wk-p-6" aria-labelledby="showcase-intro-title">
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-justify-between wk-gap-4">
+            <div>
+              <span class="wk-pill wk-mb-3">COMPLETE COMPONENT LIBRARY</span>
+              <h2 id="showcase-intro-title" class="wk-mb-2">Design Tokens, Shell &amp; UI Components</h2>
+              <p class="wk-text-muted wk-mb-0">
+                Zero-radius geometry, hard offset shadows, WCAG AA contrast pairs, accessible keyboard widgets, and a clean-room geometric SVG icon sprite engineered for direct <code>file://</code> usage.
+              </p>
+            </div>
+            <div class="wk-flex wk-items-center wk-gap-2 wk-bg-primary wk-border wk-shadow-sm wk-px-4 wk-py-3">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+              <span class="wk-font-mono wk-text-sm wk-font-bold">dist/wakuframe.css</span>
+            </div>
+          </div>
+        </section>
+
+    <!-- Typography Section -->
+    <section id="typography" class="wk-mb-10" aria-labelledby="typography-heading">
+      <div class="wk-flex wk-items-center wk-gap-2 wk-mb-4">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-form"></use></svg>
+        <h2 id="typography-heading">Typography Scale</h2>
+      </div>
+
+      <div class="wk-grid wk-grid-cols-2 wk-gap-6">
+        <div class="wk-surface wk-border wk-shadow-md wk-p-6">
+          <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted wk-mb-4">Headings (h1 – h6)</h3>
+          <div class="wk-flex wk-flex-col wk-gap-3">
+            <div class="wk-flex wk-items-center wk-justify-between wk-gap-4">
+              <h1>Heading 1</h1>
+              <span class="wk-pill">--wk-text-4xl</span>
+            </div>
+            <div class="wk-flex wk-items-center wk-justify-between wk-gap-4">
+              <h2>Heading 2</h2>
+              <span class="wk-pill">--wk-text-3xl</span>
+            </div>
+            <div class="wk-flex wk-items-center wk-justify-between wk-gap-4">
+              <h3>Heading 3</h3>
+              <span class="wk-pill">--wk-text-2xl</span>
+            </div>
+            <div class="wk-flex wk-items-center wk-justify-between wk-gap-4">
+              <h4>Heading 4</h4>
+              <span class="wk-pill">--wk-text-xl</span>
+            </div>
+            <div class="wk-flex wk-items-center wk-justify-between wk-gap-4">
+              <h5>Heading 5</h5>
+              <span class="wk-pill">--wk-text-lg</span>
+            </div>
+            <div class="wk-flex wk-items-center wk-justify-between wk-gap-4">
+              <h6>Heading 6</h6>
+              <span class="wk-pill">--wk-text-base</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wk-surface wk-border wk-shadow-md wk-p-6">
+          <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted wk-mb-4">Utility Sizes &amp; Families</h3>
+          <div class="wk-flex wk-flex-col wk-gap-2 wk-mb-6">
+            <p class="wk-text-4xl wk-font-black wk-leading-tight wk-mb-0">4XL Display</p>
+            <p class="wk-text-3xl wk-font-bold wk-leading-tight wk-mb-0">3XL Section</p>
+            <p class="wk-text-2xl wk-font-bold wk-leading-tight wk-mb-0">2XL Card Title</p>
+            <p class="wk-text-xl wk-font-medium wk-mb-0">XL Subheading</p>
+            <p class="wk-text-lg wk-font-medium wk-mb-0">LG Lead Copy</p>
+            <p class="wk-text-base wk-mb-0">Base body copy for operational tables and forms.</p>
+            <p class="wk-text-sm wk-text-muted wk-mb-0">SM muted helper copy for metadata and captions.</p>
+            <p class="wk-text-xs wk-font-mono wk-uppercase wk-mb-0">XS MONOSPACE TOKEN LABEL</p>
+          </div>
+
+          <pre><code>/* Monospace Token Inspection */
+--wk-font-sans: system-ui, ...;
+--wk-font-mono: ui-monospace, ...;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Icons Section -->
+    <section id="icons" class="wk-mb-10" aria-labelledby="icons-heading">
+      <div class="wk-flex wk-items-center wk-justify-between wk-flex-wrap wk-gap-2 wk-mb-4">
+        <div class="wk-flex wk-items-center wk-gap-2">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+          <h2 id="icons-heading">Icon Sprite (34 Geometric Icons)</h2>
+        </div>
+        <span class="wk-pill">24x24 viewBox / stroke-width: 2.25</span>
+      </div>
+
+      <div class="wk-icon-grid">
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+          <span class="wk-font-mono wk-text-xs">dashboard</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+          <span class="wk-font-mono wk-text-xs">list</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-form"></use></svg>
+          <span class="wk-font-mono wk-text-xs">form</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+          <span class="wk-font-mono wk-text-xs">components</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-login"></use></svg>
+          <span class="wk-font-mono wk-text-xs">login</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-alert-triangle"></use></svg>
+          <span class="wk-font-mono wk-text-xs">alert-triangle</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-search"></use></svg>
+          <span class="wk-font-mono wk-text-xs">search</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          <span class="wk-font-mono wk-text-xs">menu</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          <span class="wk-font-mono wk-text-xs">chevron-left</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg>
+          <span class="wk-font-mono wk-text-xs">chevron-right</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-down"></use></svg>
+          <span class="wk-font-mono wk-text-xs">chevron-down</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-up"></use></svg>
+          <span class="wk-font-mono wk-text-xs">chevron-up</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-user"></use></svg>
+          <span class="wk-font-mono wk-text-xs">user</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+          <span class="wk-font-mono wk-text-xs">settings</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-logout"></use></svg>
+          <span class="wk-font-mono wk-text-xs">logout</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-plus"></use></svg>
+          <span class="wk-font-mono wk-text-xs">plus</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+          <span class="wk-font-mono wk-text-xs">edit</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+          <span class="wk-font-mono wk-text-xs">trash</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+          <span class="wk-font-mono wk-text-xs">eye</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-check"></use></svg>
+          <span class="wk-font-mono wk-text-xs">check</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+          <span class="wk-font-mono wk-text-xs">x</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+          <span class="wk-font-mono wk-text-xs">info</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-check-circle"></use></svg>
+          <span class="wk-font-mono wk-text-xs">check-circle</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x-circle"></use></svg>
+          <span class="wk-font-mono wk-text-xs">x-circle</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+          <span class="wk-font-mono wk-text-xs">bell</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-arrow-up"></use></svg>
+          <span class="wk-font-mono wk-text-xs">arrow-up</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-arrow-down"></use></svg>
+          <span class="wk-font-mono wk-text-xs">arrow-down</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-arrow-up-down"></use></svg>
+          <span class="wk-font-mono wk-text-xs">arrow-up-down</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-filter"></use></svg>
+          <span class="wk-font-mono wk-text-xs">filter</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-download"></use></svg>
+          <span class="wk-font-mono wk-text-xs">download</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-upload"></use></svg>
+          <span class="wk-font-mono wk-text-xs">upload</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-folder"></use></svg>
+          <span class="wk-font-mono wk-text-xs">folder</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-clock"></use></svg>
+          <span class="wk-font-mono wk-text-xs">clock</span>
+        </div>
+        <div class="wk-icon-tile">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+          <span class="wk-font-mono wk-text-xs">home</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Borders & Shadows Section -->
+    <section id="borders-shadows" class="wk-mb-10" aria-labelledby="borders-shadows-heading">
+      <div class="wk-flex wk-items-center wk-gap-2 wk-mb-4">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+        <h2 id="borders-shadows-heading">Borders &amp; Hard Offset Shadows</h2>
+      </div>
+
+      <div class="wk-grid wk-grid-cols-3 wk-gap-6">
+        <div class="wk-shadow-box wk-shadow-none">
+          <strong class="wk-font-bold">Shadow None</strong>
+          <span class="wk-font-mono wk-text-xs wk-text-muted wk-mt-4">.wk-shadow-none / --wk-shadow-none</span>
+        </div>
+        <div class="wk-shadow-box wk-shadow-sm">
+          <strong class="wk-font-bold">Shadow Small (2px)</strong>
+          <span class="wk-font-mono wk-text-xs wk-text-muted wk-mt-4">.wk-shadow-sm / --wk-shadow-sm</span>
+        </div>
+        <div class="wk-shadow-box wk-shadow-md">
+          <strong class="wk-font-bold">Shadow Medium (4px)</strong>
+          <span class="wk-font-mono wk-text-xs wk-text-muted wk-mt-4">.wk-shadow-md / --wk-shadow-md</span>
+        </div>
+        <div class="wk-shadow-box wk-shadow-lg">
+          <strong class="wk-font-bold">Shadow Large (6px)</strong>
+          <span class="wk-font-mono wk-text-xs wk-text-muted wk-mt-4">.wk-shadow-lg / --wk-shadow-lg</span>
+        </div>
+        <div class="wk-shadow-box wk-border wk-shadow-sm">
+          <strong class="wk-font-bold">Standard Border (2px)</strong>
+          <span class="wk-font-mono wk-text-xs wk-text-muted wk-mt-4">.wk-border / --wk-border-width</span>
+        </div>
+        <div class="wk-shadow-box wk-border-thick wk-shadow-md">
+          <strong class="wk-font-bold">Thick Border (3px)</strong>
+          <span class="wk-font-mono wk-text-xs wk-text-muted wk-mt-4">.wk-border-thick / --wk-border-width-thick</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color Swatches Section -->
+    <section id="colors" class="wk-mb-10" aria-labelledby="colors-heading">
+      <div class="wk-flex wk-items-center wk-gap-2 wk-mb-4">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+        <h2 id="colors-heading">Color Tokens &amp; Contrast Pairs</h2>
+      </div>
+
+      <div class="wk-swatch-grid">
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--bg"><span>#F4F1EA</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Background</strong>
+            <code class="wk-text-xs">--wk-color-bg</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--surface"><span>#FFFFFF</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Surface</strong>
+            <code class="wk-text-xs">--wk-color-surface</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--surface-subtle"><span>#EAE5D9</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Surface Subtle</strong>
+            <code class="wk-text-xs">--wk-color-surface-subtle</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--surface-muted"><span>#DCD6C8</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Surface Muted</strong>
+            <code class="wk-text-xs">--wk-color-surface-muted</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--ink"><span>#111111</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Ink &amp; Border</strong>
+            <code class="wk-text-xs">--wk-color-ink</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--ink-muted"><span>#4A4A4A</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Ink Muted</strong>
+            <code class="wk-text-xs">--wk-color-ink-muted</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--primary"><span>#FFE500</span><span>Hoverable</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Primary</strong>
+            <code class="wk-text-xs">--wk-color-primary</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--primary-soft"><span>#FFF7B2</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Primary Soft</strong>
+            <code class="wk-text-xs">--wk-color-primary-soft</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--accent"><span>#5B3DF5</span><span>Hoverable</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Accent</strong>
+            <code class="wk-text-xs">--wk-color-accent</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--accent-soft"><span>#EDE9FE</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Accent Soft</strong>
+            <code class="wk-text-xs">--wk-color-accent-soft</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--success"><span>#22C55E</span><span>Hoverable</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Success</strong>
+            <code class="wk-text-xs">--wk-color-success</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--success-soft"><span>#DCFCE7</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Success Soft</strong>
+            <code class="wk-text-xs">--wk-color-success-soft</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--warning"><span>#FF9F1C</span><span>Hoverable</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Warning</strong>
+            <code class="wk-text-xs">--wk-color-warning</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--warning-soft"><span>#FEF3C7</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Warning Soft</strong>
+            <code class="wk-text-xs">--wk-color-warning-soft</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--danger"><span>#D62828</span><span>Hoverable</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Danger</strong>
+            <code class="wk-text-xs">--wk-color-danger</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--danger-soft"><span>#FEE2E2</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Danger Soft</strong>
+            <code class="wk-text-xs">--wk-color-danger-soft</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--info"><span>#38BDF8</span><span>Hoverable</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Info</strong>
+            <code class="wk-text-xs">--wk-color-info</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--info-soft"><span>#E0F2FE</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Info Soft</strong>
+            <code class="wk-text-xs">--wk-color-info-soft</code>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Buttons Section -->
+    <section id="buttons" class="wk-mb-10" aria-labelledby="buttons-heading">
+      <div class="wk-flex wk-items-center wk-gap-2 wk-mb-4">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+        <h2 id="buttons-heading">Buttons</h2>
+      </div>
+
+      <div class="wk-grid wk-grid-cols-2 wk-gap-6">
+        <div class="wk-surface wk-border wk-shadow-md wk-p-6">
+          <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted wk-mb-4">Variants</h3>
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-3">
+            <button type="button" class="wk-btn wk-btn--primary">Primary</button>
+            <button type="button" class="wk-btn wk-btn--accent">Accent</button>
+            <button type="button" class="wk-btn wk-btn--secondary">Secondary</button>
+            <button type="button" class="wk-btn wk-btn--success">Success</button>
+            <button type="button" class="wk-btn wk-btn--warning">Warning</button>
+            <button type="button" class="wk-btn wk-btn--danger">Danger</button>
+            <button type="button" class="wk-btn wk-btn--ghost">Ghost</button>
+          </div>
+        </div>
+
+        <div class="wk-surface wk-border wk-shadow-md wk-p-6">
+          <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted wk-mb-4">Sizes</h3>
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-3">
+            <button type="button" class="wk-btn wk-btn--primary wk-btn--sm">Small</button>
+            <button type="button" class="wk-btn wk-btn--primary wk-btn--md">Medium</button>
+            <button type="button" class="wk-btn wk-btn--primary wk-btn--lg">Large</button>
+          </div>
+        </div>
+
+        <div class="wk-surface wk-border wk-shadow-md wk-p-6">
+          <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted wk-mb-4">With Icons &amp; Icon-Only</h3>
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-3">
+            <button type="button" class="wk-btn wk-btn--primary">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-plus"></use></svg>
+              <span>New Item</span>
+            </button>
+            <button type="button" class="wk-btn wk-btn--secondary">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-download"></use></svg>
+              <span>Export</span>
+            </button>
+            <button type="button" class="wk-btn wk-btn--secondary wk-btn--icon wk-btn--sm" aria-label="Edit record">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+            </button>
+            <button type="button" class="wk-btn wk-btn--accent wk-btn--icon" aria-label="Inspect details">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+            </button>
+            <button type="button" class="wk-btn wk-btn--danger wk-btn--icon wk-btn--lg" aria-label="Delete record">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="wk-surface wk-border wk-shadow-md wk-p-6">
+          <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted wk-mb-4">Disabled &amp; Button Group</h3>
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-3 wk-mb-4">
+            <button type="button" class="wk-btn wk-btn--primary" disabled>Disabled Primary</button>
+            <button type="button" class="wk-btn wk-btn--secondary" disabled>Disabled Secondary</button>
+            <button type="button" class="wk-btn wk-btn--ghost wk-btn--disabled" disabled>Disabled Ghost</button>
+          </div>
+
+          <div class="wk-btn-group" role="group" aria-label="View controls">
+            <button type="button" class="wk-btn wk-btn--primary">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+              <span>List</span>
+            </button>
+            <button type="button" class="wk-btn wk-btn--secondary">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+              <span>Grid</span>
+            </button>
+            <button type="button" class="wk-btn wk-btn--secondary">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-filter"></use></svg>
+              <span>Filter</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forms Section -->
+    <section id="forms" class="wk-mb-10" aria-labelledby="forms-heading">
+      <div class="wk-flex wk-items-center wk-gap-2 wk-mb-4">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-form"></use></svg>
+        <h2 id="forms-heading">Form Controls</h2>
+      </div>
+
+      <div class="wk-grid wk-grid-cols-2 wk-gap-6">
+        <form class="wk-surface wk-border wk-shadow-md wk-p-6 wk-form" action="#forms">
+          <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted">Text Inputs, Addons &amp; Select</h3>
+
+          <div class="wk-field">
+            <label for="wk-demo-name" class="wk-label wk-label--required">Workspace Name</label>
+            <input id="wk-demo-name" type="text" class="wk-input" placeholder="e.g. Wakuframe Ops" aria-describedby="wk-demo-name-help">
+            <span id="wk-demo-name-help" class="wk-help">Visible to all members in the organization header.</span>
+          </div>
+
+          <div class="wk-field">
+            <label for="wk-demo-email" class="wk-label wk-label--required">Admin Email</label>
+            <input id="wk-demo-email" type="email" class="wk-input" placeholder="ops@wakuframe.dev">
+          </div>
+
+          <div class="wk-field">
+            <label for="wk-demo-password" class="wk-label">API Secret</label>
+            <input id="wk-demo-password" type="password" class="wk-input" value="wk-secret-token-01">
+          </div>
+
+          <div class="wk-field">
+            <label for="wk-demo-handle" class="wk-label">Handle (Prefix Addon)</label>
+            <div class="wk-input-group">
+              <span class="wk-input-addon">@</span>
+              <input id="wk-demo-handle" type="text" class="wk-input" placeholder="wakuframe">
+            </div>
+          </div>
+
+          <div class="wk-field">
+            <label for="wk-demo-budget" class="wk-label">Monthly Limit (Prefix &amp; Suffix)</label>
+            <div class="wk-input-group">
+              <span class="wk-input-addon">$</span>
+              <input id="wk-demo-budget" type="text" class="wk-input" value="2500">
+              <span class="wk-input-addon">.00</span>
+            </div>
+          </div>
+
+          <div class="wk-field">
+            <label for="wk-demo-query" class="wk-label">Quick Filter (Attached Button)</label>
+            <div class="wk-input-group">
+              <input id="wk-demo-query" type="search" class="wk-input" placeholder="Search deployment ID...">
+              <button type="button" class="wk-btn wk-btn--primary">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-search"></use></svg>
+                <span>Find</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wk-field">
+            <label for="wk-demo-region" class="wk-label">Deployment Region</label>
+            <select id="wk-demo-region" class="wk-select">
+              <option value="ap-northeast-1">ap-northeast-1 (Tokyo)</option>
+              <option value="us-east-1">us-east-1 (Virginia)</option>
+              <option value="eu-central-1">eu-central-1 (Frankfurt)</option>
+            </select>
+          </div>
+
+          <div class="wk-field">
+            <label for="wk-demo-notes" class="wk-label">Release Notes</label>
+            <textarea id="wk-demo-notes" class="wk-textarea" placeholder="Summarize configuration changes..."></textarea>
+          </div>
+        </form>
+
+        <div class="wk-flex wk-flex-col wk-gap-6">
+          <div class="wk-surface wk-border wk-shadow-md wk-p-6 wk-form">
+            <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted">Validation, Disabled &amp; Readonly</h3>
+
+            <div class="wk-field wk-field--valid">
+              <label for="wk-demo-valid" class="wk-label">Domain Slug</label>
+              <input id="wk-demo-valid" type="text" class="wk-input" value="waku-prod-01" aria-describedby="wk-demo-valid-msg">
+              <span id="wk-demo-valid-msg" class="wk-feedback wk-feedback--valid">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-check-circle"></use></svg>
+                <span>Slug is available and passes naming rules.</span>
+              </span>
+            </div>
+
+            <div class="wk-field wk-field--invalid">
+              <label for="wk-demo-invalid" class="wk-label wk-label--required">Webhook URL</label>
+              <input id="wk-demo-invalid" type="url" class="wk-input" value="http://localhost" aria-invalid="true" aria-describedby="wk-demo-invalid-msg">
+              <span id="wk-demo-invalid-msg" class="wk-feedback wk-feedback--invalid">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x-circle"></use></svg>
+                <span>Must use an HTTPS endpoint for production webhooks.</span>
+              </span>
+            </div>
+
+            <div class="wk-field">
+              <label for="wk-demo-readonly" class="wk-label">Readonly Key</label>
+              <input id="wk-demo-readonly" type="text" class="wk-input" value="wk_live_9842_readonly" readonly>
+            </div>
+
+            <div class="wk-field">
+              <label for="wk-demo-disabled" class="wk-label">Disabled Field</label>
+              <input id="wk-demo-disabled" type="text" class="wk-input" value="Locked by policy" disabled>
+            </div>
+          </div>
+
+          <div class="wk-surface wk-border wk-shadow-md wk-p-6 wk-form">
+            <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted">Checkboxes, Radios &amp; Switches</h3>
+
+            <div class="wk-field">
+              <span class="wk-label">Checkboxes</span>
+              <div class="wk-check-group">
+                <label class="wk-check" for="wk-chk-audit">
+                  <input id="wk-chk-audit" type="checkbox" class="wk-checkbox" checked>
+                  <span>Enable immutable audit log</span>
+                </label>
+                <label class="wk-check" for="wk-chk-alerts">
+                  <input id="wk-chk-alerts" type="checkbox" class="wk-checkbox">
+                  <span>Send weekly digest summary</span>
+                </label>
+                <label class="wk-check wk-check--disabled" for="wk-chk-locked">
+                  <input id="wk-chk-locked" type="checkbox" class="wk-checkbox" checked disabled>
+                  <span>Enforce TLS 1.3 (managed)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="wk-field">
+              <span id="wk-radio-group-label" class="wk-label">Access Tier</span>
+              <div class="wk-check-group" role="radiogroup" aria-labelledby="wk-radio-group-label">
+                <label class="wk-check" for="wk-rad-read">
+                  <input id="wk-rad-read" type="radio" name="wk-demo-tier" value="read" class="wk-radio">
+                  <span>Read-only observer</span>
+                </label>
+                <label class="wk-check" for="wk-rad-admin">
+                  <input id="wk-rad-admin" type="radio" name="wk-demo-tier" value="admin" class="wk-radio" checked>
+                  <span>Workspace administrator</span>
+                </label>
+                <label class="wk-check wk-check--disabled" for="wk-rad-owner">
+                  <input id="wk-rad-owner" type="radio" name="wk-demo-tier" value="owner" class="wk-radio" disabled>
+                  <span>Billing owner (restricted)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="wk-field">
+              <span class="wk-label">Switch Toggles</span>
+              <div class="wk-check-group">
+                <label class="wk-switch" for="wk-sw-auto">
+                  <input id="wk-sw-auto" type="checkbox" class="wk-switch-input" checked>
+                  <span class="wk-switch-track"></span>
+                  <span class="wk-switch-label">Automatic failover enabled</span>
+                </label>
+                <label class="wk-switch" for="wk-sw-maint">
+                  <input id="wk-sw-maint" type="checkbox" class="wk-switch-input">
+                  <span class="wk-switch-track"></span>
+                  <span class="wk-switch-label">Maintenance window lock</span>
+                </label>
+                <label class="wk-switch" for="wk-sw-legacy">
+                  <input id="wk-sw-legacy" type="checkbox" class="wk-switch-input" disabled>
+                  <span class="wk-switch-track"></span>
+                  <span class="wk-switch-label">Legacy API v1 (deprecated)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Cards Section -->
+    <section id="cards" class="wk-mb-10" aria-labelledby="cards-heading">
+      <div class="wk-flex wk-items-center wk-justify-between wk-flex-wrap wk-gap-2 wk-mb-4">
+        <div class="wk-flex wk-items-center wk-gap-2">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+          <h2 id="cards-heading">Cards</h2>
+        </div>
+        <span class="wk-pill">.wk-card</span>
+      </div>
+
+      <div class="wk-grid wk-grid-cols-3 wk-gap-5">
+        <article class="wk-card">
+          <header class="wk-card-header">
+            <h3 class="wk-card-title">Default Card</h3>
+            <span class="wk-badge wk-badge--neutral">Standard</span>
+          </header>
+          <div class="wk-card-body">
+            <p>
+              Standard neo-brutalist surface container with thick borders, subtle header and footer bands, and a hard offset shadow.
+            </p>
+          </div>
+          <footer class="wk-card-footer">
+            <span class="wk-text-xs wk-font-mono wk-text-muted">Updated 4m ago</span>
+            <div class="wk-card-actions">
+              <button type="button" class="wk-table-action-btn">Inspect</button>
+              <a href="#tables" class="wk-table-action-btn wk-table-action-btn--primary">Open</a>
+            </div>
+          </footer>
+        </article>
+
+        <article class="wk-card wk-card--flat">
+          <header class="wk-card-header">
+            <h3 class="wk-card-title">Flat Card</h3>
+            <span class="wk-badge wk-badge--outline">.wk-card--flat</span>
+          </header>
+          <div class="wk-card-body">
+            <p>
+              Removes the offset drop shadow for nested panels, dense secondary columns, and side-by-side comparison grids.
+            </p>
+          </div>
+          <footer class="wk-card-footer">
+            <span class="wk-text-xs wk-font-mono wk-text-muted">Zero shadow</span>
+            <div class="wk-card-actions">
+              <button type="button" class="wk-table-action-btn">Details</button>
+            </div>
+          </footer>
+        </article>
+
+        <article class="wk-card wk-card--accent">
+          <header class="wk-card-header">
+            <h3 class="wk-card-title">Accent Card</h3>
+            <span class="wk-badge wk-badge--outline">.wk-card--accent</span>
+          </header>
+          <div class="wk-card-body">
+            <p>
+              Highlights priority notices, release checkpoints, and active deployment summaries with primary-soft framing and a double-thick left edge.
+            </p>
+          </div>
+          <footer class="wk-card-footer">
+            <span class="wk-text-xs wk-font-mono">Priority notice</span>
+            <div class="wk-card-actions">
+              <button type="button" class="wk-table-action-btn wk-table-action-btn--primary">Acknowledge</button>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Stat Cards Section -->
+    <section id="stats" class="wk-mb-10" aria-labelledby="stats-heading">
+      <div class="wk-flex wk-items-center wk-justify-between wk-flex-wrap wk-gap-2 wk-mb-4">
+        <div class="wk-flex wk-items-center wk-gap-2">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+          <h2 id="stats-heading">Stat Cards</h2>
+        </div>
+        <span class="wk-pill">.wk-stat-card</span>
+      </div>
+
+      <div class="wk-grid wk-grid-cols-4 wk-gap-4">
+        <article class="wk-stat-card">
+          <div class="wk-stat-header">
+            <span class="wk-stat-label">Monthly Volume</span>
+            <span class="wk-stat-icon" aria-hidden="true">
+              <svg class="wk-icon"><use href="#wk-icon-dashboard"></use></svg>
+            </span>
+          </div>
+          <div class="wk-stat-value">$48,920</div>
+          <div class="wk-stat-footer">
+            <span class="wk-stat-delta wk-stat-delta--up">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-arrow-up"></use></svg>
+              +14.2%
+            </span>
+            <span class="wk-text-xs wk-font-mono wk-text-muted">vs 30d</span>
+          </div>
+        </article>
+
+        <article class="wk-stat-card">
+          <div class="wk-stat-header">
+            <span class="wk-stat-label">Active Operators</span>
+            <span class="wk-stat-icon" aria-hidden="true">
+              <svg class="wk-icon"><use href="#wk-icon-user"></use></svg>
+            </span>
+          </div>
+          <div class="wk-stat-value">1,482</div>
+          <div class="wk-stat-footer">
+            <span class="wk-stat-delta wk-stat-delta--up">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-arrow-up"></use></svg>
+              +6.8%
+            </span>
+            <span class="wk-text-xs wk-font-mono wk-text-muted">online now</span>
+          </div>
+        </article>
+
+        <article class="wk-stat-card">
+          <div class="wk-stat-header">
+            <span class="wk-stat-label">Median Latency</span>
+            <span class="wk-stat-icon" aria-hidden="true">
+              <svg class="wk-icon"><use href="#wk-icon-clock"></use></svg>
+            </span>
+          </div>
+          <div class="wk-stat-value">142 ms</div>
+          <div class="wk-stat-footer">
+            <span class="wk-stat-delta">0.0%</span>
+            <span class="wk-text-xs wk-font-mono wk-text-muted">steady</span>
+          </div>
+        </article>
+
+        <article class="wk-stat-card">
+          <div class="wk-stat-header">
+            <span class="wk-stat-label">Failed Jobs</span>
+            <span class="wk-stat-icon" aria-hidden="true">
+              <svg class="wk-icon"><use href="#wk-icon-alert-triangle"></use></svg>
+            </span>
+          </div>
+          <div class="wk-stat-value">19</div>
+          <div class="wk-stat-footer">
+            <span class="wk-stat-delta wk-stat-delta--down">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-arrow-down"></use></svg>
+              -3.4%
+            </span>
+            <span class="wk-text-xs wk-font-mono wk-text-muted">last 24h</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Data Table Section -->
+    <section id="tables" class="wk-mb-10" aria-labelledby="tables-heading">
+      <div class="wk-flex wk-items-center wk-justify-between wk-flex-wrap wk-gap-2 wk-mb-4">
+        <div class="wk-flex wk-items-center wk-gap-2">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+          <h2 id="tables-heading">Data Table</h2>
+        </div>
+        <span class="wk-pill">.wk-table-wrap / .wk-table--striped / .wk-table--hover</span>
+      </div>
+
+      <div class="wk-table-wrap">
+        <table class="wk-table wk-table--striped wk-table--hover">
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="ascending">
+                <button type="button" class="wk-table-sort wk-table-sort--active">
+                  <span>Operator</span>
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-arrow-up"></use></svg>
+                </button>
+              </th>
+              <th scope="col">
+                <button type="button" class="wk-table-sort">
+                  <span>Environment</span>
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-arrow-up-down"></use></svg>
+                </button>
+              </th>
+              <th scope="col">Status</th>
+              <th scope="col" class="wk-table-cell-numeric">
+                <button type="button" class="wk-table-sort">
+                  <span>Throughput</span>
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-arrow-up-down"></use></svg>
+                </button>
+              </th>
+              <th scope="col">Updated</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="wk-flex wk-items-center wk-gap-3">
+                  <span class="wk-avatar wk-avatar--sm wk-avatar--primary">AK</span>
+                  <div>
+                    <div class="wk-font-bold">Aiko Kobayashi</div>
+                    <div class="wk-text-xs wk-font-mono wk-text-muted">aiko@wakuframe.local</div>
+                  </div>
+                </div>
+              </td>
+              <td class="wk-font-mono wk-text-xs">prod-tokyo-01</td>
+              <td><span class="wk-badge wk-badge--success">Healthy</span></td>
+              <td class="wk-table-cell-numeric">12,480 req/m</td>
+              <td class="wk-font-mono wk-text-xs wk-text-muted">2026-12-14 09:12</td>
+              <td>
+                <div class="wk-table-actions">
+                  <button type="button" class="wk-table-action-btn" aria-label="View Aiko Kobayashi">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                  </button>
+                  <button type="button" class="wk-table-action-btn" aria-label="Edit Aiko Kobayashi">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+                  </button>
+                  <button type="button" class="wk-table-action-btn wk-table-action-btn--danger" aria-label="Delete Aiko Kobayashi">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="wk-flex wk-items-center wk-gap-3">
+                  <span class="wk-avatar wk-avatar--sm wk-avatar--accent">MR</span>
+                  <div>
+                    <div class="wk-font-bold">Mateo Rojas</div>
+                    <div class="wk-text-xs wk-font-mono wk-text-muted">mateo@wakuframe.local</div>
+                  </div>
+                </div>
+              </td>
+              <td class="wk-font-mono wk-text-xs">staging-eu-02</td>
+              <td><span class="wk-badge wk-badge--warning">Degraded</span></td>
+              <td class="wk-table-cell-numeric">4,195 req/m</td>
+              <td class="wk-font-mono wk-text-xs wk-text-muted">2026-12-14 08:47</td>
+              <td>
+                <div class="wk-table-actions">
+                  <button type="button" class="wk-table-action-btn" aria-label="View Mateo Rojas">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                  </button>
+                  <button type="button" class="wk-table-action-btn" aria-label="Edit Mateo Rojas">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+                  </button>
+                  <button type="button" class="wk-table-action-btn wk-table-action-btn--danger" aria-label="Delete Mateo Rojas">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="wk-flex wk-items-center wk-gap-3">
+                  <span class="wk-avatar wk-avatar--sm wk-avatar--subtle">SN</span>
+                  <div>
+                    <div class="wk-font-bold">Sora Nishimura</div>
+                    <div class="wk-text-xs wk-font-mono wk-text-muted">sora@wakuframe.local</div>
+                  </div>
+                </div>
+              </td>
+              <td class="wk-font-mono wk-text-xs">prod-us-04</td>
+              <td><span class="wk-badge wk-badge--info">Syncing</span></td>
+              <td class="wk-table-cell-numeric">8,740 req/m</td>
+              <td class="wk-font-mono wk-text-xs wk-text-muted">2026-12-14 08:15</td>
+              <td>
+                <div class="wk-table-actions">
+                  <button type="button" class="wk-table-action-btn" aria-label="View Sora Nishimura">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                  </button>
+                  <button type="button" class="wk-table-action-btn" aria-label="Edit Sora Nishimura">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+                  </button>
+                  <button type="button" class="wk-table-action-btn wk-table-action-btn--danger" aria-label="Delete Sora Nishimura">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="wk-flex wk-items-center wk-gap-3">
+                  <span class="wk-avatar wk-avatar--sm wk-avatar--primary">DL</span>
+                  <div>
+                    <div class="wk-font-bold">Devon Lin</div>
+                    <div class="wk-text-xs wk-font-mono wk-text-muted">devon@wakuframe.local</div>
+                  </div>
+                </div>
+              </td>
+              <td class="wk-font-mono wk-text-xs">edge-sg-01</td>
+              <td><span class="wk-badge wk-badge--danger">Offline</span></td>
+              <td class="wk-table-cell-numeric">0 req/m</td>
+              <td class="wk-font-mono wk-text-xs wk-text-muted">2026-12-14 07:03</td>
+              <td>
+                <div class="wk-table-actions">
+                  <button type="button" class="wk-table-action-btn" aria-label="View Devon Lin">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                  </button>
+                  <button type="button" class="wk-table-action-btn" aria-label="Edit Devon Lin">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+                  </button>
+                  <button type="button" class="wk-table-action-btn wk-table-action-btn--danger" aria-label="Delete Devon Lin">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Badges & Avatars Section -->
+    <section id="badges-avatars" class="wk-mb-10" aria-labelledby="badges-avatars-heading">
+      <div class="wk-flex wk-items-center wk-justify-between wk-flex-wrap wk-gap-2 wk-mb-4">
+        <div class="wk-flex wk-items-center wk-gap-2">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-user"></use></svg>
+          <h2 id="badges-avatars-heading">Badges &amp; Avatars</h2>
+        </div>
+        <span class="wk-pill">.wk-badge / .wk-avatar</span>
+      </div>
+
+      <div class="wk-grid wk-grid-cols-2 wk-gap-6">
+        <article class="wk-card">
+          <header class="wk-card-header">
+            <h3 class="wk-card-title">Badge Variants</h3>
+            <span class="wk-pill">8 variants</span>
+          </header>
+          <div class="wk-card-body">
+            <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-3 wk-mb-5">
+              <span class="wk-badge wk-badge--primary">Primary</span>
+              <span class="wk-badge wk-badge--accent">Accent</span>
+              <span class="wk-badge wk-badge--success">Success</span>
+              <span class="wk-badge wk-badge--warning">Warning</span>
+              <span class="wk-badge wk-badge--danger">Danger</span>
+              <span class="wk-badge wk-badge--info">Info</span>
+              <span class="wk-badge wk-badge--neutral">Neutral</span>
+              <span class="wk-badge wk-badge--outline">Outline</span>
+            </div>
+
+            <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-3">
+              <span class="wk-badge wk-badge--success">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-check-circle"></use></svg>
+                Verified
+              </span>
+              <span class="wk-badge wk-badge--danger">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x-circle"></use></svg>
+                Blocked
+              </span>
+              <span class="wk-badge wk-badge--info">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                Beta v0.1
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="wk-card">
+          <header class="wk-card-header">
+            <h3 class="wk-card-title">Avatars &amp; Stacks</h3>
+            <span class="wk-pill">.wk-avatar-group</span>
+          </header>
+          <div class="wk-card-body">
+            <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4 wk-mb-5">
+              <span class="wk-avatar wk-avatar--sm wk-avatar--primary" title="Small Primary">SM</span>
+              <span class="wk-avatar wk-avatar--md wk-avatar--accent" title="Medium Accent">MD</span>
+              <span class="wk-avatar wk-avatar--lg wk-avatar--subtle" title="Large Subtle">LG</span>
+              <span class="wk-avatar wk-avatar--md" title="Image Avatar">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23FFE500'/%3E%3Ccircle cx='20' cy='15' r='7' fill='%23111111'/%3E%3Cpath d='M8 38c0-7 5-12 12-12s12 5 12 12z' fill='%235B3DF5'/%3E%3C/svg%3E" alt="Geometric avatar portrait">
+              </span>
+            </div>
+
+            <div class="wk-flex wk-items-center wk-gap-4">
+              <div class="wk-avatar-group" aria-label="Assigned operators">
+                <span class="wk-avatar wk-avatar--md wk-avatar--primary">AK</span>
+                <span class="wk-avatar wk-avatar--md wk-avatar--accent">MR</span>
+                <span class="wk-avatar wk-avatar--md wk-avatar--subtle">SN</span>
+                <span class="wk-avatar wk-avatar--md wk-avatar--primary">+4</span>
+              </div>
+              <span class="wk-text-xs wk-font-mono wk-text-muted">7 team members assigned</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Breadcrumbs, Pagination & Progress Bars Section -->
+    <section id="navigation-progress" class="wk-mb-10" aria-labelledby="navigation-progress-heading">
+      <div class="wk-flex wk-items-center wk-justify-between wk-flex-wrap wk-gap-2 wk-mb-4">
+        <div class="wk-flex wk-items-center wk-gap-2">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-filter"></use></svg>
+          <h2 id="navigation-progress-heading">Breadcrumbs, Pagination &amp; Progress</h2>
+        </div>
+        <span class="wk-pill">.wk-breadcrumb / .wk-pagination / .wk-progress</span>
+      </div>
+
+      <div class="wk-grid wk-grid-cols-2 wk-gap-6">
+        <article class="wk-card">
+          <header class="wk-card-header">
+            <h3 class="wk-card-title">Breadcrumbs &amp; Pagination</h3>
+          </header>
+          <div class="wk-card-body">
+            <div class="wk-flex wk-flex-col wk-gap-4 wk-mb-6">
+              <nav class="wk-breadcrumb" aria-label="Slash breadcrumb">
+                <ol>
+                  <li class="wk-breadcrumb-item">
+                    <a href="#cards">
+                      <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                      <span>Console</span>
+                    </a>
+                  </li>
+                  <li class="wk-breadcrumb-item"><a href="#tables">Clusters</a></li>
+                  <li class="wk-breadcrumb-item"><span class="wk-breadcrumb-current" aria-current="page">Tokyo-01</span></li>
+                </ol>
+              </nav>
+
+              <nav class="wk-breadcrumb wk-breadcrumb--chevron" aria-label="Chevron breadcrumb">
+                <ol>
+                  <li class="wk-breadcrumb-item"><a href="#cards">Workspace</a></li>
+                  <li class="wk-breadcrumb-item"><a href="#badges-avatars">Operators</a></li>
+                  <li class="wk-breadcrumb-item"><span class="wk-breadcrumb-current" aria-current="page">Permissions</span></li>
+                </ol>
+              </nav>
+            </div>
+
+            <nav aria-label="Pagination example">
+              <ul class="wk-pagination">
+                <li class="wk-page-item">
+                  <span class="wk-page-link wk-page-link--disabled" aria-disabled="true" aria-label="Previous page">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+                  </span>
+                </li>
+                <li class="wk-page-item">
+                  <a href="#tables" class="wk-page-link wk-page-link--active" aria-current="page">1</a>
+                </li>
+                <li class="wk-page-item">
+                  <a href="#tables" class="wk-page-link">2</a>
+                </li>
+                <li class="wk-page-item">
+                  <a href="#tables" class="wk-page-link">3</a>
+                </li>
+                <li class="wk-page-item">
+                  <a href="#tables" class="wk-page-link" aria-label="Next page">
+                    <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </article>
+
+        <article class="wk-card">
+          <header class="wk-card-header">
+            <h3 class="wk-card-title">Progress Bars</h3>
+            <span class="wk-pill">No inline widths</span>
+          </header>
+          <div class="wk-card-body">
+            <div class="wk-flex wk-flex-col wk-gap-3">
+              <div>
+                <div class="wk-flex wk-justify-between wk-text-xs wk-font-mono wk-mb-1">
+                  <span>Primary (25% / sm)</span>
+                  <span>25%</span>
+                </div>
+                <div class="wk-progress wk-progress--sm" role="progressbar" aria-label="Primary progress" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+                  <div class="wk-progress-bar wk-progress-bar--primary wk-progress-bar--25"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="wk-flex wk-justify-between wk-text-xs wk-font-mono wk-mb-1">
+                  <span>Accent (40%)</span>
+                  <span>40%</span>
+                </div>
+                <div class="wk-progress" role="progressbar" aria-label="Accent progress" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                  <div class="wk-progress-bar wk-progress-bar--accent wk-progress-bar--40">40%</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="wk-flex wk-justify-between wk-text-xs wk-font-mono wk-mb-1">
+                  <span>Info (50%)</span>
+                  <span>50%</span>
+                </div>
+                <div class="wk-progress" role="progressbar" aria-label="Info progress" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+                  <div class="wk-progress-bar wk-progress-bar--info wk-progress-bar--50">50%</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="wk-flex wk-justify-between wk-text-xs wk-font-mono wk-mb-1">
+                  <span>Warning (65%)</span>
+                  <span>65%</span>
+                </div>
+                <div class="wk-progress" role="progressbar" aria-label="Warning progress" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                  <div class="wk-progress-bar wk-progress-bar--warning wk-progress-bar--65">65%</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="wk-flex wk-justify-between wk-text-xs wk-font-mono wk-mb-1">
+                  <span>Danger (75%)</span>
+                  <span>75%</span>
+                </div>
+                <div class="wk-progress" role="progressbar" aria-label="Danger progress" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                  <div class="wk-progress-bar wk-progress-bar--danger wk-progress-bar--75">75%</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="wk-flex wk-justify-between wk-text-xs wk-font-mono wk-mb-1">
+                  <span>Success (90% / lg)</span>
+                  <span>90%</span>
+                </div>
+                <div class="wk-progress wk-progress--lg" role="progressbar" aria-label="Success progress" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                  <div class="wk-progress-bar wk-progress-bar--success wk-progress-bar--90">90%</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="wk-flex wk-justify-between wk-text-xs wk-font-mono wk-mb-1">
+                  <span>Complete (100%)</span>
+                  <span>100%</span>
+                </div>
+                <div class="wk-progress" role="progressbar" aria-label="Completed progress" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                  <div class="wk-progress-bar wk-progress-bar--success wk-progress-bar--100">100%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Empty State & Chart Placeholder Section -->
+    <section id="empty-chart" class="wk-mb-10" aria-labelledby="empty-chart-heading">
+      <div class="wk-flex wk-items-center wk-justify-between wk-flex-wrap wk-gap-2 wk-mb-4">
+        <div class="wk-flex wk-items-center wk-gap-2">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-folder"></use></svg>
+          <h2 id="empty-chart-heading">Empty State &amp; Chart Placeholder</h2>
+        </div>
+        <span class="wk-pill">.wk-empty / .wk-chart-placeholder</span>
+      </div>
+
+      <div class="wk-grid wk-grid-cols-2 wk-gap-6">
+        <div class="wk-empty">
+          <div class="wk-empty-icon" aria-hidden="true">
+            <svg class="wk-icon"><use href="#wk-icon-folder"></use></svg>
+          </div>
+          <h3 class="wk-empty-title">No Snapshots Archived</h3>
+          <p class="wk-empty-desc">
+            Create an automated backup schedule or upload an initial snapshot bundle to populate this cluster archive.
+          </p>
+          <div class="wk-empty-actions">
+            <a href="#cards" class="wk-page-action-link">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-plus"></use></svg>
+              <span>Create Snapshot</span>
+            </a>
+            <button type="button" class="wk-table-action-btn">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-download"></use></svg>
+              <span>Import JSON</span>
+            </button>
+          </div>
+        </div>
+
+        <figure class="wk-chart-placeholder" aria-label="Weekly deployment volume bar chart placeholder">
+          <div class="wk-chart-header">
+            <span class="wk-chart-label">Weekly Build Volume</span>
+            <span class="wk-badge wk-badge--primary">7-Day Window</span>
+          </div>
+          <div class="wk-chart-bars" aria-hidden="true">
+            <div class="wk-chart-bar wk-chart-bar--h-30"></div>
+            <div class="wk-chart-bar wk-chart-bar--h-45"></div>
+            <div class="wk-chart-bar wk-chart-bar--h-60 wk-chart-bar--info"></div>
+            <div class="wk-chart-bar wk-chart-bar--h-75"></div>
+            <div class="wk-chart-bar wk-chart-bar--h-90 wk-chart-bar--accent"></div>
+            <div class="wk-chart-bar wk-chart-bar--h-55"></div>
+            <div class="wk-chart-bar wk-chart-bar--h-80 wk-chart-bar--info"></div>
+          </div>
+          <div class="wk-chart-axis" aria-hidden="true">
+            <span>MON</span>
+            <span>TUE</span>
+            <span>WED</span>
+            <span>THU</span>
+            <span>FRI</span>
+            <span>SAT</span>
+            <span>SUN</span>
+          </div>
+          <figcaption class="wk-sr-only">CSS bar chart placeholder showing daily relative build volume from Monday to Sunday.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <!-- Alerts Section -->
+    <section id="alerts" class="wk-mb-10" aria-labelledby="alerts-heading">
+      <div class="wk-flex wk-items-center wk-gap-2 wk-mb-4">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-alert-triangle"></use></svg>
+        <h2 id="alerts-heading">Alerts</h2>
+      </div>
+
+      <div class="wk-flex wk-flex-col wk-gap-4">
+        <div class="wk-alert wk-alert--info" role="status">
+          <span class="wk-alert-icon" aria-hidden="true">
+            <svg class="wk-icon"><use href="#wk-icon-info"></use></svg>
+          </span>
+          <div class="wk-alert-body">
+            <p class="wk-alert-title">Scheduled Maintenance Window</p>
+            <p class="wk-alert-desc">Read replicas in eu-central-1 will cycle at 02:00 UTC. Active sessions remain online.</p>
+          </div>
+        </div>
+
+        <div class="wk-alert wk-alert--success" role="status">
+          <span class="wk-alert-icon" aria-hidden="true">
+            <svg class="wk-icon"><use href="#wk-icon-check-circle"></use></svg>
+          </span>
+          <div class="wk-alert-body">
+            <p class="wk-alert-title">Deployment Verified</p>
+            <p class="wk-alert-desc">Release bundle v2.4.1 passed all health checks and was promoted to 100% traffic.</p>
+          </div>
+          <button type="button" class="wk-alert-close" data-wk-alert-close aria-label="Dismiss alert">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+          </button>
+        </div>
+
+        <div class="wk-alert wk-alert--warning" role="alert">
+          <span class="wk-alert-icon" aria-hidden="true">
+            <svg class="wk-icon"><use href="#wk-icon-alert-triangle"></use></svg>
+          </span>
+          <div class="wk-alert-body">
+            <p class="wk-alert-title">API Rate Limit Approaching</p>
+            <p class="wk-alert-desc">Workspace token usage reached 85% of the hourly quota. Consider enabling request batching.</p>
+          </div>
+          <button type="button" class="wk-alert-close" data-wk-alert-close aria-label="Dismiss alert">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+          </button>
+        </div>
+
+        <div class="wk-alert wk-alert--danger" role="alert">
+          <span class="wk-alert-icon" aria-hidden="true">
+            <svg class="wk-icon"><use href="#wk-icon-x-circle"></use></svg>
+          </span>
+          <div class="wk-alert-body">
+            <p class="wk-alert-title">Webhook Delivery Failed</p>
+            <p class="wk-alert-desc">Endpoint <code>https://hooks.example.test/events</code> returned HTTP 503 after 3 retry attempts.</p>
+          </div>
+          <button type="button" class="wk-alert-close" data-wk-alert-close aria-label="Dismiss alert">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dropdowns & Tabs Section -->
+    <section id="dropdowns-tabs" class="wk-mb-10" aria-labelledby="dropdowns-tabs-heading">
+      <div class="wk-flex wk-items-center wk-gap-2 wk-mb-4">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+        <h2 id="dropdowns-tabs-heading">Dropdowns &amp; Tabs</h2>
+      </div>
+
+      <div class="wk-grid wk-grid-cols-2 wk-gap-6">
+        <div class="wk-surface wk-border wk-shadow-md wk-p-6">
+          <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted wk-mb-4">Interactive Dropdowns</h3>
+          <p class="wk-text-sm wk-text-muted wk-mb-4">
+            Supports <code>ArrowDown</code>, <code>ArrowUp</code>, <code>Home</code>, <code>End</code>, <code>Escape</code>, and outside-click dismissal.
+          </p>
+
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-justify-between wk-gap-4">
+            <div class="wk-dropdown" data-wk-dropdown>
+              <button
+                type="button"
+                class="wk-btn wk-btn--primary"
+                data-wk-dropdown-toggle
+                aria-haspopup="menu"
+                aria-expanded="false"
+              >
+                <span>Row Actions</span>
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-down"></use></svg>
+              </button>
+              <div class="wk-dropdown-menu" data-wk-dropdown-menu role="menu" aria-label="Row actions">
+                <button type="button" class="wk-dropdown-item" role="menuitem">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                  <span>Inspect Record</span>
+                </button>
+                <button type="button" class="wk-dropdown-item" role="menuitem">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+                  <span>Edit Metadata</span>
+                </button>
+                <button type="button" class="wk-dropdown-item" role="menuitem">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-download"></use></svg>
+                  <span>Export JSON</span>
+                </button>
+                <hr class="wk-dropdown-divider">
+                <button type="button" class="wk-dropdown-item wk-dropdown-item--danger" role="menuitem">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+                  <span>Delete Entry</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="wk-dropdown" data-wk-dropdown>
+              <button
+                type="button"
+                class="wk-btn"
+                data-wk-dropdown-toggle
+                aria-haspopup="menu"
+                aria-expanded="false"
+              >
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-user"></use></svg>
+                <span>Right-Aligned Menu</span>
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-down"></use></svg>
+              </button>
+              <div class="wk-dropdown-menu wk-dropdown-menu--right" data-wk-dropdown-menu role="menu" aria-label="Account actions">
+                <a href="#alerts" class="wk-dropdown-item" role="menuitem">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-user"></use></svg>
+                  <span>Operator Profile</span>
+                </a>
+                <a href="#modals-toasts" class="wk-dropdown-item" role="menuitem">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                  <span>Alert Preferences</span>
+                </a>
+                <hr class="wk-dropdown-divider">
+                <button type="button" class="wk-dropdown-item wk-dropdown-item--danger" role="menuitem">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-logout"></use></svg>
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wk-surface wk-border wk-shadow-md wk-p-6">
+          <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted wk-mb-4">Accessible Roving Tabs</h3>
+
+          <div class="wk-tabs" data-wk-tabs>
+            <div class="wk-tab-list" role="tablist" aria-label="System inspection tabs">
+              <button
+                type="button"
+                class="wk-tab wk-tab--active"
+                id="wk-demo-tab-overview"
+                role="tab"
+                aria-selected="true"
+                aria-controls="wk-demo-panel-overview"
+                tabindex="0"
+              >
+                Overview
+              </button>
+              <button
+                type="button"
+                class="wk-tab"
+                id="wk-demo-tab-audit"
+                role="tab"
+                aria-selected="false"
+                aria-controls="wk-demo-panel-audit"
+                tabindex="-1"
+              >
+                Audit Log
+              </button>
+              <button
+                type="button"
+                class="wk-tab"
+                id="wk-demo-tab-webhooks"
+                role="tab"
+                aria-selected="false"
+                aria-controls="wk-demo-panel-webhooks"
+                tabindex="-1"
+              >
+                Webhooks
+              </button>
+            </div>
+
+            <div
+              id="wk-demo-panel-overview"
+              class="wk-tab-panel"
+              role="tabpanel"
+              aria-labelledby="wk-demo-tab-overview"
+            >
+              <h4 class="wk-mb-2">Cluster Overview</h4>
+              <p class="wk-text-sm wk-text-muted wk-mb-0">
+                Use <code>ArrowLeft</code>, <code>ArrowRight</code>, <code>Home</code>, and <code>End</code> to navigate tabs with roving <code>tabindex</code>.
+              </p>
+            </div>
+
+            <div
+              id="wk-demo-panel-audit"
+              class="wk-tab-panel"
+              role="tabpanel"
+              aria-labelledby="wk-demo-tab-audit"
+              hidden
+            >
+              <h4 class="wk-mb-2">Recent Audit Events</h4>
+              <p class="wk-text-sm wk-text-muted wk-mb-0">
+                09:14 UTC — Operator <strong>admin@wakuframe</strong> rotated signing key <code>wk_live_04</code>.
+              </p>
+            </div>
+
+            <div
+              id="wk-demo-panel-webhooks"
+              class="wk-tab-panel"
+              role="tabpanel"
+              aria-labelledby="wk-demo-tab-webhooks"
+              hidden
+            >
+              <h4 class="wk-mb-2">Webhook Subscriptions</h4>
+              <p class="wk-text-sm wk-text-muted wk-mb-0">
+                3 active endpoints subscribed to <code>deployment.promoted</code> and <code>invoice.settled</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modals & Toasts Section -->
+    <section id="modals-toasts" class="wk-mb-10" aria-labelledby="modals-toasts-heading">
+      <div class="wk-flex wk-items-center wk-gap-2 wk-mb-4">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+        <h2 id="modals-toasts-heading">Modals &amp; Toasts</h2>
+      </div>
+
+      <div class="wk-grid wk-grid-cols-2 wk-gap-6">
+        <div class="wk-surface wk-border wk-shadow-md wk-p-6">
+          <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted wk-mb-4">Modal Dialogs (Focus-Trapped)</h3>
+          <p class="wk-text-sm wk-text-muted wk-mb-4">
+            Modals lock background scroll, trap <code>Tab</code> / <code>Shift+Tab</code> inside the dialog, and restore trigger focus on close.
+          </p>
+
+          <div class="wk-flex wk-flex-wrap wk-gap-3 wk-mb-6">
+            <button type="button" class="wk-btn wk-btn--primary" data-wk-modal-open="wk-demo-modal-standard">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-plus"></use></svg>
+              <span>Open Standard Modal</span>
+            </button>
+            <button type="button" class="wk-btn wk-btn--danger" data-wk-modal-open="wk-demo-modal-confirm">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-alert-triangle"></use></svg>
+              <span>Open Large Confirmation</span>
+            </button>
+          </div>
+
+          <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted wk-mb-3">Live Toast Triggers</h3>
+          <div class="wk-flex wk-flex-wrap wk-gap-2">
+            <button
+              type="button"
+              class="wk-btn"
+              data-wk-toast-trigger
+              data-wk-toast-variant="info"
+              data-wk-toast-title="Sync Queued"
+              data-wk-toast-message="Background index refresh scheduled for node-03."
+            >
+              Trigger Info
+            </button>
+            <button
+              type="button"
+              class="wk-btn wk-btn--success"
+              data-wk-toast-trigger
+              data-wk-toast-variant="success"
+              data-wk-toast-title="Saved"
+              data-wk-toast-message="Configuration snapshot written to primary store."
+            >
+              Trigger Success
+            </button>
+            <button
+              type="button"
+              class="wk-btn wk-btn--warning"
+              data-wk-toast-trigger
+              data-wk-toast-variant="warning"
+              data-wk-toast-title="Cache Stale"
+              data-wk-toast-message="Edge cache TTL expired 4 minutes ago."
+            >
+              Trigger Warning
+            </button>
+            <button
+              type="button"
+              class="wk-btn wk-btn--danger"
+              data-wk-toast-trigger
+              data-wk-toast-variant="danger"
+              data-wk-toast-title="Connection Lost"
+              data-wk-toast-message="Unable to reach telemetry broker on port 9443."
+            >
+              Trigger Danger
+            </button>
+          </div>
+        </div>
+
+        <div class="wk-surface wk-border wk-shadow-md wk-p-6">
+          <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted wk-mb-4">Static Toast Variants</h3>
+          <div class="wk-toast-preview">
+            <div class="wk-toast wk-toast--info" role="status">
+              <div class="wk-toast-header">
+                <span class="wk-toast-title">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                  <span>Info Notification</span>
+                </span>
+                <button type="button" class="wk-toast-close" aria-label="Dismiss notification">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+                </button>
+              </div>
+              <div class="wk-toast-body">New build artifact ready for inspection.</div>
+            </div>
+
+            <div class="wk-toast wk-toast--success" role="status">
+              <div class="wk-toast-header">
+                <span class="wk-toast-title">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-check-circle"></use></svg>
+                  <span>Success Notification</span>
+                </span>
+                <button type="button" class="wk-toast-close" aria-label="Dismiss notification">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+                </button>
+              </div>
+              <div class="wk-toast-body">All 14 integration checks completed without errors.</div>
+            </div>
+
+            <div class="wk-toast wk-toast--warning" role="status">
+              <div class="wk-toast-header">
+                <span class="wk-toast-title">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-alert-triangle"></use></svg>
+                  <span>Warning Notification</span>
+                </span>
+                <button type="button" class="wk-toast-close" aria-label="Dismiss notification">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+                </button>
+              </div>
+              <div class="wk-toast-body">Worker queue depth exceeded 500 pending jobs.</div>
+            </div>
+
+            <div class="wk-toast wk-toast--danger" role="alert">
+              <div class="wk-toast-header">
+                <span class="wk-toast-title">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x-circle"></use></svg>
+                  <span>Danger Notification</span>
+                </span>
+                <button type="button" class="wk-toast-close" aria-label="Dismiss notification">
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+                </button>
+              </div>
+              <div class="wk-toast-body">Checksum verification failed for package archive.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Standard Modal Markup -->
+      <div
+        id="wk-demo-modal-standard"
+        class="wk-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wk-demo-modal-standard-title"
+        aria-hidden="true"
+      >
+        <div class="wk-modal-dialog">
+          <div class="wk-modal-header">
+            <h3 id="wk-demo-modal-standard-title" class="wk-modal-title">Create API Credential</h3>
+            <button type="button" class="wk-modal-close" data-wk-modal-close aria-label="Close modal">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+            </button>
+          </div>
+          <div class="wk-modal-body">
+            <p>
+              Generate a scoped token for automated CI deployments. Tokens inherit workspace permissions and can be revoked immediately.
+            </p>
+            <p class="wk-text-sm wk-text-muted wk-mb-0">
+              Press <code>Escape</code>, click outside this dialog, or choose Cancel to close and return focus.
+            </p>
+          </div>
+          <div class="wk-modal-footer">
+            <button type="button" class="wk-btn" data-wk-modal-close>Cancel</button>
+            <button type="button" class="wk-btn wk-btn--primary" data-wk-modal-close>
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-check"></use></svg>
+              <span>Generate Token</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Large Confirmation Modal Markup -->
+      <div
+        id="wk-demo-modal-confirm"
+        class="wk-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wk-demo-modal-confirm-title"
+        aria-hidden="true"
+      >
+        <div class="wk-modal-dialog wk-modal-dialog--lg">
+          <div class="wk-modal-header wk-modal-header--subtle">
+            <h3 id="wk-demo-modal-confirm-title" class="wk-modal-title">Confirm Environment Purge</h3>
+            <button type="button" class="wk-modal-close" data-wk-modal-close aria-label="Close modal">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+            </button>
+          </div>
+          <div class="wk-modal-body">
+            <div class="wk-alert wk-alert--danger wk-mb-4" role="alert">
+              <span class="wk-alert-icon" aria-hidden="true">
+                <svg class="wk-icon"><use href="#wk-icon-alert-triangle"></use></svg>
+              </span>
+              <div class="wk-alert-body">
+                <p class="wk-alert-title">Destructive Operation</p>
+                <p class="wk-alert-desc">Purging staging snapshots permanently removes 12 archived volumes and associated build logs.</p>
+              </div>
+            </div>
+            <p class="wk-mb-0">
+              This large modal (<code>.wk-modal-dialog--lg</code>) demonstrates embedded alerts, subtle header contrast, and keyboard focus trapping.
+            </p>
+          </div>
+          <div class="wk-modal-footer">
+            <button type="button" class="wk-btn" data-wk-modal-close>Keep Snapshots</button>
+            <button type="button" class="wk-btn wk-btn--danger" data-wk-modal-close>
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+              <span>Confirm Purge</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tooltips Section -->
+    <section id="tooltips" class="wk-mb-10" aria-labelledby="tooltips-heading">
+      <div class="wk-flex wk-items-center wk-gap-2 wk-mb-4">
+        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+        <h2 id="tooltips-heading">CSS-Only Tooltips</h2>
+      </div>
+
+      <div class="wk-surface wk-border wk-shadow-md wk-p-6">
+        <p class="wk-text-sm wk-text-muted wk-mb-6">
+          Pure CSS tooltips rendered via <code>data-wk-tooltip</code> on hover and keyboard <code>:focus-visible</code>.
+        </p>
+
+        <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
+          <button
+            type="button"
+            class="wk-btn wk-btn--primary wk-tooltip wk-tooltip--top"
+            data-wk-tooltip="Tooltip on top"
+          >
+            Top Tooltip
+          </button>
+
+          <button
+            type="button"
+            class="wk-btn wk-tooltip wk-tooltip--bottom"
+            data-wk-tooltip="Tooltip on bottom"
+          >
+            Bottom Tooltip
+          </button>
+
+          <button
+            type="button"
+            class="wk-btn wk-tooltip wk-tooltip--left"
+            data-wk-tooltip="Tooltip on left"
+          >
+            Left Tooltip
+          </button>
+
+          <a
+            href="#tooltips"
+            class="wk-btn wk-btn--accent wk-tooltip wk-tooltip--right"
+            data-wk-tooltip="Tooltip on right"
+          >
+            Right Tooltip Link
+          </a>
+        </div>
+      </div>
+    </section>
+
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">
+            &copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &mdash; <span data-wk-tagline>Neo-Brutalist Admin UI Kit</span>
+          </p>
+          <p class="wk-font-mono wk-text-xs wk-mb-0">Version <span data-wk-version>0.1.0</span></p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../dist/wakuframe.js"></script>
+</body>
+</html>

@@ -1,0 +1,1293 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, '..');
+
+let passedCount = 0;
+let failedCount = 0;
+const failures = [];
+
+function pass(section, detail) {
+  passedCount++;
+  console.log(`  [PASS] ${section}: ${detail}`);
+}
+
+function fail(section, detail) {
+  failedCount++;
+  failures.push(`${section}: ${detail}`);
+  console.error(`  [FAIL] ${section}: ${detail}`);
+}
+
+function assert(condition, section, detail) {
+  if (condition) {
+    pass(section, detail);
+  } else {
+    fail(section, detail);
+  }
+}
+
+function readUtf8(relPath) {
+  return fs.readFileSync(path.join(ROOT_DIR, relPath), 'utf8').replace(/\r\n/g, '\n');
+}
+
+function stripCssComments(css) {
+  return css.replace(/\/\*[\s\S]*?\*\//g, '');
+}
+
+function stripHtmlComments(html) {
+  return html.replace(/<!--[\s\S]*?-->/g, '');
+}
+
+function walkFiles(dirAbs, results = []) {
+  const entries = fs.readdirSync(dirAbs, { withFileTypes: true });
+  for (const entry of entries) {
+    if (entry.name === '.git' || entry.name === 'node_modules') {
+      continue;
+    }
+    const full = path.join(dirAbs, entry.name);
+    if (entry.isDirectory()) {
+      walkFiles(full, results);
+    } else {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+/* ==========================================================================
+   1. Zero hard-coded colors outside tokens.css
+   ========================================================================== */
+function checkNoHardcodedColors() {
+  console.log('\n[1] Checking zero hard-coded colors outside src/css/tokens.css...');
+  const cssFiles = walkFiles(path.join(ROOT_DIR, 'src/css'))
+    .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
+    .filter((rel) => rel.endsWith('.css') && rel !== 'src/css/tokens.css')
+    .sort();
+
+  assert(cssFiles.length >= 5, 'CSS scan', `Found ${cssFiles.length} non-token CSS files`);
+
+  const hexRe = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g;
+  const funcRe = /\b(?:rgba?|hsla?)\s*\(/gi;
+
+  for (const rel of cssFiles) {
+    const clean = stripCssComments(readUtf8(rel));
+    const hexMatches = clean.match(hexRe) || [];
+    const funcMatches = clean.match(funcRe) || [];
+    assert(
+      hexMatches.length === 0 && funcMatches.length === 0,
+      rel,
+      hexMatches.length + funcMatches.length === 0
+        ? '0 hard-coded colors'
+        : `Found hard-coded colors: ${[...hexMatches, ...funcMatches].join(', ')}`
+    );
+  }
+}
+
+/* ==========================================================================
+   2. Zero unused tokens
+   ========================================================================== */
+function checkNoUnusedTokens() {
+  console.log('\n[2] Checking zero unused --wk-* tokens...');
+  const tokensCss = stripCssComments(readUtf8('src/css/tokens.css'));
+  const declaredTokens = new Set();
+  const declRe = /(--wk-[a-z0-9-]+)\s*:/g;
+  let match;
+  while ((match = declRe.exec(tokensCss)) !== null) {
+    declaredTokens.add(match[1]);
+  }
+
+  assert(declaredTokens.size > 0, 'Tokens', `Extracted ${declaredTokens.size} --wk-* declarations from tokens.css`);
+
+  const allCssFiles = walkFiles(path.join(ROOT_DIR, 'src/css'))
+    .filter((abs) => abs.endsWith('.css'));
+
+  const combinedCleanCss = allCssFiles
+    .map((abs) => stripCssComments(fs.readFileSync(abs, 'utf8')))
+    .join('\n');
+
+  const usedTokens = new Set();
+  const varRe = /var\(\s*(--wk-[a-z0-9-]+)\b/g;
+  while ((match = varRe.exec(combinedCleanCss)) !== null) {
+    usedTokens.add(match[1]);
+  }
+
+  const unused = [...declaredTokens].filter((token) => !usedTokens.has(token));
+  assert(
+    unused.length === 0,
+    'Token usage',
+    unused.length === 0
+      ? `All ${declaredTokens.size} tokens referenced via var(--wk-...)`
+      : `Unused tokens (${unused.length}): ${unused.join(', ')}`
+  );
+}
+
+/* ==========================================================================
+   3. Zero inline styles, <style> blocks, or extra CSS files
+   ========================================================================== */
+function checkNoInlineOrExtraCss() {
+  console.log('\n[3] Checking zero inline styles, <style> blocks, and extra CSS files...');
+  const pageFiles = fs.readdirSync(path.join(ROOT_DIR, 'pages'))
+    .filter((name) => name.endsWith('.html'))
+    .sort()
+    .map((name) => `pages/${name}`);
+
+  assert(pageFiles.length === 6, 'Pages count', `Found ${pageFiles.length} HTML pages in pages/`);
+
+  for (const rel of pageFiles) {
+    const html = stripHtmlComments(readUtf8(rel));
+    const hasInlineStyle = /\sstyle\s*=/i.test(html);
+    const hasStyleTag = /<\s*style\b/i.test(html);
+    assert(!hasInlineStyle, rel, '0 inline style="..." attributes');
+    assert(!hasStyleTag, rel, '0 <style> blocks');
+  }
+
+  const allCss = walkFiles(ROOT_DIR)
+    .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
+    .filter((rel) => rel.endsWith('.css'));
+
+  const unexpectedCss = allCss.filter(
+    (rel) => !rel.startsWith('src/css/') && !rel.startsWith('dist/')
+  );
+  assert(
+    unexpectedCss.length === 0,
+    'CSS locations',
+    unexpectedCss.length === 0
+      ? `All ${allCss.length} CSS files live inside src/css/ or dist/`
+      : `Unexpected CSS files outside src/css/ and dist/: ${unexpectedCss.join(', ')}`
+  );
+}
+
+/* ==========================================================================
+   4. Programmatic WCAG AA contrast check
+   ========================================================================== */
+function hexToRgb(hex) {
+  let clean = hex.replace('#', '').trim();
+  if (clean.length === 3) {
+    clean = clean.split('').map((c) => c + c).join('');
+  }
+  const num = parseInt(clean, 16);
+  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+}
+
+function relativeLuminance([r, g, b]) {
+  const srgb = [r, g, b].map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * srgb[0] + 0.7152 * srgb[1] + 0.0722 * srgb[2];
+}
+
+function contrastRatio(hexA, hexB) {
+  const lumA = relativeLuminance(hexToRgb(hexA));
+  const lumB = relativeLuminance(hexToRgb(hexB));
+  const lighter = Math.max(lumA, lumB);
+  const darker = Math.min(lumA, lumB);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+function checkWcagContrast() {
+  console.log('\n[4] Checking programmatic WCAG AA contrast ratios (>= 4.5:1)...');
+  const tokensCss = stripCssComments(readUtf8('src/css/tokens.css'));
+  const colorMap = new Map();
+  const hexDeclRe = /(--wk-color-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,6})\s*;/g;
+  let match;
+  while ((match = hexDeclRe.exec(tokensCss)) !== null) {
+    colorMap.set(match[1], match[2]);
+  }
+
+  const pairs = [
+    ['ink', 'bg'],
+    ['ink', 'surface'],
+    ['ink', 'surface-subtle'],
+    ['ink', 'surface-muted'],
+    ['ink-muted', 'bg'],
+    ['ink-muted', 'surface'],
+    ['ink-muted', 'surface-subtle'],
+    ['primary-ink', 'primary'],
+    ['primary-ink', 'primary-hover'],
+    ['primary-ink', 'primary-soft'],
+    ['accent-ink', 'accent'],
+    ['accent-ink', 'accent-hover'],
+    ['ink', 'accent-soft'],
+    ['success-ink', 'success'],
+    ['success-ink', 'success-hover'],
+    ['ink', 'success-soft'],
+    ['warning-ink', 'warning'],
+    ['warning-ink', 'warning-hover'],
+    ['ink', 'warning-soft'],
+    ['danger-ink', 'danger'],
+    ['danger-ink', 'danger-hover'],
+    ['ink', 'danger-soft'],
+    ['info-ink', 'info'],
+    ['info-ink', 'info-hover'],
+    ['ink', 'info-soft'],
+    ['ink-inverse', 'ink']
+  ];
+
+  for (const [fgName, bgName] of pairs) {
+    const fgHex = colorMap.get(`--wk-color-${fgName}`);
+    const bgHex = colorMap.get(`--wk-color-${bgName}`);
+    if (!fgHex || !bgHex) {
+      fail('WCAG AA', `Missing hex token for pair ${fgName} on ${bgName}`);
+      continue;
+    }
+    const ratio = contrastRatio(fgHex, bgHex);
+    assert(
+      ratio >= 4.5,
+      'WCAG AA',
+      `${fgName} (${fgHex}) on ${bgName} (${bgHex}) = ${ratio.toFixed(2)}:1`
+    );
+  }
+}
+
+/* ==========================================================================
+   5. HTML integrity across all 6 pages/*.html
+   ========================================================================== */
+function extractCssClassesFromDist() {
+  const css = stripCssComments(readUtf8('dist/wakuframe.css'));
+  // Strip quoted strings so attribute selectors or content don't confuse class extraction
+  const noStrings = css.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '');
+  const classSet = new Set();
+  const classRe = /\.(wk-[a-zA-Z0-9_-]+)/g;
+  let match;
+  while ((match = classRe.exec(noStrings)) !== null) {
+    classSet.add(match[1]);
+  }
+  return classSet;
+}
+
+function extractIconNames() {
+  const iconsJs = readUtf8('src/js/icons.js');
+  const iconSet = new Set();
+  const re = /\[\s*'([a-z0-9-]+)'\s*,/g;
+  let match;
+  while ((match = re.exec(iconsJs)) !== null) {
+    iconSet.add(match[1]);
+  }
+  return iconSet;
+}
+
+function parseAttributes(tagSource) {
+  const attrs = {};
+  const attrRe = /([a-zA-Z_:][a-zA-Z0-9_.:-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+  let match;
+  while ((match = attrRe.exec(tagSource)) !== null) {
+    const name = match[1].toLowerCase();
+    const val = match[2] ?? match[3] ?? match[4] ?? '';
+    attrs[name] = val;
+  }
+  return attrs;
+}
+
+function checkHtmlIntegrity() {
+  console.log('\n[5] Checking HTML integrity across all 6 pages/*.html...');
+  const validIcons = extractIconNames();
+  assert(validIcons.size === 34, 'Icons inventory', `Loaded ${validIcons.size} icons from src/js/icons.js`);
+
+  const validClasses = extractCssClassesFromDist();
+  assert(validClasses.size > 0, 'CSS class inventory', `Loaded ${validClasses.size} .wk-* selectors from dist/wakuframe.css`);
+
+  const config = JSON.parse(readUtf8('wakuframe.config.json'));
+  const pageFiles = fs.readdirSync(path.join(ROOT_DIR, 'pages'))
+    .filter((name) => name.endsWith('.html'))
+    .sort()
+    .map((name) => `pages/${name}`);
+
+  for (const rel of pageFiles) {
+    const html = stripHtmlComments(readUtf8(rel));
+    const ids = new Map();
+    const duplicateIds = [];
+    const invalidIcons = [];
+    const brokenLinks = [];
+    const undefinedClasses = [];
+    const idRefsToCheck = [];
+    const anchorTargetsToCheck = [];
+
+    let hasBrand = false;
+    let hasBrandShort = false;
+    let hasYear = false;
+    let hasVersion = false;
+    let hasPageTitleMeta = false;
+    let hasShell = false;
+
+    const tagRe = /<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g;
+    let tagMatch;
+    while ((tagMatch = tagRe.exec(html)) !== null) {
+      const tagName = tagMatch[1].toLowerCase();
+      const attrStr = tagMatch[2];
+      const attrs = parseAttributes(attrStr);
+
+      if (attrs.id) {
+        if (ids.has(attrs.id)) {
+          duplicateIds.push(attrs.id);
+        } else {
+          ids.set(attrs.id, tagName);
+        }
+      }
+
+      if (attrs.class) {
+        const tokens = attrs.class.split(/\s+/).filter(Boolean);
+        for (const cls of tokens) {
+          if (cls === 'wk-shell') {
+            hasShell = true;
+          }
+          if (cls.startsWith('wk-') && !validClasses.has(cls)) {
+            undefinedClasses.push(cls);
+          }
+        }
+      }
+
+      if (tagName === 'use' && (attrs.href || attrs['xlink:href'])) {
+        const ref = attrs.href || attrs['xlink:href'];
+        if (!ref.startsWith('#wk-icon-')) {
+          invalidIcons.push(ref);
+        } else {
+          const iconName = ref.slice('#wk-icon-'.length);
+          if (!validIcons.has(iconName)) {
+            invalidIcons.push(ref);
+          }
+        }
+      }
+
+      if ((tagName === 'a' || tagName === 'link') && attrs.href) {
+        const href = attrs.href.trim();
+        if (href && !href.startsWith('http://') && !href.startsWith('https://') && !href.startsWith('mailto:')) {
+          if (href.startsWith('#')) {
+            if (href.length > 1) {
+              anchorTargetsToCheck.push({ attr: 'href', target: href.slice(1) });
+            }
+          } else {
+            const [filePart, hashPart] = href.split('#');
+            const resolved = path.resolve(ROOT_DIR, path.dirname(rel), filePart);
+            if (!fs.existsSync(resolved)) {
+              brokenLinks.push(`${tagName}[href="${href}"]`);
+            } else if (hashPart && filePart === path.basename(rel)) {
+              anchorTargetsToCheck.push({ attr: 'href', target: hashPart });
+            }
+          }
+        }
+      }
+
+      if (tagName === 'script' && attrs.src) {
+        const src = attrs.src.trim();
+        if (!src.startsWith('http://') && !src.startsWith('https://')) {
+          const resolved = path.resolve(ROOT_DIR, path.dirname(rel), src);
+          if (!fs.existsSync(resolved)) {
+            brokenLinks.push(`script[src="${src}"]`);
+          }
+        }
+      }
+
+      if (attrs.for) {
+        idRefsToCheck.push({ attr: 'for', target: attrs.for });
+      }
+      if (attrs['data-wk-modal-open']) {
+        idRefsToCheck.push({ attr: 'data-wk-modal-open', target: attrs['data-wk-modal-open'].replace(/^#/, '') });
+      }
+      for (const ariaAttr of ['aria-labelledby', 'aria-controls', 'aria-describedby']) {
+        if (attrs[ariaAttr]) {
+          for (const token of attrs[ariaAttr].split(/\s+/).filter(Boolean)) {
+            idRefsToCheck.push({ attr: ariaAttr, target: token });
+          }
+        }
+      }
+
+      if ('data-wk-brand' in attrs) hasBrand = true;
+      if ('data-wk-brand-short' in attrs) hasBrandShort = true;
+      if ('data-wk-year' in attrs) hasYear = true;
+      if ('data-wk-version' in attrs) hasVersion = true;
+      if (tagName === 'meta' && attrs.name === 'wk-page-title' && attrs.content) {
+        hasPageTitleMeta = true;
+      }
+    }
+
+    const brokenIdRefs = [...idRefsToCheck, ...anchorTargetsToCheck]
+      .filter((entry) => !ids.has(entry.target))
+      .map((entry) => `${entry.attr}="${entry.target}"`);
+
+    assert(duplicateIds.length === 0, rel, duplicateIds.length === 0 ? '0 duplicate IDs' : `Duplicate IDs: ${duplicateIds.join(', ')}`);
+    assert(brokenIdRefs.length === 0, rel, brokenIdRefs.length === 0 ? 'All ID/ARIA/modal/anchor targets resolve' : `Broken ID refs: ${brokenIdRefs.join(', ')}`);
+    assert(invalidIcons.length === 0, rel, invalidIcons.length === 0 ? 'All #wk-icon-* references valid' : `Invalid icon refs: ${invalidIcons.join(', ')}`);
+    assert(brokenLinks.length === 0, rel, brokenLinks.length === 0 ? 'All relative .html/.css/.js links exist' : `Broken links: ${brokenLinks.join(', ')}`);
+    assert(undefinedClasses.length === 0, rel, undefinedClasses.length === 0 ? 'All wk-* classes defined in dist/wakuframe.css' : `Undefined classes: ${[...new Set(undefinedClasses)].join(', ')}`);
+    assert(
+      hasBrand && hasBrandShort && hasYear && hasPageTitleMeta && (!hasShell || hasVersion),
+      rel,
+      `Hydration hooks present (brand=${hasBrand}, short=${hasBrandShort}, year=${hasYear}, version=${hasVersion}, metaTitle=${hasPageTitleMeta}, shell=${hasShell})`
+    );
+    assert(
+      html.includes(`>${config.brandName}<`) && html.includes(`>${config.brandShort}<`),
+      rel,
+      'Static fallback brand text matches wakuframe.config.json'
+    );
+  }
+}
+
+/* ==========================================================================
+   6. JS syntax & mocked-DOM behavioral/keyboard tests
+   ========================================================================== */
+function checkJsSyntax() {
+  console.log('\n[6] Checking JS syntax with vm.Script...');
+  const jsFiles = [
+    ...fs.readdirSync(path.join(ROOT_DIR, 'src/js')).filter((f) => f.endsWith('.js')).sort().map((f) => `src/js/${f}`),
+    'dist/wakuframe.js',
+    'dist/wakuframe.min.js'
+  ];
+
+  for (const rel of jsFiles) {
+    try {
+      new vm.Script(readUtf8(rel), { filename: rel });
+      pass('JS syntax', rel);
+    } catch (err) {
+      fail('JS syntax', `${rel}: ${err.message}`);
+    }
+  }
+}
+
+function createMockEnvironment() {
+  const activeTimers = new Map();
+  let nextTimerId = 1;
+
+  function splitSelectorList(selector) {
+    const parts = [];
+    let current = '';
+    let parenDepth = 0;
+    let bracketDepth = 0;
+    for (let i = 0; i < selector.length; i++) {
+      const ch = selector[i];
+      if (ch === '(') parenDepth++;
+      else if (ch === ')') parenDepth--;
+      else if (ch === '[') bracketDepth++;
+      else if (ch === ']') bracketDepth--;
+      if (ch === ',' && parenDepth === 0 && bracketDepth === 0) {
+        parts.push(current.trim());
+        current = '';
+      } else {
+        current += ch;
+      }
+    }
+    if (current.trim()) parts.push(current.trim());
+    return parts;
+  }
+
+  function matchCompound(el, compound) {
+    if (!el || el.nodeType !== 1) return false;
+    let rest = compound.trim();
+
+    // Handle :not(...)
+    const notMatches = [];
+    rest = rest.replace(/:not\(([^)]+)\)/g, (_, inner) => {
+      notMatches.push(inner.trim());
+      return '';
+    });
+    for (const negated of notMatches) {
+      if (matchCompound(el, negated)) {
+        return false;
+      }
+    }
+
+    // Tag prefix
+    const tagMatch = rest.match(/^([a-zA-Z*][a-zA-Z0-9-]*)/);
+    if (tagMatch) {
+      const tag = tagMatch[1].toLowerCase();
+      if (tag !== '*' && el.tagName.toLowerCase() !== tag) {
+        return false;
+      }
+      rest = rest.slice(tagMatch[0].length);
+    }
+
+    while (rest.length > 0) {
+      if (rest[0] === '#') {
+        const m = rest.match(/^#([a-zA-Z0-9_-]+)/);
+        if (!m || el.id !== m[1]) return false;
+        rest = rest.slice(m[0].length);
+      } else if (rest[0] === '.') {
+        const m = rest.match(/^\.([a-zA-Z0-9_-]+)/);
+        if (!m || !el.classList.contains(m[1])) return false;
+        rest = rest.slice(m[0].length);
+      } else if (rest[0] === '[') {
+        const end = rest.indexOf(']');
+        if (end < 0) return false;
+        const inner = rest.slice(1, end).trim();
+        const eqIdx = inner.indexOf('=');
+        if (eqIdx < 0) {
+          if (!el.hasAttribute(inner)) return false;
+        } else {
+          const attrName = inner.slice(0, eqIdx).trim();
+          const expected = inner.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '');
+          if (el.getAttribute(attrName) !== expected) return false;
+        }
+        rest = rest.slice(end + 1);
+      } else {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function matchesSingleSelector(el, selector) {
+    const tokens = selector.trim().split(/\s+/);
+    if (!tokens.length) return false;
+    if (!matchCompound(el, tokens[tokens.length - 1])) {
+      return false;
+    }
+    let current = el.parentNode;
+    for (let i = tokens.length - 2; i >= 0; i--) {
+      const needed = tokens[i];
+      if (needed === '>') {
+        continue;
+      }
+      const isDirectChild = i + 1 < tokens.length && tokens[i + 1] === '>';
+      if (isDirectChild) {
+        if (!current || !matchCompound(current, needed)) return false;
+        current = current.parentNode;
+      } else {
+        while (current && !matchCompound(current, needed)) {
+          current = current.parentNode;
+        }
+        if (!current) return false;
+        current = current.parentNode;
+      }
+    }
+    return true;
+  }
+
+  function matchesSelector(el, selector) {
+    return splitSelectorList(selector).some((sel) => matchesSingleSelector(el, sel));
+  }
+
+  class MockEvent {
+    constructor(type, init = {}) {
+      this.type = type;
+      this.key = init.key || '';
+      this.shiftKey = !!init.shiftKey;
+      this.bubbles = init.bubbles !== false;
+      this.defaultPrevented = false;
+      this.propagationStopped = false;
+      this.target = null;
+      this.currentTarget = null;
+    }
+    preventDefault() {
+      this.defaultPrevented = true;
+    }
+    stopPropagation() {
+      this.propagationStopped = true;
+    }
+  }
+
+  class MockClassList {
+    constructor(el) {
+      this.el = el;
+    }
+    _list() {
+      const raw = this.el._attrs.get('class') || '';
+      return raw ? raw.split(/\s+/).filter(Boolean) : [];
+    }
+    _save(arr) {
+      this.el._attrs.set('class', arr.join(' '));
+    }
+    add(...names) {
+      const arr = this._list();
+      for (const n of names) {
+        if (n && !arr.includes(n)) arr.push(n);
+      }
+      this._save(arr);
+    }
+    remove(...names) {
+      const arr = this._list().filter((n) => !names.includes(n));
+      this._save(arr);
+    }
+    contains(name) {
+      return this._list().includes(name);
+    }
+    toggle(name, force) {
+      const has = this.contains(name);
+      const next = force === undefined ? !has : !!force;
+      if (next) this.add(name);
+      else this.remove(name);
+      return next;
+    }
+  }
+
+  let doc;
+
+  class MockElement {
+    constructor(tagName, ownerDocument) {
+      this.nodeType = 1;
+      this.tagName = tagName.toUpperCase();
+      this.ownerDocument = ownerDocument;
+      this._attrs = new Map();
+      this._children = [];
+      this.parentNode = null;
+      this._listeners = new Map();
+      this._textContent = '';
+      this._innerHTML = '';
+      this.classList = new MockClassList(this);
+      this.hidden = false;
+      this.disabled = false;
+    }
+    get id() {
+      return this.getAttribute('id') || '';
+    }
+    set id(val) {
+      this.setAttribute('id', String(val));
+    }
+    get className() {
+      return this.getAttribute('class') || '';
+    }
+    set className(val) {
+      this.setAttribute('class', String(val));
+    }
+    get type() {
+      return this.getAttribute('type') || '';
+    }
+    set type(val) {
+      this.setAttribute('type', String(val));
+    }
+    get children() {
+      return this._children;
+    }
+    get firstChild() {
+      return this._children[0] || null;
+    }
+    get textContent() {
+      if (this._children.length === 0) return this._textContent;
+      return this._children.map((c) => c.textContent).join('');
+    }
+    set textContent(val) {
+      this._children = [];
+      this._textContent = val == null ? '' : String(val);
+    }
+    get innerHTML() {
+      return this._innerHTML;
+    }
+    set innerHTML(val) {
+      this._innerHTML = String(val);
+      this._children = [];
+      // Parse <symbol id="..."> tags for SVG sprite verification
+      const symRe = /<symbol\b([^>]*)>/g;
+      let m;
+      while ((m = symRe.exec(this._innerHTML)) !== null) {
+        const sym = new MockElement('symbol', this.ownerDocument);
+        const attrs = parseAttributes(m[1]);
+        for (const [k, v] of Object.entries(attrs)) {
+          sym.setAttribute(k, v);
+        }
+        this.appendChild(sym);
+      }
+    }
+    get offsetParent() {
+      if (this.hidden || this.hasAttribute('hidden')) return null;
+      let cur = this.parentNode;
+      while (cur && cur.nodeType === 1) {
+        if (cur.hidden || cur.hasAttribute('hidden')) return null;
+        cur = cur.parentNode;
+      }
+      return doc.body;
+    }
+    getClientRects() {
+      return this.offsetParent ? [{ width: 10, height: 10 }] : [];
+    }
+    setAttribute(name, value) {
+      const key = String(name).toLowerCase();
+      this._attrs.set(key, String(value));
+      if (key === 'hidden') this.hidden = true;
+      if (key === 'disabled') this.disabled = true;
+    }
+    getAttribute(name) {
+      const key = String(name).toLowerCase();
+      return this._attrs.has(key) ? this._attrs.get(key) : null;
+    }
+    hasAttribute(name) {
+      return this._attrs.has(String(name).toLowerCase());
+    }
+    removeAttribute(name) {
+      const key = String(name).toLowerCase();
+      this._attrs.delete(key);
+      if (key === 'hidden') this.hidden = false;
+      if (key === 'disabled') this.disabled = false;
+    }
+    appendChild(child) {
+      if (child.parentNode) {
+        child.parentNode.removeChild(child);
+      }
+      child.parentNode = this;
+      this._children.push(child);
+      return child;
+    }
+    insertBefore(newNode, refNode) {
+      if (!refNode) return this.appendChild(newNode);
+      if (newNode.parentNode) {
+        newNode.parentNode.removeChild(newNode);
+      }
+      const idx = this._children.indexOf(refNode);
+      newNode.parentNode = this;
+      if (idx < 0) this._children.push(newNode);
+      else this._children.splice(idx, 0, newNode);
+      return newNode;
+    }
+    removeChild(child) {
+      const idx = this._children.indexOf(child);
+      if (idx >= 0) {
+        this._children.splice(idx, 1);
+        child.parentNode = null;
+      }
+      return child;
+    }
+    contains(node) {
+      let cur = node;
+      while (cur) {
+        if (cur === this) return true;
+        cur = cur.parentNode;
+      }
+      return false;
+    }
+    closest(selector) {
+      let cur = this;
+      while (cur && cur.nodeType === 1) {
+        if (matchesSelector(cur, selector)) return cur;
+        cur = cur.parentNode;
+      }
+      return null;
+    }
+    querySelectorAll(selector) {
+      const out = [];
+      const visit = (node) => {
+        for (const child of node._children) {
+          if (matchesSelector(child, selector)) {
+            out.push(child);
+          }
+          visit(child);
+        }
+      };
+      visit(this);
+      return out;
+    }
+    querySelector(selector) {
+      return this.querySelectorAll(selector)[0] || null;
+    }
+    focus() {
+      this.ownerDocument.activeElement = this;
+    }
+    addEventListener(type, fn) {
+      if (!this._listeners.has(type)) this._listeners.set(type, []);
+      this._listeners.get(type).push(fn);
+    }
+    dispatchEvent(event) {
+      if (!event.target) event.target = this;
+      let cur = this;
+      while (cur) {
+        event.currentTarget = cur;
+        const handlers = cur._listeners ? (cur._listeners.get(event.type) || []) : [];
+        for (const fn of [...handlers]) {
+          fn.call(cur, event);
+        }
+        if (!event.bubbles || event.propagationStopped) break;
+        cur = cur.parentNode;
+      }
+      return !event.defaultPrevented;
+    }
+  }
+
+  doc = {
+    nodeType: 9,
+    readyState: 'complete',
+    title: '',
+    activeElement: null,
+    _listeners: new Map(),
+    createElement(tag) {
+      return new MockElement(tag, doc);
+    },
+    createElementNS(_ns, tag) {
+      return new MockElement(tag, doc);
+    },
+    addEventListener(type, fn) {
+      if (!this._listeners.has(type)) this._listeners.set(type, []);
+      this._listeners.get(type).push(fn);
+    },
+    dispatchEvent(event) {
+      if (!event.target) event.target = this.body || this.documentElement;
+      event.currentTarget = this;
+      const handlers = this._listeners.get(event.type) || [];
+      for (const fn of [...handlers]) {
+        fn.call(this, event);
+      }
+      return !event.defaultPrevented;
+    },
+    querySelectorAll(selector) {
+      return this.documentElement.querySelectorAll(selector);
+    },
+    querySelector(selector) {
+      return this.documentElement.querySelector(selector);
+    },
+    getElementById(id) {
+      const visit = (node) => {
+        for (const child of node._children) {
+          if (child.id === id) return child;
+          const found = visit(child);
+          if (found) return found;
+        }
+        return null;
+      };
+      return visit(this.documentElement);
+    }
+  };
+
+  doc.documentElement = new MockElement('html', doc);
+  doc.head = new MockElement('head', doc);
+  doc.body = new MockElement('body', doc);
+  doc.documentElement.appendChild(doc.head);
+  doc.documentElement.appendChild(doc.body);
+  doc.activeElement = doc.body;
+
+  // Hook document-level event bubbling from body up to document
+  const origBodyDispatch = doc.body.dispatchEvent.bind(doc.body);
+  doc.body.dispatchEvent = (event) => {
+    const res = origBodyDispatch(event);
+    if (event.bubbles && !event.propagationStopped) {
+      doc.dispatchEvent(event);
+    }
+    return res;
+  };
+  doc.documentElement.parentNode = doc;
+
+  const storageData = new Map();
+  const win = {
+    innerWidth: 1280,
+    document: doc,
+    localStorage: {
+      getItem: (k) => (storageData.has(k) ? storageData.get(k) : null),
+      setItem: (k, v) => storageData.set(k, String(v)),
+      removeItem: (k) => storageData.delete(k)
+    },
+    _listeners: new Map(),
+    addEventListener(type, fn) {
+      if (!this._listeners.has(type)) this._listeners.set(type, []);
+      this._listeners.get(type).push(fn);
+    },
+    dispatchEvent(event) {
+      const handlers = this._listeners.get(event.type) || [];
+      for (const fn of [...handlers]) {
+        fn.call(this, event);
+      }
+    },
+    setTimeout(fn, delay) {
+      const id = nextTimerId++;
+      activeTimers.set(id, { fn, delay });
+      return id;
+    },
+    clearTimeout(id) {
+      activeTimers.delete(id);
+    }
+  };
+  win.window = win;
+  win.MockEvent = MockEvent;
+
+  return { win, doc, MockEvent, activeTimers };
+}
+
+function el(doc, tag, attrs = {}, children = []) {
+  const node = doc.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'text') {
+      node.textContent = v;
+    } else if (k === 'disabled' && v) {
+      node.setAttribute('disabled', '');
+      node.disabled = true;
+    } else if (k === 'hidden' && v) {
+      node.setAttribute('hidden', '');
+      node.hidden = true;
+    } else {
+      node.setAttribute(k, v);
+    }
+  }
+  for (const child of children) {
+    node.appendChild(child);
+  }
+  return node;
+}
+
+function checkBehavioralDom() {
+  console.log('\n[7] Running mocked-DOM behavioral & keyboard tests on dist/wakuframe.js...');
+  const config = JSON.parse(readUtf8('wakuframe.config.json'));
+  const { win, doc, MockEvent, activeTimers } = createMockEnvironment();
+
+  // Build test DOM
+  doc.head.appendChild(el(doc, 'meta', { name: 'wk-page-title', content: 'QA Harness' }));
+
+  const brandEl = el(doc, 'strong', { 'data-wk-brand': '', text: 'OldBrand' });
+  const shortEl = el(doc, 'span', { 'data-wk-brand-short': '', text: 'OB' });
+  const taglineEl = el(doc, 'span', { 'data-wk-tagline': '', text: 'OldTagline' });
+  const versionEl = el(doc, 'span', { 'data-wk-version': '', text: '0.0.0' });
+  const yearEl = el(doc, 'span', { 'data-wk-year': '', text: '1999' });
+
+  const collapseBtn = el(doc, 'button', { type: 'button', 'data-wk-sidebar-collapse': '', 'aria-expanded': 'true' });
+  const toggleBtn = el(doc, 'button', { type: 'button', 'data-wk-sidebar-toggle': '', 'aria-expanded': 'false' });
+  const closeSidebarBtn = el(doc, 'button', { type: 'button', 'data-wk-sidebar-close': '' });
+  const sidebar = el(doc, 'aside', { class: 'wk-sidebar', id: 'wk-sidebar' }, [closeSidebarBtn]);
+  const backdrop = el(doc, 'div', { class: 'wk-sidebar-backdrop' });
+
+  const ddToggle = el(doc, 'button', { type: 'button', 'data-wk-dropdown-toggle': '' });
+  const ddItem1 = el(doc, 'button', { type: 'button', class: 'wk-dropdown-item', text: 'First' });
+  const ddItem2 = el(doc, 'button', { type: 'button', class: 'wk-dropdown-item', text: 'Second' });
+  const ddItem3 = el(doc, 'button', { type: 'button', class: 'wk-dropdown-item', text: 'Third' });
+  const ddMenu = el(doc, 'div', { class: 'wk-dropdown-menu', 'data-wk-dropdown-menu': '' }, [ddItem1, ddItem2, ddItem3]);
+  const dropdown = el(doc, 'div', { class: 'wk-dropdown', 'data-wk-dropdown': '' }, [ddToggle, ddMenu]);
+
+  const modalOpenBtn = el(doc, 'button', { type: 'button', 'data-wk-modal-open': 'qa-modal', text: 'Open Modal' });
+  const modalFirstBtn = el(doc, 'button', { type: 'button', text: 'First Focusable' });
+  const modalLastBtn = el(doc, 'button', { type: 'button', 'data-wk-modal-close': '', text: 'Close Modal' });
+  const modalDialog = el(doc, 'div', { class: 'wk-modal-dialog' }, [modalFirstBtn, modalLastBtn]);
+  const modal = el(doc, 'div', { class: 'wk-modal', id: 'qa-modal' }, [modalDialog]);
+
+  const tab1 = el(doc, 'button', { type: 'button', role: 'tab', class: 'wk-tab wk-tab--active', 'aria-selected': 'true', 'aria-controls': 'qa-panel-1', text: 'Tab 1' });
+  const tab2 = el(doc, 'button', { type: 'button', role: 'tab', class: 'wk-tab', 'aria-selected': 'false', 'aria-controls': 'qa-panel-2', text: 'Tab 2' });
+  const tab3 = el(doc, 'button', { type: 'button', role: 'tab', class: 'wk-tab', 'aria-selected': 'false', 'aria-controls': 'qa-panel-3', text: 'Tab 3' });
+  const panel1 = el(doc, 'div', { id: 'qa-panel-1', role: 'tabpanel' });
+  const panel2 = el(doc, 'div', { id: 'qa-panel-2', role: 'tabpanel', hidden: true });
+  const panel3 = el(doc, 'div', { id: 'qa-panel-3', role: 'tabpanel', hidden: true });
+  const tabsWrap = el(doc, 'div', { 'data-wk-tabs': '' }, [
+    el(doc, 'div', { role: 'tablist' }, [tab1, tab2, tab3]),
+    panel1,
+    panel2,
+    panel3
+  ]);
+
+  const toastTrigger = el(doc, 'button', {
+    type: 'button',
+    'data-wk-toast-trigger': '',
+    'data-wk-toast-title': 'Trigger Title',
+    'data-wk-toast-message': 'Triggered cleanly',
+    'data-wk-toast-variant': 'success',
+    'data-wk-toast-duration': '0'
+  });
+
+  const alertCloseBtn = el(doc, 'button', { type: 'button', 'data-wk-alert-close': '' });
+  const alertBox = el(doc, 'div', { class: 'wk-alert' }, [alertCloseBtn]);
+
+  const outsideArea = el(doc, 'div', { class: 'wk-outside' });
+
+  const shell = el(doc, 'div', { class: 'wk-shell' }, [
+    sidebar,
+    backdrop,
+    brandEl,
+    shortEl,
+    taglineEl,
+    versionEl,
+    yearEl,
+    collapseBtn,
+    toggleBtn,
+    dropdown,
+    modalOpenBtn,
+    modal,
+    tabsWrap,
+    toastTrigger,
+    alertBox,
+    outsideArea
+  ]);
+  doc.body.appendChild(shell);
+
+  // Execute dist/wakuframe.js in clean VM context
+  const context = vm.createContext(win);
+  const bundleCode = readUtf8('dist/wakuframe.js');
+  vm.runInContext(bundleCode, context, { filename: 'dist/wakuframe.js' });
+
+  // 7.1 Config & brand hydration
+  assert(
+    doc.title === `QA Harness \u2014 ${config.brandName}`,
+    'Config hydration',
+    `document.title hydrated to "${doc.title}"`
+  );
+  assert(
+    brandEl.textContent === config.brandName &&
+      shortEl.textContent === config.brandShort &&
+      taglineEl.textContent === config.tagline &&
+      versionEl.textContent === config.version &&
+      yearEl.textContent === config.copyrightYear,
+    'Config hydration',
+    'Hydrated [data-wk-brand], [data-wk-brand-short], [data-wk-tagline], [data-wk-version], [data-wk-year]'
+  );
+
+  // 7.2 SVG sprite injection (idempotent, 34 symbols)
+  const sprite1 = doc.getElementById('wk-icon-sprite');
+  const symbolsCount1 = sprite1 ? sprite1.querySelectorAll('symbol').length : 0;
+  win.Wakuframe.initIcons();
+  const spritesCount = doc.querySelectorAll('#wk-icon-sprite').length;
+  assert(
+    spritesCount === 1 && symbolsCount1 === 34,
+    'SVG sprite',
+    `Idempotent single #wk-icon-sprite injected with ${symbolsCount1} <symbol> icons`
+  );
+
+  // 7.3 Sidebar desktop collapse & mobile drawer
+  collapseBtn.dispatchEvent(new MockEvent('click'));
+  assert(
+    shell.classList.contains('wk-shell--collapsed') && collapseBtn.getAttribute('aria-expanded') === 'false',
+    'Sidebar desktop',
+    'Collapse click sets .wk-shell--collapsed and aria-expanded="false"'
+  );
+  collapseBtn.dispatchEvent(new MockEvent('click'));
+  assert(
+    !shell.classList.contains('wk-shell--collapsed') && collapseBtn.getAttribute('aria-expanded') === 'true',
+    'Sidebar desktop',
+    'Second collapse click expands shell and sets aria-expanded="true"'
+  );
+
+  win.innerWidth = 640;
+  toggleBtn.dispatchEvent(new MockEvent('click'));
+  assert(
+    sidebar.classList.contains('wk-sidebar--open') &&
+      doc.body.classList.contains('wk-body-locked') &&
+      toggleBtn.getAttribute('aria-expanded') === 'true',
+    'Sidebar drawer',
+    'Mobile toggle opens drawer, locks body, sets aria-expanded="true"'
+  );
+
+  doc.dispatchEvent(new MockEvent('keydown', { key: 'Escape' }));
+  assert(
+    !sidebar.classList.contains('wk-sidebar--open') &&
+      !doc.body.classList.contains('wk-body-locked') &&
+      doc.activeElement === toggleBtn,
+    'Sidebar drawer',
+    'Escape closes drawer, unlocks body, and restores focus to toggle'
+  );
+
+  toggleBtn.dispatchEvent(new MockEvent('click'));
+  backdrop.dispatchEvent(new MockEvent('click'));
+  assert(
+    !sidebar.classList.contains('wk-sidebar--open') && !doc.body.classList.contains('wk-body-locked'),
+    'Sidebar drawer',
+    'Backdrop click closes mobile drawer and unlocks body'
+  );
+  win.innerWidth = 1280;
+
+  // 7.4 Dropdown click, ArrowDown, ArrowUp, Home, End, Escape focus restore, outside click
+  ddToggle.focus();
+  ddToggle.dispatchEvent(new MockEvent('click'));
+  assert(
+    dropdown.classList.contains('wk-dropdown--open') && ddToggle.getAttribute('aria-expanded') === 'true',
+    'Dropdown',
+    'Click opens dropdown and sets aria-expanded="true"'
+  );
+
+  ddToggle.dispatchEvent(new MockEvent('keydown', { key: 'ArrowDown' }));
+  assert(doc.activeElement === ddItem1, 'Dropdown keyboard', 'ArrowDown on toggle focuses first item');
+
+  ddMenu.dispatchEvent(new MockEvent('keydown', { key: 'ArrowDown' }));
+  assert(doc.activeElement === ddItem2, 'Dropdown keyboard', 'ArrowDown in menu moves to second item');
+
+  ddMenu.dispatchEvent(new MockEvent('keydown', { key: 'End' }));
+  assert(doc.activeElement === ddItem3, 'Dropdown keyboard', 'End moves to last item');
+
+  ddMenu.dispatchEvent(new MockEvent('keydown', { key: 'ArrowUp' }));
+  assert(doc.activeElement === ddItem2, 'Dropdown keyboard', 'ArrowUp moves to previous item');
+
+  ddMenu.dispatchEvent(new MockEvent('keydown', { key: 'Home' }));
+  assert(doc.activeElement === ddItem1, 'Dropdown keyboard', 'Home moves to first item');
+
+  ddMenu.dispatchEvent(new MockEvent('keydown', { key: 'Escape' }));
+  assert(
+    !dropdown.classList.contains('wk-dropdown--open') && doc.activeElement === ddToggle,
+    'Dropdown keyboard',
+    'Escape closes dropdown and restores focus to toggle'
+  );
+
+  ddToggle.dispatchEvent(new MockEvent('click'));
+  outsideArea.dispatchEvent(new MockEvent('click'));
+  assert(
+    !dropdown.classList.contains('wk-dropdown--open'),
+    'Dropdown outside click',
+    'Outside click closes open dropdown'
+  );
+
+  // 7.5 Modal open trigger, Tab/Shift+Tab focus trap, Escape close + focus restore
+  modalOpenBtn.focus();
+  modalOpenBtn.dispatchEvent(new MockEvent('click'));
+  assert(
+    modal.classList.contains('wk-modal--open') &&
+      modal.getAttribute('aria-hidden') === 'false' &&
+      doc.body.classList.contains('wk-body-locked') &&
+      doc.activeElement === modalFirstBtn,
+    'Modal open',
+    'Open trigger opens modal, sets aria-hidden="false", locks body, focuses first element'
+  );
+
+  // Shift+Tab on first focusable wraps to last
+  doc.dispatchEvent(new MockEvent('keydown', { key: 'Tab', shiftKey: true }));
+  assert(doc.activeElement === modalLastBtn, 'Modal focus trap', 'Shift+Tab on first element wraps to last');
+
+  // Tab on last focusable wraps to first
+  doc.dispatchEvent(new MockEvent('keydown', { key: 'Tab', shiftKey: false }));
+  assert(doc.activeElement === modalFirstBtn, 'Modal focus trap', 'Tab on last element wraps to first');
+
+  // Escape closes modal and restores focus
+  doc.dispatchEvent(new MockEvent('keydown', { key: 'Escape' }));
+  assert(
+    !modal.classList.contains('wk-modal--open') &&
+      modal.getAttribute('aria-hidden') === 'true' &&
+      !doc.body.classList.contains('wk-body-locked') &&
+      doc.activeElement === modalOpenBtn,
+    'Modal close',
+    'Escape closes modal, unlocks body, and restores focus to opener'
+  );
+
+  // 7.6 Tabs click + ArrowRight, ArrowLeft, Home, End
+  tab2.dispatchEvent(new MockEvent('click'));
+  assert(
+    tab2.getAttribute('aria-selected') === 'true' &&
+      tab2.getAttribute('tabindex') === '0' &&
+      tab1.getAttribute('aria-selected') === 'false' &&
+      tab1.getAttribute('tabindex') === '-1' &&
+      !panel2.hasAttribute('hidden') &&
+      panel1.hasAttribute('hidden'),
+    'Tabs click',
+    'Clicking Tab 2 updates aria-selected, tabindex, and hidden panels'
+  );
+
+  tab2.focus();
+  tab2.dispatchEvent(new MockEvent('keydown', { key: 'ArrowRight' }));
+  assert(
+    doc.activeElement === tab3 && tab3.getAttribute('aria-selected') === 'true' && !panel3.hasAttribute('hidden'),
+    'Tabs keyboard',
+    'ArrowRight activates and focuses Tab 3'
+  );
+
+  tab3.dispatchEvent(new MockEvent('keydown', { key: 'ArrowLeft' }));
+  assert(
+    doc.activeElement === tab2 && tab2.getAttribute('aria-selected') === 'true' && !panel2.hasAttribute('hidden'),
+    'Tabs keyboard',
+    'ArrowLeft activates and focuses Tab 2'
+  );
+
+  tab2.dispatchEvent(new MockEvent('keydown', { key: 'Home' }));
+  assert(
+    doc.activeElement === tab1 && tab1.getAttribute('aria-selected') === 'true' && !panel1.hasAttribute('hidden'),
+    'Tabs keyboard',
+    'Home activates and focuses Tab 1'
+  );
+
+  tab1.dispatchEvent(new MockEvent('keydown', { key: 'End' }));
+  assert(
+    doc.activeElement === tab3 && tab3.getAttribute('aria-selected') === 'true' && !panel3.hasAttribute('hidden'),
+    'Tabs keyboard',
+    'End activates and focuses Tab 3'
+  );
+
+  // 7.7 Toast & Alert close
+  const toastEl = win.Wakuframe.toast({ title: 'API Toast', message: 'Direct call', variant: 'info', duration: 0 });
+  assert(
+    !!toastEl && doc.querySelectorAll('.wk-toast').length === 1 && activeTimers.size === 0,
+    'Toast API',
+    'Wakuframe.toast({ duration: 0 }) appends toast with zero dangling timers'
+  );
+
+  toastTrigger.dispatchEvent(new MockEvent('click'));
+  assert(
+    doc.querySelectorAll('.wk-toast').length === 2 && activeTimers.size === 0,
+    'Toast trigger',
+    '[data-wk-toast-trigger] appends second toast without dangling timers'
+  );
+
+  const closeToastBtn = toastEl.querySelector('.wk-toast-close');
+  closeToastBtn.dispatchEvent(new MockEvent('click'));
+  assert(
+    doc.querySelectorAll('.wk-toast').length === 1,
+    'Toast dismiss',
+    'Clicking .wk-toast-close removes toast element'
+  );
+
+  alertCloseBtn.dispatchEvent(new MockEvent('click'));
+  assert(
+    doc.querySelectorAll('.wk-alert').length === 0,
+    'Alert dismiss',
+    'Clicking [data-wk-alert-close] removes alert element'
+  );
+
+  assert(activeTimers.size === 0, 'Timer hygiene', 'Zero dangling timers remain after mocked-DOM suite');
+
+  // 7.8 Minified bundle smoke test in fresh mocked DOM
+  const minEnv = createMockEnvironment();
+  minEnv.doc.head.appendChild(el(minEnv.doc, 'meta', { name: 'wk-page-title', content: 'Minified Smoke' }));
+  const minBrand = el(minEnv.doc, 'strong', { 'data-wk-brand': '', text: 'Placeholder' });
+  minEnv.doc.body.appendChild(minBrand);
+  const minCtx = vm.createContext(minEnv.win);
+  vm.runInContext(readUtf8('dist/wakuframe.min.js'), minCtx, { filename: 'dist/wakuframe.min.js' });
+  const minSprite = minEnv.doc.getElementById('wk-icon-sprite');
+  assert(
+    minBrand.textContent === config.brandName &&
+      minEnv.doc.title === `Minified Smoke \u2014 ${config.brandName}` &&
+      !!minSprite &&
+      minSprite.querySelectorAll('symbol').length === 34 &&
+      typeof minEnv.win.Wakuframe.toast === 'function' &&
+      minEnv.activeTimers.size === 0,
+    'Minified bundle runtime',
+    'dist/wakuframe.min.js hydrates config, injects 34 SVG icons, exposes API, and leaves 0 dangling timers'
+  );
+}
+
+/* ==========================================================================
+   8. Single-source config & recolor verification
+   ========================================================================== */
+function checkSingleSourceConfigAndTokens() {
+  console.log('\n[8] Checking single-source config & --wk-color-primary uniqueness...');
+  const rawConfig = readUtf8('wakuframe.config.json').trim();
+  const parsedConfig = JSON.parse(rawConfig);
+  const configJs = readUtf8('src/js/config.js');
+  const distJs = readUtf8('dist/wakuframe.js');
+
+  const expectedFragment = `Wakuframe.config = ${JSON.stringify(parsedConfig, null, 2)};`;
+  assert(
+    configJs.includes(expectedFragment),
+    'Config sync',
+    'src/js/config.js matches wakuframe.config.json'
+  );
+  assert(
+    distJs.includes(expectedFragment),
+    'Config bundle',
+    'dist/wakuframe.js contains synced Wakuframe.config'
+  );
+
+  const cssFiles = walkFiles(path.join(ROOT_DIR, 'src/css'))
+    .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
+    .filter((rel) => rel.endsWith('.css'));
+
+  const primaryDefs = [];
+  for (const rel of cssFiles) {
+    const clean = stripCssComments(readUtf8(rel));
+    if (/--wk-color-primary\s*:/.test(clean)) {
+      primaryDefs.push(rel);
+    }
+  }
+  assert(
+    primaryDefs.length === 1 && primaryDefs[0] === 'src/css/tokens.css',
+    'Primary recolor',
+    `--wk-color-primary defined only in ${primaryDefs.join(', ')}`
+  );
+}
+
+function main() {
+  console.log('Running Wakuframe QA Audit...');
+  checkNoHardcodedColors();
+  checkNoUnusedTokens();
+  checkNoInlineOrExtraCss();
+  checkWcagContrast();
+  checkHtmlIntegrity();
+  checkJsSyntax();
+  checkBehavioralDom();
+  checkSingleSourceConfigAndTokens();
+
+  console.log(`\nQA Summary: ${passedCount} passed, ${failedCount} failed.`);
+  if (failedCount > 0) {
+    console.error('\nFailures:');
+    for (const msg of failures) {
+      console.error(`  - ${msg}`);
+    }
+    process.exit(1);
+  }
+}
+
+main();

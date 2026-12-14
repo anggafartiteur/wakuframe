@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="wk-page-title" content="Create / Edit Record">
+  <title>Create / Edit Record — Wakuframe</title>
+  <link rel="stylesheet" href="../dist/wakuframe.css">
+</head>
+<body>
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Primary navigation">
+      <div class="wk-sidebar-brand">
+        <a href="dashboard.html" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.1.0</span></span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Sidebar navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Workspace</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="dashboard.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="list.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+                <span class="wk-nav-text">Data List</span>
+              </a>
+            </li>
+            <li>
+              <a href="form.html" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-form"></use></svg>
+                <span class="wk-nav-text">Forms</span>
+              </a>
+            </li>
+            <li>
+              <a href="showcase.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Showcase</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Standalone</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="login.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-login"></use></svg>
+                <span class="wk-nav-text">Login</span>
+              </a>
+            </li>
+            <li>
+              <a href="404.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-alert-triangle"></use></svg>
+                <span class="wk-nav-text">404 Error</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+          <div class="wk-topbar-search" role="search">
+            <label for="wk-topbar-search-input" class="wk-sr-only">Search configuration</label>
+            <svg class="wk-icon wk-topbar-search-icon" aria-hidden="true"><use href="#wk-icon-search"></use></svg>
+            <input id="wk-topbar-search-input" type="search" class="wk-topbar-search-input" placeholder="Search settings, fields...">
+          </div>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <button
+            type="button"
+            class="wk-topbar-icon-btn"
+            aria-label="Send test notification"
+            data-wk-toast-trigger
+            data-wk-toast-variant="info"
+            data-wk-toast-title="Schema Synced"
+            data-wk-toast-message="Validation rules loaded for cluster deployment records."
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+          </button>
+          <div class="wk-dropdown" data-wk-dropdown>
+            <button
+              type="button"
+              class="wk-topbar-icon-btn"
+              data-wk-dropdown-toggle
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-label="Account menu"
+            >
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-user"></use></svg>
+              <span class="wk-topbar-user-label">Admin</span>
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-down"></use></svg>
+            </button>
+            <div class="wk-dropdown-menu wk-dropdown-menu--right" data-wk-dropdown-menu role="menu" aria-label="Account menu">
+              <a href="dashboard.html" class="wk-dropdown-item" role="menuitem">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span>Dashboard</span>
+              </a>
+              <a href="form.html" class="wk-dropdown-item" role="menuitem">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span>Workspace Settings</span>
+              </a>
+              <hr class="wk-dropdown-divider">
+              <a href="login.html" class="wk-dropdown-item wk-dropdown-item--danger" role="menuitem">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-logout"></use></svg>
+                <span>Sign Out</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="wk-content">
+        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb-list">
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="list.html">Data List</a></li>
+                <li aria-current="page">Edit Record</li>
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">Create / Edit Record</h1>
+            <p class="wk-page-subtitle">Configure operator metadata, routing quotas, validation rules, and access policies.</p>
+          </div>
+          <div class="wk-page-actions">
+            <a href="list.html" class="wk-btn wk-btn--secondary">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+              <span>Back to List</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="wk-form" action="list.html">
+          <div class="wk-grid wk-grid-cols-2 wk-gap-6">
+            <article class="wk-card">
+              <header class="wk-card-header">
+                <h2 class="wk-card-title">Operator Identity &amp; Quota</h2>
+                <span class="wk-badge wk-badge--primary">Required</span>
+              </header>
+              <div class="wk-card-body wk-form">
+                <div class="wk-field">
+                  <label for="wk-form-name" class="wk-label wk-label--required">Operator Name</label>
+                  <input id="wk-form-name" type="text" class="wk-input" value="Aiko Kobayashi" placeholder="Full operator name" aria-describedby="wk-form-name-help" required>
+                  <span id="wk-form-name-help" class="wk-help">Displayed in audit logs and deployment approval receipts.</span>
+                </div>
+
+                <div class="wk-field">
+                  <label for="wk-form-email" class="wk-label wk-label--required">Contact Email</label>
+                  <input id="wk-form-email" type="email" class="wk-input" value="aiko@wakuframe.local" placeholder="operator@wakuframe.local" required>
+                </div>
+
+                <div class="wk-field">
+                  <label for="wk-form-concurrency" class="wk-label">Max Concurrent Builds</label>
+                  <input id="wk-form-concurrency" type="number" class="wk-input" value="12" min="1" max="64" aria-describedby="wk-form-concurrency-help">
+                  <span id="wk-form-concurrency-help" class="wk-help">Allowed range: 1 to 64 parallel worker slots.</span>
+                </div>
+
+                <div class="wk-field">
+                  <label for="wk-form-endpoint" class="wk-label">Service Subdomain</label>
+                  <div class="wk-input-group">
+                    <span class="wk-input-addon">https://</span>
+                    <input id="wk-form-endpoint" type="text" class="wk-input" value="tokyo-01" placeholder="cluster-slug">
+                    <span class="wk-input-addon">.wakuframe.dev</span>
+                  </div>
+                </div>
+
+                <div class="wk-field">
+                  <label for="wk-form-region" class="wk-label">Primary Environment</label>
+                  <select id="wk-form-region" class="wk-select">
+                    <option value="prod-tokyo-01" selected>prod-tokyo-01 (Tokyo)</option>
+                    <option value="prod-us-04">prod-us-04 (Virginia)</option>
+                    <option value="staging-eu-02">staging-eu-02 (Frankfurt)</option>
+                    <option value="edge-sg-01">edge-sg-01 (Singapore)</option>
+                  </select>
+                </div>
+              </div>
+            </article>
+
+            <div class="wk-flex wk-flex-col wk-gap-6">
+              <article class="wk-card">
+                <header class="wk-card-header">
+                  <h2 class="wk-card-title">Validation Checks</h2>
+                  <span class="wk-pill">Live state</span>
+                </header>
+                <div class="wk-card-body wk-form">
+                  <div class="wk-field wk-field--valid">
+                    <label for="wk-form-slug" class="wk-label">Cluster Identifier</label>
+                    <input id="wk-form-slug" type="text" class="wk-input" value="wk-prod-tokyo-01" aria-describedby="wk-form-slug-msg">
+                    <span id="wk-form-slug-msg" class="wk-feedback wk-feedback--valid">
+                      <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-check-circle"></use></svg>
+                      <span>Identifier is unique and conforms to DNS naming rules.</span>
+                    </span>
+                  </div>
+
+                  <div class="wk-field wk-field--invalid">
+                    <label for="wk-form-webhook" class="wk-label wk-label--required">Alert Webhook URL</label>
+                    <input id="wk-form-webhook" type="url" class="wk-input" value="http://internal.insecure/hook" aria-invalid="true" aria-describedby="wk-form-webhook-msg">
+                    <span id="wk-form-webhook-msg" class="wk-feedback wk-feedback--invalid">
+                      <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x-circle"></use></svg>
+                      <span>Production alert webhooks require an HTTPS endpoint.</span>
+                    </span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="wk-card">
+                <header class="wk-card-header">
+                  <h2 class="wk-card-title">Permissions &amp; Automation</h2>
+                </header>
+                <div class="wk-card-body wk-form">
+                  <div class="wk-field">
+                    <span class="wk-label">Notification Channels</span>
+                    <div class="wk-check-group">
+                      <label class="wk-check" for="wk-form-chk-audit">
+                        <input id="wk-form-chk-audit" type="checkbox" class="wk-checkbox" checked>
+                        <span>Record immutable deployment audit trail</span>
+                      </label>
+                      <label class="wk-check" for="wk-form-chk-digest">
+                        <input id="wk-form-chk-digest" type="checkbox" class="wk-checkbox" checked>
+                        <span>Send failure digest to workspace Slack bridge</span>
+                      </label>
+                      <label class="wk-check wk-check--disabled" for="wk-form-chk-tls">
+                        <input id="wk-form-chk-tls" type="checkbox" class="wk-checkbox" checked disabled>
+                        <span>Enforce mutual TLS (organization policy)</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="wk-field">
+                    <span id="wk-form-tier-label" class="wk-label">Operator Role</span>
+                    <div class="wk-check-group" role="radiogroup" aria-labelledby="wk-form-tier-label">
+                      <label class="wk-check" for="wk-form-rad-observer">
+                        <input id="wk-form-rad-observer" type="radio" name="wk-operator-role" value="observer" class="wk-radio">
+                        <span>Read-only observer</span>
+                      </label>
+                      <label class="wk-check" for="wk-form-rad-maintainer">
+                        <input id="wk-form-rad-maintainer" type="radio" name="wk-operator-role" value="maintainer" class="wk-radio" checked>
+                        <span>Cluster maintainer</span>
+                      </label>
+                      <label class="wk-check" for="wk-form-rad-admin">
+                        <input id="wk-form-rad-admin" type="radio" name="wk-operator-role" value="admin" class="wk-radio">
+                        <span>Workspace administrator</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="wk-field">
+                    <span class="wk-label">Runtime Switches</span>
+                    <div class="wk-check-group">
+                      <label class="wk-switch" for="wk-form-sw-failover">
+                        <input id="wk-form-sw-failover" type="checkbox" class="wk-switch-input" checked>
+                        <span class="wk-switch-track"></span>
+                        <span class="wk-switch-label">Automatic multi-region failover</span>
+                      </label>
+                      <label class="wk-switch" for="wk-form-sw-freeze">
+                        <input id="wk-form-sw-freeze" type="checkbox" class="wk-switch-input">
+                        <span class="wk-switch-track"></span>
+                        <span class="wk-switch-label">Freeze deployments during maintenance</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h2 class="wk-card-title">Release Notes &amp; Rollout Summary</h2>
+              <span class="wk-badge wk-badge--neutral">Draft Mode</span>
+            </header>
+            <div class="wk-card-body wk-form">
+              <div class="wk-field">
+                <label for="wk-form-notes" class="wk-label">Change Description</label>
+                <textarea id="wk-form-notes" class="wk-textarea" aria-describedby="wk-form-notes-help" placeholder="Document configuration changes, rollback steps, or maintenance context...">Increased worker pool capacity for prod-tokyo-01 ahead of scheduled Q4 traffic spike.</textarea>
+                <span id="wk-form-notes-help" class="wk-help">Supports plain text and is appended to the cluster changelog on save.</span>
+              </div>
+            </div>
+            <footer class="wk-card-footer">
+              <span class="wk-text-xs wk-font-mono wk-text-muted">Fields marked * are required before promotion</span>
+              <div class="wk-card-actions">
+                <a href="list.html" class="wk-btn wk-btn--secondary">Cancel</a>
+                <button
+                  type="button"
+                  class="wk-btn wk-btn--secondary"
+                  data-wk-toast-trigger
+                  data-wk-toast-variant="info"
+                  data-wk-toast-title="Draft Saved"
+                  data-wk-toast-message="Record changes were stored as a working draft."
+                >
+                  Save Draft
+                </button>
+                <button
+                  type="button"
+                  class="wk-btn wk-btn--primary"
+                  data-wk-toast-trigger
+                  data-wk-toast-variant="success"
+                  data-wk-toast-title="Record Saved"
+                  data-wk-toast-message="Operator record #WK-9042 has been updated."
+                >
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-check"></use></svg>
+                  <span>Save Record</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+        </form>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">
+            &copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &mdash; <span data-wk-tagline>Neo-Brutalist Admin UI Kit</span>
+          </p>
+          <p class="wk-font-mono wk-text-xs wk-mb-0">Version <span data-wk-version>0.1.0</span></p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../dist/wakuframe.js"></script>
+</body>
+</html>

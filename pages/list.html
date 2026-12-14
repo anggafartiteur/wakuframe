@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="wk-page-title" content="Data List">
+  <title>Data List — Wakuframe</title>
+  <link rel="stylesheet" href="../dist/wakuframe.css">
+</head>
+<body>
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Primary navigation">
+      <div class="wk-sidebar-brand">
+        <a href="dashboard.html" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-version>0.1.0</span></span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Sidebar navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Workspace</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="dashboard.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="list.html" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+                <span class="wk-nav-text">Data List</span>
+              </a>
+            </li>
+            <li>
+              <a href="form.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-form"></use></svg>
+                <span class="wk-nav-text">Forms</span>
+              </a>
+            </li>
+            <li>
+              <a href="showcase.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Showcase</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Standalone</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="login.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-login"></use></svg>
+                <span class="wk-nav-text">Login</span>
+              </a>
+            </li>
+            <li>
+              <a href="404.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-alert-triangle"></use></svg>
+                <span class="wk-nav-text">404 Error</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+          <div class="wk-topbar-search" role="search">
+            <label for="wk-topbar-search-input" class="wk-sr-only">Global search</label>
+            <svg class="wk-icon wk-topbar-search-icon" aria-hidden="true"><use href="#wk-icon-search"></use></svg>
+            <input id="wk-topbar-search-input" type="search" class="wk-topbar-search-input" placeholder="Search records, clusters...">
+          </div>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <button
+            type="button"
+            class="wk-topbar-icon-btn"
+            aria-label="Send test notification"
+            data-wk-toast-trigger
+            data-wk-toast-variant="info"
+            data-wk-toast-title="Directory Synced"
+            data-wk-toast-message="24 operator records verified against active clusters."
+          >
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+          </button>
+          <div class="wk-dropdown" data-wk-dropdown>
+            <button
+              type="button"
+              class="wk-topbar-icon-btn"
+              data-wk-dropdown-toggle
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-label="Account menu"
+            >
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-user"></use></svg>
+              <span class="wk-topbar-user-label">Admin</span>
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-down"></use></svg>
+            </button>
+            <div class="wk-dropdown-menu wk-dropdown-menu--right" data-wk-dropdown-menu role="menu" aria-label="Account menu">
+              <a href="dashboard.html" class="wk-dropdown-item" role="menuitem">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span>Dashboard</span>
+              </a>
+              <a href="form.html" class="wk-dropdown-item" role="menuitem">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span>Workspace Settings</span>
+              </a>
+              <hr class="wk-dropdown-divider">
+              <a href="login.html" class="wk-dropdown-item wk-dropdown-item--danger" role="menuitem">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-logout"></use></svg>
+                <span>Sign Out</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="wk-content">
+        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb-list">
+                <li><a href="dashboard.html">Home</a></li>
+                <li aria-current="page">Data List</li>
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">Deployment Records</h1>
+            <p class="wk-page-subtitle">Filter, inspect, and manage active service operators across regional environments.</p>
+          </div>
+          <div class="wk-page-actions">
+            <button
+              type="button"
+              class="wk-btn wk-btn--secondary"
+              data-wk-toast-trigger
+              data-wk-toast-variant="success"
+              data-wk-toast-title="CSV Export Ready"
+              data-wk-toast-message="Downloaded 24 filtered records to deployments-2026-12-14.csv."
+            >
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-download"></use></svg>
+              <span>Export CSV</span>
+            </button>
+            <a href="form.html" class="wk-btn wk-btn--primary">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-plus"></use></svg>
+              <span>New Record</span>
+            </a>
+          </div>
+        </div>
+
+        <section aria-labelledby="wk-list-filter-heading" class="wk-mb-6">
+          <form class="wk-card" action="list.html">
+            <header class="wk-card-header">
+              <div class="wk-flex wk-items-center wk-gap-2">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-filter"></use></svg>
+                <h2 id="wk-list-filter-heading" class="wk-card-title">Filter Directory</h2>
+              </div>
+              <span class="wk-pill">24 total records</span>
+            </header>
+            <div class="wk-card-body">
+              <div class="wk-grid wk-grid-cols-3 wk-gap-4">
+                <div class="wk-field">
+                  <label for="wk-list-search" class="wk-label">Search Operator or Node</label>
+                  <div class="wk-input-group">
+                    <span class="wk-input-addon" aria-hidden="true">
+                      <svg class="wk-icon"><use href="#wk-icon-search"></use></svg>
+                    </span>
+                    <input id="wk-list-search" type="search" class="wk-input" placeholder="Name, email, or host...">
+                  </div>
+                </div>
+
+                <div class="wk-field">
+                  <label for="wk-list-status" class="wk-label">Status</label>
+                  <select id="wk-list-status" class="wk-select">
+                    <option value="">All statuses</option>
+                    <option value="healthy">Healthy</option>
+                    <option value="degraded">Degraded</option>
+                    <option value="syncing">Syncing</option>
+                    <option value="offline">Offline</option>
+                  </select>
+                </div>
+
+                <div class="wk-field">
+                  <label for="wk-list-env" class="wk-label">Environment</label>
+                  <select id="wk-list-env" class="wk-select">
+                    <option value="">All environments</option>
+                    <option value="prod-tokyo-01">prod-tokyo-01</option>
+                    <option value="prod-us-04">prod-us-04</option>
+                    <option value="staging-eu-02">staging-eu-02</option>
+                    <option value="edge-sg-01">edge-sg-01</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <footer class="wk-card-footer">
+              <span class="wk-text-xs wk-font-mono wk-text-muted">Filters apply across all workspace clusters</span>
+              <div class="wk-card-actions">
+                <button
+                  type="reset"
+                  class="wk-btn wk-btn--secondary"
+                  data-wk-toast-trigger
+                  data-wk-toast-variant="info"
+                  data-wk-toast-title="Filters Cleared"
+                  data-wk-toast-message="Showing all 24 operator records."
+                >
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  class="wk-btn wk-btn--primary"
+                  data-wk-toast-trigger
+                  data-wk-toast-variant="info"
+                  data-wk-toast-title="Filters Applied"
+                  data-wk-toast-message="Updated directory view with active filter criteria."
+                >
+                  <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-filter"></use></svg>
+                  <span>Apply</span>
+                </button>
+              </div>
+            </footer>
+          </form>
+        </section>
+
+        <section aria-labelledby="wk-list-table-heading">
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h2 id="wk-list-table-heading" class="wk-card-title">Active Operators</h2>
+              <span class="wk-badge wk-badge--outline">Page 1 of 4</span>
+            </header>
+            <div class="wk-card-body">
+              <div class="wk-table-wrap">
+                <table class="wk-table wk-table--striped wk-table--hover">
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        <input id="wk-list-select-all" type="checkbox" class="wk-checkbox" aria-label="Select all records">
+                      </th>
+                      <th scope="col" aria-sort="ascending">
+                        <button type="button" class="wk-table-sort wk-table-sort--active">
+                          <span>Operator</span>
+                          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-arrow-up"></use></svg>
+                        </button>
+                      </th>
+                      <th scope="col">
+                        <button type="button" class="wk-table-sort">
+                          <span>Environment</span>
+                          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-arrow-up-down"></use></svg>
+                        </button>
+                      </th>
+                      <th scope="col">Status</th>
+                      <th scope="col" class="wk-table-cell-numeric">
+                        <button type="button" class="wk-table-sort">
+                          <span>Throughput</span>
+                          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-arrow-up-down"></use></svg>
+                        </button>
+                      </th>
+                      <th scope="col">
+                        <button type="button" class="wk-table-sort">
+                          <span>Updated</span>
+                          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-arrow-up-down"></use></svg>
+                        </button>
+                      </th>
+                      <th scope="col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <input id="wk-row-1" type="checkbox" class="wk-checkbox" aria-label="Select Aiko Kobayashi" checked>
+                      </td>
+                      <td>
+                        <div class="wk-flex wk-items-center wk-gap-3">
+                          <span class="wk-avatar wk-avatar--sm wk-avatar--primary">AK</span>
+                          <div>
+                            <div class="wk-font-bold">Aiko Kobayashi</div>
+                            <div class="wk-text-xs wk-font-mono wk-text-muted">aiko@wakuframe.local</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="wk-font-mono wk-text-xs">prod-tokyo-01</td>
+                      <td><span class="wk-badge wk-badge--success">Healthy</span></td>
+                      <td class="wk-table-cell-numeric">12,480 req/m</td>
+                      <td class="wk-font-mono wk-text-xs wk-text-muted">2026-12-14 09:12</td>
+                      <td>
+                        <div class="wk-table-actions">
+                          <a href="form.html" class="wk-table-action-btn" aria-label="View Aiko Kobayashi">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                          </a>
+                          <a href="form.html" class="wk-table-action-btn" aria-label="Edit Aiko Kobayashi">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+                          </a>
+                          <button type="button" class="wk-table-action-btn wk-table-action-btn--danger" data-wk-modal-open="wk-list-delete-modal" aria-label="Delete Aiko Kobayashi">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <input id="wk-row-2" type="checkbox" class="wk-checkbox" aria-label="Select Mateo Rojas">
+                      </td>
+                      <td>
+                        <div class="wk-flex wk-items-center wk-gap-3">
+                          <span class="wk-avatar wk-avatar--sm wk-avatar--accent">MR</span>
+                          <div>
+                            <div class="wk-font-bold">Mateo Rojas</div>
+                            <div class="wk-text-xs wk-font-mono wk-text-muted">mateo@wakuframe.local</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="wk-font-mono wk-text-xs">staging-eu-02</td>
+                      <td><span class="wk-badge wk-badge--warning">Degraded</span></td>
+                      <td class="wk-table-cell-numeric">4,195 req/m</td>
+                      <td class="wk-font-mono wk-text-xs wk-text-muted">2026-12-14 08:47</td>
+                      <td>
+                        <div class="wk-table-actions">
+                          <a href="form.html" class="wk-table-action-btn" aria-label="View Mateo Rojas">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                          </a>
+                          <a href="form.html" class="wk-table-action-btn" aria-label="Edit Mateo Rojas">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+                          </a>
+                          <button type="button" class="wk-table-action-btn wk-table-action-btn--danger" data-wk-modal-open="wk-list-delete-modal" aria-label="Delete Mateo Rojas">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <input id="wk-row-3" type="checkbox" class="wk-checkbox" aria-label="Select Sora Nishimura">
+                      </td>
+                      <td>
+                        <div class="wk-flex wk-items-center wk-gap-3">
+                          <span class="wk-avatar wk-avatar--sm wk-avatar--subtle">SN</span>
+                          <div>
+                            <div class="wk-font-bold">Sora Nishimura</div>
+                            <div class="wk-text-xs wk-font-mono wk-text-muted">sora@wakuframe.local</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="wk-font-mono wk-text-xs">prod-us-04</td>
+                      <td><span class="wk-badge wk-badge--info">Syncing</span></td>
+                      <td class="wk-table-cell-numeric">8,740 req/m</td>
+                      <td class="wk-font-mono wk-text-xs wk-text-muted">2026-12-14 08:15</td>
+                      <td>
+                        <div class="wk-table-actions">
+                          <a href="form.html" class="wk-table-action-btn" aria-label="View Sora Nishimura">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                          </a>
+                          <a href="form.html" class="wk-table-action-btn" aria-label="Edit Sora Nishimura">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+                          </a>
+                          <button type="button" class="wk-table-action-btn wk-table-action-btn--danger" data-wk-modal-open="wk-list-delete-modal" aria-label="Delete Sora Nishimura">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <input id="wk-row-4" type="checkbox" class="wk-checkbox" aria-label="Select Devon Lin">
+                      </td>
+                      <td>
+                        <div class="wk-flex wk-items-center wk-gap-3">
+                          <span class="wk-avatar wk-avatar--sm wk-avatar--primary">DL</span>
+                          <div>
+                            <div class="wk-font-bold">Devon Lin</div>
+                            <div class="wk-text-xs wk-font-mono wk-text-muted">devon@wakuframe.local</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="wk-font-mono wk-text-xs">edge-sg-01</td>
+                      <td><span class="wk-badge wk-badge--danger">Offline</span></td>
+                      <td class="wk-table-cell-numeric">0 req/m</td>
+                      <td class="wk-font-mono wk-text-xs wk-text-muted">2026-12-14 07:03</td>
+                      <td>
+                        <div class="wk-table-actions">
+                          <a href="form.html" class="wk-table-action-btn" aria-label="View Devon Lin">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                          </a>
+                          <a href="form.html" class="wk-table-action-btn" aria-label="Edit Devon Lin">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+                          </a>
+                          <button type="button" class="wk-table-action-btn wk-table-action-btn--danger" data-wk-modal-open="wk-list-delete-modal" aria-label="Delete Devon Lin">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <input id="wk-row-5" type="checkbox" class="wk-checkbox" aria-label="Select Hana Petrov">
+                      </td>
+                      <td>
+                        <div class="wk-flex wk-items-center wk-gap-3">
+                          <span class="wk-avatar wk-avatar--sm wk-avatar--accent">HP</span>
+                          <div>
+                            <div class="wk-font-bold">Hana Petrov</div>
+                            <div class="wk-text-xs wk-font-mono wk-text-muted">hana@wakuframe.local</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="wk-font-mono wk-text-xs">prod-tokyo-01</td>
+                      <td><span class="wk-badge wk-badge--success">Healthy</span></td>
+                      <td class="wk-table-cell-numeric">9,610 req/m</td>
+                      <td class="wk-font-mono wk-text-xs wk-text-muted">2026-12-14 06:40</td>
+                      <td>
+                        <div class="wk-table-actions">
+                          <a href="form.html" class="wk-table-action-btn" aria-label="View Hana Petrov">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                          </a>
+                          <a href="form.html" class="wk-table-action-btn" aria-label="Edit Hana Petrov">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+                          </a>
+                          <button type="button" class="wk-table-action-btn wk-table-action-btn--danger" data-wk-modal-open="wk-list-delete-modal" aria-label="Delete Hana Petrov">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <input id="wk-row-6" type="checkbox" class="wk-checkbox" aria-label="Select Idris Mensah">
+                      </td>
+                      <td>
+                        <div class="wk-flex wk-items-center wk-gap-3">
+                          <span class="wk-avatar wk-avatar--sm wk-avatar--subtle">IM</span>
+                          <div>
+                            <div class="wk-font-bold">Idris Mensah</div>
+                            <div class="wk-text-xs wk-font-mono wk-text-muted">idris@wakuframe.local</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="wk-font-mono wk-text-xs">prod-us-04</td>
+                      <td><span class="wk-badge wk-badge--success">Healthy</span></td>
+                      <td class="wk-table-cell-numeric">11,205 req/m</td>
+                      <td class="wk-font-mono wk-text-xs wk-text-muted">2026-12-14 06:12</td>
+                      <td>
+                        <div class="wk-table-actions">
+                          <a href="form.html" class="wk-table-action-btn" aria-label="View Idris Mensah">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+                          </a>
+                          <a href="form.html" class="wk-table-action-btn" aria-label="Edit Idris Mensah">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+                          </a>
+                          <button type="button" class="wk-table-action-btn wk-table-action-btn--danger" data-wk-modal-open="wk-list-delete-modal" aria-label="Delete Idris Mensah">
+                            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <footer class="wk-card-footer">
+              <span class="wk-text-xs wk-font-mono wk-text-muted">Showing 1&ndash;6 of 24 records</span>
+              <nav aria-label="Table pagination">
+                <ul class="wk-pagination">
+                  <li class="wk-page-item">
+                    <span class="wk-page-link wk-page-link--disabled" aria-disabled="true" aria-label="Previous page">
+                      <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+                    </span>
+                  </li>
+                  <li class="wk-page-item">
+                    <a href="list.html" class="wk-page-link wk-page-link--active" aria-current="page">1</a>
+                  </li>
+                  <li class="wk-page-item">
+                    <a href="list.html" class="wk-page-link">2</a>
+                  </li>
+                  <li class="wk-page-item">
+                    <a href="list.html" class="wk-page-link">3</a>
+                  </li>
+                  <li class="wk-page-item">
+                    <a href="list.html" class="wk-page-link">4</a>
+                  </li>
+                  <li class="wk-page-item">
+                    <a href="list.html" class="wk-page-link" aria-label="Next page">
+                      <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </footer>
+          </article>
+        </section>
+
+        <div
+          id="wk-list-delete-modal"
+          class="wk-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="wk-list-delete-title"
+          aria-hidden="true"
+        >
+          <div class="wk-modal-dialog">
+            <div class="wk-modal-header wk-modal-header--subtle">
+              <h3 id="wk-list-delete-title" class="wk-modal-title">Confirm Record Deletion</h3>
+              <button type="button" class="wk-modal-close" data-wk-modal-close aria-label="Close modal">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+              </button>
+            </div>
+            <div class="wk-modal-body">
+              <div class="wk-alert wk-alert--danger wk-mb-4" role="alert">
+                <span class="wk-alert-icon" aria-hidden="true">
+                  <svg class="wk-icon"><use href="#wk-icon-alert-triangle"></use></svg>
+                </span>
+                <div class="wk-alert-body">
+                  <p class="wk-alert-title">Permanent Action</p>
+                  <p class="wk-alert-desc">Deleting this operator revokes active cluster tokens and removes scheduled telemetry hooks.</p>
+                </div>
+              </div>
+              <p class="wk-mb-0">
+                Are you sure you want to remove the selected deployment record from the workspace directory?
+              </p>
+            </div>
+            <div class="wk-modal-footer">
+              <button type="button" class="wk-btn wk-btn--secondary" data-wk-modal-close>Cancel</button>
+              <button
+                type="button"
+                class="wk-btn wk-btn--danger"
+                data-wk-modal-close
+                data-wk-toast-trigger
+                data-wk-toast-variant="danger"
+                data-wk-toast-title="Record Deleted"
+                data-wk-toast-message="Selected deployment record was removed from the directory."
+              >
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-trash"></use></svg>
+                <span>Delete Record</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">
+            &copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &mdash; <span data-wk-tagline>Neo-Brutalist Admin UI Kit</span>
+          </p>
+          <p class="wk-font-mono wk-text-xs wk-mb-0">Version <span data-wk-version>0.1.0</span></p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../dist/wakuframe.js"></script>
+</body>
+</html>

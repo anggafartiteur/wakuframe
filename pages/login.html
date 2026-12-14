@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="wk-page-title" content="Sign In">
+  <title>Sign In — Wakuframe</title>
+  <link rel="stylesheet" href="../dist/wakuframe.css">
+</head>
+<body>
+  <main class="wk-auth-shell">
+    <section class="wk-auth-card" aria-labelledby="wk-login-heading">
+      <div class="wk-flex wk-items-center wk-gap-3 wk-mb-6">
+        <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+        <div class="wk-brand-text">
+          <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+          <span class="wk-brand-version">Control Plane Access</span>
+        </div>
+      </div>
+
+      <h1 id="wk-login-heading" class="wk-text-2xl wk-mb-2">Sign In</h1>
+      <p class="wk-text-sm wk-text-muted wk-mb-5">
+        Authenticate to inspect cluster health, deployment queues, and operator permissions.
+      </p>
+
+      <div class="wk-alert wk-alert--info wk-mb-5" role="status">
+        <span class="wk-alert-icon" aria-hidden="true">
+          <svg class="wk-icon"><use href="#wk-icon-info"></use></svg>
+        </span>
+        <div class="wk-alert-body">
+          <p class="wk-alert-title">Static UI Preview</p>
+          <p class="wk-alert-desc">Select <strong>Sign In</strong> below to open the live dashboard demo.</p>
+        </div>
+      </div>
+
+      <form class="wk-form" action="dashboard.html">
+        <div class="wk-field">
+          <label for="wk-login-email" class="wk-label wk-label--required">Operator Email</label>
+          <input id="wk-login-email" type="email" class="wk-input" value="admin@wakuframe.local" placeholder="operator@wakuframe.local" autocomplete="username" required>
+        </div>
+
+        <div class="wk-field">
+          <label for="wk-login-password" class="wk-label wk-label--required">Password</label>
+          <input id="wk-login-password" type="password" class="wk-input" value="wakuframe-demo-key" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+
+        <label class="wk-check" for="wk-login-remember">
+          <input id="wk-login-remember" type="checkbox" class="wk-checkbox" checked>
+          <span>Keep this session active for 14 days</span>
+        </label>
+
+        <div class="wk-flex wk-flex-col wk-gap-3 wk-mt-2">
+          <a href="dashboard.html" class="wk-btn wk-btn--primary wk-w-full">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-login"></use></svg>
+            <span>Sign In</span>
+          </a>
+          <a href="showcase.html" class="wk-btn wk-btn--secondary wk-w-full">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+            <span>Browse Component Showcase</span>
+          </a>
+        </div>
+      </form>
+    </section>
+
+    <footer class="wk-mt-6 wk-text-center wk-text-xs wk-text-muted">
+      <p class="wk-mb-0">
+        &copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &mdash; <span data-wk-tagline>Neo-Brutalist Admin UI Kit</span>
+      </p>
+    </footer>
+  </main>
+
+  <script src="../dist/wakuframe.js"></script>
+</body>
+</html>

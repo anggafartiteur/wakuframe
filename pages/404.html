@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="wk-page-title" content="404 — Page Not Found">
+  <title>404 — Page Not Found — Wakuframe</title>
+  <link rel="stylesheet" href="../dist/wakuframe.css">
+</head>
+<body>
+  <main class="wk-auth-shell">
+    <section class="wk-auth-card" aria-labelledby="wk-error-heading">
+      <div class="wk-flex wk-items-center wk-justify-between wk-gap-3 wk-mb-6">
+        <div class="wk-flex wk-items-center wk-gap-3">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+        </div>
+        <span class="wk-badge wk-badge--danger">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-alert-triangle"></use></svg>
+          HTTP 404
+        </span>
+      </div>
+
+      <p class="wk-text-4xl wk-font-mono wk-font-black wk-leading-tight wk-mb-2">404</p>
+      <h1 id="wk-error-heading" class="wk-text-2xl wk-mb-3">Page Not Found</h1>
+      <p class="wk-text-sm wk-text-muted wk-mb-6">
+        The workspace route or deployment artifact you requested could not be located. Check the URL or return to the control plane.
+      </p>
+
+      <div class="wk-flex wk-flex-col wk-gap-3">
+        <a href="dashboard.html" class="wk-btn wk-btn--primary wk-w-full">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+          <span>Back to Dashboard</span>
+        </a>
+        <a href="showcase.html" class="wk-btn wk-btn--secondary wk-w-full">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+          <span>Open Component Showcase</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="wk-mt-6 wk-text-center wk-text-xs wk-text-muted">
+      <p class="wk-mb-0">
+        &copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &mdash; <span data-wk-tagline>Neo-Brutalist Admin UI Kit</span>
+      </p>
+    </footer>
+  </main>
+
+  <script src="../dist/wakuframe.js"></script>
+</body>
+</html>
