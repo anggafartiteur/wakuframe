@@ -2,6 +2,17 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.3.0] - 2026-12-14
+
+### Added
+- **Public Website & Static Site Generator (`scripts/site.mjs`):**
+  - Bilingual English (`/`) and Indonesian (`/id/`) landing pages dogfooding Wakuframe components, live theme switcher (`default`, `dark`, `mint`), honest install options (`v0.2.0` GitHub Release, jsDelivr GitHub path, Plain HTML copy), and voluntary Trakteer support link.
+  - Bilingual Demo Hub (`/demo/`, `/id/demo/`), Support (`/support/`, `/id/support/`), product-feature Roadmap (`/roadmap/`, `/id/roadmap/`), About Wakuteka (`/about/`, `/id/about/`), and site-wide `404.html`.
+  - 13 Markdown-driven documentation pages (`site/content/docs/*.md` -> `/docs/`) inside `.wk-shell` with live `.wk-preview-frame` previews, copy buttons, offline client-side search (`assets/site/search-index.js`), prev/next pagers, Edit-on-GitHub links, and Indonesian bridge `/id/docs/index.html`.
+  - Bilingual Blog (`/blog/`, `/id/blog/`) with 2 seed posts (`what-is-wakuframe-and-why`, `devlog-building-the-mvp`), 6 tag archive pages (`/blog/tags/*/`), and valid RSS 2.0 feed (`/blog/feed.xml`).
+  - Original clean-room site assets (`assets/site/favicon.svg`, `og-wakuframe.png`, real Chromium demo screenshots), `robots.txt`, and bilingual `sitemap.xml` using relative URLs safe for `/wakuframe/` subpath and `file://`.
+- **Site QA Suite (`scripts/qa-site.mjs`):** Validates zero hard-coded colors in `site/css/site.css`, zero root-absolute URLs, zero inline styles, valid relative links, heading hierarchy, landmarks, SEO/OG/`hreflang` meta tags, RSS XML, and Playwright Chromium renders across `320`, `375`, `768`, `1024`, and `1440` px.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
