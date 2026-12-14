@@ -156,8 +156,8 @@
 - Selected `marked` (`^18.4.1`, MIT License, recorded in `THIRD-PARTY-NOTICES.md`) as a build-time-only devDependency for Markdown compilation (`docs/` and `blog/`), leaving `dist/` with zero runtime dependencies.
 - All site HTML uses computed relative prefixes (`data-wk-site-root` / `relRoot`) with zero root-absolute `/...` links so every page works identically from `file://` and from `https://anggafartiteur.github.io/wakuframe/`.
 
-### 29. Root-Committed Static Pages Output (No Pages Settings Change)
-- Committed generated static site HTML and `assets/site/` directly on `main` so the existing GitHub Pages configuration (`main` branch, `/` root) serves the site immediately without changing repository visibility or Pages workflow settings. (Switching later to a GitHub Actions Pages build remains an open owner decision.)
+### 29. Root-Committed Static Pages Output & `.nojekyll` (No Pages Settings Change)
+- Committed generated static site HTML, `assets/site/`, and an empty `.nojekyll` file at the repository root on `main` so the existing GitHub Pages configuration (`main` branch, `/` root) skips Jekyll/Liquid processing on `integrations/` Markdown templates and serves the prebuilt static site directly without changing repository visibility or Pages workflow settings. (Switching later to a GitHub Actions Pages build remains an open owner decision.)
 
 ### 30. Zero Tracking, Zero Widgets & Strict Scope Honesty
 - The public website sets zero cookies, loads zero external analytics or third-party scripts, and uses plain links to `https://trakteer.id/anggafartiteur` without embedding Trakteer widgets.
