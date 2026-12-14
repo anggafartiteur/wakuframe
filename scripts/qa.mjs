@@ -64,13 +64,26 @@ function walkFiles(dirAbs, results = []) {
    ========================================================================== */
 function checkNoHardcodedColors() {
   console.log('\n[1] Checking zero hard-coded colors outside src/css/tokens-core.css & themes/*.css...');
+  const siteCssFiles = fs.existsSync(path.join(ROOT_DIR, 'site/css'))
+    ? walkFiles(path.join(ROOT_DIR, 'site/css'))
+        .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
+        .filter((rel) => rel.endsWith('.css'))
+    : [];
+  const assetSiteCssFiles = fs.existsSync(path.join(ROOT_DIR, 'assets/site'))
+    ? walkFiles(path.join(ROOT_DIR, 'assets/site'))
+        .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
+        .filter((rel) => rel.endsWith('.css'))
+    : [];
+
   const cssFiles = [
     ...walkFiles(path.join(ROOT_DIR, 'src/css'))
       .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
       .filter((rel) => rel.endsWith('.css') && rel !== 'src/css/tokens-core.css'),
     ...walkFiles(path.join(ROOT_DIR, 'extensions'))
       .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
-      .filter((rel) => rel.endsWith('.css'))
+      .filter((rel) => rel.endsWith('.css')),
+    ...siteCssFiles,
+    ...assetSiteCssFiles
   ].sort();
 
   assert(cssFiles.length >= 8, 'CSS scan', `Found ${cssFiles.length} non-core CSS files`);
@@ -163,13 +176,15 @@ function checkNoInlineOrExtraCss() {
       !rel.startsWith('src/css/') &&
       !rel.startsWith('dist/') &&
       !rel.startsWith('themes/') &&
-      !rel.startsWith('extensions/')
+      !rel.startsWith('extensions/') &&
+      !rel.startsWith('site/css/') &&
+      !rel.startsWith('assets/site/')
   );
   assert(
     unexpectedCss.length === 0,
     'CSS locations',
     unexpectedCss.length === 0
-      ? `All ${allCss.length} CSS files live inside src/css/, dist/, themes/, or extensions/`
+      ? `All ${allCss.length} CSS files live inside src/css/, dist/, themes/, extensions/, site/css/, or assets/site/`
       : `Unexpected CSS files outside allowed folders: ${unexpectedCss.join(', ')}`
   );
 }
