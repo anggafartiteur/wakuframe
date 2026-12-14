@@ -149,3 +149,16 @@
 ### 27. Zero-Network Client-Side Search & Live Markdown Component Previews
 - `scripts/site.mjs` compiles fenced ```` ```html preview ```` blocks (and `<!-- preview:start --> ... <!-- preview:end -->`) into both an interactive `.wk-preview-frame` and a copyable `.wk-code-block`, wraps Markdown tables in `.wk-table-wrap > .wk-table`, validates heading hierarchy (`h1` page title + `## h2` / `### h3` without skipped levels), and generates `assets/site/search-index.js` (`window.WAKUFRAME_SEARCH_INDEX`).
 - Client-side docs search in `site/js/site.js` uses `data-wk-site-root` relative paths and `window.WAKUFRAME_SEARCH_INDEX` so filtering works identically over `file://` and `/wakuframe/` subpaths with zero network requests.
+
+## Branch 3 & 4: Public Website (`v0.3.0`), Blog, Support & Pages Deployment
+
+### 28. Static Site Generator (`scripts/site.mjs`) & `marked` Dev Dependency
+- Selected `marked` (`^18.4.1`, MIT License, recorded in `THIRD-PARTY-NOTICES.md`) as a build-time-only devDependency for Markdown compilation (`docs/` and `blog/`), leaving `dist/` with zero runtime dependencies.
+- All site HTML uses computed relative prefixes (`data-wk-site-root` / `relRoot`) with zero root-absolute `/...` links so every page works identically from `file://` and from `https://anggafartiteur.github.io/wakuframe/`.
+
+### 29. Root-Committed Static Pages Output (No Pages Settings Change)
+- Committed generated static site HTML and `assets/site/` directly on `main` so the existing GitHub Pages configuration (`main` branch, `/` root) serves the site immediately without changing repository visibility or Pages workflow settings. (Switching later to a GitHub Actions Pages build remains an open owner decision.)
+
+### 30. Zero Tracking, Zero Widgets & Strict Scope Honesty
+- The public website sets zero cookies, loads zero external analytics or third-party scripts, and uses plain links to `https://trakteer.id/anggafartiteur` without embedding Trakteer widgets.
+- Public roadmap and blog content describe product features and verified vs. unverified engineering status only, with zero pricing, paid tiers, or fabricated metrics.
