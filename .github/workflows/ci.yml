@@ -97,3 +97,80 @@ jobs:
             qa/site-screenshots
             qa/traces
             qa/reports
+
+  stacks:
+    name: stacks (${{ matrix.stack }})
+    if: (github.event_name == 'pull_request' && github.base_ref == 'main') || startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        stack:
+          - laravel
+          - vite
+          - django
+          - static
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Setup Python
+        if: matrix.stack == 'django'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install repo dependencies
+        run: npm ci
+
+      - name: Read pinned Playwright version
+        id: pw
+        run: echo "version=$(node -p "require('./package.json').devDependencies.playwright")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium
+
+      - name: Cache Composer packages (Laravel)
+        if: matrix.stack == 'laravel'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ runner.os }}-laravel-v1
+
+      - name: Cache pip packages (Django)
+        if: matrix.stack == 'django'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-py312-django-v1
+
+      - name: Install Playwright Chromium with OS deps
+        run: npx playwright install --with-deps chromium
+
+      - name: Log pinned stack runtime versions
+        run: |
+          node -v
+          if [ "${{ matrix.stack }}" = "laravel" ]; then php -v; composer --version; fi
+          if [ "${{ matrix.stack }}" = "django" ]; then python --version; fi
+
+      - name: Run ${{ matrix.stack }} smoke test
+        run: node tests/stacks/${{ matrix.stack }}/run.mjs
+
+      - name: Upload stack failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stack-failure-${{ matrix.stack }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: qa/stack-screenshots
