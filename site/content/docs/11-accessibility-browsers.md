@@ -12,9 +12,10 @@ Wakuframe documents only what has actually been executed and observed in automat
 
 | Engine / Browser | Status | Scope & Notes |
 | --- | --- | --- |
-| Chromium (Playwright headless) | **Verified** | Demo pages (`pages/*.html`), `integrations/plain-html/index.html`, and all public site & docs pages rendered across `320px`, `375px`, `414px`, `768px`, `1024px`, and `1440px` with `0` horizontal overflow and `0` console/page errors, plus `375x812` touch-emulation tests. |
-| Firefox (Gecko) | **Unverified** | Firefox binaries are not installed in the current build environment. |
-| WebKit / Safari (macOS / iOS) | **Unverified** | WebKit binaries and real iOS/macOS devices are not tested in the current build environment. |
+| Chromium (Chrome / Edge engine) | **Verified (CI)** | `39/39` kit render & touch checks (`pages/*.html`) plus `278/278` site renders & interactive checks across `320px`–`1440px` (`0` overflow, `0` failed requests). |
+| Firefox (Gecko engine) | **Verified (CI)** | `39/39` kit render & touch checks plus `278/278` site checks across `320px`–`1440px` (`isMobile` option omitted on Firefox touch contexts; `hasTouch: true` active). |
+| WebKit (Safari engine) | **Verified (CI)** | `39/39` kit render & touch checks plus `278/278` site checks across `320px`–`1440px` (dropdown & tooltip outside-tap dismissal verified with `touchstart` handler). |
+| Physical iPhone / Android phones | **Unverified** | Real touchscreen hardware has not been tested yet. Run the 10-minute checklist in [docs/REAL-DEVICE-CHECKLIST.md]({{root}}docs/REAL-DEVICE-CHECKLIST.md). |
 
 For current scope limits, see [KNOWN-ISSUES.md]({{root}}KNOWN-ISSUES.md).
 
@@ -52,7 +53,7 @@ For current scope limits, see [KNOWN-ISSUES.md]({{root}}KNOWN-ISSUES.md).
 
 `scripts/qa.mjs` enforces strict compressed payload budgets on every build (`node scripts/build.mjs`):
 
-| Bundle | QA Budget | Observed (`v0.3.2`) |
+| Bundle | QA Budget | Observed (`v0.4.0`) |
 | --- | --- | --- |
-| `dist/wakuframe.min.css` (gzip) | `<= 12.00 KB` (`12288 B`) | `10154 B` (`9.92 KB`) |
-| `dist/wakuframe.min.js` (gzip) | `<= 8.00 KB` (`8192 B`) | `7921 B` (`7.74 KB`) |
+| `dist/wakuframe.min.css` (gzip) | `<= 12.00 KB` (`12288 B`) | `10170 B` (`9.93 KB`) |
+| `dist/wakuframe.min.js` (gzip) | `<= 8.00 KB` (`8192 B`) | `7974 B` (`7.79 KB`) |

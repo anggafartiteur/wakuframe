@@ -2,6 +2,15 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.4.0] - 2026-12-15
+
+### Added
+- **Automated Cross-Browser Testing:** Verified all kit demo pages and public website pages in automated Chromium, Firefox, and WebKit (Safari engine) checks from `320px` to `1440px`, plus `375px` touch interaction checks.
+- **Testing & Real-Device Guides:** Added [docs/TESTING.md](docs/TESTING.md) and a 10-minute [docs/REAL-DEVICE-CHECKLIST.md](docs/REAL-DEVICE-CHECKLIST.md) for hands-on checks on physical iPhone and Android devices.
+
+### Fixed
+- **Small-Phone & Safari Engine (WebKit) Fixes:** Wrapped `.wk-btn-group` buttons below `480px` to eliminate 1px overflow at `320px`, scaled small-screen page titles cleanly so longer headings fit `320px`, closed dropdowns and tooltips cleanly when tapping outside on WebKit/touch screens, and made code-snippet copying instantaneous offline.
+
 ## [0.3.2] - 2026-12-15
 
 ### Changed

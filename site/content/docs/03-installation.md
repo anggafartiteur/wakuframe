@@ -46,7 +46,7 @@ Until `wakuframe` is published to npm, generate a local tarball from a cloned re
 git clone https://github.com/anggafartiteur/wakuframe.git
 cd wakuframe
 npm pack
-# Produces wakuframe-0.3.2.tgz
+# Produces wakuframe-0.4.0.tgz
 ```
 
 In a Vite or TypeScript project consuming that tarball:

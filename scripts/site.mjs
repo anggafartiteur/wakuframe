@@ -118,7 +118,7 @@ async function generateOgBanner(cfg) {
             </div>
             <div class="wk-alert wk-alert--info">
               <div class="wk-alert-body">
-                <p class="wk-alert-title">Checked in Chromium (320px – 1440px)</p>
+                <p class="wk-alert-title">Checked in Chrome, Firefox &amp; WebKit</p>
                 <p class="wk-alert-desc">Works directly from local files or behind any server-rendered backend.</p>
               </div>
             </div>
@@ -596,23 +596,24 @@ function renderLandingPage(cfg, lang, relRoot) {
         installLinkCdn: 'Catatan CDN & SRI',
 
         sec5Kicker: '04 · Mobile & aksesibilitas',
-        sec5Title: 'Sudah dicek di layar kecil hingga lebar, jujur soal batasannya',
+        sec5Title: 'Sudah dicek di Chrome, Firefox, dan mesin Safari — jujur soal batasannya',
         sec5Lead: 'Tombol nyaman disentuh di ponsel, tabel merapikan diri di layar sempit, dan teks tetap kontras di ketiga tema.',
-        a11yVerifiedTitle: 'Sudah dicek di Chromium',
+        a11yVerifiedTitle: 'Dicek otomatis di 3 mesin browser',
+        a11yBadge: 'Chrome · Firefox · WebKit',
         a11yVerifiedItems: [
-          'Tanpa geser samping dari layar ponsel sempit sampai desktop lebar.',
-          'Tombol nyaman disentuh, input mobile 16px, dan tabel rapi menumpuk di ponsel.',
-          'Fokus keyboard jelas dan pasangan warna kontras tinggi di ketiga tema.'
+          'Sudah aku cek otomatis di Chrome, Firefox, dan mesin Safari (WebKit) tanpa geser samping dari 320px sampai 1440px.',
+          'Tombol nyaman disentuh, input ponsel 16px, menu drawer, dropdown, dan tooltip sudah dicek di ketiganya.',
+          'Fokus keyboard terlihat jelas dan pasangan warna kontras tinggi di ketiga tema.'
         ],
-        a11yLimitTitle: 'Belum diuji',
-        a11yLimitDesc: 'Aku belum menguji Wakuframe di Firefox, Safari, maupun langsung di iPhone atau iPad sungguhan.',
+        a11yLimitTitle: 'Belum diuji di iPhone / HP asli',
+        a11yLimitDesc: 'Belum diuji langsung di iPhone nyata atau HP Android nyata — baru uji otomatis di lingkungan desktop/CI.',
         a11yLinkIssues: 'Baca Isu Diketahui',
-        a11yLinkShowcase: 'Lihat Pameran Komponen',
+        a11yLinkShowcase: 'Cek Daftar Ponsel Nyata',
         sec5TechSummary: 'Detail teknis',
         sec5TechItems: [
-          'Diperiksa otomatis lewat scripts/qa.mjs dan scripts/qa-render.mjs pada Playwright Chromium headless (lebar 320px, 375px, 414px, 768px, 1024px, dan 1440px).',
-          'Emulasi sentuh 375px memverifikasi target sentuh >= 44x44px, input mobile 16px, .wk-table--stack, dan .wk-bottom-nav.',
-          'Kontras WCAG AA terprogram >= 4.5:1 di seluruh pasangan warna tema default, dark, dan mint, serta atribut ARIA dan fokus keyboard.'
+          'Diperiksa otomatis lewat GitHub Actions CI (scripts/qa.mjs, scripts/qa-render.mjs, scripts/qa-site.mjs) pada Chromium, Firefox, dan WebKit headless (320px, 375px, 414px, 768px, 1024px, dan 1440px).',
+          'Emulasi sentuh 375px memverifikasi target sentuh >= 44x44px, input mobile 16px, dropdown/tooltip outside-tap, .wk-table--stack, dan .wk-bottom-nav.',
+          'Kontras WCAG AA terprogram >= 4.5:1 di seluruh pasangan warna tema default, dark, dan mint; catatan perbedaan kosmetik antar mesin tercatat di KNOWN-ISSUES.md.'
         ],
         sec5TechDocLinkLabel: 'Baca catatan aksesibilitas & browser',
 
@@ -632,7 +633,7 @@ function renderLandingPage(cfg, lang, relRoot) {
         roadmapItems: [
           { tag: 'Berikutnya', title: 'Pasang lewat npm & Composer', desc: 'Merilis paket resmi agar proyek JavaScript dan PHP bisa memasang Wakuframe dengan satu perintah.' },
           { tag: 'Berikutnya', title: 'Kompatibilitas plugin & backend', desc: 'Menguji langsung starter Python, Rails, Go, Java, dan .NET di lingkungan masing-masing.' },
-          { tag: 'Terencana', title: 'Uji Firefox & Safari', desc: 'Memeriksa tata letak dan komponen di Firefox, Safari, serta perangkat ponsel sungguhan.' }
+          { tag: 'Terencana', title: 'Uji di iPhone & Android nyata', desc: 'Menjalankan daftar cek 10 menit di perangkat fisik sebelum membekukan API v1.0.' }
         ],
         changelogBtn: 'Baca CHANGELOG.md',
 
@@ -739,23 +740,24 @@ function renderLandingPage(cfg, lang, relRoot) {
         installLinkCdn: 'CDN & SRI Notes',
 
         sec5Kicker: '04 · Mobile & accessibility',
-        sec5Title: 'Checked on small and large screens, honest about limits',
+        sec5Title: 'Checked in Chrome, Firefox, and Safari engine — honest about limits',
         sec5Lead: 'Controls stay easy to tap on phones, tables collapse neatly on narrow screens, and text contrast stays readable across all three themes.',
-        a11yVerifiedTitle: 'Checked in Chromium',
+        a11yVerifiedTitle: 'Checked in 3 browser engines',
+        a11yBadge: 'Chrome · Firefox · WebKit',
         a11yVerifiedItems: [
-          'No sideways scrolling from narrow phone widths up to wide desktops.',
-          'Comfortable tap targets, 16px mobile inputs, and stacked card tables on small screens.',
-          'Clear keyboard focus rings and high-contrast colors across all three themes.'
+          'Checked automatically in Chrome, Firefox, and Safari’s engine (WebKit) with zero sideways scrolling from 320px phones to wide desktops.',
+          'Comfortable tap targets, 16px mobile inputs, drawer navigation, dropdowns, and tooltips verified in all three engines.',
+          'Clear keyboard focus rings and high-contrast colors checked across all three themes.'
         ],
-        a11yLimitTitle: 'Not tested yet',
-        a11yLimitDesc: 'I have not tested Wakuframe in Firefox, Safari, or on a real iPhone or iPad yet, so I only claim what I checked in Chromium.',
+        a11yLimitTitle: 'Not tested on real phones yet',
+        a11yLimitDesc: 'Not tested on a real iPhone or real Android phone yet — checks so far ran in automated browser engines.',
         a11yLinkIssues: 'Read Known Issues',
-        a11yLinkShowcase: 'View Component Showcase',
+        a11yLinkShowcase: 'Real-Device Checklist',
         sec5TechSummary: 'Technical details',
         sec5TechItems: [
-          'Automated checks run via scripts/qa.mjs and scripts/qa-render.mjs in headless Playwright Chromium across 320px, 375px, 414px, 768px, 1024px, and 1440px.',
-          '375px touch emulation verifies >= 44x44px interactive touch targets, 16px mobile inputs, .wk-table--stack, and .wk-bottom-nav.',
-          'Programmatic WCAG AA contrast >= 4.5:1 verified across default, dark, and mint themes alongside ARIA landmark/state checks.'
+          'Automated CI checks run scripts/qa.mjs, scripts/qa-render.mjs, and scripts/qa-site.mjs across Chromium, Firefox, and WebKit at 320px, 375px, 414px, 768px, 1024px, and 1440px.',
+          '375px touch emulation verifies >= 44x44px interactive targets, 16px mobile inputs, outside-tap dropdown/tooltip dismissal, .wk-table--stack, and .wk-bottom-nav.',
+          'Programmatic WCAG AA contrast >= 4.5:1 verified across default, dark, and mint themes; non-breaking cosmetic engine notes are recorded in KNOWN-ISSUES.md.'
         ],
         sec5TechDocLinkLabel: 'Read accessibility & browser docs',
 
@@ -775,7 +777,7 @@ function renderLandingPage(cfg, lang, relRoot) {
         roadmapItems: [
           { tag: 'Next', title: 'Install via npm & Composer', desc: 'Publishing verified packages so PHP and JavaScript projects can pull Wakuframe with one command.' },
           { tag: 'Next', title: 'Plugin & stack compatibility', desc: 'Testing Python, Rails, Go, Java, and .NET starter templates in their native runtimes.' },
-          { tag: 'Planned', title: 'Firefox & Safari checks', desc: 'Checking components and mobile layouts in Firefox, Safari, and on real devices.' }
+          { tag: 'Planned', title: 'Real iPhone & Android checks', desc: 'Running the 10-minute physical device checklist before locking the v1.0 API.' }
         ],
         changelogBtn: 'Read CHANGELOG.md',
 
@@ -1067,7 +1069,7 @@ function renderLandingPage(cfg, lang, relRoot) {
           <article class="wk-card">
             <header class="wk-card-header">
               <h3 class="wk-card-title">${escapeHtml(copyText.a11yVerifiedTitle)}</h3>
-              <span class="wk-badge wk-badge--success">Chromium</span>
+              <span class="wk-badge wk-badge--success">${escapeHtml(copyText.a11yBadge)}</span>
             </header>
             <div class="wk-card-body">
               <ul class="wk-site-list">
@@ -1085,7 +1087,7 @@ function renderLandingPage(cfg, lang, relRoot) {
               <p class="wk-mb-4">${escapeHtml(copyText.a11yLimitDesc)}</p>
               <div class="wk-flex wk-flex-wrap wk-gap-3">
                 <a class="wk-btn wk-btn--secondary" href="${relRoot}KNOWN-ISSUES.md">${escapeHtml(copyText.a11yLinkIssues)}</a>
-                <a class="wk-btn wk-btn--secondary" href="${relRoot}pages/showcase.html">${escapeHtml(copyText.a11yLinkShowcase)}</a>
+                <a class="wk-btn wk-btn--secondary" href="${relRoot}docs/REAL-DEVICE-CHECKLIST.md">${escapeHtml(copyText.a11yLinkShowcase)}</a>
               </div>
             </div>
           </article>
@@ -2788,8 +2790,9 @@ function renderRoadmapPage(cfg, lang, relRoot) {
         techSummary: 'Detail teknis rilis & target',
         techItems: [
           'v0.1.0: Token --wk-* inti, skrip JS IIFE yang aman untuk file://, serta build.mjs dan qa.mjs tanpa dependensi.',
-          'v0.2.0: Kaskade CSS @layer, 3 tema terverifikasi WCAG AA, QA Playwright Chromium (320px–1440px + 375px sentuh), modul ESM, dan pencarian dokumentasi offline.',
-          'Pra-1.0 berikutnya: CI otomatis untuk Gecko (Firefox) & WebKit/Safari serta uji runtime langsung untuk starter Tier 2 (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll).'
+          'v0.2.0: Kaskade CSS @layer, 3 tema terverifikasi WCAG AA, modul ESM, dan pencarian dokumentasi offline.',
+          'v0.4.0: Matriks CI otomatis lintas browser (Chromium, Firefox, WebKit) dari 320px hingga 1440px + emulasi sentuh 375px.',
+          'Pra-1.0 berikutnya: Uji runtime langsung starter Tier 2 (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll) serta uji perangkat nyata iOS/Android.'
         ],
         techDocLabel: 'Baca dokumentasi changelog & versi',
         milestones: [
@@ -2811,30 +2814,30 @@ function renderRoadmapPage(cfg, lang, relRoot) {
             title: '3 Tema, Poles Layar Sentuh & Starter Framework',
             items: [
               'Tiga tema kontras tinggi siap pakai (Default, Dark, dan Mint) yang bisa diganti seketika.',
-              'Polesan layar sentuh di ponsel (tombol nyaman disentuh, input 16px, tabel bertumpuk, dan navigasi bawah) yang dicek di Chromium.',
+              'Polesan layar sentuh di ponsel (tombol nyaman disentuh, input 16px, tabel bertumpuk, dan navigasi bawah).',
               'Pembaruan komponen untuk konten dinamis, paket terpisah per komponen, dan starter PHP serta Node.'
+            ]
+          },
+          {
+            version: 'v0.4.0',
+            status: 'Selesai',
+            badgeCls: 'wk-badge--success',
+            title: 'Uji Otomatis Chrome, Firefox & WebKit + Daftar Cek Ponsel',
+            items: [
+              'Lolos pengujian otomatis penuh di Chrome (Chromium), Firefox, dan mesin Safari (WebKit) dari lebar 320px sampai 1440px.',
+              'Perbaikan pembungkus grup tombol di 320px, penutupan dropdown/tooltip saat sentuh luar di WebKit, dan ukuran judul di layar sangat sempit.',
+              'Panduan uji 10 menit untuk perangkat iPhone dan Android nyata.'
             ]
           },
           {
             version: 'Berikutnya',
             status: 'Prioritas',
             badgeCls: 'wk-badge--primary',
-            title: 'Instalasi Lewat npm, Composer & PyPI',
+            title: 'Instalasi Lewat npm, Composer & PyPI + Uji Perangkat Nyata',
             items: [
-              'Merilis paket resmi ke npm agar proyek JavaScript modern bisa memasang Wakuframe dalam satu perintah.',
-              'Menerbitkan paket Composer PHP beserta komponen Blade dan helper CodeIgniter di Packagist.',
-              'Menyediakan paket Python statis di PyPI untuk proyek Django, Flask, dan FastAPI.'
-            ]
-          },
-          {
-            version: 'Terencana',
-            status: 'Menuju v1.0',
-            badgeCls: 'wk-badge--warning',
-            title: 'Kompatibilitas Plugin, Firefox/Safari & Uji Perangkat Nyata',
-            items: [
-              'Menjalankan pengujian otomatis di Firefox dan Safari sebagai pelengkap Chromium.',
+              'Merilis paket resmi ke npm, Packagist (PHP), dan PyPI setelah verifikasi akhir.',
               'Menguji kompatibilitas plugin dan starter Python, Rails, Go, Java, .NET, serta Phoenix langsung di runtime masing-masing.',
-              'Menguji tampilan di ponsel iPhone/Android nyata dan menstabilkan rilis v1.0.0.'
+              'Menjalankan daftar cek 10 menit langsung di iPhone dan ponsel Android sungguhan menuju stabilisasi v1.0.0.'
             ]
           }
         ]
@@ -2851,8 +2854,9 @@ function renderRoadmapPage(cfg, lang, relRoot) {
         techSummary: 'Technical details',
         techItems: [
           'v0.1.0: Core --wk-* custom properties, zero-dependency file:// IIFE JavaScript modules, and scripts/build.mjs + scripts/qa.mjs.',
-          'v0.2.0: Explicit CSS @layer cascade, 3 WCAG AA verified themes, Playwright Chromium QA (320px–1440px + 375px touch), ESM bundle wrapper, and client-side docs search.',
-          'Pre-1.0 next: Automated Gecko (Firefox) & WebKit/Safari CI checks plus live runtime verification for Tier 2 integration starters (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll).'
+          'v0.2.0: Explicit CSS @layer cascade, 3 WCAG AA verified themes, ESM bundle wrapper, and client-side docs search.',
+          'v0.4.0: Automated cross-browser CI matrix across Chromium, Firefox, and WebKit (320px–1440px + 375px touch emulation).',
+          'Pre-1.0 next: Live runtime verification for Tier 2 starters (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll) and physical iOS/Android checks.'
         ],
         techDocLabel: 'Read changelog & versioning docs',
         milestones: [
@@ -2874,30 +2878,30 @@ function renderRoadmapPage(cfg, lang, relRoot) {
             title: '3 Themes, Mobile Touch Polish & Starter Templates',
             items: [
               'Three high-contrast themes (Default, Dark, and Mint) with instant stylesheet switching.',
-              'Mobile touch polish (comfortable touch targets, 16px mobile inputs, stacked card tables, and bottom nav) checked in Chromium.',
+              'Mobile touch polish (comfortable touch targets, 16px mobile inputs, stacked card tables, and bottom nav).',
               'Modular component files plus starter templates for PHP, Node, Python, Rails, Go, Java, and .NET.'
+            ]
+          },
+          {
+            version: 'v0.4.0',
+            status: 'Done',
+            badgeCls: 'wk-badge--success',
+            title: 'Automated Chrome, Firefox & WebKit Checks + Phone Checklist',
+            items: [
+              'Passing automated checks across Chrome (Chromium), Firefox, and Safari’s engine (WebKit) from 320px to 1440px plus 375px touch tests.',
+              'Fixes for button-group wrapping at 320px, outside-tap dismissal for dropdowns/tooltips on WebKit, and small-phone headings.',
+              'Short 10-minute physical device checklist for testing on real iPhone and Android phones.'
             ]
           },
           {
             version: 'Next',
             status: 'Up Next',
             badgeCls: 'wk-badge--primary',
-            title: 'Install via npm, Composer & PyPI',
+            title: 'Install via npm, Composer & PyPI + Real-Device Checks',
             items: [
-              'Publishing the wakuframe package on npm for one-command front-end and bundler installs.',
-              'Publishing the Composer package with Laravel Blade components and CodeIgniter helpers on Packagist.',
-              'Publishing the static assets package on PyPI for Django, Flask, and FastAPI backends.'
-            ]
-          },
-          {
-            version: 'Planned',
-            status: 'Toward v1.0',
-            badgeCls: 'wk-badge--warning',
-            title: 'Plugin Compatibility, Firefox/Safari & Real-Device Checks',
-            items: [
-              'Automated layout and interaction checks in Firefox and Safari alongside Chromium.',
+              'Publishing verified packages on npm, Packagist (PHP), and PyPI for one-command installs.',
               'Verifying plugin compatibility and Python, Rails, Go, Java, .NET, and Phoenix starters inside their real runtimes.',
-              'Testing on physical iOS and Android devices and stabilizing the v1.0.0 release.'
+              'Running the real-device checklist on physical iPhones and Android phones toward v1.0.0 stability.'
             ]
           }
         ]

@@ -8,7 +8,7 @@ slug: ""
 
 ## Overview
 
-Wakuframe (`v0.3.2`) is a neo-brutalist admin UI kit built with plain HTML, layered CSS custom properties, and lightweight vanilla JavaScript. It is designed for internal dashboards, admin consoles, and server-rendered web applications that want crisp geometric framing without adopting a JavaScript framework or runtime bundler.
+Wakuframe (`v0.4.0`) is a neo-brutalist admin UI kit built with plain HTML, layered CSS custom properties, and lightweight vanilla JavaScript. It is designed for internal dashboards, admin consoles, and server-rendered web applications that want crisp geometric framing without adopting a JavaScript framework or runtime bundler.
 
 Key characteristics:
 
@@ -28,13 +28,13 @@ Most operational admin interfaces are built behind server-rendered backends (PHP
 
 ## Pre-1.0 Status
 
-> **Pre-1.0 Notice (`v0.3.2`):** Wakuframe is currently in active pre-1.0 development. Within the `0.3.x` series, class names, semantic tokens, and JavaScript hooks remain consistent, while breaking refinements may still occur before `v1.0.0`.
+> **Pre-1.0 Notice (`v0.4.0`):** Wakuframe is currently in active pre-1.0 development. Within the `0.4.x` series, class names, semantic tokens, and JavaScript hooks remain consistent, while breaking refinements may still occur before `v1.0.0`.
 
 Before deploying to production, review the verified testing scope and known boundaries:
 
-- **Verified browser engine:** Headless Playwright Chromium across `320px`, `375px`, `414px`, `768px`, `1024px`, and `1440px` viewports, plus `375x812` touch emulation.
-- **Unverified browser engines:** Firefox and WebKit/Safari binaries are not installed in the build environment, so Gecko and WebKit rendering remain unverified.
-- **Package registries:** Public `npm`, `Packagist`, and `PyPI` registry releases are **coming soon (not yet published)**. Today, install via GitHub Releases, the pinned jsDelivr GitHub path, or copying `dist/`.
+- **Verified browser engines (CI automated):** GitHub Actions CI verifies Chromium, Firefox, and WebKit across `320px`, `375px`, `414px`, `768px`, `1024px`, and `1440px` viewports plus `375x812` touch emulation (`39` kit checks and `278` site checks per engine).
+- **Real mobile devices (still unverified):** Wakuframe has not yet been tested on a physical iPhone (real Safari) or physical Android phone. See [docs/REAL-DEVICE-CHECKLIST.md]({{root}}docs/REAL-DEVICE-CHECKLIST.md).
+- **Package registries:** Public `npm`, `Packagist`, and `PyPI` registry releases are **coming soon (not yet published)**. Today, install via GitHub Releases (`v0.2.0`), the pinned jsDelivr GitHub path (`@v0.2.0`), or copying `dist/`.
 
 ## Clean-Room Promise
 
