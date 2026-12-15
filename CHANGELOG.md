@@ -2,6 +2,14 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.3.1] - 2026-12-15
+
+### Changed
+- **Plain, Benefit-First Public Copy:** Rewrote non-technical public pages (`index.html`, `id/index.html`, Demo Hub, Support, Roadmap, About, `404.html`, and blog/RSS summaries) into clearer English and Indonesian, moving technical details into expandable `<details>` sections and `docs/`.
+- **Compact `4:3` Demo Gallery Crops:** Added automated `1024x768` `4:3` above-the-fold crops (`assets/site/screenshots/*-crop.jpg`) and redesigned the Demo Hub into a single-row 4-column grid on desktop and swipeable card strip on mobile.
+- **Conversational Blog Devlogs:** Rewrote all 4 English and Indonesian seed blog posts in a relaxed first-person devlog voice (`I` / `aku`) grounded in `DECISIONS.md` and `KNOWN-ISSUES.md`.
+- **Site Version Alignment & QA Speed Modes:** Bumped public site metadata to `v0.3.1` (keeping `data-wk-site-version` separate from `dist/`), and added `--tier0`, `--tier1`, `--widths`, and `--pages` modes plus `0.3.1` version assertions in `scripts/qa-site.mjs`.
+
 ## [0.3.0] - 2026-12-14
 
 ### Added

@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="wk-page-title" content="Devlog: Building the MVP Through v0.2.0">
   <title>Devlog: Building the MVP Through v0.2.0 — Wakuframe</title>
-  <meta name="description" content="A behind-the-scenes look at what went into Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch polish, 3 themes, and what is still untested.">
+  <meta name="description" content="Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch fixes, 3 themes, and what still needs testing.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/">
   <meta property="og:title" content="Devlog: Building the MVP Through v0.2.0 — Wakuframe">
-  <meta property="og:description" content="A behind-the-scenes look at what went into Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch polish, 3 themes, and what is still untested.">
+  <meta property="og:description" content="Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch fixes, 3 themes, and what still needs testing.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Devlog: Building the MVP Through v0.2.0 — Wakuframe">
-  <meta name="twitter:description" content="A behind-the-scenes look at what went into Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch polish, 3 themes, and what is still untested.">
+  <meta name="twitter:description" content="Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch fixes, 3 themes, and what still needs testing.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/">
   <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/devlog-building-the-mvp/">
@@ -34,7 +34,7 @@
         <span class="wk-brand-mark" data-wk-brand-short>WK</span>
         <span class="wk-site-brand-meta">
           <span class="wk-site-brand-name" data-wk-brand>Wakuframe</span>
-          <span class="wk-site-brand-ver">v<span data-wk-version>0.3.0</span></span>
+          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.3.1</span></span>
         </span>
       </a>
 
@@ -97,10 +97,10 @@
           <div class="wk-blog-meta">
             <span class="wk-badge wk-badge--primary">EN</span>
             <span>Published: <time datetime="2026-12-14">2026-12-14</time></span>
-            <span class="wk-badge wk-badge--outline">v0.3.0</span>
+            <span class="wk-badge wk-badge--outline">v0.3.1</span>
           </div>
           <h1>Devlog: Building the MVP Through v0.2.0</h1>
-          <p class="wk-site-lead">A behind-the-scenes look at what went into Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch polish, 3 themes, and what is still untested.</p>
+          <p class="wk-site-lead">Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch fixes, 3 themes, and what still needs testing.</p>
           <div class="wk-blog-tags">
             <a class="wk-blog-tag" href="../../blog/tags/devlog/index.html">#devlog</a>
           <a class="wk-blog-tag" href="../../blog/tags/accessibility/index.html">#accessibility</a>
@@ -117,44 +117,34 @@
         </div>
 
         <article class="wk-doc-prose">
-<p>This devlog summarizes the concrete engineering work completed across <code>v0.1.0</code> and <code>v0.2.0</code>, grounded directly in <a href="../../DECISIONS.md">DECISIONS.md</a> and <a href="../../KNOWN-ISSUES.md">KNOWN-ISSUES.md</a>.</p>
-<h2 id="what-was-built">What was built <a class="wk-doc-anchor" href="#what-was-built" aria-label="Link to section: What was built">#</a></h2>
-<h3 id="1-two-tier-tokens-css-layer-cascade-and-3-themes">1. Two-tier tokens, CSS <code>@layer</code> cascade, and 3 themes <a class="wk-doc-anchor" href="#1-two-tier-tokens-css-layer-cascade-and-3-themes" aria-label="Link to section: 1. Two-tier tokens, CSS @layer cascade, and 3 themes">#</a></h3>
-<p>All styling values are centralized in two token tiers:</p>
-<ul>
-<li><code>src/css/tokens-core.css</code> defines raw palette and scale literals (<code>--wk-raw-*</code>).</li>
-<li><code>src/css/tokens-semantic.css</code> maps semantic roles (<code>--wk-*</code>, 79 tokens total including <code>--wk-touch-target: 2.75rem</code>) with zero hard-coded color literals in downstream CSS.</li>
-</ul>
-<p>Every stylesheet wraps its rules in an explicit cascade order: <code>@layer tokens, base, layout, components, utilities, overrides;</code>. Three themes (<code>themes/default.css</code>, <code>themes/dark.css</code>, and <code>themes/mint.css</code>) live in <code>@layer overrides</code> and are programmatically checked in <code>scripts/qa.mjs</code> against WCAG AA (<code>&gt;= 4.5:1</code>), with observed minimums of <code>5.01:1</code> (<code>default</code> and <code>mint</code>) and <code>5.73:1</code> (<code>dark</code>).</p>
-<h3 id="2-responsive-shell-34-geometric-icons-and-subtree-js-lifecycle">2. Responsive shell, 34 geometric icons, and subtree JS lifecycle <a class="wk-doc-anchor" href="#2-responsive-shell-34-geometric-icons-and-subtree-js-lifecycle" aria-label="Link to section: 2. Responsive shell, 34 geometric icons, and subtree JS lifecycle">#</a></h3>
-<ul>
-<li><strong>960px shell breakpoint:</strong> Viewports <code>&lt; 960px</code> render <code>.wk-sidebar</code> as an off-canvas drawer with backdrop and scroll lock; viewports <code>&gt;= 960px</code> render a sticky rail (<code>260px</code> expanded, <code>72px</code> collapsed) with <code>try/catch</code> <code>localStorage</code> persistence for <code>file://</code> safety.</li>
-<li><strong>34 geometric SVG icons:</strong> <code>Wakuframe.initIcons()</code> injects <code>#wk-icon-sprite</code> once into the DOM with 34 24×24 geometric <code>&lt;symbol&gt;</code> icons so pages never hit external SVG CORS errors over <code>file://</code>.</li>
-<li><strong>Lifecycle &amp; custom events:</strong> <code>Wakuframe.register(name, { init, destroy })</code>, subtree-scoped <code>Wakuframe.init(root)</code> / <code>destroy(root)</code>, and bubbling <code>wk:*</code> custom events (<code>wk:sidebar:*</code>, <code>wk:dropdown:*</code>, <code>wk:modal:*</code>, <code>wk:tab:change</code>, <code>wk:toast:show</code>) allow dynamic fragments such as htmx, Turbo, or SPA mounts to re-bind cleanly.</li>
-<li><strong>Zero-core-edit extension gate:</strong> <code>extensions/callout/</code> demonstrates extending CSS (<code>@layer components</code>) and JS (<code>Wakuframe.register</code>) on <code>pages/showcase.html</code> without touching core <code>src/</code> files.</li>
-</ul>
-<h3 id="3-mobile-first-hardening-and-playwright-chromium-qa">3. Mobile-first hardening and Playwright Chromium QA <a class="wk-doc-anchor" href="#3-mobile-first-hardening-and-playwright-chromium-qa" aria-label="Link to section: 3. Mobile-first hardening and Playwright Chromium QA">#</a></h3>
-<p>Running headless Chromium via <code>scripts/qa-render.mjs</code> across <code>320</code>, <code>375</code>, <code>414</code>, <code>768</code>, <code>1024</code>, and <code>1440</code> px widths surfaced five mobile layout issues that static checks missed: inactive <code>.wk-tooltip::after</code> off-screen overflow, long <code>code</code> URL wrapping, <code>.wk-grid &gt; *</code> missing <code>min-width: 0</code>, narrow <code>&lt; 480px</code> wrapping in buttons/input groups/chart axes, and <code>pre</code> <code>max-width: 100%</code>.</p>
-<p>Mobile hardening in <code>v0.2.0</code> added:</p>
-<ul>
-<li><code>--wk-touch-target: 2.75rem</code> (<code>44px</code>) on interactive controls, plus <code>16px</code> input font sizes under <code>@media (max-width: 767px), (pointer: coarse)</code> to avoid iOS focus auto-zoom.</li>
-<li><code>viewport-fit=cover</code>, <code>env(safe-area-inset-*)</code> offsets, and <code>@media (prefers-reduced-motion: reduce)</code>.</li>
-<li>Tap-toggled tooltips (<code>Wakuframe.initTooltips()</code>), stacked mobile tables (<code>.wk-table--stack</code>), and <code>.wk-bottom-nav</code>.</li>
-<li>Strict gzip payload budgets in <code>scripts/qa.mjs</code> (<code>dist/wakuframe.min.css &lt;= 12 KB</code> and <code>dist/wakuframe.min.js &lt;= 8 KB</code>).</li>
-</ul>
+<p>This is the less polished behind-the-scenes story of getting Wakuframe through <code>v0.1.0</code> and <code>v0.2.0</code> — what worked, what broke in funny ways, and what I still have not tested yet. Everything here tracks back to <a href="../../DECISIONS.md">DECISIONS.md</a> and <a href="../../KNOWN-ISSUES.md">KNOWN-ISSUES.md</a>.</p>
+<h2 id="putting-the-core-pieces-together">Putting the core pieces together <a class="wk-doc-anchor" href="#putting-the-core-pieces-together" aria-label="Link to section: Putting the core pieces together">#</a></h2>
+<p>In <code>v0.1.0</code>, the goal was simple: get a real, usable admin shell working without external dependencies or a build step for users.</p>
+<p>I started with a shared token system (79 CSS variables total across raw palette values and semantic roles) so downstream stylesheets never hard-code random hex colors. From there I built the responsive sidebar layout — a sticky rail on desktop (<code>&gt;= 960px</code>) that collapses down to icons, and an off-canvas drawer with scroll lock on smaller screens.</p>
+<p>Because <code>localStorage</code> can throw a <code>SecurityError</code> in strict privacy modes or over <code>file://</code>, even saving the sidebar collapse state is wrapped in <code>try/catch</code> so it fails quietly instead of crashing the rest of the page. On the icon side, injecting all 34 geometric icons once into an inline <code>&lt;svg&gt;</code> sprite solved local <code>file://</code> SVG restrictions without extra requests.</p>
+<p>By <code>v0.2.0</code>, I added <code>default</code>, <code>dark</code>, and <code>mint</code> themes, explicit CSS cascade layers, modular per-component outputs, and subtree <code>Wakuframe.init(root)</code> / <code>destroy(root)</code> helpers so tools like htmx or Turbo can swap fragments and re-bind cleanly. If you want the exact API surface and extension rules, they are all in the <a href="../../docs/javascript-api/index.html">JavaScript API</a> and <a href="../../docs/extending/index.html">Extending Wakuframe</a> docs.</p>
+<h2 id="two-things-that-genuinely-surprised-me">Two things that genuinely surprised me <a class="wk-doc-anchor" href="#two-things-that-genuinely-surprised-me" aria-label="Link to section: Two things that genuinely surprised me">#</a></h2>
+<h3 id="1-the-invisible-tooltip-that-stretched-mobile-pages">1. The invisible tooltip that stretched mobile pages <a class="wk-doc-anchor" href="#1-the-invisible-tooltip-that-stretched-mobile-pages" aria-label="Link to section: 1. The invisible tooltip that stretched mobile pages">#</a></h3>
+<p>Static checks can give you a false sense of security. My static HTML and CSS checks said everything was fine, and then I ran headless Chromium across <code>320px</code> to <code>1440px</code> viewports.</p>
+<p>Turns out inactive <code>.wk-tooltip::after</code> elements were sitting off-screen and silently causing horizontal overflow on mobile (<code>320px</code> and <code>375px</code>), alongside long inline <code>code</code> URLs, missing <code>min-width: 0</code> on grid children, and narrow controls that refused to wrap below <code>480px</code>. Switching inactive tooltips to <code>display: none</code> and tightening mobile wrapping fixed it, and led directly to <code>v0.2.0</code> touch hardening: <code>44px</code> minimum tap targets, <code>16px</code> mobile inputs to avoid iOS focus auto-zoom, stacked mobile tables, and a mobile bottom bar.</p>
+<h3 id="2-github-pages-breaking-on-python-template-tags-in-a-readme">2. GitHub Pages breaking on Python template tags in a README <a class="wk-doc-anchor" href="#2-github-pages-breaking-on-python-template-tags-in-a-readme" aria-label="Link to section: 2. GitHub Pages breaking on Python template tags in a README">#</a></h3>
+<p>Another fun surprise happened when publishing the static site from the <code>main</code> branch root. GitHub Pages runs Jekyll by default, and Jekyll choked on Liquid-style <code>{{ ... }}</code> template tags sitting inside the Python integration examples in <code>integrations/</code>.</p>
+<p>Adding an empty <code>.nojekyll</code> file at the repository root told GitHub Pages to serve the prebuilt static HTML as-is instead of trying to parse template snippets inside documentation files. Simple fix once you spot it, mildly confusing for five minutes before that.</p>
 <h2 id="what-is-verified-today">What is verified today <a class="wk-doc-anchor" href="#what-is-verified-today" aria-label="Link to section: What is verified today">#</a></h2>
 <ul>
-<li><strong>Static &amp; mocked-DOM QA (<code>scripts/qa.mjs</code>):</strong> Token discipline, 100% token usage across all 79 tokens, WCAG AA contrast across all 3 themes, HTML ID/link/icon integrity across <code>pages/*.html</code>, <code>vm.Script</code> syntax checks, mocked-DOM behavior with zero dangling timers, and gzip payload budgets.</li>
-<li><strong>Playwright Chromium rendering (<code>scripts/qa-render.mjs</code>):</strong> All 6 <code>pages/*.html</code> demo pages and <code>integrations/plain-html/index.html</code> pass at <code>320</code>, <code>375</code>, <code>414</code>, <code>768</code>, <code>1024</code>, and <code>1440</code> px with <code>0</code> console/page errors and <code>0</code> horizontal overflow, plus <code>375x812</code> touch-emulation tests.</li>
-<li><strong>Packaging &amp; Tier 1 smoke checks:</strong> <code>npm pack</code> tarball installed into an isolated Vite 8 build (<code>vite build</code> succeeded), alongside <code>composer validate --strict</code>, <code>php -l</code>, <code>wakuframe-publish</code>, and <code>Wakuframe\Assets</code> + CodeIgniter layout PHP CLI smoke renders.</li>
+<li><strong>Automated static &amp; mocked-DOM checks:</strong> Color token discipline, high-contrast checks across all 3 themes, HTML ID and link integrity across the 6 demo pages, and strict compressed size budgets (<code>&lt;= 12 KB</code> CSS and <code>&lt;= 8 KB</code> JS).</li>
+<li><strong>Headless Chromium rendering:</strong> All 6 demo pages (<code>pages/*.html</code>) and <code>integrations/plain-html/index.html</code> pass from <code>320px</code> to <code>1440px</code> with zero console errors and zero horizontal overflow, plus <code>375x812</code> touch checks.</li>
+<li><strong>Packaging smoke checks:</strong> Installing a packed tarball into a clean Vite project builds fine, and PHP CLI/<code>composer validate</code>/<code>php -l</code> checks pass.</li>
 </ul>
-<h2 id="what-is-not-yet-verified">What is NOT yet verified <a class="wk-doc-anchor" href="#what-is-not-yet-verified" aria-label="Link to section: What is NOT yet verified">#</a></h2>
-<p>To stay transparent about current testing limits (<code>KNOWN-ISSUES.md</code>):</p>
+<p>More detail on browser and accessibility numbers lives in <a href="../../docs/accessibility-browsers/index.html">Accessibility &amp; Browsers</a>.</p>
+<h2 id="what-is-still-rough-or-untested">What is still rough or untested <a class="wk-doc-anchor" href="#what-is-still-rough-or-untested" aria-label="Link to section: What is still rough or untested">#</a></h2>
+<p>I would rather be blunt about the gaps than pretend everything is production-tested:</p>
 <ul>
-<li><strong>Firefox and WebKit/Safari:</strong> Browser binaries for Gecko and WebKit are not installed in the current build environment, so visual rendering in Firefox and Safari/iOS has not been executed yet.</li>
-<li><strong>Tier 2 &amp; full-stack server runtimes:</strong> Python, Ruby on Rails, Go, Java, .NET, Elixir/Phoenix, and Hugo/Jekyll starters in <code>integrations/</code> were not executed (runtimes unavailable in this environment), and Next.js, Nuxt, SvelteKit, Astro, Express, full Laravel/CodeIgniter apps, and live CDN fetches prior to registry publishing were not booted end-to-end.</li>
-<li><strong>Known UI scope boundaries:</strong> CSS-only tooltips do not run viewport edge collision detection, <code>.wk-table-sort</code> leaves actual row sorting to the backend/app, and demo forms show UI states without backend persistence.</li>
+<li><strong>Firefox and Safari/WebKit:</strong> Those browser engines are not installed in the current build environment, so only Chromium has actually rendered these pages so far.</li>
+<li><strong>Other backend runtimes:</strong> Python, Rails, Go, Java, .NET, Elixir/Phoenix, and Hugo/Jekyll starters in <code>integrations/</code> have not been executed live here, and full Next.js, Nuxt, SvelteKit, Astro, Express, or Laravel/CodeIgniter servers were not booted end-to-end. Public npm, Packagist, and PyPI packages are also not published yet.</li>
+<li><strong>Known UI edges:</strong> Pure-CSS tooltips do not auto-flip at viewport edges, <code>.wk-table-sort</code> gives you accessible sort buttons while leaving actual row sorting to your app or backend, and demo forms only simulate UI feedback without saving data.</li>
 </ul>
+<p>All of those boundaries stay tracked in <a href="../../KNOWN-ISSUES.md">KNOWN-ISSUES.md</a> as work continues toward <code>1.0</code>.</p>
 
         </article>
 
@@ -163,7 +153,7 @@
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.3.0) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.3.1) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Blog post pagination">
@@ -186,7 +176,7 @@
             <span class="wk-brand-mark" data-wk-brand-short>WK</span>
             <div>
               <strong class="wk-text-lg" data-wk-brand>Wakuframe</strong>
-              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-version>0.3.0</span></div>
+              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.3.1</span></div>
             </div>
           </div>
           <p class="wk-text-sm wk-text-muted">A neo-brutalist admin UI kit in plain HTML, CSS, and a little JavaScript. Free and MIT-licensed.</p>
@@ -228,7 +218,7 @@
 
       <div class="wk-site-footer-bottom">
         <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; by Wakuteka &middot; MIT License</p>
-        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-version>0.3.0</span> (pre-1.0)</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.3.1</span> (pre-1.0)</p>
       </div>
     </div>
   </footer>

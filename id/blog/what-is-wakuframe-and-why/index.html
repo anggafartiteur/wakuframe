@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="wk-page-title" content="Apa Itu Wakuframe dan Mengapa Membuat Kit UI Admin Baru?">
   <title>Apa Itu Wakuframe dan Mengapa Membuat Kit UI Admin Baru? — Wakuframe</title>
-  <meta name="description" content="Mengapa kami membuat kit UI admin neo-brutalist tanpa dependensi tambahan dengan HTML, CSS, dan sedikit JavaScript — serta arti status pra-1.0 saat ini.">
+  <meta name="description" content="Cerita kenapa aku bikin kit UI admin neo-brutalist ringan pakai HTML, CSS, dan sedikit JavaScript — plus arti status pra-1.0 saat ini.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/id/blog/what-is-wakuframe-and-why/">
   <meta property="og:title" content="Apa Itu Wakuframe dan Mengapa Membuat Kit UI Admin Baru? — Wakuframe">
-  <meta property="og:description" content="Mengapa kami membuat kit UI admin neo-brutalist tanpa dependensi tambahan dengan HTML, CSS, dan sedikit JavaScript — serta arti status pra-1.0 saat ini.">
+  <meta property="og:description" content="Cerita kenapa aku bikin kit UI admin neo-brutalist ringan pakai HTML, CSS, dan sedikit JavaScript — plus arti status pra-1.0 saat ini.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/id/blog/what-is-wakuframe-and-why/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Apa Itu Wakuframe dan Mengapa Membuat Kit UI Admin Baru? — Wakuframe">
-  <meta name="twitter:description" content="Mengapa kami membuat kit UI admin neo-brutalist tanpa dependensi tambahan dengan HTML, CSS, dan sedikit JavaScript — serta arti status pra-1.0 saat ini.">
+  <meta name="twitter:description" content="Cerita kenapa aku bikin kit UI admin neo-brutalist ringan pakai HTML, CSS, dan sedikit JavaScript — plus arti status pra-1.0 saat ini.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/blog/what-is-wakuframe-and-why/">
   <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/blog/what-is-wakuframe-and-why/">
@@ -34,7 +34,7 @@
         <span class="wk-brand-mark" data-wk-brand-short>WK</span>
         <span class="wk-site-brand-meta">
           <span class="wk-site-brand-name" data-wk-brand>Wakuframe</span>
-          <span class="wk-site-brand-ver">v<span data-wk-version>0.3.0</span></span>
+          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.3.1</span></span>
         </span>
       </a>
 
@@ -97,10 +97,10 @@
           <div class="wk-blog-meta">
             <span class="wk-badge wk-badge--primary">ID</span>
             <span>Diterbitkan: <time datetime="2026-12-13">2026-12-13</time></span>
-            <span class="wk-badge wk-badge--outline">v0.3.0</span>
+            <span class="wk-badge wk-badge--outline">v0.3.1</span>
           </div>
           <h1>Apa Itu Wakuframe dan Mengapa Membuat Kit UI Admin Baru?</h1>
-          <p class="wk-site-lead">Mengapa kami membuat kit UI admin neo-brutalist tanpa dependensi tambahan dengan HTML, CSS, dan sedikit JavaScript — serta arti status pra-1.0 saat ini.</p>
+          <p class="wk-site-lead">Cerita kenapa aku bikin kit UI admin neo-brutalist ringan pakai HTML, CSS, dan sedikit JavaScript — plus arti status pra-1.0 saat ini.</p>
           <div class="wk-blog-tags">
             <a class="wk-blog-tag" href="../../../blog/tags/architecture/index.html">#architecture</a>
           <a class="wk-blog-tag" href="../../../blog/tags/neo-brutalism/index.html">#neo-brutalism</a>
@@ -117,29 +117,28 @@
         </div>
 
         <article class="wk-doc-prose">
-<p>Wakuframe adalah kit UI admin bergaya neo-brutalist yang ditulis bersih dari nol (clean-room) menggunakan HTML, CSS, dan sedikit JavaScript progresif. Kit ini memiliki nol dependensi runtime, berjalan langsung lewat protokol <code>file://</code> maupun di belakang backend server-rendered apa pun, dan dirilis dengan lisensi MIT.</p>
-<h2 id="mengapa-memilih-html-css-dan-js-polos">Mengapa memilih HTML, CSS, dan JS polos? <a class="wk-doc-anchor" href="#mengapa-memilih-html-css-dan-js-polos" aria-label="Link to section: Mengapa memilih HTML, CSS, dan JS polos?">#</a></h2>
-<p>Sebagian besar panel admin internal, dashboard CRUD, dan alat back-office tidak membutuhkan router sisi klien, runtime virtual DOM, atau pipeline bundler yang rumit. Tim yang bekerja dengan PHP (Laravel, CodeIgniter), Python (Django, Flask, FastAPI), Go, Ruby on Rails, Java, .NET, atau HTML statis sering kali hanya membutuhkan CSS siap pakai dan komponen interaktif yang aksesibel tanpa mengikat template ke framework JavaScript tertentu.</p>
-<p>Wakuframe dirancang untuk alur kerja tersebut:</p>
+<p>Kalau pernah bikin panel admin internal buat proyek PHP, Python, Go, atau Rails, pasti pernah ngerasain hal yang sama: niatnya cuma butuh sidebar, tabel, sama formulir yang rapi, eh malah habis waktu ngurusin bundler dan konfigurasi framework.</p>
+<p>Dari situ aku kepikiran bikin Wakuframe. Ini kit UI admin bergaya neo-brutalist berlisensi MIT yang dibuat dari nol pakai HTML, CSS, dan sedikit JavaScript, tanpa dependensi runtime tambahan sama sekali.</p>
+<h2 id="kenapa-masih-pakai-html-css-dan-js-polos">Kenapa masih pakai HTML, CSS, dan JS polos? <a class="wk-doc-anchor" href="#kenapa-masih-pakai-html-css-dan-js-polos" aria-label="Link to section: Kenapa masih pakai HTML, CSS, dan JS polos?">#</a></h2>
+<p>Kebanyakan dashboard CRUD dan alat back-office sebenarnya tidak butuh router sisi klien atau virtual DOM. Halamannya sudah dirender langsung dari backend — entah pakai Blade, Twig, Jinja2, ERB, Razor, atau file <code>.html</code> statis biasa.</p>
+<p>Jadi aku merancang Wakuframe supaya gampang diselipkan ke alur kerja seperti itu:</p>
 <ul>
-<li><strong>Satu berkas CSS dan satu berkas JS (<code>dist/</code>):</strong> Cukup pasang <code>dist/wakuframe.min.css</code> dan <code>dist/wakuframe.min.js</code> melalui tag <code>&lt;link&gt;</code> dan <code>&lt;script defer&gt;</code>, atau gunakan entry ESM (<code>dist/wakuframe.esm.js</code>) bila memakai bundler seperti Vite.</li>
-<li><strong>Jalan langsung lewat <code>file://</code>:</strong> Semua modul interaktif (<code>sidebar</code>, <code>dropdown</code>, <code>modal</code>, <code>tabs</code>, <code>toast</code>, <code>tooltip</code>) dikompilasi sebagai modul IIFE pada <code>window.Wakuframe</code>, sementara 34 ikon geometris disuntikkan menjadi sprite <code>&lt;svg&gt;</code> inline saat runtime agar <code>&lt;use href=&quot;#wk-icon-...&quot;&gt;</code> tetap berfungsi di disk lokal.</li>
-<li><strong>Tanpa dependensi runtime eksternal:</strong> Bahkan skrip build (<code>scripts/build.mjs</code>) dan audit QA inti (<code>scripts/qa.mjs</code>) hanya memakai modul bawaan Node.js.</li>
+<li><strong>Cukup pasang dua berkas:</strong> Tinggal tautkan satu CSS dan satu JS dari <code>dist/</code>, langsung jalan. Kalau proyekmu pakai bundler, tersedia juga entry modul standar.</li>
+<li><strong>Bisa dibuka langsung lewat <code>file://</code>:</strong> Banyak tools modern langsung error waktu file HTML dibuka langsung dari disk lokal. Di Wakuframe, modul interaktif (<code>sidebar</code>, <code>dropdown</code>, <code>modal</code>, <code>tabs</code>, <code>toast</code>, <code>tooltip</code>) menempel ke <code>window.Wakuframe</code>, dan 34 ikon geometris disuntikkan inline supaya tidak mentok aturan loading SVG lokal.</li>
+<li><strong>Nol dependensi eksternal:</strong> Bahkan skrip build dan pengecekan otomatisnya cuma mengandalkan modul bawaan Node.js.</li>
 </ul>
-<h2 id="mengapa-gaya-neo-brutalist-untuk-antarmuka-admin">Mengapa gaya neo-brutalist untuk antarmuka admin? <a class="wk-doc-anchor" href="#mengapa-gaya-neo-brutalist-untuk-antarmuka-admin" aria-label="Link to section: Mengapa gaya neo-brutalist untuk antarmuka admin?">#</a></h2>
-<p>Bagi antarmuka admin yang padat data, batas yang tegas, pemisahan permukaan yang jelas, dan bayangan offset keras membantu pengguna memindai layar dengan cepat:</p>
-<ul>
-<li><strong>Hierarki visual yang tegas:</strong> Garis batas tebal (<code>--wk-border-width-thick</code>) dan permukaan kontras tinggi memisahkan sidebar, bilah filter, tabel data, dan alert tanpa bergantung pada bayangan buram yang tipis.</li>
-<li><strong>Aksesibilitas kontras tinggi:</strong> Seluruh pasangan warna teks dan latar pada tema <code>default</code>, <code>dark</code>, dan <code>mint</code> diverifikasi secara terprogram agar memenuhi standar WCAG AA (<code>&gt;= 4.5:1</code>), dilengkapi outline <code>:focus-visible</code> dan dukungan <code>prefers-reduced-motion</code>.</li>
-<li><strong>Namespace <code>wk-</code> bersih:</strong> Seluruh kelas (<code>wk-*</code>), variabel CSS (<code>--wk-*</code>), dan simbol ikon (<code>#wk-icon-*</code>) dibuat dari nol agar tidak bertabrakan dengan stylesheet proyek lain.</li>
-</ul>
+<p>Kalau mau lihat struktur berkas dan cara pasangnya, langsung cek <a href="../../../docs/quick-start/index.html">panduan Quick Start</a> atau <a href="../../../id/docs/index.html">jembatan dokumentasi</a>.</p>
+<h2 id="kenapa-gaya-neo-brutalist">Kenapa gaya neo-brutalist? <a class="wk-doc-anchor" href="#kenapa-gaya-neo-brutalist" aria-label="Link to section: Kenapa gaya neo-brutalist?">#</a></h2>
+<p>Jujur, selain memang suka tampilan garis tegas, gaya neo-brutalist ternyata kepakai banget buat layar admin yang padat data.</p>
+<p>Garis batas yang tebal, permukaan kontras tinggi, dan bayangan keras bikin mata cepat nangkep mana sidebar, mana bilah filter, dan mana peringatan penting. Tidak perlu nebak-nebak garis abu-abu tipis di atas latar yang hampir sama warnanya.</p>
+<p>Semua pasangan warna di tema <code>default</code>, <code>dark</code>, dan <code>mint</code> juga dicek kontrasnya, fokus keyboard kelihatan jelas, dan seluruh kelas pakai awalan <code>wk-</code> supaya tidak bentrok sama CSS lain di proyekmu. Detail variabel dan temanya ada di <a href="../../../docs/tokens-theming/index.html">dokumentasi Tokens &amp; Theming</a>.</p>
 <h2 id="status-pra-1-0-dan-batasan-yang-jujur">Status pra-1.0 dan batasan yang jujur <a class="wk-doc-anchor" href="#status-pra-1-0-dan-batasan-yang-jujur" aria-label="Link to section: Status pra-1.0 dan batasan yang jujur">#</a></h2>
-<p>Wakuframe saat ini berada pada versi <strong><code>v0.2.0</code> (pra-1.0)</strong>. Ada dua hal penting yang perlu diketahui:</p>
+<p>Wakuframe masih berada di tahap pra-1.0, jadi ada dua hal yang aku tulis apa adanya:</p>
 <ol>
-<li><strong>API masih dapat berubah sebelum <code>v1.0.0</code>:</strong> Nama kelas, token CSS, dan hook JavaScript sudah terdokumentasi dan diuji, tetapi penyempurnaan sebelum rilis <code>1.0.0</code> masih mungkin terjadi.</li>
-<li><strong>Batasan pengujian ditulis apa adanya:</strong> Pengujian render Chromium headless (<code>320px</code> hingga <code>1440px</code>) dan emulasi sentuh <code>375px</code> sudah lolos, sedangkan Firefox, WebKit/Safari, dan runtime server Tier 2 belum diverifikasi di lingkungan build saat ini. Rincian lengkapnya tercatat di <a href="../../../KNOWN-ISSUES.md">KNOWN-ISSUES.md</a>.</li>
+<li><strong>Masih bisa berubah sebelum <code>v1.0.0</code>:</strong> Nama kelas, variabel CSS, dan helper JavaScript sudah didokumentasikan, tapi aku masih merapikan beberapa bagian sebelum mengunci <code>1.0.0</code>.</li>
+<li><strong>Cakupan pengujian belum semuanya lengkap:</strong> Render Chromium headless (<code>320px</code> sampai <code>1440px</code>) dan uji sentuh <code>375px</code> sudah lolos, begitu juga starter <code>plain-html</code>, uji paket Vite, dan cek CLI PHP. Namun Firefox, Safari/WebKit, serta runtime server di luar Node dan PHP belum dites di lingkungan build saat ini. Daftar lengkapnya aku catat di <a href="../../../KNOWN-ISSUES.md">KNOWN-ISSUES.md</a>.</li>
 </ol>
-<p>Untuk langsung melihat hasilnya, Anda dapat membuka <a href="../../../id/demo/index.html">Pusat Demo Langsung</a> atau membaca <a href="../../../id/docs/index.html">jembatan dokumentasi</a>.</p>
+<p>Kalau mau lihat komponennya langsung, mampir saja ke <a href="../../../id/demo/index.html">Pusat Demo Langsung</a> atau <a href="../../../id/docs/index.html">jembatan dokumentasi</a>.</p>
 
         </article>
 
@@ -148,7 +147,7 @@
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Sunting di GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.3.0) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.3.1) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Blog post pagination">
@@ -171,7 +170,7 @@
             <span class="wk-brand-mark" data-wk-brand-short>WK</span>
             <div>
               <strong class="wk-text-lg" data-wk-brand>Wakuframe</strong>
-              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-version>0.3.0</span></div>
+              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.3.1</span></div>
             </div>
           </div>
           <p class="wk-text-sm wk-text-muted">Kit UI admin neo-brutalist dalam HTML, CSS, dan sedikit JS. Tetap gratis dan berlisensi MIT.</p>
@@ -213,7 +212,7 @@
 
       <div class="wk-site-footer-bottom">
         <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; oleh Wakuteka &middot; MIT License</p>
-        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-version>0.3.0</span> (pre-1.0)</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.3.1</span> (pre-1.0)</p>
       </div>
     </div>
   </footer>
