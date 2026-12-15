@@ -8,8 +8,8 @@ Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runti
 
 | Ecosystem | Tier | Recommended Install Method | Starter / Guide Link | Verification Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Plain HTML / Static (`file://`)** | Tier 1 | Download from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.2.0) (latest published tag `v0.2.0`) and copy `dist/wakuframe.min.css` + `dist/wakuframe.min.js` | [`integrations/plain-html/README.md`](../integrations/plain-html/README.md) | Verified (`qa.mjs`, `qa-render.mjs`, and `integrations/plain-html/index.html` Playwright Chromium smoke test) |
-| **CDN (jsDelivr via GitHub)** | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/...` (latest published tag) with `sha384` SRI integrity | [`integrations/cdn/README.md`](../integrations/cdn/README.md) | Verified starter HTML & docs (`cdn.jsdelivr.net/npm` coming soon) |
+| **Plain HTML / Static (`file://`)** | Tier 1 | Download from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.4.0) (latest published tag `v0.4.0`) and copy `dist/wakuframe.min.css` + `dist/wakuframe.min.js` | [`integrations/plain-html/README.md`](../integrations/plain-html/README.md) | Verified (`qa.mjs`, `qa-render.mjs`, and `integrations/plain-html/index.html` Playwright Chromium smoke test) |
+| **CDN (jsDelivr via GitHub)** | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/...` (latest published tag) with `sha384` SRI integrity | [`integrations/cdn/README.md`](../integrations/cdn/README.md) | Verified starter HTML & docs (`cdn.jsdelivr.net/npm` coming soon) |
 | **npm (Package Manager)** | Tier 1 | **Coming soon** (not yet published to npm; local tarball tested with `npm pack`) | [`integrations/npm/README.md`](../integrations/npm/README.md) | Verified via local `npm pack` + Vite 8 build; registry publish coming soon |
 | **Node Frameworks** (Vite, Next.js, Nuxt, SvelteKit, Astro, Express) | Tier 1 | Local tarball / copied `dist/` (npm package coming soon) | [`integrations/node-frameworks/README.md`](../integrations/node-frameworks/README.md) | Vite build verified via local tarball; Next.js, Nuxt, SvelteKit, Astro, Express starters not verified |
 | **PHP / Laravel / CodeIgniter** | Tier 1 | Copy `dist/` or Composer path repo (`integrations/php/`; Packagist coming soon) | [`integrations/php/README.md`](../integrations/php/README.md) | Verified (`composer validate --strict`, `php -l`, `wakuframe-publish`, `Assets` + CI layout PHP CLI render); Laravel/CI full apps not verified |
@@ -73,17 +73,17 @@ import Wakuframe, { init, destroy, register, toast } from "wakuframe";
 
 ### CDN Setup (jsDelivr via GitHub)
 
-Load pinned `v0.2.0` assets directly from the GitHub repository via jsDelivr with Subresource Integrity (`integrity="sha384-..."`):
+Load pinned `v0.4.0` assets directly from the GitHub repository via jsDelivr with Subresource Integrity (`integrity="sha384-..."`):
 
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.css"
+  href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/wakuframe.min.css"
   integrity="sha384-REPLACE_WITH_RELEASE_SHA384"
   crossorigin="anonymous"
 >
 <script
-  src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.js"
+  src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/wakuframe.min.js"
   integrity="sha384-REPLACE_WITH_RELEASE_SHA384"
   crossorigin="anonymous"
 ></script>
