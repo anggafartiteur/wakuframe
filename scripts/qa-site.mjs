@@ -350,13 +350,10 @@ function runStaticChecks() {
     'assets/site/site.css',
     'assets/site/site.js',
     'assets/site/search-index.js',
-    'assets/site/screenshots/dashboard-1440px.png',
-    'assets/site/screenshots/dashboard-375px.png',
-    'assets/site/screenshots/list-1440px.png',
-    'assets/site/screenshots/form-1440px.png',
-    'assets/site/screenshots/login-1440px.png',
-    'assets/site/screenshots/404-1440px.png',
-    'assets/site/screenshots/showcase-1440px.png',
+    'assets/site/screenshots/dashboard-crop.jpg',
+    'assets/site/screenshots/showcase-crop.jpg',
+    'assets/site/screenshots/list-crop.jpg',
+    'assets/site/screenshots/form-crop.jpg',
     'blog/feed.xml',
     'robots.txt',
     'sitemap.xml'
@@ -519,6 +516,7 @@ function runStaticChecks() {
     const brokenLinks = [];
     const badIcons = [];
     const missingAlt = [];
+    const missingImgDims = [];
     const anchors = [];
     const idRefs = [];
 
@@ -536,6 +534,11 @@ function runStaticChecks() {
       if (tag === 'img') {
         if (!attrs.alt || !attrs.alt.trim()) {
           missingAlt.push(attrs.src || '(img)');
+        }
+        const hasNumericWidth = typeof attrs.width === 'string' && /^\d+$/.test(attrs.width.trim()) && Number(attrs.width) > 0;
+        const hasNumericHeight = typeof attrs.height === 'string' && /^\d+$/.test(attrs.height.trim()) && Number(attrs.height) > 0;
+        if (!hasNumericWidth || !hasNumericHeight) {
+          missingImgDims.push(attrs.src || '(img)');
         }
         if (attrs.src && !/^https?:\/\//i.test(attrs.src) && !/^data:/i.test(attrs.src)) {
           const resolved = path.resolve(ROOT_DIR, path.dirname(rel), attrs.src);
@@ -593,6 +596,13 @@ function runStaticChecks() {
     assert(unresolvedAnchors.length === 0 && unresolvedFor.length === 0, rel, 'All #anchor and label[for] targets exist');
     assert(badIcons.length === 0, rel, 'All #wk-icon-* refs valid');
     assert(missingAlt.length === 0, rel, 'All <img> elements have non-empty alt');
+    assert(
+      missingImgDims.length === 0,
+      rel,
+      missingImgDims.length === 0
+        ? 'All <img> elements have explicit numeric width and height'
+        : `<img> missing numeric width/height: ${missingImgDims.join(', ')}`
+    );
   }
 
   const tier0Ms = Math.round(performance.now() - t0);
@@ -655,7 +665,19 @@ async function checkPageAtWidth(browser, rel, width) {
         .filter((img) => img.getAttribute('loading') !== 'lazy' && (!img.complete || img.naturalWidth === 0))
         .map((img) => img.getAttribute('src'));
 
-      return { innerWidth, scrollWidth, hasOverflow, headerOverlaps, brokenImgs };
+      const galleryEl = document.querySelector('.wk-demo-gallery');
+      let gallery = null;
+      if (galleryEl) {
+        const gRect = galleryEl.getBoundingClientRect();
+        gallery = {
+          cardCount: galleryEl.querySelectorAll('.wk-demo-card').length,
+          height: gRect.height,
+          scrollWidth: galleryEl.scrollWidth,
+          clientWidth: galleryEl.clientWidth
+        };
+      }
+
+      return { innerWidth, scrollWidth, hasOverflow, headerOverlaps, brokenImgs, gallery };
     });
 
     await page.screenshot({
@@ -663,6 +685,75 @@ async function checkPageAtWidth(browser, rel, width) {
       fullPage: false,
       animations: 'disabled'
     });
+
+    if (width === 375) {
+      const mobileImgAudit = await page.evaluate(async () => {
+        const imgs = Array.from(document.querySelectorAll('img')).filter((img) => {
+          const s = window.getComputedStyle(img);
+          const r = img.getBoundingClientRect();
+          return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+        });
+
+        const maxAllowedHeight = window.innerHeight * 0.6;
+        const badNatural = [];
+        const badHeight = [];
+
+        for (const img of imgs) {
+          if (!img.complete || img.naturalWidth === 0) {
+            img.scrollIntoView({ block: 'nearest', inline: 'center' });
+            await new Promise((resolve) => {
+              if (img.complete && img.naturalWidth > 0) {
+                resolve();
+                return;
+              }
+              const timer = setTimeout(resolve, 3000);
+              img.addEventListener('load', () => { clearTimeout(timer); resolve(); }, { once: true });
+              img.addEventListener('error', () => { clearTimeout(timer); resolve(); }, { once: true });
+            });
+          }
+          const src = img.getAttribute('src') || '(img)';
+          const r = img.getBoundingClientRect();
+          if (img.naturalWidth <= 0) {
+            badNatural.push(src);
+          }
+          if (r.height > maxAllowedHeight) {
+            badHeight.push(`${src} (${r.height.toFixed(1)}px > ${maxAllowedHeight.toFixed(1)}px)`);
+          }
+        }
+
+        return { count: imgs.length, badNatural, badHeight };
+      });
+
+      assert(
+        mobileImgAudit.badNatural.length === 0 && mobileImgAudit.badHeight.length === 0,
+        'Mobile 375x812 images',
+        mobileImgAudit.badNatural.length === 0 && mobileImgAudit.badHeight.length === 0
+          ? `${rel} @ 375x812 (${mobileImgAudit.count} visible <img> ok: naturalWidth > 0 and height <= 60vh)`
+          : `${rel} @ 375x812 image check failed -> naturalWidth=0: [${mobileImgAudit.badNatural.join(', ')}], height>60vh: [${mobileImgAudit.badHeight.join(', ')}]`
+      );
+    }
+
+    if ((rel === 'demo/index.html' || rel === 'id/demo/index.html') && (width === 320 || width === 375)) {
+      const g = audit.gallery;
+      const isSwipeable = Boolean(g && g.cardCount === 4 && g.scrollWidth > g.clientWidth && !audit.hasOverflow);
+      assert(
+        isSwipeable,
+        'Demo gallery mobile strip',
+        g
+          ? `${rel} @ ${width}px: cards=${g.cardCount}, gallery scrollWidth=${g.scrollWidth} > clientWidth=${g.clientWidth}, page scrollWidth=${audit.scrollWidth} <= innerWidth=${audit.innerWidth}`
+          : `${rel} @ ${width}px: missing .wk-demo-gallery`
+      );
+
+      if (width === 375) {
+        const measuredHeight = g ? Math.round(g.height * 10) / 10 : -1;
+        console.log(`  Measured .wk-demo-gallery height at 375x812 (${rel}): ${measuredHeight}px`);
+        assert(
+          Boolean(g && g.height > 0 && g.height < 406),
+          'Demo gallery height',
+          `Measured .wk-demo-gallery height at 375x812: ${measuredHeight}px (< 406px)`
+        );
+      }
+    }
 
     const defects = [];
     if (consoleErrors.length) defects.push(`console errors: ${consoleErrors.join('; ')}`);

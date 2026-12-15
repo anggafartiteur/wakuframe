@@ -150,6 +150,52 @@ async function generateOgBanner(cfg) {
   }
 }
 
+const DEMO_CROP_PAGES = ['dashboard', 'showcase', 'list', 'form'];
+
+async function generateDemoCrops() {
+  const screenshotsDir = path.join(ROOT_DIR, 'assets/site/screenshots');
+  ensureDir(screenshotsDir);
+
+  const crops = DEMO_CROP_PAGES.map((name) => ({
+    name,
+    srcPath: path.join(ROOT_DIR, `pages/${name}.html`),
+    outRel: `assets/site/screenshots/${name}-crop.jpg`,
+    outPath: path.join(screenshotsDir, `${name}-crop.jpg`)
+  }));
+
+  const shouldBuildCrops = process.argv.includes('--crops') || crops.some((c) => !fs.existsSync(c.outPath));
+  if (!shouldBuildCrops) {
+    return crops.map((c) => c.outRel);
+  }
+
+  const { chromium } = await import('playwright');
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const context = await browser.newContext({
+      viewport: { width: 1024, height: 768 },
+      deviceScaleFactor: 1,
+      reducedMotion: 'reduce'
+    });
+    const page = await context.newPage();
+    for (const item of crops) {
+      await page.goto(pathToFileURL(item.srcPath).href, { waitUntil: 'load' });
+      await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
+      await page.screenshot({
+        path: item.outPath,
+        fullPage: false,
+        type: 'jpeg',
+        quality: 88,
+        animations: 'disabled'
+      });
+    }
+    await context.close();
+  } finally {
+    await browser.close();
+  }
+
+  return crops.map((c) => c.outRel);
+}
+
 function renderLayout(opts) {
   const {
     cfg,
@@ -459,9 +505,9 @@ function renderLandingPage(cfg, lang, relRoot) {
         heroCtaStart: 'Mulai sekarang',
         heroCtaSupport: 'Dukung di Trakteer',
         heroBadges: ['Tanpa Build Step', 'Bisa Lewat file://', '3 Tema Bawaan'],
-        shotLabel: 'pages/dashboard.html · 1440px',
-        shotAlt: 'Tangkapan layar halaman dashboard Wakuframe pada lebar desktop 1440px menampilkan sidebar, kartu statistik, tabel, dan badge status.',
-        shotCaption: 'Tampilan asli pages/dashboard.html pada layar desktop 1440px.',
+        shotLabel: 'pages/dashboard.html · 1024×768',
+        shotAlt: 'Pratinjau halaman dashboard Wakuframe menampilkan navigasi sidebar, kartu statistik, dan tata letak.',
+        shotCaption: 'Pratinjau langsung pages/dashboard.html (tangkapan layar 1024×768).',
 
         sec2Kicker: '01 · Isi paket',
         sec2Title: 'Komponen admin siap pakai yang langsung jalan di halaman Anda',
@@ -602,9 +648,9 @@ function renderLandingPage(cfg, lang, relRoot) {
         heroCtaStart: 'Get started',
         heroCtaSupport: 'Support on Trakteer',
         heroBadges: ['No Build Step', 'Works via file://', '3 Built-in Themes'],
-        shotLabel: 'pages/dashboard.html · 1440px',
-        shotAlt: 'Screenshot of the Wakuframe dashboard demo page at 1440px desktop width showing sidebar navigation, stat cards, table, and status badges.',
-        shotCaption: 'Live preview of pages/dashboard.html captured at 1440px desktop width.',
+        shotLabel: 'pages/dashboard.html · 1024×768',
+        shotAlt: 'Above-the-fold preview of the Wakuframe dashboard demo page showing sidebar navigation, stat cards, and layout.',
+        shotCaption: 'Live preview of pages/dashboard.html (1024×768 capture).',
 
         sec2Kicker: '01 · What you get',
         sec2Title: 'Ready-to-use admin blocks you can drop straight into your pages',
@@ -773,7 +819,7 @@ function renderLandingPage(cfg, lang, relRoot) {
               </span>
               <span class="wk-site-shot-label">${escapeHtml(copyText.shotLabel)}</span>
             </div>
-            <img class="wk-site-shot-img" src="${relRoot}assets/site/screenshots/dashboard-1440px.png" alt="${escapeHtml(copyText.shotAlt)}" width="1440" height="900">
+            <img class="wk-site-shot-img" src="${relRoot}assets/site/screenshots/dashboard-crop.jpg" alt="${escapeHtml(copyText.shotAlt)}" width="1024" height="768" loading="eager">
             <figcaption class="wk-site-shot-caption">${escapeHtml(copyText.shotCaption)}</figcaption>
           </figure>
         </div>
@@ -1160,56 +1206,46 @@ function renderDemoHubPage(cfg, lang, relRoot) {
         title: 'Halaman demo & templat awal siap buka',
         lead: 'Semua demo di bawah ini adalah halaman HTML statis langsung dari folder pages/ — bisa dicoba langsung di browser tanpa server tambahan.',
         backBtn: 'Kembali ke Beranda',
-        openBtn: 'Buka Halaman Demo',
         items: [
           {
-            title: 'Dashboard Admin',
+            title: 'Dashboard',
             file: 'pages/dashboard.html',
-            shot: 'dashboard-1440px.png',
-            alt: 'Pratinjau halaman dashboard Wakuframe pada 1440px.',
-            desc: 'Tata letak lengkap dengan sidebar yang bisa diciutkan, kartu statistik, grafik batang CSS, tabel aktivitas, dan navigasi bawah mobile.'
+            shot: 'dashboard-crop.jpg',
+            alt: 'Pratinjau halaman dashboard Wakuframe (1024×768).',
+            desc: 'Sidebar, kartu statistik, grafik batang, dan tabel.'
           },
           {
-            title: 'Dashboard Mobile (375px)',
-            file: 'pages/dashboard.html',
-            shot: 'dashboard-375px.png',
-            alt: 'Pratinjau halaman dashboard Wakuframe pada viewport mobile 375px.',
-            desc: 'Tampilan ponsel 375px dengan tombol menu besar yang nyaman disentuh, susunan satu kolom rapi, dan navigasi bawah tetap.'
-          },
-          {
-            title: 'Daftar Data & Filter',
-            file: 'pages/list.html',
-            shot: 'list-1440px.png',
-            alt: 'Pratinjau halaman daftar data dan tabel Wakuframe pada 1440px.',
-            desc: 'Halaman daftar dengan bilah filter, tombol urut kolom, label status, paginasi, dan tampilan kartu bertumpuk di layar kecil.'
-          },
-          {
-            title: 'Formulir & Validasi',
-            file: 'pages/form.html',
-            shot: 'form-1440px.png',
-            alt: 'Pratinjau halaman formulir Wakuframe pada 1440px.',
-            desc: 'Input teks, pilihan, grup input, checkbox, radio, switch, serta pesan sukses dan error yang jelas.'
-          },
-          {
-            title: 'Pameran Komponen',
+            title: 'Showcase',
             file: 'pages/showcase.html',
-            shot: 'showcase-1440px.png',
-            alt: 'Pratinjau halaman showcase komponen dan warna Wakuframe.',
-            desc: 'Galeri visual lengkap berisi palet warna, bayangan tegas, 34 ikon bawaan, tombol, modal, tab, dropdown, dan toast.'
+            shot: 'showcase-crop.jpg',
+            alt: 'Pratinjau halaman pameran komponen Wakuframe (1024×768).',
+            desc: 'Palet warna, 34 ikon, tombol, modal, dan tab.'
           },
+          {
+            title: 'Daftar Data',
+            file: 'pages/list.html',
+            shot: 'list-crop.jpg',
+            alt: 'Pratinjau halaman daftar data Wakuframe (1024×768).',
+            desc: 'Bilah filter, urut kolom, badge, dan baris ponsel.'
+          },
+          {
+            title: 'Formulir',
+            file: 'pages/form.html',
+            shot: 'form-crop.jpg',
+            alt: 'Pratinjau halaman formulir Wakuframe (1024×768).',
+            desc: 'Input teks, pilihan, switch, dan status validasi.'
+          }
+        ],
+        extras: [
           {
             title: 'Halaman Login',
             file: 'pages/login.html',
-            shot: 'login-1440px.png',
-            alt: 'Pratinjau halaman login terpusat Wakuframe pada 1440px.',
-            desc: 'Tata letak masuk terpusat yang rapi untuk halaman login dan pemulihan akun.'
+            desc: 'Tata letak masuk terpusat dan pemulihan akun.'
           },
           {
             title: 'Halaman Error 404',
             file: 'pages/404.html',
-            shot: '404-1440px.png',
-            alt: 'Pratinjau halaman error 404 Wakuframe pada 1440px.',
-            desc: 'Halaman error siap pakai bergaya neo-brutalist dengan tombol kembali yang jelas.'
+            desc: 'Halaman error siap pakai dengan tombol kembali.'
           }
         ],
         plainTitle: 'Starter HTML Polos (integrations/plain-html/index.html)',
@@ -1222,56 +1258,46 @@ function renderDemoHubPage(cfg, lang, relRoot) {
         title: 'Live demo pages & starter templates',
         lead: 'Every demo below is a standalone static HTML page from pages/ that you can open directly in your browser.',
         backBtn: 'Back to Home',
-        openBtn: 'Open Demo Page',
         items: [
           {
-            title: 'Admin Dashboard',
+            title: 'Dashboard',
             file: 'pages/dashboard.html',
-            shot: 'dashboard-1440px.png',
-            alt: 'Preview of the Wakuframe dashboard page at 1440px desktop width.',
-            desc: 'Full app shell with collapsible sidebar, stat cards, CSS bar chart, activity table, and mobile bottom navigation.'
+            shot: 'dashboard-crop.jpg',
+            alt: 'Preview of the Wakuframe dashboard page (1024×768).',
+            desc: 'Sidebar, stat cards, bar chart, and recent table.'
           },
           {
-            title: 'Mobile Dashboard (375px)',
-            file: 'pages/dashboard.html',
-            shot: 'dashboard-375px.png',
-            alt: 'Preview of the Wakuframe dashboard page on a 375px mobile viewport.',
-            desc: '375px phone view with a touch-friendly menu button, clean single-column stacking, and fixed mobile bottom bar.'
-          },
-          {
-            title: 'Data List & Filters',
-            file: 'pages/list.html',
-            shot: 'list-1440px.png',
-            alt: 'Preview of the Wakuframe data list and table page at 1440px.',
-            desc: 'Filter bar, sortable column headers, status badges, pagination, and stacked card rows on narrow phone screens.'
-          },
-          {
-            title: 'Forms & Validation',
-            file: 'pages/form.html',
-            shot: 'form-1440px.png',
-            alt: 'Preview of the Wakuframe forms and validation page at 1440px.',
-            desc: 'Inputs, selects, input groups, checkboxes, radios, switches, and clear valid/invalid feedback banners.'
-          },
-          {
-            title: 'Component Showcase',
+            title: 'Showcase',
             file: 'pages/showcase.html',
-            shot: 'showcase-1440px.png',
-            alt: 'Preview of the Wakuframe component showcase and color palette at 1440px.',
-            desc: 'Visual gallery for color palettes, hard-offset shadows, 34 SVG icons, buttons, modals, tabs, dropdowns, and toasts.'
+            shot: 'showcase-crop.jpg',
+            alt: 'Preview of the Wakuframe component showcase page (1024×768).',
+            desc: 'Colors, 34 icons, buttons, modals, and tabs.'
           },
           {
-            title: 'Login Page',
+            title: 'List',
+            file: 'pages/list.html',
+            shot: 'list-crop.jpg',
+            alt: 'Preview of the Wakuframe data list page (1024×768).',
+            desc: 'Filter bar, sortable columns, and stacked rows.'
+          },
+          {
+            title: 'Form',
+            file: 'pages/form.html',
+            shot: 'form-crop.jpg',
+            alt: 'Preview of the Wakuframe form and validation page (1024×768).',
+            desc: 'Inputs, selects, switches, and field validation.'
+          }
+        ],
+        extras: [
+          {
+            title: 'Login',
             file: 'pages/login.html',
-            shot: 'login-1440px.png',
-            alt: 'Preview of the Wakuframe centered login page at 1440px.',
-            desc: 'Centered card layout for sign-in and account recovery screens.'
+            desc: 'Centered sign-in card and recovery layout.'
           },
           {
-            title: '404 Error Page',
+            title: '404',
             file: 'pages/404.html',
-            shot: '404-1440px.png',
-            alt: 'Preview of the Wakuframe 404 error page at 1440px.',
-            desc: 'Standalone neo-brutalist error state template with clear recovery links.'
+            desc: 'Standalone error page with home link.'
           }
         ],
         plainTitle: 'Plain HTML Starter (integrations/plain-html/index.html)',
@@ -1282,24 +1308,25 @@ function renderDemoHubPage(cfg, lang, relRoot) {
 
   const cardsHtml = copyText.items
     .map(
-      (item) => `<article class="wk-card">
-          <header class="wk-card-header">
-            <h2 class="wk-card-title">${escapeHtml(item.title)}</h2>
-            <span class="wk-badge wk-badge--outline">${escapeHtml(item.file)}</span>
-          </header>
-          <div class="wk-card-body wk-flex wk-flex-col wk-gap-4">
-            <figure class="wk-site-shot">
-              <img class="wk-site-shot-img" src="${relRoot}assets/site/screenshots/${escapeHtml(item.shot)}" alt="${escapeHtml(item.alt)}" loading="lazy">
-            </figure>
-            <p>${escapeHtml(item.desc)}</p>
+      (item) => `<a class="wk-demo-card" href="${relRoot}${escapeHtml(item.file)}">
+          <img class="wk-demo-card-img" src="${relRoot}assets/site/screenshots/${escapeHtml(item.shot)}" alt="${escapeHtml(item.alt)}" width="1024" height="768" loading="lazy">
+          <div class="wk-demo-card-body">
+            <h2 class="wk-demo-card-title">${escapeHtml(item.title)}</h2>
+            <p class="wk-demo-card-desc">${escapeHtml(item.desc)}</p>
           </div>
-          <footer class="wk-card-footer">
-            <a class="wk-btn wk-btn--primary" href="${relRoot}${escapeHtml(item.file)}">
-              ${icon('eye')}
-              <span>${escapeHtml(copyText.openBtn)}</span>
-            </a>
-          </footer>
-        </article>`
+        </a>`
+    )
+    .join('\n        ');
+
+  const extrasHtml = copyText.extras
+    .map(
+      (extra) => `<a class="wk-demo-extra-link" href="${relRoot}${escapeHtml(extra.file)}">
+          <span class="wk-demo-extra-meta">
+            <span class="wk-demo-extra-title">${escapeHtml(extra.title)}</span>
+            <span class="wk-demo-extra-desc">${escapeHtml(extra.desc)}</span>
+          </span>
+          <span class="wk-badge wk-badge--outline">${escapeHtml(extra.file)}</span>
+        </a>`
     )
     .join('\n        ');
 
@@ -1318,8 +1345,12 @@ function renderDemoHubPage(cfg, lang, relRoot) {
           </div>
         </div>
 
-        <div class="wk-grid wk-grid-cols-2 wk-gap-6 wk-mb-8">
+        <div class="wk-demo-gallery">
           ${cardsHtml}
+        </div>
+
+        <div class="wk-demo-extras">
+          ${extrasHtml}
         </div>
 
         <article class="wk-card wk-card--accent">
@@ -3125,6 +3156,7 @@ async function main() {
   const cfg = readJson('wakuframe.config.json');
   copySiteAssets();
   await generateOgBanner(cfg);
+  const generatedCrops = await generateDemoCrops();
 
   const docs = loadDocs();
   const docGroups = groupDocsForSidebar(docs);
@@ -3456,7 +3488,7 @@ async function main() {
   written.push(generateBlogRssFeed(cfg, blogPosts));
 
   generateRobotsAndSitemap(docs, blogPosts, allBlogTags);
-  written.push('robots.txt', 'sitemap.xml', 'assets/site/site.css', 'assets/site/site.js', 'assets/site/og-wakuframe.png');
+  written.push('robots.txt', 'sitemap.xml', 'assets/site/site.css', 'assets/site/site.js', 'assets/site/og-wakuframe.png', ...generatedCrops);
 
   console.log(`Site build complete (${written.length} outputs):`);
   for (const file of written) {

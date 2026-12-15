@@ -212,7 +212,7 @@ Resize below `768px` to see each row transform into a labeled card:
   <span class="wk-avatar wk-avatar--md wk-avatar--accent">MD</span>
   <span class="wk-avatar wk-avatar--lg wk-avatar--subtle">LG</span>
   <span class="wk-avatar wk-avatar--md">
-    <img src="../../assets/site/favicon.svg" alt="Wakuframe mark avatar">
+    <img src="../../assets/site/favicon.svg" alt="Wakuframe mark avatar" width="40" height="40">
   </span>
   <div class="wk-avatar-group" aria-label="Assigned operators">
     <span class="wk-avatar wk-avatar--md wk-avatar--primary">AK</span>
