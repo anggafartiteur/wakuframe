@@ -355,8 +355,8 @@ function runStaticChecks() {
   const t0 = performance.now();
   console.log('\n[Site QA Tier 0] Static CSS, HTML, Metadata, Accessibility, Link & Copy Audit...');
 
-  // 0. Site version alignment (0.5.0)
-  const expectedSiteVersion = '0.5.0';
+  // 0. Site version alignment (0.6.0)
+  const expectedSiteVersion = '0.6.0';
   const wkConfig = JSON.parse(readUtf8('wakuframe.config.json'));
   const pkgJson = JSON.parse(readUtf8('package.json'));
   assert(
@@ -840,6 +840,7 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
       const siteVersionValues = Array.from(document.querySelectorAll('[data-wk-site-version]'))
         .map((el) => (el.textContent || '').trim());
 
+      const expectedVer = '0.6.0';
       return {
         innerWidth,
         scrollWidth,
@@ -847,9 +848,9 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
         headerOverlaps,
         brokenImgs,
         gallery,
-        footerHas050: footerText.includes('0.5.0') && !/0\.3\.[012]/.test(footerText),
-        cardFooterOk: relPath !== '404.html' || (Boolean(cardFooter) && cardFooterText.includes('0.5.0') && !/0\.3\.[012]/.test(cardFooterText)),
-        siteVersionOk: siteVersionValues.length > 0 && siteVersionValues.every((v) => v === '0.5.0')
+        footerHasExpectedVer: footerText.includes(expectedVer) && !/0\.3\.[012]/.test(footerText),
+        cardFooterOk: relPath !== '404.html' || (Boolean(cardFooter) && cardFooterText.includes(expectedVer) && !/0\.3\.[012]/.test(cardFooterText)),
+        siteVersionOk: siteVersionValues.length > 0 && siteVersionValues.every((v) => v === expectedVer)
       };
     }, rel);
 
@@ -941,9 +942,9 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
     if (audit.hasOverflow) defects.push(`horizontal overflow (${audit.scrollWidth} > ${audit.innerWidth})`);
     if (audit.headerOverlaps.length) defects.push(audit.headerOverlaps.join('; '));
     if (audit.brokenImgs.length) defects.push(`broken images: ${audit.brokenImgs.join(', ')}`);
-    if (!audit.footerHas050) defects.push('site footer missing 0.5.0 or still shows 0.3.x after hydration');
-    if (!audit.cardFooterOk) defects.push('card footer missing 0.5.0 or still shows 0.3.x after hydration');
-    if (!audit.siteVersionOk) defects.push('[data-wk-site-version] did not preserve 0.5.0 after hydration');
+    if (!audit.footerHasExpectedVer) defects.push('site footer missing 0.6.0 or still shows 0.3.x after hydration');
+    if (!audit.cardFooterOk) defects.push('card footer missing 0.6.0 or still shows 0.3.x after hydration');
+    if (!audit.siteVersionOk) defects.push('[data-wk-site-version] did not preserve 0.6.0 after hydration');
 
     recordCheck(
       defects.length === 0,
@@ -1073,6 +1074,78 @@ async function runBrowserChecks(opts) {
             });
             if (!tab2Active) localFail = true;
             track(tab2Active, 'Live tabs', 'Landing page .wk-tabs switches panels interactively');
+
+            // Customizer: open, switch palette/mode/main/secondary, persist across reload & docs/colors
+            await page.click('[data-wk-customizer-open]');
+            await page.click('[data-wk-palette-choice="candy"]');
+            await page.click('[data-wk-mode-choice="dark"]');
+            await page.click('[data-wk-primary-choice="orange"]');
+            await page.click('[data-wk-secondary-choice="teal"]');
+            await page.reload({ waitUntil: 'load' });
+            const persistedLanding = await page.evaluate(() => ({
+              palette: document.documentElement.getAttribute('data-wk-palette'),
+              mode: document.documentElement.getAttribute('data-wk-mode'),
+              primary: document.documentElement.getAttribute('data-wk-primary'),
+              secondary: document.documentElement.getAttribute('data-wk-secondary')
+            }));
+            const persistOk =
+              persistedLanding.palette === 'candy' &&
+              persistedLanding.mode === 'dark' &&
+              persistedLanding.primary === 'orange' &&
+              persistedLanding.secondary === 'teal';
+            if (!persistOk) localFail = true;
+            track(persistOk, 'Customizer persistence', 'Palette, mode, main, and secondary persist across reload');
+
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/colors/index.html')).href, { waitUntil: 'load' });
+            const docsPersisted = await page.evaluate(() => ({
+              palette: document.documentElement.getAttribute('data-wk-palette'),
+              mode: document.documentElement.getAttribute('data-wk-mode'),
+              bg: getComputedStyle(document.body).backgroundColor
+            }));
+            const docsBgNums = (docsPersisted.bg.match(/\d+/g) || []).map(Number);
+            const docsDarkLum = docsBgNums.length >= 3 ? (0.2126 * docsBgNums[0] + 0.7152 * docsBgNums[1] + 0.0722 * docsBgNums[2]) / 255 : 1;
+            const docsPersistOk = docsPersisted.palette === 'candy' && docsPersisted.mode === 'dark' && docsDarkLum < 0.15;
+            if (!docsPersistOk) localFail = true;
+            track(docsPersistOk, 'Cross-page theme persistence', 'Saved theme persists to docs/colors with dark background');
+
+            // System mode follows prefers-color-scheme (emulated)
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
+            await page.evaluate(() => window.Wakuframe.theme.set({ palette: 'pop', mode: 'system' }));
+            await page.emulateMedia({ colorScheme: 'dark' });
+            await page.waitForFunction(() => {
+              const m = (getComputedStyle(document.body).backgroundColor.match(/\d+/g) || []).map(Number);
+              return m.length >= 3 && (m[0] + m[1] + m[2]) < 150;
+            });
+            const sysDarkBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+            await page.emulateMedia({ colorScheme: 'light' });
+            await page.waitForFunction(() => {
+              const m = (getComputedStyle(document.body).backgroundColor.match(/\d+/g) || []).map(Number);
+              return m.length >= 3 && (m[0] + m[1] + m[2]) > 650;
+            });
+            const sysLightBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+            const darkRgb = (sysDarkBg.match(/\d+/g) || []).map(Number);
+            const lightRgb = (sysLightBg.match(/\d+/g) || []).map(Number);
+            const darkSum = darkRgb.length >= 3 ? darkRgb[0] + darkRgb[1] + darkRgb[2] : 999;
+            const lightSum = lightRgb.length >= 3 ? lightRgb[0] + lightRgb[1] + lightRgb[2] : 0;
+            const sysOk = darkSum < 150 && lightSum > 650;
+            if (!sysOk) localFail = true;
+            track(sysOk, 'System color mode', `mode=system follows prefers-color-scheme (dark=${sysDarkBg}, light=${sysLightBg})`);
+
+            // Keyboard-only customizer operation (Enter opens, ArrowRight switches palette, Escape restores focus)
+            await page.evaluate(() => window.Wakuframe.theme.reset());
+            await page.locator('[data-wk-customizer-open]').first().focus();
+            await page.keyboard.press('Enter');
+            await page.locator('[data-wk-palette-choice="pop"]').focus();
+            await page.keyboard.press('ArrowRight');
+            const kbSelectedPalette = await page.evaluate(() => document.documentElement.getAttribute('data-wk-palette'));
+            await page.keyboard.press('Escape');
+            const kbAfterEsc = await page.evaluate(() => ({
+              hidden: Boolean(document.getElementById('wk-customizer-panel')?.hidden),
+              focusReturned: Boolean(document.activeElement?.hasAttribute('data-wk-customizer-open'))
+            }));
+            const kbOk = kbSelectedPalette === 'candy' && kbAfterEsc.hidden && kbAfterEsc.focusReturned;
+            if (!kbOk) localFail = true;
+            track(kbOk, 'Customizer keyboard', 'Enter opens, ArrowRight switches palette, Escape closes and restores focus');
           } catch (err) {
             localFail = true;
             track(false, 'Landing interactive', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
@@ -1085,6 +1158,82 @@ async function runBrowserChecks(opts) {
                 await context.tracing.stop();
               }
             }
+            await context.close();
+          }
+        }
+
+        // Pre-first-paint (no FOUC) & blocked-storage fallback checks
+        {
+          const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+          let localFail = false;
+          try {
+            const seedPage = await context.newPage();
+            await seedPage.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
+            await seedPage.evaluate(() => window.Wakuframe.theme.set({ palette: 'acid', mode: 'dark', primary: 'lime' }));
+            await seedPage.close();
+
+            const page = await context.newPage();
+            await page.addInitScript(() => {
+              window.__wkHeadBootLog = [];
+              const observer = new MutationObserver(() => {
+                if (document.documentElement) {
+                  window.__wkHeadBootLog.push({
+                    hasBody: Boolean(document.body),
+                    palette: document.documentElement.getAttribute('data-wk-palette'),
+                    mode: document.documentElement.getAttribute('data-wk-mode')
+                  });
+                }
+              });
+              observer.observe(document, { attributes: true, subtree: true });
+            });
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
+            const bootEvents = await page.evaluate(() => window.__wkHeadBootLog || []);
+            const prePaintOk = bootEvents.some((e) => !e.hasBody && e.palette === 'acid' && e.mode === 'dark');
+            if (!prePaintOk) localFail = true;
+            track(prePaintOk, 'No flash before paint', 'theme-init sets data-wk-palette/mode synchronously before body exists');
+          } catch (err) {
+            localFail = true;
+            track(false, 'No flash before paint', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
+          } finally {
+            await context.close();
+          }
+        }
+
+        {
+          const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+          let localFail = false;
+          try {
+            const page = await context.newPage();
+            const consoleErrors = [];
+            page.on('pageerror', (e) => consoleErrors.push(e.message));
+            page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
+            await page.addInitScript(() => {
+              Object.defineProperty(window, 'localStorage', {
+                configurable: true,
+                get() {
+                  return {
+                    getItem() { throw new Error('SecurityError'); },
+                    setItem() { throw new Error('SecurityError'); },
+                    removeItem() { throw new Error('SecurityError'); }
+                  };
+                }
+              });
+            });
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
+            const initAttr = await page.evaluate(() => ({
+              palette: document.documentElement.getAttribute('data-wk-palette'),
+              mode: document.documentElement.getAttribute('data-wk-mode')
+            }));
+            await page.click('[data-wk-customizer-open]');
+            await page.click('[data-wk-palette-choice="candy"]');
+            const switched = await page.evaluate(() => document.documentElement.getAttribute('data-wk-palette'));
+            const storageOk = consoleErrors.length === 0 && initAttr.palette === 'pop' && initAttr.mode === 'system' && switched === 'candy';
+            if (!storageOk) localFail = true;
+            track(storageOk, 'Blocked storage fallback', 'Defaults to pop/system with 0 errors and still switches live when storage throws');
+          } catch (err) {
+            localFail = true;
+            track(false, 'Blocked storage fallback', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
+          } finally {
             await context.close();
           }
         }

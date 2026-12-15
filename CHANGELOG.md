@@ -2,6 +2,13 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.6.0] - 2026-12-15
+
+### Added
+- **12-Hue Color Architecture & 9 Semantic Roles:** Added three neutral tokens (`black`, `white`, `paper`), 12 color hues (`blue` through `cyan`) exposing `fill`, `on-fill`, and `ink`, and nine semantic theme roles so every component updates cleanly from roles without hard-coded colors.
+- **Pop Classic, Candy Pastel & Acid Mono Dual-Mode Palettes:** Added three dual-mode (Light, Dark, and System `prefers-color-scheme`) palette stylesheets with automated WCAG AA contrast enforcement across all 72 hue states, default roles, and dark-mode borders and hard shadows, while keeping legacy `default`, `dark`, and `mint` themes working.
+- **Zero-Flash Theme Engine & Landing Customizer:** Added optional `dist/components/theme-init.min.js` (`508 B` gzip for `<head>`) and `dist/components/theme.min.js` (`Wakuframe.theme.{get,set,reset}` + `wk:theme-change` event), an interactive `"Try the colors"` / `"Coba warnanya"` customizer on the EN/ID landing pages with cross-page browser storage, `pages/showcase.html` role cards + switcher, and a build-time generated Colors documentation page.
+
 ## [0.5.0] - 2026-12-15
 
 ### Added

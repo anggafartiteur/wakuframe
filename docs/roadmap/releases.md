@@ -27,7 +27,7 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 
 ## Foundation & Distribution Phase
 
-### 0.6.0 — Colors, Palettes, Light/Dark & Landing Customizer *(Planned)*
+### 0.6.0 — Colors, Palettes, Light/Dark & Landing Customizer *(Done; Tag Pending Approval)*
 - **Goal:** Ship Wakuframe's 12-hue semantic role architecture, three dual-mode palettes, zero-flash theme engine, and interactive landing-page color customizer.
 - **Scope:**
   - `12` hue families (`blue`, `azure`, `indigo`, `purple`, `pink`, `red`, `orange`, `yellow`, `lime`, `green`, `teal`, `cyan`) exposing `fill`, `on-fill`, and `ink` tokens, `3` neutrals (`black`, `white`, `paper`), and `9` semantic roles (`primary`, `secondary`, `success`, `warning`, `danger`, `info`, `black`, `white`, `paper`)

@@ -439,10 +439,103 @@
 
     <!-- Color Swatches Section -->
     <section id="colors" class="wk-mb-10" aria-labelledby="colors-heading">
-      <div class="wk-flex wk-items-center wk-gap-2 wk-mb-4">
-        <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
-        <h2 id="colors-heading">Color Tokens &amp; Contrast Pairs</h2>
+      <div class="wk-flex wk-flex-wrap wk-items-center wk-justify-between wk-gap-3 wk-mb-4">
+        <div class="wk-flex wk-items-center wk-gap-2">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-eye"></use></svg>
+          <h2 id="colors-heading">Color Roles, Palettes &amp; Contrast Pairs</h2>
+        </div>
+        <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2" role="group" aria-label="Switch palette and mode">
+          <button type="button" class="wk-btn wk-btn--sm wk-btn--primary" data-wk-palette-set="pop">Pop Classic</button>
+          <button type="button" class="wk-btn wk-btn--sm wk-btn--secondary" data-wk-palette-set="candy">Candy Pastel</button>
+          <button type="button" class="wk-btn wk-btn--sm wk-btn--accent" data-wk-palette-set="acid">Acid Mono</button>
+          <button type="button" class="wk-btn wk-btn--sm wk-btn--ghost" data-wk-mode-set="light">Light</button>
+          <button type="button" class="wk-btn wk-btn--sm wk-btn--ghost" data-wk-mode-set="dark">Dark</button>
+          <button type="button" class="wk-btn wk-btn--sm wk-btn--ghost" data-wk-mode-set="system">System</button>
+        </div>
       </div>
+
+      <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted wk-mb-3">9 Theme Roles (fill / on-fill / ink)</h3>
+      <div class="wk-swatch-grid wk-mb-6">
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--primary"><span>fill / on-fill</span><span>Role: primary</span></div>
+          <div class="wk-p-3 wk-flex wk-flex-col wk-gap-2">
+            <strong class="wk-block wk-text-sm">Primary Role</strong>
+            <span class="wk-swatch-ink-sample wk-text-primary">ink on paper</span>
+            <code class="wk-text-xs">--wk-role-primary-{fill,on-fill,ink}</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--accent"><span>fill / on-fill</span><span>Role: secondary</span></div>
+          <div class="wk-p-3 wk-flex wk-flex-col wk-gap-2">
+            <strong class="wk-block wk-text-sm">Secondary Role</strong>
+            <span class="wk-swatch-ink-sample wk-text-secondary">ink on paper</span>
+            <code class="wk-text-xs">--wk-role-secondary-{fill,on-fill,ink}</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--success"><span>fill / on-fill</span><span>Role: success</span></div>
+          <div class="wk-p-3 wk-flex wk-flex-col wk-gap-2">
+            <strong class="wk-block wk-text-sm">Success Role</strong>
+            <span class="wk-swatch-ink-sample wk-text-success">ink on paper</span>
+            <code class="wk-text-xs">--wk-role-success-{fill,on-fill,ink}</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--warning"><span>fill / on-fill</span><span>Role: warning</span></div>
+          <div class="wk-p-3 wk-flex wk-flex-col wk-gap-2">
+            <strong class="wk-block wk-text-sm">Warning Role</strong>
+            <span class="wk-swatch-ink-sample wk-text-warning">ink on paper</span>
+            <code class="wk-text-xs">--wk-role-warning-{fill,on-fill,ink}</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--danger"><span>fill / on-fill</span><span>Role: danger</span></div>
+          <div class="wk-p-3 wk-flex wk-flex-col wk-gap-2">
+            <strong class="wk-block wk-text-sm">Danger Role</strong>
+            <span class="wk-swatch-ink-sample wk-text-danger">ink on paper</span>
+            <code class="wk-text-xs">--wk-role-danger-{fill,on-fill,ink}</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--info"><span>fill / on-fill</span><span>Role: info</span></div>
+          <div class="wk-p-3 wk-flex wk-flex-col wk-gap-2">
+            <strong class="wk-block wk-text-sm">Info Role</strong>
+            <span class="wk-swatch-ink-sample wk-text-info">ink on paper</span>
+            <code class="wk-text-xs">--wk-role-info-{fill,on-fill,ink}</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--black"><span>Neutral: black</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Black Role</strong>
+            <code class="wk-text-xs">--wk-role-black</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--white"><span>Neutral: white</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">White Role</strong>
+            <code class="wk-text-xs">--wk-role-white</code>
+          </div>
+        </article>
+
+        <article class="wk-swatch-card">
+          <div class="wk-swatch wk-swatch--paper"><span>Neutral: paper</span></div>
+          <div class="wk-p-3">
+            <strong class="wk-block wk-text-sm">Paper Role</strong>
+            <code class="wk-text-xs">--wk-role-paper</code>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="wk-text-sm wk-font-mono wk-uppercase wk-text-muted wk-mb-3">Semantic Surfaces &amp; Soft Tints</h3>
 
       <div class="wk-swatch-grid">
         <article class="wk-swatch-card">

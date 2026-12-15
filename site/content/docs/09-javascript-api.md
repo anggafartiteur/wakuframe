@@ -32,11 +32,23 @@ Registers a custom plugin (replacing any existing entry with the same `name`). I
 - `Wakuframe.openModal(idOrElement)` / `Wakuframe.closeModal(optionalEl)` — opens a `.wk-modal` by ID or DOM node, or closes the top modal on the stack.
 - `Wakuframe.toast({ title, message, variant, duration })` — mounts a toast (`variant`: `'info' | 'success' | 'warning' | 'danger'`, default `duration: 4000`, pass `0` for persistent toast) and returns the `.wk-toast` element.
 
+### `Wakuframe.theme` (`dist/components/theme.min.js`)
+
+Optional runtime helper (`1496 B` gzip) for managing dual-mode palettes and hue overrides:
+
+- `Wakuframe.theme.get()` — returns `{ palette, mode, resolvedMode, primary, secondary }`.
+- `Wakuframe.theme.set({ palette, mode, primary, secondary })` — updates `<html>` attributes, saves `{ palette, mode, primary, secondary }` inside `try/catch` to `localStorage`, and dispatches `wk:theme-change`.
+- `Wakuframe.theme.reset()` — clears saved preference and restores `palette: 'pop'`, `mode: 'system'`, `primary: null`, `secondary: null`.
+- Pair with synchronous `dist/components/theme-init.min.js` (`508 B` gzip) in `<head>` to prevent flash of wrong theme before first paint.
+
 ## `data-wk-*` Attribute Reference
 
 | Attribute | Purpose |
 | --- | --- |
-| `data-wk-theme` | Placed on `<html>` (`default`, `dark`, `mint`) |
+| `data-wk-palette`, `data-wk-mode` | Placed on `<html>` (`pop \| candy \| acid` and `light \| dark \| system`) |
+| `data-wk-primary`, `data-wk-secondary` | Optional hue name (`blue`..`cyan`) overriding primary/secondary roles |
+| `data-wk-palette-set`, `data-wk-mode-set`, `data-wk-theme-reset` | Declarative button triggers handled by `dist/components/theme.min.js` |
+| `data-wk-theme` | Legacy theme selector (`default`, `dark`, `mint`) |
 | `data-wk-brand`, `data-wk-brand-short`, `data-wk-tagline`, `data-wk-version`, `data-wk-year` | Hydrated from `Wakuframe.config` |
 | `data-wk-sidebar-toggle`, `data-wk-sidebar-close`, `data-wk-sidebar-collapse`, `data-wk-sidebar-backdrop` | Mobile drawer open/close and desktop rail collapse hooks |
 | `data-wk-dropdown`, `data-wk-dropdown-toggle`, `data-wk-dropdown-menu`, `data-wk-dropdown-keep-open` | Dropdown container, trigger, menu, and keep-open item flag |
@@ -60,6 +72,7 @@ All interactive components dispatch bubbling `CustomEvent` objects (`{ bubbles: 
 | `wk:modal:close` | `.wk-modal` | `{ modal }` |
 | `wk:tab:change` | `[role="tab"]` | `{ tab, panel, container }` |
 | `wk:toast:show` | `.wk-toast` | `{ toast, title, message, variant, duration }` |
+| `wk:theme-change` | `document` | `{ palette, mode, resolvedMode, primary, secondary }` |
 
 ## Subtree Re-Initialization (htmx, Turbo, Livewire, Inertia, SPAs)
 

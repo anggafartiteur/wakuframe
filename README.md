@@ -1,10 +1,10 @@
 # Wakuframe
 
-**Wakuframe** (`v0.5.0`) is a clean-room, zero-dependency **neo-brutalist admin UI kit** built with plain semantic HTML, `@layer`-ordered CSS custom properties, and progressive IIFE/ESM JavaScript. It works directly over `file://`, behind PHP/Python/Ruby/Go/Java/.NET backends, or inside modern bundlers like Vite.
+**Wakuframe** (`v0.6.0`) is a clean-room, zero-dependency **neo-brutalist admin UI kit** built with plain semantic HTML, `@layer`-ordered CSS custom properties, and progressive IIFE/ESM JavaScript. It works directly over `file://`, behind PHP/Python/Ruby/Go/Java/.NET backends, or inside modern bundlers like Vite.
 
-- **Crisp Neo-Brutalist Visuals:** `2px`/`3px` ink borders, `0px` corners, hard-offset shadows, `>= 4.5:1` WCAG AA contrast across `default`, `dark`, and `mint` themes.
+- **Crisp Neo-Brutalist Visuals & Dual-Mode Palettes:** `2px`/`3px` ink borders, `0px` corners, hard-offset shadows, 12 color hues + 9 semantic roles, and three Light/Dark/System palettes (`Pop Classic`, `Candy Pastel`, `Acid Mono`) plus legacy `default`, `dark`, and `mint` themes verified for `>= 4.5:1` WCAG AA contrast.
 - **Cross-Browser & Real-Stack Verified:** Automated CI verifies Chromium, Firefox, and WebKit (`320px`–`1440px` + `375px` touch) plus real **Laravel**, **Vite**, **Django**, and **Static** stacks (`tests/stacks/`). Checked on real phones (`Samsung Galaxy Flip 5` and `iPhone 17 Pro`) and worked; broader device coverage remains unverified ([docs/REAL-DEVICE-CHECKLIST.md](docs/REAL-DEVICE-CHECKLIST.md)).
-- **Tiny Payload & Modular Production Path:** Full bundle `dist/wakuframe.min.css` (`9.93 KB` gzip) and `dist/wakuframe.min.js` (`7.79 KB` gzip) work immediately to get started, while production apps can load `wakuframe-core.min.{css,js}` (`5.30 KB` CSS / `2.78 KB` JS gzip) plus only the needed files from `dist/components/*` and `dist/themes/*` (enforced per file in [budgets.json](budgets.json)).
+- **Tiny Payload & Modular Production Path:** Full bundle `dist/wakuframe.min.css` (`10.81 KB` gzip) and `dist/wakuframe.min.js` (`7.79 KB` gzip) work immediately to get started, while production apps can load `wakuframe-core.min.{css,js}` (`6.17 KB` CSS / `2.78 KB` JS gzip) plus only the needed files from `dist/components/*` and `dist/themes/*` (enforced per file in [budgets.json](budgets.json)).
 - **Expandable Without Core Edits:** `@layer` cascade, two-tier `--wk-raw-*` / `--wk-*` tokens, `Wakuframe.register()` plugin API, subtree `init(root)`/`destroy(root)` for htmx/Turbo/Livewire/SPAs, and `wk:*` custom events.
 
 ---
@@ -80,7 +80,7 @@ Includes ready-to-use Blade components (`wk-card`, `wk-alert`, `wk-modal`) and C
 
 ## Customization & Renaming
 
-- **Change Theme / Primary Color:** Load `dist/themes/dark.min.css` with `<html data-wk-theme="dark">`, `dist/themes/mint.min.css` with `data-wk-theme="mint"`, or override `--wk-color-primary` inside `@layer overrides` (see [docs/EXTENDING.md](docs/EXTENDING.md)).
+- **Change Palette, Mode & Primary/Secondary Hues:** Load `dist/themes/palettes.min.css`, optional `<head>` early boot script `dist/components/theme-init.min.js`, and runtime `dist/components/theme.min.js` (`data-wk-palette="pop|candy|acid"`, `data-wk-mode="light|dark|system"`, `data-wk-primary`, `data-wk-secondary`, or `Wakuframe.theme.set({...})`), or keep legacy `themes/dark.min.css` / `themes/mint.min.css` (`data-wk-theme`). See [site/content/docs/05a-colors.md](site/content/docs/05a-colors.md) and [docs/EXTENDING.md](docs/EXTENDING.md).
 - **Rename Product in One Place:** Edit `wakuframe.config.json` (`brandName`, `brandShort`, `tagline`, `version`, `copyrightYear`) and run `node scripts/build.mjs`.
 - **Add Components Without Editing Core:** Follow [docs/EXTENDING.md](docs/EXTENDING.md) and inspect the working example in [extensions/callout/](extensions/callout/callout.js).
 

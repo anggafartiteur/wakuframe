@@ -169,6 +169,8 @@
 
   var mediaBound = false;
   var mediaQuery = null;
+  var clickBound = false;
+
   function handleMediaChange() {
     var current = getState();
     if (current.mode === 'system') {
@@ -176,8 +178,34 @@
     }
   }
 
+  function handleActionClick(event) {
+    var target = event.target;
+    var btn = target && typeof target.closest === 'function'
+      ? target.closest('[data-wk-palette-set], [data-wk-mode-set], [data-wk-theme-reset]')
+      : null;
+    if (!btn) {
+      return;
+    }
+    if (btn.hasAttribute('data-wk-theme-reset')) {
+      resetState();
+      return;
+    }
+    var opts = {};
+    if (btn.hasAttribute('data-wk-palette-set')) {
+      opts.palette = btn.getAttribute('data-wk-palette-set');
+    }
+    if (btn.hasAttribute('data-wk-mode-set')) {
+      opts.mode = btn.getAttribute('data-wk-mode-set');
+    }
+    setState(opts);
+  }
+
   function initTheme() {
     applyAttributes(getState());
+    if (!clickBound && typeof document !== 'undefined') {
+      document.addEventListener('click', handleActionClick);
+      clickBound = true;
+    }
     if (!mediaBound && typeof root.matchMedia === 'function') {
       mediaQuery = root.matchMedia('(prefers-color-scheme: dark)');
       if (mediaQuery && typeof mediaQuery.addEventListener === 'function') {
@@ -191,6 +219,10 @@
   }
 
   function destroyTheme() {
+    if (clickBound && typeof document !== 'undefined') {
+      document.removeEventListener('click', handleActionClick);
+      clickBound = false;
+    }
     if (mediaBound && mediaQuery) {
       if (typeof mediaQuery.removeEventListener === 'function') {
         mediaQuery.removeEventListener('change', handleMediaChange);

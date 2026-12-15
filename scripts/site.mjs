@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { marked, Marked } from 'marked';
+import { buildColorMatrix } from './lib/color-matrix.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -634,8 +635,8 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec7Lead: 'Wakuframe saat ini berada di versi v' + cfg.version + ' (pra-1.0). Nama kelas, variabel tema, dan fungsi JavaScript masih bisa disesuaikan sebelum rilis 1.0.',
         roadmapItems: [
           { tag: 'Selesai · v0.5.0', title: 'Dibuktikan di Laravel, Vite, Django & Statis', desc: 'Menjalankan proyek sungguhan tiap ekosistem dengan batas ukuran modul yang ketat.' },
-          { tag: 'Berikutnya · v0.6.0–0.7.0', title: 'Skala warna & kustomisasi tema', desc: 'Audit properti logis CSS, skala warna lengkap, mode terang/gelap, dan pemilihan aksen.' },
-          { tag: 'Berikutnya · v0.8.0', title: 'Pasang lewat npm, Composer & PyPI', desc: 'Merilis paket resmi agar proyek JavaScript, PHP, dan Python dapat memasangnya dengan satu perintah.' }
+          { tag: 'Selesai · v0.6.0', title: 'Palet Pop/Candy/Acid, mode terang/gelap & panel warna', desc: 'Tiga palet lengkap dengan pilihan warna utama/kedua dan mode terang, gelap, atau sistem.' },
+          { tag: 'Berikutnya · v0.6.1–0.7.0', title: 'Skala 11 langkah, huruf & sudut kartu', desc: 'Skala warna lengkap 11 tingkat serta pengaturan jenis huruf dan bentuk sudut di seluruh kit.' }
         ],
         changelogBtn: 'Baca CHANGELOG.md',
 
@@ -818,8 +819,8 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec7Lead: 'Wakuframe is currently at v' + cfg.version + ' (pre-1.0). Class names, theme variables, and JavaScript helpers may still change before v1.0.0.',
         roadmapItems: [
           { tag: 'Done · v0.5.0', title: 'Proved in Laravel, Vite, Django & Static', desc: 'Booted real project apps in automated checks alongside per-piece size limits.' },
-          { tag: 'Next · v0.6.0–0.7.0', title: 'Color scales & theme customizer', desc: 'Full color palette system, light and dark switches, accent color, font, and corner settings.' },
-          { tag: 'Next · v0.8.0', title: 'Install via npm, Composer & PyPI', desc: 'Publishing verified packages so JavaScript, PHP, and Python projects can install with one command.' }
+          { tag: 'Done · v0.6.0', title: '3 color palettes, light/dark modes & live customizer', desc: 'Pop Classic, Candy Pastel, and Acid Mono palettes with light, dark, and system switching.' },
+          { tag: 'Next · v0.6.1–0.7.0', title: '11-step scales, fonts & corner rounding', desc: 'Full 11-step color scales, custom font family choices, and corner radius controls across the kit.' }
         ],
         changelogBtn: 'Read CHANGELOG.md',
 
@@ -1656,8 +1657,40 @@ function slugifyHeading(text) {
     .replace(/^-+|-+$/g, '') || 'section';
 }
 
+function renderGeneratedColorMatrixMarkdown() {
+  const matrix = buildColorMatrix();
+  const lines = [];
+
+  lines.push('### Surface, Border & Shadow Visibility (`3 Palettes x 2 Modes`)', '');
+  lines.push('| Palette | Mode | Paper | Surface | Ink | Border | Shadow | Ink vs Paper | Shadow vs Paper |');
+  lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+  for (const s of matrix.surfaceChecks) {
+    lines.push(`| ${s.paletteName} | ${s.mode} | \`${s.paper}\` | \`${s.surface}\` | \`${s.textInk}\` | \`${s.border}\` | \`${s.shadow}\` | ${s.textOnPaper.toFixed(2)}:1 | ${s.shadowOnPaper.toFixed(2)}:1 |`);
+  }
+  lines.push('');
+
+  lines.push('### Default Theme Roles (`6 Color Roles x 3 Palettes x Light / Dark`)', '');
+  lines.push('| Palette | Mode | Role | Fill | On-Fill | Ink | On-Fill vs Fill | Ink vs Paper | Ink vs Surface |');
+  lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+  for (const r of matrix.roleRows) {
+    lines.push(`| ${r.paletteName} | ${r.mode} | \`${r.role}\` | \`${r.fill}\` | \`${r.onFill}\` | \`${r.ink}\` | ${r.onFillContrast.toFixed(2)}:1 | ${r.inkOnPaperContrast.toFixed(2)}:1 | ${r.inkOnSurfaceContrast.toFixed(2)}:1 |`);
+  }
+  lines.push('');
+
+  lines.push('### All 12 Hues (`3 Palettes x Light / Dark x 12 Hues = 72 States`)', '');
+  lines.push('| Palette | Mode | Hue | Fill | On-Fill | Ink | On-Fill vs Fill | Ink vs Paper | Ink vs Surface |');
+  lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+  for (const row of matrix.rows) {
+    lines.push(`| ${row.paletteName} | ${row.mode} | \`${row.hue}\` | \`${row.fill}\` | \`${row.onFill}\` | \`${row.ink}\` | ${row.onFillContrast.toFixed(2)}:1 | ${row.inkOnPaperContrast.toFixed(2)}:1 | ${row.inkOnSurfaceContrast.toFixed(2)}:1 |`);
+  }
+  lines.push('');
+
+  return lines.join('\n');
+}
+
 function preprocessPreviewComments(markdown) {
-  return markdown.replace(
+  const withColors = markdown.replace('<!-- GENERATED:COLOR_MATRIX_TABLES -->', renderGeneratedColorMatrixMarkdown());
+  return withColors.replace(
     /<!--\s*preview:start\s*-->\n([\s\S]*?)\n<!--\s*preview:end\s*-->/g,
     (_, html) => `\`\`\`html preview\n${html}\n\`\`\``
   );
@@ -2980,7 +3013,8 @@ function renderRoadmapPage(cfg, lang, relRoot) {
           'v0.2.0: Kaskade CSS @layer, 3 tema terverifikasi WCAG AA, modul ESM, dan pencarian dokumentasi offline.',
           'v0.4.0: Matriks CI otomatis lintas browser (Chromium, Firefox, WebKit) dari 320px hingga 1440px + emulasi sentuh 375px.',
           'v0.5.0: Anggaran ukuran per modul lewat budgets.json + dist/wakuframe-core.min.js dan uji proyek nyata di CI (Laravel, Vite, Django, Statis).',
-          'Berikutnya: Audit properti logis CSS (RTL) & skala warna (v0.6.0), kustomisasi tema (v0.7.0), dan rilis paket registri (v0.8.0).'
+          'v0.6.0: Sistem 12 hue x 9 role warna, 3 palet dual-mode (Pop Classic, Candy Pastel, Acid Mono), mode terang/gelap/sistem tanpa kedip, dan panel kustomisasi interaktif.',
+          'Berikutnya: Skala 11 langkah & audit properti logis CSS (v0.6.1), pengaturan huruf & sudut (v0.7.0), dan rilis paket registri (v0.8.0).'
         ],
         techDocLabel: 'Baca dokumentasi changelog & versi',
         milestones: [
@@ -3029,13 +3063,24 @@ function renderRoadmapPage(cfg, lang, relRoot) {
             ]
           },
           {
-            version: 'v0.6.0–0.8.0',
+            version: 'v0.6.0',
+            status: 'Selesai',
+            badgeCls: 'wk-badge--success',
+            title: '3 Palet Warna, Mode Terang/Gelap & Panel Kustomisasi Beranda',
+            items: [
+              'Sistem warna baru dengan 12 keluarga warna, 3 warna netral, dan 9 peran semantik dengan aturan teks di atas isi.',
+              'Tiga palet mode ganda (Pop Classic, Candy Pastel, Acid Mono) yang otomatis menjaga keterbacaan teks, garis tepi, dan bayangan.',
+              'Panel Coba Warnanya di beranda untuk mencoba palet, mode terang/gelap/sistem, serta warna utama dan kedua langsung di browser.'
+            ]
+          },
+          {
+            version: 'v0.6.1–0.8.0',
             status: 'Berikutnya',
             badgeCls: 'wk-badge--primary',
-            title: 'Skala Warna, Kustomisasi Tema & Rilis Paket Registri',
+            title: 'Skala 11 Langkah, Huruf/Sudut & Rilis Paket Registri',
             items: [
-              'Skala warna lengkap dengan cek kontras otomatis dan aturan penataan arah kanan-ke-kiri (v0.6.0).',
-              'Pengaturan tema terang/gelap, warna aksen, huruf, dan sudut kartu yang tersimpan di browser (v0.7.0).',
+              'Skala warna 11 tingkat, peringatan kontras untuk palet buatan sendiri, dan perapihan tata letak kanan-ke-kiri (v0.6.1).',
+              'Pengaturan jenis huruf dan sudut kartu yang diterapkan ke seluruh kit (v0.7.0).',
               'Merilis paket resmi ke npm, Composer/Packagist, dan PyPI untuk instalasi satu perintah (v0.8.0).'
             ]
           }
@@ -3056,7 +3101,8 @@ function renderRoadmapPage(cfg, lang, relRoot) {
           'v0.2.0: Explicit CSS @layer cascade, 3 WCAG AA verified themes, ESM bundle wrapper, and client-side docs search.',
           'v0.4.0: Automated cross-browser CI matrix across Chromium, Firefox, and WebKit (320px–1440px + 375px touch emulation).',
           'v0.5.0: Per-component gzip budgets via budgets.json + wakuframe-core.min.js and automated CI smoke proofs for Laravel, Vite, Django, and Static.',
-          'Up next: CSS logical properties audit & color scales (v0.6.0), theme customizer (v0.7.0), and registry package releases (v0.8.0).'
+          'v0.6.0: 12-hue x 9-role color architecture, Pop/Candy/Acid dual-mode palettes, zero-flash theme boot script, Wakuframe.theme JS API, and landing customizer.',
+          'Up next: 11-step scales & CSS logical-property audit (v0.6.1), font family & corner radius controls (v0.7.0), and registry package releases (v0.8.0).'
         ],
         techDocLabel: 'Read changelog & versioning docs',
         milestones: [
@@ -3105,13 +3151,24 @@ function renderRoadmapPage(cfg, lang, relRoot) {
             ]
           },
           {
-            version: 'v0.6.0–0.8.0',
+            version: 'v0.6.0',
+            status: 'Done',
+            badgeCls: 'wk-badge--success',
+            title: '3 Color Palettes, Light/Dark Modes & Landing Customizer',
+            items: [
+              'Twelve named hues, three neutrals, and nine semantic roles keeping text on color fills readable across modes.',
+              'Three dual-mode palettes (Pop Classic, Candy Pastel, Acid Mono) with automatic contrast enforcement for fills, text, borders, and shadows.',
+              'Interactive Try the Colors panel on the landing page with instant light, dark, and system switching saved locally in the browser.'
+            ]
+          },
+          {
+            version: 'v0.6.1–0.8.0',
             status: 'Up Next',
             badgeCls: 'wk-badge--primary',
-            title: 'Color System, Theme Customizer & Public Package Releases',
+            title: '11-Step Scales, Fonts/Radius & Public Package Releases',
             items: [
-              'Full color scales, automatic contrast checks, and right-to-left layout preparation (v0.6.0).',
-              'Light/dark mode, accent selector, font family, and corner rounding saved in the browser (v0.7.0).',
+              'Full 11-step hue scales, custom-palette contrast warnings, hand-tuned ink refinements, and full right-to-left cleanup (v0.6.1).',
+              'Font family selection and corner radius options applied across the whole kit (v0.7.0).',
               'Publishing verified packages on npm, Packagist (PHP), and PyPI for one-command installs (v0.8.0).'
             ]
           }

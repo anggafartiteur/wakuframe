@@ -164,6 +164,54 @@ window.WAKUFRAME_SEARCH_INDEX = [
     ]
   },
   {
+    "title": "Colors",
+    "description": "Complete 12-hue, 3-neutral, and 9-role color matrix across Pop Classic, Candy Pastel, and Acid Mono in Light and Dark modes, plus theme customization APIs.",
+    "group": "Foundations",
+    "url": "docs/colors/index.html",
+    "headings": [
+      {
+        "id": "color-architecture-rules",
+        "text": "Color Architecture & Rules"
+      },
+      {
+        "id": "non-negotiable-contrast-rules",
+        "text": "Non-Negotiable Contrast Rules"
+      },
+      {
+        "id": "build-time-verified-color-contrast-matrix",
+        "text": "Build-Time Verified Color & Contrast Matrix"
+      },
+      {
+        "id": "surface-border-shadow-visibility-3-palettes-x-2-modes",
+        "text": "Surface, Border & Shadow Visibility (3 Palettes x 2 Modes)"
+      },
+      {
+        "id": "default-theme-roles-6-color-roles-x-3-palettes-x-light-dark",
+        "text": "Default Theme Roles (6 Color Roles x 3 Palettes x Light / Dark)"
+      },
+      {
+        "id": "all-12-hues-3-palettes-x-light-dark-x-12-hues-72-states",
+        "text": "All 12 Hues (3 Palettes x Light / Dark x 12 Hues = 72 States)"
+      },
+      {
+        "id": "theme-and-customization",
+        "text": "Theme and Customization"
+      },
+      {
+        "id": "data-attributes-on",
+        "text": "Data Attributes on <html>"
+      },
+      {
+        "id": "zero-flash-early-boot-script",
+        "text": "Zero-Flash Early Boot Script (<head>)"
+      },
+      {
+        "id": "javascript-api-wakuframe-theme",
+        "text": "JavaScript API (Wakuframe.theme)"
+      }
+    ]
+  },
+  {
     "title": "Forms & Buttons",
     "description": "Live previews, copyable HTML, variants, states, and accessibility notes for Wakuframe buttons and form controls.",
     "group": "Components",
@@ -328,6 +376,10 @@ window.WAKUFRAME_SEARCH_INDEX = [
       {
         "id": "imperative-helpers",
         "text": "Imperative Helpers"
+      },
+      {
+        "id": "wakuframe-theme-dist-components-theme-min-js",
+        "text": "Wakuframe.theme (dist/components/theme.min.js)"
       },
       {
         "id": "data-wk-attribute-reference",

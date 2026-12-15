@@ -1,8 +1,8 @@
-# Wakuframe Pre-Release Checklist (`v0.4.0`)
+# Wakuframe Pre-Release Checklist (`v0.6.0`)
 
 Complete every section below in order before publishing a Wakuframe release to package registries, CDNs, or GitHub Releases.
 
-> **Current live install pointer policy:** Before `v0.4.0` is tagged and pushed on GitHub, all public download and CDN URLs (`releases/tag/v0.2.0` and `@v0.2.0`) point to the latest existing remote tag (`v0.2.0`). Only flip them to `@v0.4.0` after the tag exists on `origin`.
+> **Current live install pointer policy:** Before `v0.6.0` is tagged and pushed on GitHub, all public download and CDN URLs (`releases/tag/v0.5.0` and `@v0.5.0`) point to the latest existing remote tag (`v0.5.0`). Only flip them to `@v0.6.0` after the `v0.6.0` release PR merges, CI is green on `main`, and the `v0.6.0` tag & GitHub Release exist on `origin`.
 
 ---
 
@@ -32,9 +32,10 @@ Verify availability and clear conflicts before registering or announcing package
 
 ## 3. Version Consistency, Package Contents & License Checks
 
-- [ ] **Single-Source Version Alignment:** Verify all manifests match the target release version (`0.4.0`):
-  - `package.json` (`"version": "0.4.0"`)
-  - `wakuframe.config.json` (`"version"` — updated to `"0.4.0"` before running `node scripts/build.mjs` so `src/js/config.js` and `dist/` reflect `0.4.0`)
+- [ ] **Single-Source Version Alignment:** Verify all manifests match the target release version (`0.6.0`):
+  - `package.json` (`"version": "0.6.0"`)
+  - `package-lock.json` (`"version": "0.6.0"`)
+  - `wakuframe.config.json` (`"version"` — updated to `"0.6.0"` before running `node scripts/build.mjs` so `src/js/config.js` and `dist/` reflect `0.6.0`)
   - `composer.json` (if publishing to Packagist)
   - `integrations/python/pyproject.toml` (`version = "0.2.0"`) and `integrations/python/wakuframe_static/__init__.py` (`__version__ = "0.2.0"`)
   - `integrations/java-spring/pom.xml` (`<version>0.2.0</version>`)
@@ -91,41 +92,36 @@ Run the full build and headless Chromium QA suite after all version/documentatio
 - [ ] **Clean Working Tree Commit:** Commit release prep changes (`git status` clean, no untracked `debug.log` or temporary files).
 - [ ] **Tag & Push (only after explicit owner approval):** Run the commands below once `main` passes all checks.
 
-## Post-Approval Commands for `v0.4.0`
+## Post-Approval Commands for `v0.6.0`
 
-Run these commands from a clean `main` checkout once the `v0.4.0` release changes are approved:
+Run these commands from a clean `main` checkout **only after** the `release-0.6.0` PR is merged, CI is green on `main`, and explicit owner approval (`approved` or `go`) is given:
 
 ```powershell
-# 1. Confirm you are on latest main
+# 1. Confirm you are on latest merged main and dist/ reports 0.6.0
 git checkout main
 git pull --ff-only origin main
+git status --short
 
 # 2. Create and push the annotated release tag
-git tag -a v0.4.0 -m "Release v0.4.0"
-git push origin v0.4.0
+git tag -a v0.6.0 -m "Release v0.6.0"
+git push origin v0.6.0
 
-# 3. Package dist/ and generate SHA384 SRI hashes for release notes
-Compress-Archive -Path dist\*, LICENSE, README.md, THIRD-PARTY-NOTICES.md, CHANGELOG.md -DestinationPath wakuframe-v0.4.0-dist.zip -Force
-Get-ChildItem dist\wakuframe.min.css, dist\wakuframe.min.js, dist\themes\*.min.css | ForEach-Object {
-  $bytes = [System.IO.File]::ReadAllBytes($_.FullName)
-  $sha = [System.Security.Cryptography.SHA384]::Create()
-  $hash = [Convert]::ToBase64String($sha.ComputeHash($bytes))
-  "$($_.Name)  sha384-$hash"
-}
+# 3. Package archive ensuring top-level path starts with dist/ and verify contents
+tar -a -c -f wakuframe-v0.6.0-dist.zip dist LICENSE README.md THIRD-PARTY-NOTICES.md CHANGELOG.md
+tar -tf wakuframe-v0.6.0-dist.zip | Select-Object -First 10
 
-# 4. Create the GitHub Release with dist archive attached
-gh release create v0.4.0 wakuframe-v0.4.0-dist.zip `
-  --title "Wakuframe v0.4.0" `
-  --notes-file CHANGELOG.md
+# 4. Create the GitHub Release with dist archive attached, then remove local zip
+gh release create v0.6.0 wakuframe-v0.6.0-dist.zip --title "Wakuframe v0.6.0" --generate-notes
+Remove-Item wakuframe-v0.6.0-dist.zip
 ```
 
-### Install Snippets to Flip from `@v0.2.0` to `@v0.4.0` Once the Tag Exists
+### Install Snippets to Flip from `@v0.5.0` to `@v0.6.0` Once the Tag Exists
 
-After `v0.4.0` is tagged and the GitHub Release is published, update these files from `v0.2.0` -> `v0.4.0` and rebuild the static site (`node scripts/site.mjs`):
+After `v0.6.0` is tagged and the GitHub Release is published, update these files from `v0.5.0` -> `v0.6.0` in a follow-up PR and rebuild the static site (`node scripts/site.mjs`):
 
-1. `scripts/site.mjs`: update `const PUBLISHED_TAG = 'v0.2.0';` -> `'v0.4.0'` (automatically updates `index.html` and `id/index.html` GitHub Release links and jsDelivr CSS/JS snippets).
-2. `README.md`: jsDelivr CSS/JS `@v0.2.0` URLs and GitHub Releases `@v0.2.0` links.
-3. `site/content/docs/02-quick-start.md`: GitHub Releases `releases/tag/v0.2.0` links and jsDelivr `@v0.2.0` CSS/JS/theme URLs.
-4. `site/content/docs/03-installation.md` & `docs/INSTALLATION.md`: Plain HTML Release link and jsDelivr `@v0.2.0` table/example URLs.
-5. `integrations/cdn/README.md` & `integrations/plain-html/README.md`: pinned `@v0.2.0` CDN and Release download URLs.
-6. Verify CDN URLs return HTTP `200`, run `node scripts/site.mjs` + `node scripts/qa-site.mjs --tier0`, commit, and merge via PR.
+1. `scripts/site.mjs`: update `const PUBLISHED_TAG = 'v0.5.0';` -> `'v0.6.0'` (automatically updates `index.html`, `id/index.html`, RSS feeds, and install sections).
+2. `README.md`: jsDelivr CSS/JS `@v0.5.0` URLs and GitHub Releases `@v0.5.0` links.
+3. `site/content/docs/02-quick-start.md`: GitHub Releases `releases/tag/v0.5.0` links and jsDelivr `@v0.5.0` CSS/JS/theme URLs.
+4. `site/content/docs/03-installation.md` & `docs/INSTALLATION.md`: Plain HTML Release link and jsDelivr `@v0.5.0` table/example URLs.
+5. `integrations/cdn/README.md` & `integrations/plain-html/README.md`: pinned `@v0.5.0` CDN and Release download URLs.
+6. Rebuild site (`node scripts/site.mjs`), run `node scripts/qa-site.mjs --tier0`, open PR, merge after CI, and verify every pinned install URL returns HTTP `200`.
