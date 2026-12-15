@@ -235,6 +235,18 @@
   box-shadow: var(--wk-shadow-none);
 }
 
+@media (max-width: 479px) {
+  .wk-btn-group {
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: var(--wk-space-1);
+  }
+
+  .wk-btn-group > .wk-btn + .wk-btn {
+    margin-left: var(--wk-space-0);
+  }
+}
+
 /* === Forms & Fields === */
 .wk-form {
   display: flex;

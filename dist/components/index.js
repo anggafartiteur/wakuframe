@@ -54,6 +54,16 @@
       }
     });
 
+    document.addEventListener('touchstart', function (event) {
+      var target = event.target;
+      var tip = target && typeof target.closest === 'function'
+        ? target.closest('.wk-tooltip[data-wk-tooltip]')
+        : null;
+      if (!tip) {
+        closeOpenTooltips(null);
+      }
+    }, { passive: true });
+
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' || event.key === 'Esc') {
         closeOpenTooltips(null);

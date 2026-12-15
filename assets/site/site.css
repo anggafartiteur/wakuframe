@@ -1329,4 +1329,12 @@
   font-size: var(--wk-text-sm);
   color: var(--wk-color-ink);
 }
+
+@media (max-width: 420px) {
+  .wk-hero-title,
+  .wk-site-section-head h1 {
+    font-size: var(--wk-text-2xl);
+    overflow-wrap: break-word;
+  }
+}
 }
