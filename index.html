@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-wk-theme="default">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script src="dist/components/theme-init.min.js"></script>
   <meta name="wk-page-title" content="Neo-Brutalist Admin UI Kit">
   <title>Neo-Brutalist Admin UI Kit — Wakuframe</title>
   <meta name="description" content="Bold, high-contrast neo-brutalist admin dashboards, forms, tables, and themes — drop-in UI ready for any backend or static page.">
@@ -22,7 +23,7 @@
   <link rel="alternate" type="application/rss+xml" title="Wakuframe Blog (EN)" href="blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="assets/site/favicon.svg">
   <link rel="stylesheet" href="dist/wakuframe.min.css">
-  <link id="wk-site-theme-css" rel="stylesheet" href="dist/themes/default.min.css">
+  <link rel="stylesheet" href="dist/themes/palettes.min.css">
   <link rel="stylesheet" href="assets/site/site.css">
 </head>
 <body data-wk-site-root="">
@@ -101,6 +102,10 @@
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-download"></use></svg>
                 <span>Get started</span>
               </a>
+              <button type="button" class="wk-btn wk-btn--lg wk-btn--outline" data-wk-customizer-open aria-haspopup="dialog" aria-controls="wk-customizer-panel" aria-expanded="false">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span>Try the colors</span>
+              </button>
               <a class="wk-btn wk-btn--md wk-btn--ghost" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">
                 <span>Support on Trakteer</span>
               </a>
@@ -457,6 +462,10 @@
             <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="default" aria-pressed="true">Default</button>
             <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="dark" aria-pressed="false">Dark</button>
             <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="mint" aria-pressed="false">Mint</button>
+            <button type="button" class="wk-btn wk-btn--primary" data-wk-customizer-open aria-haspopup="dialog" aria-controls="wk-customizer-panel" aria-expanded="false">
+              <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+              <span>Try the colors</span>
+            </button>
           </div>
         </div>
 
@@ -550,6 +559,160 @@
         </div>
       </div>
     </section>
+
+    <div class="wk-customizer-backdrop" data-wk-customizer-backdrop hidden></div>
+    <div id="wk-customizer-panel" class="wk-customizer" role="dialog" aria-modal="true" aria-labelledby="wk-customizer-title" hidden>
+      <div class="wk-customizer-head">
+        <h2 id="wk-customizer-title" class="wk-text-xl wk-mb-0">Try the colors</h2>
+        <button type="button" class="wk-customizer-close" data-wk-customizer-close aria-label="Close color panel">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <div class="wk-customizer-group">
+        <span class="wk-customizer-label" id="customizer-palette-lbl">Palette</span>
+        <div class="wk-customizer-palettes" role="radiogroup" aria-labelledby="customizer-palette-lbl">
+          <button type="button" class="wk-customizer-palette" role="radio" aria-checked="true" data-wk-palette-choice="pop">
+              <span>Pop Classic</span>
+              <span class="wk-customizer-chips" data-wk-palette="pop" aria-hidden="true">
+                <span class="wk-customizer-chip wk-customizer-chip--paper"></span>
+                <span class="wk-customizer-chip wk-customizer-chip--primary"></span>
+                <span class="wk-customizer-chip wk-customizer-chip--secondary"></span>
+              </span>
+            </button>
+          <button type="button" class="wk-customizer-palette" role="radio" aria-checked="false" data-wk-palette-choice="candy">
+              <span>Candy Pastel</span>
+              <span class="wk-customizer-chips" data-wk-palette="candy" aria-hidden="true">
+                <span class="wk-customizer-chip wk-customizer-chip--paper"></span>
+                <span class="wk-customizer-chip wk-customizer-chip--primary"></span>
+                <span class="wk-customizer-chip wk-customizer-chip--secondary"></span>
+              </span>
+            </button>
+          <button type="button" class="wk-customizer-palette" role="radio" aria-checked="false" data-wk-palette-choice="acid">
+              <span>Acid Mono</span>
+              <span class="wk-customizer-chips" data-wk-palette="acid" aria-hidden="true">
+                <span class="wk-customizer-chip wk-customizer-chip--paper"></span>
+                <span class="wk-customizer-chip wk-customizer-chip--primary"></span>
+                <span class="wk-customizer-chip wk-customizer-chip--secondary"></span>
+              </span>
+            </button>
+        </div>
+      </div>
+
+      <div class="wk-customizer-group">
+        <span class="wk-customizer-label" id="customizer-mode-lbl">Mode</span>
+        <div class="wk-customizer-modes" role="radiogroup" aria-labelledby="customizer-mode-lbl">
+          <button type="button" class="wk-customizer-mode" role="radio" aria-checked="false" data-wk-mode-choice="light">Light</button>
+          <button type="button" class="wk-customizer-mode" role="radio" aria-checked="false" data-wk-mode-choice="dark">Dark</button>
+          <button type="button" class="wk-customizer-mode" role="radio" aria-checked="true" data-wk-mode-choice="system">System</button>
+        </div>
+      </div>
+
+      <div class="wk-customizer-group">
+        <span class="wk-customizer-label" id="customizer-main-lbl">Main color</span>
+        <div class="wk-customizer-swatches" role="radiogroup" aria-labelledby="customizer-main-lbl">
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--blue" role="radio" aria-checked="false" aria-label="Blue" title="Blue" data-wk-primary-choice="blue">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--azure" role="radio" aria-checked="false" aria-label="Azure" title="Azure" data-wk-primary-choice="azure">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--indigo" role="radio" aria-checked="false" aria-label="Indigo" title="Indigo" data-wk-primary-choice="indigo">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--purple" role="radio" aria-checked="false" aria-label="Purple" title="Purple" data-wk-primary-choice="purple">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--pink" role="radio" aria-checked="false" aria-label="Pink" title="Pink" data-wk-primary-choice="pink">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--red" role="radio" aria-checked="false" aria-label="Red" title="Red" data-wk-primary-choice="red">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--orange" role="radio" aria-checked="false" aria-label="Orange" title="Orange" data-wk-primary-choice="orange">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--yellow" role="radio" aria-checked="false" aria-label="Yellow" title="Yellow" data-wk-primary-choice="yellow">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--lime" role="radio" aria-checked="false" aria-label="Lime" title="Lime" data-wk-primary-choice="lime">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--green" role="radio" aria-checked="false" aria-label="Green" title="Green" data-wk-primary-choice="green">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--teal" role="radio" aria-checked="false" aria-label="Teal" title="Teal" data-wk-primary-choice="teal">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--cyan" role="radio" aria-checked="false" aria-label="Cyan" title="Cyan" data-wk-primary-choice="cyan">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+        </div>
+      </div>
+
+      <div class="wk-customizer-group">
+        <span class="wk-customizer-label" id="customizer-sec-lbl">Secondary color</span>
+        <div class="wk-customizer-swatches" role="radiogroup" aria-labelledby="customizer-sec-lbl">
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--blue" role="radio" aria-checked="false" aria-label="Blue" title="Blue" data-wk-secondary-choice="blue">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--azure" role="radio" aria-checked="false" aria-label="Azure" title="Azure" data-wk-secondary-choice="azure">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--indigo" role="radio" aria-checked="false" aria-label="Indigo" title="Indigo" data-wk-secondary-choice="indigo">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--purple" role="radio" aria-checked="false" aria-label="Purple" title="Purple" data-wk-secondary-choice="purple">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--pink" role="radio" aria-checked="false" aria-label="Pink" title="Pink" data-wk-secondary-choice="pink">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--red" role="radio" aria-checked="false" aria-label="Red" title="Red" data-wk-secondary-choice="red">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--orange" role="radio" aria-checked="false" aria-label="Orange" title="Orange" data-wk-secondary-choice="orange">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--yellow" role="radio" aria-checked="false" aria-label="Yellow" title="Yellow" data-wk-secondary-choice="yellow">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--lime" role="radio" aria-checked="false" aria-label="Lime" title="Lime" data-wk-secondary-choice="lime">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--green" role="radio" aria-checked="false" aria-label="Green" title="Green" data-wk-secondary-choice="green">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--teal" role="radio" aria-checked="false" aria-label="Teal" title="Teal" data-wk-secondary-choice="teal">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+          <button type="button" class="wk-customizer-swatch wk-customizer-swatch--cyan" role="radio" aria-checked="false" aria-label="Cyan" title="Cyan" data-wk-secondary-choice="cyan">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>
+        </div>
+      </div>
+
+      <div class="wk-customizer-preview">
+        <span class="wk-customizer-label">Live preview</span>
+        <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
+          <button type="button" class="wk-btn wk-btn--sm wk-btn--primary">Primary Button</button>
+          <button type="button" class="wk-btn wk-btn--sm wk-btn--accent">Secondary</button>
+          <span class="wk-badge wk-badge--success">Active</span>
+          <span class="wk-badge wk-badge--info">Ready</span>
+        </div>
+        <div class="wk-alert wk-alert--info">
+          <span class="wk-alert-icon"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg></span>
+          <div class="wk-alert-body">
+            <p class="wk-alert-desc wk-mb-0">Every button, badge, and alert box updates right away.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wk-customizer-foot">
+        <p class="wk-text-xs wk-text-muted wk-mb-0">Saved only in this browser. No cookies or tracking.</p>
+        <button type="button" class="wk-btn wk-btn--sm wk-btn--secondary" data-wk-customizer-reset>Reset</button>
+      </div>
+    </div>
   
   </main>
 
@@ -609,6 +772,7 @@
   </footer>
 
   <script src="dist/wakuframe.min.js" defer></script>
+  <script src="dist/components/theme.min.js" defer></script>
   <script src="assets/site/site.js" defer></script>
 </body>
 </html>

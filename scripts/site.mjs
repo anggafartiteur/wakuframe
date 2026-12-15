@@ -330,10 +330,11 @@ function renderLayout(opts) {
   const idActiveCls = isId ? ' wk-lang-link--active' : '';
 
   return `<!DOCTYPE html>
-<html lang="${lang}" data-wk-theme="default">
+<html lang="${lang}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script src="${relRoot}dist/components/theme-init.min.js"></script>
   <meta name="wk-page-title" content="${escapeHtml(pageTitle)}">
   <title>${escapeHtml(pageTitle)} — ${escapeHtml(cfg.brandName)}</title>
   <meta name="description" content="${escapeHtml(description)}">
@@ -353,7 +354,7 @@ function renderLayout(opts) {
   <link rel="alternate" type="application/rss+xml" title="${escapeHtml(isId ? `Blog ${cfg.brandName} (ID)` : `${cfg.brandName} Blog (EN)`)}" href="${relRoot}${isId ? 'id/' : ''}blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="${relRoot}assets/site/favicon.svg">
   <link rel="stylesheet" href="${relRoot}dist/wakuframe.min.css">
-  <link id="wk-site-theme-css" rel="stylesheet" href="${relRoot}dist/themes/default.min.css">
+  <link rel="stylesheet" href="${relRoot}dist/themes/palettes.min.css">
   <link rel="stylesheet" href="${relRoot}assets/site/site.css">
 </head>
 <body data-wk-site-root="${relRoot}">
@@ -467,6 +468,7 @@ function renderLayout(opts) {
   </footer>
 
   <script src="${relRoot}dist/wakuframe.min.js" defer></script>
+  <script src="${relRoot}dist/components/theme.min.js" defer></script>
   <script src="${relRoot}assets/site/site.js" defer></script>
 </body>
 </html>
@@ -641,7 +643,47 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec8Title: 'Bantu menjaga Wakuframe tetap gratis dan open source',
         sec8Desc: 'Wakuframe gratis dan open source. Jika kit ini membantumu membangun panel admin lebih cepat, dukungan sukarela di Trakteer membantu mendanai waktu pengembangan, pengujian di perangkat nyata, dan panduan yang lebih jelas.',
         sec8Note: 'Tanpa skrip pelacak atau widget pihak ketiga — hanya tautan langsung ke Trakteer. Gratis dan open source di bawah Lisensi MIT.',
-        sec8Btn: 'Dukung di Trakteer'
+        sec8Btn: 'Dukung di Trakteer',
+
+        customizerTrigger: 'Coba warnanya',
+        customizerTitle: 'Coba warnanya',
+        customizerCloseLabel: 'Tutup panel warna',
+        customizerPaletteLabel: 'Palet',
+        customizerModeLabel: 'Mode',
+        customizerMainLabel: 'Warna utama',
+        customizerSecondaryLabel: 'Warna kedua',
+        customizerPreviewLabel: 'Pratinjau langsung',
+        customizerPreviewBtn1: 'Aksi Utama',
+        customizerPreviewBtn2: 'Kedua',
+        customizerPreviewBadge1: 'Aktif',
+        customizerPreviewBadge2: 'Siap',
+        customizerPreviewAlert: 'Semua tombol, lencana, dan kotak info langsung ikut berubah.',
+        customizerResetBtn: 'Atur ulang',
+        customizerNote: 'Pilihanmu hanya disimpan di browser ini. Tanpa cookie atau pelacakan.',
+        palettes: [
+          { id: 'pop', name: 'Pop Classic' },
+          { id: 'candy', name: 'Candy Pastel' },
+          { id: 'acid', name: 'Acid Mono' }
+        ],
+        modes: [
+          { id: 'light', name: 'Terang' },
+          { id: 'dark', name: 'Gelap' },
+          { id: 'system', name: 'Sistem' }
+        ],
+        hueNames: {
+          blue: 'Biru',
+          azure: 'Biru Langit',
+          indigo: 'Nila',
+          purple: 'Ungu',
+          pink: 'Merah Muda',
+          red: 'Merah',
+          orange: 'Oranye',
+          yellow: 'Kuning',
+          lime: 'Limau',
+          green: 'Hijau',
+          teal: 'Toska',
+          cyan: 'Sian'
+        }
       }
     : {
         heroKicker: `Pre-1.0 (v${cfg.version}) · Free & Open Source`,
@@ -785,8 +827,84 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec8Title: 'Help keep Wakuframe free and open source',
         sec8Desc: 'Wakuframe is free and open source. If it saves you time building internal tools or admin panels, a voluntary tip on Trakteer helps fund development time, real-device testing, and clearer guides.',
         sec8Note: 'No tracking widgets or third-party scripts — just a plain link to Trakteer. Free and open source under the MIT License.',
-        sec8Btn: 'Support on Trakteer'
+        sec8Btn: 'Support on Trakteer',
+
+        customizerTrigger: 'Try the colors',
+        customizerTitle: 'Try the colors',
+        customizerCloseLabel: 'Close color panel',
+        customizerPaletteLabel: 'Palette',
+        customizerModeLabel: 'Mode',
+        customizerMainLabel: 'Main color',
+        customizerSecondaryLabel: 'Secondary color',
+        customizerPreviewLabel: 'Live preview',
+        customizerPreviewBtn1: 'Primary Button',
+        customizerPreviewBtn2: 'Secondary',
+        customizerPreviewBadge1: 'Active',
+        customizerPreviewBadge2: 'Ready',
+        customizerPreviewAlert: 'Every button, badge, and alert box updates right away.',
+        customizerResetBtn: 'Reset',
+        customizerNote: 'Saved only in this browser. No cookies or tracking.',
+        palettes: [
+          { id: 'pop', name: 'Pop Classic' },
+          { id: 'candy', name: 'Candy Pastel' },
+          { id: 'acid', name: 'Acid Mono' }
+        ],
+        modes: [
+          { id: 'light', name: 'Light' },
+          { id: 'dark', name: 'Dark' },
+          { id: 'system', name: 'System' }
+        ],
+        hueNames: {
+          blue: 'Blue',
+          azure: 'Azure',
+          indigo: 'Indigo',
+          purple: 'Purple',
+          pink: 'Pink',
+          red: 'Red',
+          orange: 'Orange',
+          yellow: 'Yellow',
+          lime: 'Lime',
+          green: 'Green',
+          teal: 'Teal',
+          cyan: 'Cyan'
+        }
       };
+
+  const HUE_ORDER = ['blue', 'azure', 'indigo', 'purple', 'pink', 'red', 'orange', 'yellow', 'lime', 'green', 'teal', 'cyan'];
+  const paletteChoicesHtml = copyText.palettes
+    .map(
+      (p) => `<button type="button" class="wk-customizer-palette" role="radio" aria-checked="${p.id === 'pop' ? 'true' : 'false'}" data-wk-palette-choice="${p.id}">
+              <span>${escapeHtml(p.name)}</span>
+              <span class="wk-customizer-chips" data-wk-palette="${p.id}" aria-hidden="true">
+                <span class="wk-customizer-chip wk-customizer-chip--paper"></span>
+                <span class="wk-customizer-chip wk-customizer-chip--primary"></span>
+                <span class="wk-customizer-chip wk-customizer-chip--secondary"></span>
+              </span>
+            </button>`
+    )
+    .join('\n          ');
+
+  const modeChoicesHtml = copyText.modes
+    .map(
+      (m) => `<button type="button" class="wk-customizer-mode" role="radio" aria-checked="${m.id === 'system' ? 'true' : 'false'}" data-wk-mode-choice="${m.id}">${escapeHtml(m.name)}</button>`
+    )
+    .join('\n          ');
+
+  const mainSwatchesHtml = HUE_ORDER
+    .map(
+      (hue) => `<button type="button" class="wk-customizer-swatch wk-customizer-swatch--${hue}" role="radio" aria-checked="false" aria-label="${escapeHtml(copyText.hueNames[hue])}" title="${escapeHtml(copyText.hueNames[hue])}" data-wk-primary-choice="${hue}">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>`
+    )
+    .join('\n          ');
+
+  const secondarySwatchesHtml = HUE_ORDER
+    .map(
+      (hue) => `<button type="button" class="wk-customizer-swatch wk-customizer-swatch--${hue}" role="radio" aria-checked="false" aria-label="${escapeHtml(copyText.hueNames[hue])}" title="${escapeHtml(copyText.hueNames[hue])}" data-wk-secondary-choice="${hue}">
+              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
+            </button>`
+    )
+    .join('\n          ');
 
   return `
     <section class="wk-hero">
@@ -805,6 +923,10 @@ function renderLandingPage(cfg, lang, relRoot) {
                 ${icon('download')}
                 <span>${escapeHtml(copyText.heroCtaStart)}</span>
               </a>
+              <button type="button" class="wk-btn wk-btn--lg wk-btn--outline" data-wk-customizer-open aria-haspopup="dialog" aria-controls="wk-customizer-panel" aria-expanded="false">
+                ${icon('settings')}
+                <span>${escapeHtml(copyText.customizerTrigger)}</span>
+              </button>
               <a class="wk-btn wk-btn--md wk-btn--ghost" href="${TRAKTEER_URL}" target="_blank" rel="noopener noreferrer">
                 <span>${escapeHtml(copyText.heroCtaSupport)}</span>
               </a>
@@ -1124,6 +1246,10 @@ function renderLandingPage(cfg, lang, relRoot) {
             <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="default" aria-pressed="true">${escapeHtml(copyText.themeBtns.default)}</button>
             <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="dark" aria-pressed="false">${escapeHtml(copyText.themeBtns.dark)}</button>
             <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="mint" aria-pressed="false">${escapeHtml(copyText.themeBtns.mint)}</button>
+            <button type="button" class="wk-btn wk-btn--primary" data-wk-customizer-open aria-haspopup="dialog" aria-controls="wk-customizer-panel" aria-expanded="false">
+              ${icon('settings')}
+              <span>${escapeHtml(copyText.customizerTrigger)}</span>
+            </button>
           </div>
         </div>
 
@@ -1203,6 +1329,65 @@ function renderLandingPage(cfg, lang, relRoot) {
         </div>
       </div>
     </section>
+
+    <div class="wk-customizer-backdrop" data-wk-customizer-backdrop hidden></div>
+    <div id="wk-customizer-panel" class="wk-customizer" role="dialog" aria-modal="true" aria-labelledby="wk-customizer-title" hidden>
+      <div class="wk-customizer-head">
+        <h2 id="wk-customizer-title" class="wk-text-xl wk-mb-0">${escapeHtml(copyText.customizerTitle)}</h2>
+        <button type="button" class="wk-customizer-close" data-wk-customizer-close aria-label="${escapeHtml(copyText.customizerCloseLabel)}">
+          ${icon('x')}
+        </button>
+      </div>
+
+      <div class="wk-customizer-group">
+        <span class="wk-customizer-label" id="${idPrefix}customizer-palette-lbl">${escapeHtml(copyText.customizerPaletteLabel)}</span>
+        <div class="wk-customizer-palettes" role="radiogroup" aria-labelledby="${idPrefix}customizer-palette-lbl">
+          ${paletteChoicesHtml}
+        </div>
+      </div>
+
+      <div class="wk-customizer-group">
+        <span class="wk-customizer-label" id="${idPrefix}customizer-mode-lbl">${escapeHtml(copyText.customizerModeLabel)}</span>
+        <div class="wk-customizer-modes" role="radiogroup" aria-labelledby="${idPrefix}customizer-mode-lbl">
+          ${modeChoicesHtml}
+        </div>
+      </div>
+
+      <div class="wk-customizer-group">
+        <span class="wk-customizer-label" id="${idPrefix}customizer-main-lbl">${escapeHtml(copyText.customizerMainLabel)}</span>
+        <div class="wk-customizer-swatches" role="radiogroup" aria-labelledby="${idPrefix}customizer-main-lbl">
+          ${mainSwatchesHtml}
+        </div>
+      </div>
+
+      <div class="wk-customizer-group">
+        <span class="wk-customizer-label" id="${idPrefix}customizer-sec-lbl">${escapeHtml(copyText.customizerSecondaryLabel)}</span>
+        <div class="wk-customizer-swatches" role="radiogroup" aria-labelledby="${idPrefix}customizer-sec-lbl">
+          ${secondarySwatchesHtml}
+        </div>
+      </div>
+
+      <div class="wk-customizer-preview">
+        <span class="wk-customizer-label">${escapeHtml(copyText.customizerPreviewLabel)}</span>
+        <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
+          <button type="button" class="wk-btn wk-btn--sm wk-btn--primary">${escapeHtml(copyText.customizerPreviewBtn1)}</button>
+          <button type="button" class="wk-btn wk-btn--sm wk-btn--accent">${escapeHtml(copyText.customizerPreviewBtn2)}</button>
+          <span class="wk-badge wk-badge--success">${escapeHtml(copyText.customizerPreviewBadge1)}</span>
+          <span class="wk-badge wk-badge--info">${escapeHtml(copyText.customizerPreviewBadge2)}</span>
+        </div>
+        <div class="wk-alert wk-alert--info">
+          <span class="wk-alert-icon">${icon('info')}</span>
+          <div class="wk-alert-body">
+            <p class="wk-alert-desc wk-mb-0">${escapeHtml(copyText.customizerPreviewAlert)}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wk-customizer-foot">
+        <p class="wk-text-xs wk-text-muted wk-mb-0">${escapeHtml(copyText.customizerNote)}</p>
+        <button type="button" class="wk-btn wk-btn--sm wk-btn--secondary" data-wk-customizer-reset>${escapeHtml(copyText.customizerResetBtn)}</button>
+      </div>
+    </div>
   `;
 }
 
@@ -1752,10 +1937,11 @@ ${itemsHtml}
   const idActiveCls = isId ? ' wk-lang-link--active' : '';
 
   return `<!DOCTYPE html>
-<html lang="${lang}" data-wk-theme="default">
+<html lang="${lang}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script src="${relRoot}dist/components/theme-init.min.js"></script>
   <meta name="wk-page-title" content="${escapeHtml(pageTitle)}">
   <title>${escapeHtml(pageTitle)} — ${escapeHtml(cfg.brandName)} Docs</title>
   <meta name="description" content="${escapeHtml(description)}">
@@ -1775,7 +1961,7 @@ ${itemsHtml}
   <link rel="alternate" type="application/rss+xml" title="${escapeHtml(isId ? `Blog ${cfg.brandName} (ID)` : `${cfg.brandName} Blog (EN)`)}" href="${relRoot}${isId ? 'id/' : ''}blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="${relRoot}assets/site/favicon.svg">
   <link rel="stylesheet" href="${relRoot}dist/wakuframe.min.css">
-  <link id="wk-site-theme-css" rel="stylesheet" href="${relRoot}dist/themes/default.min.css">
+  <link rel="stylesheet" href="${relRoot}dist/themes/palettes.min.css">
   <link rel="stylesheet" href="${relRoot}assets/site/site.css">
 </head>
 <body data-wk-site-root="${relRoot}">
@@ -1910,6 +2096,7 @@ ${mainHtml}
   </div>
 
   <script src="${relRoot}dist/wakuframe.min.js" defer></script>
+  <script src="${relRoot}dist/components/theme.min.js" defer></script>
   <script src="${relRoot}assets/site/search-index.js" defer></script>
   <script src="${relRoot}assets/site/site.js" defer></script>
 </body>

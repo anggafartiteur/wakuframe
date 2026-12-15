@@ -14,7 +14,6 @@
   function setSiteTheme(themeName) {
     var theme = VALID_THEMES[themeName] ? themeName : 'default';
     document.documentElement.setAttribute('data-wk-theme', theme);
-
     var themeLink = document.getElementById('wk-site-theme-css');
     if (!themeLink && document.head) {
       themeLink = document.createElement('link');
@@ -37,6 +36,169 @@
     for (var j = 0; j < statusNodes.length; j++) {
       statusNodes[j].textContent = theme;
     }
+  }
+
+  function clearLegacyThemeOverride() {
+    document.documentElement.removeAttribute('data-wk-theme');
+    var themeLink = document.getElementById('wk-site-theme-css');
+    if (themeLink && themeLink.parentNode) {
+      themeLink.parentNode.removeChild(themeLink);
+    }
+  }
+
+  function initCustomizer() {
+    var panel = document.getElementById('wk-customizer-panel');
+    var backdrop = document.querySelector('[data-wk-customizer-backdrop]');
+    var openButtons = document.querySelectorAll('[data-wk-customizer-open]');
+    var closeButtons = document.querySelectorAll('[data-wk-customizer-close]');
+    if (!panel || openButtons.length === 0) {
+      return;
+    }
+
+    var lastTrigger = null;
+
+    function updateGroupChecks(selector, activeValue) {
+      var nodes = panel.querySelectorAll(selector);
+      for (var i = 0; i < nodes.length; i++) {
+        var node = nodes[i];
+        var attrName = node.hasAttribute('data-wk-palette-choice')
+          ? 'data-wk-palette-choice'
+          : (node.hasAttribute('data-wk-mode-choice')
+              ? 'data-wk-mode-choice'
+              : (node.hasAttribute('data-wk-primary-choice') ? 'data-wk-primary-choice' : 'data-wk-secondary-choice'));
+        var isMatch = activeValue ? node.getAttribute(attrName) === activeValue : false;
+        node.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+        node.setAttribute('tabindex', isMatch || (!activeValue && i === 0) ? '0' : '-1');
+      }
+    }
+
+    function syncCustomizerUi(state) {
+      var s = state || (Wakuframe.theme ? Wakuframe.theme.get() : { palette: 'pop', mode: 'system', primary: null, secondary: null });
+      updateGroupChecks('[data-wk-palette-choice]', s.palette);
+      updateGroupChecks('[data-wk-mode-choice]', s.mode);
+      updateGroupChecks('[data-wk-primary-choice]', s.primary);
+      updateGroupChecks('[data-wk-secondary-choice]', s.secondary);
+    }
+
+    function setOpen(open, restoreFocus) {
+      panel.hidden = !open;
+      if (open) {
+        panel.removeAttribute('hidden');
+      } else {
+        panel.setAttribute('hidden', '');
+      }
+      if (backdrop) {
+        backdrop.hidden = !open;
+        if (open) {
+          backdrop.removeAttribute('hidden');
+        } else {
+          backdrop.setAttribute('hidden', '');
+        }
+      }
+      for (var i = 0; i < openButtons.length; i++) {
+        openButtons[i].setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      if (open) {
+        syncCustomizerUi();
+        var closeBtn = panel.querySelector('[data-wk-customizer-close]');
+        if (closeBtn && typeof closeBtn.focus === 'function') {
+          closeBtn.focus();
+        }
+      } else if (restoreFocus && lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    }
+
+    for (var i = 0; i < openButtons.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          lastTrigger = btn;
+          setOpen(panel.hidden, false);
+        });
+      })(openButtons[i]);
+    }
+
+    for (var j = 0; j < closeButtons.length; j++) {
+      closeButtons[j].addEventListener('click', function () {
+        setOpen(false, true);
+      });
+    }
+
+    if (backdrop) {
+      backdrop.addEventListener('click', function () {
+        setOpen(false, true);
+      });
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if ((event.key === 'Escape' || event.key === 'Esc') && !panel.hidden) {
+        event.preventDefault();
+        setOpen(false, true);
+      }
+    });
+
+    function applyChoice(btn) {
+      if (!Wakuframe.theme) {
+        return;
+      }
+      clearLegacyThemeOverride();
+      if (btn.hasAttribute('data-wk-palette-choice')) {
+        Wakuframe.theme.set({ palette: btn.getAttribute('data-wk-palette-choice') });
+      } else if (btn.hasAttribute('data-wk-mode-choice')) {
+        Wakuframe.theme.set({ mode: btn.getAttribute('data-wk-mode-choice') });
+      } else if (btn.hasAttribute('data-wk-primary-choice')) {
+        Wakuframe.theme.set({ primary: btn.getAttribute('data-wk-primary-choice') });
+      } else if (btn.hasAttribute('data-wk-secondary-choice')) {
+        Wakuframe.theme.set({ secondary: btn.getAttribute('data-wk-secondary-choice') });
+      }
+    }
+
+    var groups = panel.querySelectorAll('[role="radiogroup"]');
+    for (var g = 0; g < groups.length; g++) {
+      (function (group) {
+        var radios = group.querySelectorAll('[role="radio"]');
+        for (var r = 0; r < radios.length; r++) {
+          (function (radio, index) {
+            radio.addEventListener('click', function () {
+              applyChoice(radio);
+            });
+            radio.addEventListener('keydown', function (event) {
+              var nextIdx = -1;
+              if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+                nextIdx = (index + 1) % radios.length;
+              } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+                nextIdx = (index - 1 + radios.length) % radios.length;
+              } else if (event.key === ' ' || event.key === 'Enter') {
+                event.preventDefault();
+                applyChoice(radio);
+                return;
+              }
+              if (nextIdx !== -1) {
+                event.preventDefault();
+                applyChoice(radios[nextIdx]);
+                radios[nextIdx].focus();
+              }
+            });
+          })(radios[r], r);
+        }
+      })(groups[g]);
+    }
+
+    var resetBtn = panel.querySelector('[data-wk-customizer-reset]');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        clearLegacyThemeOverride();
+        if (Wakuframe.theme) {
+          Wakuframe.theme.reset();
+        }
+      });
+    }
+
+    document.addEventListener('wk:theme-change', function (event) {
+      syncCustomizerUi(event.detail);
+    });
+
+    syncCustomizerUi();
   }
 
   function fallbackCopy(text) {
@@ -346,6 +508,7 @@
   Wakuframe.setSiteTheme = setSiteTheme;
   Wakuframe.initSite = function () {
     initThemeSwitchers();
+    initCustomizer();
     initCopyButtons();
     initSiteNav();
     initDocSearch();
