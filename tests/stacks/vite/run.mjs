@@ -129,9 +129,10 @@ window.Wakuframe = Wakuframe;
     );
 
     runCmd('npm', ['install', '--no-audit', '--no-fund'], { cwd: appDir });
-    runCmd('npx', ['vite', 'build'], { cwd: appDir });
+    const viteBin = path.join(appDir, 'node_modules/vite/bin/vite.js');
+    runCmd(process.execPath, [viteBin, 'build'], { cwd: appDir });
 
-    previewProc = spawnBackground('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {
+    previewProc = spawnBackground(process.execPath, [viteBin, 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {
       cwd: appDir
     });
     previewProc.stdout.on('data', (d) => process.stdout.write(d));

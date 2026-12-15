@@ -13,16 +13,19 @@ const IS_WIN = process.platform === 'win32';
 
 export function runCmd(cmd, args, opts = {}) {
   console.log(`> ${cmd} ${args.join(' ')}`);
+  const useShell = IS_WIN && !cmd.endsWith('.exe') && cmd !== process.execPath;
   return execFileSync(cmd, args, {
-    stdio: 'inherit',
-    shell: IS_WIN,
-    ...opts
+    stdio: ['ignore', 'inherit', 'inherit'],
+    shell: useShell,
+    ...opts,
+    env: { ...process.env, GIT_TERMINAL_PROMPT: '0', ...(opts.env || {}) }
   });
 }
 
 export function runCmdCapture(cmd, args, opts = {}) {
   return execFileSync(cmd, args, {
     encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
     shell: IS_WIN,
     ...opts
   });
@@ -31,8 +34,9 @@ export function runCmdCapture(cmd, args, opts = {}) {
 export function spawnBackground(cmd, args, opts = {}) {
   console.log(`> [bg] ${cmd} ${args.join(' ')}`);
   return spawn(cmd, args, {
-    stdio: 'pipe',
-    shell: IS_WIN,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    detached: !IS_WIN,
+    shell: IS_WIN && !cmd.endsWith('.exe') && cmd !== process.execPath,
     ...opts
   });
 }
@@ -77,12 +81,23 @@ export function runVerifier({ stack, shell, form, table, mode = 'http' }) {
 }
 
 export function stopChild(child) {
-  if (!child || child.killed) return;
+  if (!child) return;
+  try {
+    child.stdout?.destroy();
+    child.stderr?.destroy();
+  } catch {
+    // ignore stream destroy error
+  }
+  if (child.killed) return;
   try {
     if (IS_WIN && child.pid) {
       execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
-    } else {
-      child.kill('SIGTERM');
+    } else if (child.pid) {
+      try {
+        process.kill(-child.pid, 'SIGKILL');
+      } catch {
+        child.kill('SIGKILL');
+      }
     }
   } catch {
     // ignore cleanup error
