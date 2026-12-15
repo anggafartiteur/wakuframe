@@ -54,7 +54,8 @@
   }
 
   function copyCodeText(text, onDone) {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    var isHttpSecure = Boolean(root.isSecureContext) && (!root.location || root.location.protocol !== 'file:');
+    if (isHttpSecure && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       navigator.clipboard.writeText(text).then(onDone, function () {
         fallbackCopy(text);
         onDone();

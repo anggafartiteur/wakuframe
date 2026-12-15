@@ -586,6 +586,13 @@ const _wkRoot = typeof window !== 'undefined' ? window : globalThis;
         var insideDropdown = target && typeof target.closest === 'function' ? target.closest('[data-wk-dropdown]') : null;
         closeAllDropdowns(insideDropdown, false);
       });
+      document.addEventListener('touchstart', function (event) {
+        var target = event.target;
+        var insideDropdown = target && typeof target.closest === 'function' ? target.closest('[data-wk-dropdown]') : null;
+        if (!insideDropdown) {
+          closeAllDropdowns(null, false);
+        }
+      }, { passive: true });
       document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' || event.key === 'Esc') {
           closeAllDropdowns(null, true);
@@ -1329,6 +1336,16 @@ const _wkRoot = typeof window !== 'undefined' ? window : globalThis;
         tip.classList.add('wk-tooltip--open');
       }
     });
+
+    document.addEventListener('touchstart', function (event) {
+      var target = event.target;
+      var tip = target && typeof target.closest === 'function'
+        ? target.closest('.wk-tooltip[data-wk-tooltip]')
+        : null;
+      if (!tip) {
+        closeOpenTooltips(null);
+      }
+    }, { passive: true });
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' || event.key === 'Esc') {
