@@ -1,8 +1,8 @@
 ---
-title: "Devlog: Membangun MVP hingga v0.2.0"
+title: "Devlog: Cerita Bikin Versi Awal"
 date: "2026-12-14"
 summary: "Catatan santai di balik pembuatan Wakuframe v0.1.0 dan v0.2.0 — tata letak responsif, 34 ikon, polesan layar sentuh, 3 tema, dan bagian yang belum dites."
-tags: [devlog, accessibility, qa]
+tags: [devlog, mobile, story]
 lang: id
 slug: devlog-building-the-mvp
 ---

@@ -349,6 +349,7 @@ function renderLayout(opts) {
   <link rel="alternate" hreflang="en" href="${escapeHtml(enFullUrl)}">
   <link rel="alternate" hreflang="id" href="${escapeHtml(idFullUrl)}">
   <link rel="alternate" hreflang="x-default" href="${escapeHtml(enFullUrl)}">
+  <link rel="alternate" type="application/rss+xml" title="${escapeHtml(isId ? `Blog ${cfg.brandName} (ID)` : `${cfg.brandName} Blog (EN)`)}" href="${relRoot}${isId ? 'id/' : ''}blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="${relRoot}assets/site/favicon.svg">
   <link rel="stylesheet" href="${relRoot}dist/wakuframe.min.css">
   <link id="wk-site-theme-css" rel="stylesheet" href="${relRoot}dist/themes/default.min.css">
@@ -438,7 +439,7 @@ function renderLayout(opts) {
           <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">${escapeHtml(labels.footerColCommunity)}</h2>
           <ul class="wk-site-footer-list">
             <li><a class="wk-site-footer-link" href="${escapeHtml(blogHref)}">${escapeHtml(labels.blog)}</a></li>
-            <li><a class="wk-site-footer-link" href="${relRoot}blog/feed.xml">${escapeHtml(labels.rssFeed)}</a></li>
+            <li><a class="wk-site-footer-link" href="${relRoot}${isId ? 'id/' : ''}blog/feed.xml">${escapeHtml(labels.rssFeed)}</a></li>
             <li><a class="wk-site-footer-link" href="${escapeHtml(aboutHref)}">${escapeHtml(labels.about)}</a></li>
             <li><a class="wk-site-footer-link" href="${escapeHtml(supportHref)}">${escapeHtml(labels.supportNav)}</a></li>
             <li><a class="wk-site-footer-link" href="${TRAKTEER_URL}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels.support)}</a></li>
@@ -1762,6 +1763,7 @@ ${itemsHtml}
   <link rel="alternate" hreflang="en" href="${escapeHtml(enFullUrl)}">
   <link rel="alternate" hreflang="id" href="${escapeHtml(idFullUrl)}">
   <link rel="alternate" hreflang="x-default" href="${escapeHtml(enFullUrl)}">
+  <link rel="alternate" type="application/rss+xml" title="${escapeHtml(isId ? `Blog ${cfg.brandName} (ID)` : `${cfg.brandName} Blog (EN)`)}" href="${relRoot}${isId ? 'id/' : ''}blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="${relRoot}assets/site/favicon.svg">
   <link rel="stylesheet" href="${relRoot}dist/wakuframe.min.css">
   <link id="wk-site-theme-css" rel="stylesheet" href="${relRoot}dist/themes/default.min.css">
@@ -2304,7 +2306,7 @@ function renderBlogIndexPage(cfg, lang, posts, allTags, relRoot) {
           <h1>${escapeHtml(copyText.title)}</h1>
           <p class="wk-site-lead">${escapeHtml(copyText.lead)}</p>
           <div class="wk-flex wk-flex-wrap wk-gap-3">
-            <a class="wk-btn wk-btn--primary" href="${relRoot}blog/feed.xml">
+            <a class="wk-btn wk-btn--primary" href="${relRoot}${isId ? 'id/' : ''}blog/feed.xml">
               ${icon('bell')}
               <span>${escapeHtml(copyText.rssBtn)}</span>
             </a>
@@ -2409,7 +2411,7 @@ function renderBlogPostPage(cfg, post, prevPost, nextPost, siblingPost, relRoot,
               ${icon('chevron-left')}
               <span>${escapeHtml(labels.backToBlog)}</span>
             </a>
-            <a class="wk-btn wk-btn--secondary wk-btn--sm" href="${relRoot}blog/feed.xml">${escapeHtml(labels.rss)}</a>
+            <a class="wk-btn wk-btn--secondary wk-btn--sm" href="${relRoot}${isId ? 'id/' : ''}blog/feed.xml">${escapeHtml(labels.rss)}</a>
           </div>
         </div>
 
@@ -2487,7 +2489,8 @@ function renderBlogTagPage(cfg, tag, matchingPosts, allTags, relRoot) {
               <span>Blog Index (EN)</span>
             </a>
             <a class="wk-btn wk-btn--secondary" href="${relRoot}id/blog/index.html">Blog Index (ID)</a>
-            <a class="wk-btn wk-btn--secondary" href="${relRoot}blog/feed.xml">RSS Feed</a>
+            <a class="wk-btn wk-btn--secondary" href="${relRoot}blog/feed.xml">RSS Feed (EN)</a>
+            <a class="wk-btn wk-btn--secondary" href="${relRoot}id/blog/feed.xml">Umpan RSS (ID)</a>
           </div>
         </div>
 
@@ -2503,7 +2506,49 @@ function renderBlogTagPage(cfg, tag, matchingPosts, allTags, relRoot) {
   `;
 }
 
-function generateBlogRssFeed(cfg, posts) {
+const RETIRED_TAG_REDIRECTS = {
+  architecture: 'story',
+  accessibility: 'mobile',
+  qa: 'devlog',
+  'neo-brutalism': 'looks'
+};
+
+function generateBlogTagRedirects(cfg) {
+  const written = [];
+  for (const [oldTag, newTag] of Object.entries(RETIRED_TAG_REDIRECTS)) {
+    const out = `blog/tags/${oldTag}/index.html`;
+    const targetRel = `../${newTag}/index.html`;
+    const targetCanonical = `${SITE_BASE_URL}/blog/tags/${newTag}/`;
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Redirecting to #${escapeHtml(newTag)} — ${escapeHtml(cfg.brandName)}</title>
+  <link rel="canonical" href="${escapeHtml(targetCanonical)}">
+  <meta http-equiv="refresh" content="0; url=${escapeHtml(targetRel)}">
+</head>
+<body>
+  <p>This tag moved to <a href="${escapeHtml(targetRel)}">#${escapeHtml(newTag)}</a>.</p>
+</body>
+</html>
+`;
+    written.push(writeOutput(out, html));
+  }
+  return written;
+}
+
+function generateBlogRssFeed(cfg, lang, posts, buildDateUtc) {
+  const isId = lang === 'id';
+  const out = isId ? 'id/blog/feed.xml' : 'blog/feed.xml';
+  const blogLink = isId ? `${SITE_BASE_URL}/id/blog/` : `${SITE_BASE_URL}/blog/`;
+  const selfLink = `${SITE_BASE_URL}/${out}`;
+  const title = isId ? `Blog ${cfg.brandName}` : `${cfg.brandName} Blog`;
+  const description = isId
+    ? `Catatan dan devlog yang aku tulis sambil bikin ${cfg.brandName} — kit UI admin gratis dan open source (masih pra-1.0, v${cfg.version}).`
+    : `Notes and devlogs I write while building ${cfg.brandName} — a free, open-source admin UI kit (still pre-1.0, v${cfg.version}).`;
+
   const itemsXml = posts
     .map((post) => {
       const canonicalUrl = `${SITE_BASE_URL}/${post.canonicalPath}`.replace(/\/index\.html$/, '/');
@@ -2522,23 +2567,20 @@ ${categoriesXml}
     })
     .join('\n');
 
-  const lastBuildDate = posts.length > 0
-    ? new Date(`${posts[0].date}T00:00:00Z`).toUTCString()
-    : new Date('2026-12-14T00:00:00Z').toUTCString();
-
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeXml(cfg.brandName)} Blog</title>
-    <link>${SITE_BASE_URL}/blog/</link>
-    <description>Official engineering notes and devlogs for ${escapeXml(cfg.brandName)} (v${escapeXml(cfg.version)} pre-1.0, MIT-licensed).</description>
-    <lastBuildDate>${escapeXml(lastBuildDate)}</lastBuildDate>
-    <atom:link href="${SITE_BASE_URL}/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <title>${escapeXml(title)}</title>
+    <link>${escapeXml(blogLink)}</link>
+    <description>${escapeXml(description)}</description>
+    <language>${escapeXml(lang)}</language>
+    <lastBuildDate>${escapeXml(buildDateUtc)}</lastBuildDate>
+    <atom:link href="${escapeXml(selfLink)}" rel="self" type="application/rss+xml" />
 ${itemsXml}
   </channel>
 </rss>
 `;
-  return writeOutput('blog/feed.xml', rssXml);
+  return writeOutput(out, rssXml);
 }
 
 function renderSupportPage(cfg, lang, relRoot) {
@@ -3461,7 +3503,7 @@ async function main() {
     }
   }
 
-  // Blog tag archive pages (/blog/tags/<tag>/index.html)
+  // Blog tag archive pages (/blog/tags/<tag>/index.html) + legacy tag redirects
   for (const tag of allBlogTags) {
     const out = `blog/tags/${tag}/index.html`;
     const relRoot = getRelRoot(out);
@@ -3483,9 +3525,12 @@ async function main() {
     });
     written.push(writeOutput(out, html));
   }
+  written.push(...generateBlogTagRedirects(cfg));
 
-  // RSS 2.0 Feed (/blog/feed.xml)
-  written.push(generateBlogRssFeed(cfg, blogPosts));
+  // RSS 2.0 Feeds per language (/blog/feed.xml and /id/blog/feed.xml)
+  const buildDateUtc = new Date().toUTCString();
+  written.push(generateBlogRssFeed(cfg, 'en', enPosts, buildDateUtc));
+  written.push(generateBlogRssFeed(cfg, 'id', idPosts, buildDateUtc));
 
   generateRobotsAndSitemap(docs, blogPosts, allBlogTags);
   written.push('robots.txt', 'sitemap.xml', 'assets/site/site.css', 'assets/site/site.js', 'assets/site/og-wakuframe.png', ...generatedCrops);

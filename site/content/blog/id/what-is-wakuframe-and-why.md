@@ -1,8 +1,8 @@
 ---
-title: "Apa Itu Wakuframe dan Mengapa Membuat Kit UI Admin Baru?"
+title: "Kenapa Aku Bikin Wakuframe"
 date: "2026-12-13"
 summary: "Cerita kenapa aku bikin kit UI admin neo-brutalist ringan pakai HTML, CSS, dan sedikit JavaScript — plus arti status pra-1.0 saat ini."
-tags: [architecture, neo-brutalism, release]
+tags: [story, looks, release]
 lang: id
 slug: what-is-wakuframe-and-why
 ---
