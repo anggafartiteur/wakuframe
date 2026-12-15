@@ -15,7 +15,7 @@ Wakuframe documents only what has actually been executed and observed in automat
 | Chromium (Chrome / Edge engine) | **Verified (CI)** | `39/39` kit render & touch checks (`pages/*.html`) plus `278/278` site renders & interactive checks across `320px`–`1440px` (`0` overflow, `0` failed requests). |
 | Firefox (Gecko engine) | **Verified (CI)** | `39/39` kit render & touch checks plus `278/278` site checks across `320px`–`1440px` (`isMobile` option omitted on Firefox touch contexts; `hasTouch: true` active). |
 | WebKit (Safari engine) | **Verified (CI)** | `39/39` kit render & touch checks plus `278/278` site checks across `320px`–`1440px` (dropdown & tooltip outside-tap dismissal verified with `touchstart` handler). |
-| Physical iPhone / Android phones | **Unverified** | Real touchscreen hardware has not been tested yet. Run the 10-minute checklist in [docs/REAL-DEVICE-CHECKLIST.md]({{root}}docs/REAL-DEVICE-CHECKLIST.md). |
+| Real phones (`Samsung Galaxy Flip 5`, `iPhone 17 Pro`) | **Checked (2 devices)** | Checked on `Samsung Galaxy Flip 5` and `iPhone 17 Pro` and worked; broader coverage across other phones, tablets, and OS versions remains unverified. See [docs/REAL-DEVICE-CHECKLIST.md]({{root}}docs/REAL-DEVICE-CHECKLIST.md). |
 
 For current scope limits, see [KNOWN-ISSUES.md]({{root}}KNOWN-ISSUES.md).
 
@@ -51,9 +51,14 @@ For current scope limits, see [KNOWN-ISSUES.md]({{root}}KNOWN-ISSUES.md).
 
 ## Mobile Performance Budgets (`min+gzip`)
 
-`scripts/qa.mjs` enforces strict compressed payload budgets on every build (`node scripts/build.mjs`):
+`scripts/build.mjs` and `scripts/qa.mjs` enforce strict per-file compressed payload budgets from [budgets.json]({{root}}budgets.json), while tracking the full bundles against informational ceilings:
 
-| Bundle | QA Budget | Observed (`v0.4.0`) |
-| --- | --- | --- |
-| `dist/wakuframe.min.css` (gzip) | `<= 12.00 KB` (`12288 B`) | `10170 B` (`9.93 KB`) |
-| `dist/wakuframe.min.js` (gzip) | `<= 8.00 KB` (`8192 B`) | `7974 B` (`7.79 KB`) |
+| Bundle / Group | Policy | Budget / Ceiling (`min+gzip`) | Observed (`v0.5.0`) |
+| --- | --- | --- | --- |
+| `dist/wakuframe-core.min.css` | **Enforced** | `<= 6656 B` (`6.50 KB`) | `5428 B` (`5.30 KB`) |
+| `dist/wakuframe-core.min.js` | **Enforced** | `<= 3584 B` (`3.50 KB`) | `2843 B` (`2.78 KB`) |
+| `dist/components/*.min.css` | **Enforced** | `896 B`–`3200 B` per component | `669 B`–`2587 B` |
+| `dist/components/*.min.js` | **Enforced** | `896 B`–`2368 B` per module | `635 B`–`1887 B` |
+| `dist/themes/*.min.css` | **Enforced** | `<= 512 B` per theme | `371 B`–`381 B` |
+| `dist/wakuframe.min.css` | **Informational ceiling** | `12288 B` (`12.00 KB`) | `10170 B` (`9.93 KB`) |
+| `dist/wakuframe.min.js` | **Informational ceiling** | `8192 B` (`8.00 KB`) | `7974 B` (`7.79 KB`) |

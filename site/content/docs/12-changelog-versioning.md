@@ -1,6 +1,6 @@
 ---
 title: Changelog & Versioning
-description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.4.0 releases.
+description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.5.0 releases.
 group: Reference
 order: 12
 slug: changelog-versioning
@@ -10,13 +10,21 @@ slug: changelog-versioning
 
 Wakuframe follows Semantic Versioning (`0.MINOR.PATCH` while pre-1.0) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) formatting in [CHANGELOG.md]({{root}}CHANGELOG.md).
 
-- **Pre-1.0 status (`v0.4.0`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
+- **Pre-1.0 status (`v0.5.0`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
 - **API stability surface:** Within a `0.x` minor series (and across `1.x+` major releases), public `.wk-*` class names, semantic `--wk-*` tokens, `data-wk-*` attribute hooks, `window.Wakuframe` methods, and `wk:*` custom event names are treated as public API and will not be changed without a deprecation notice in `CHANGELOG.md`.
-- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.4.0`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
+- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.5.0`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
 
 ## Release Summary
 
+### `v0.5.0` (2026-12-15)
+
+- **Modular Size Budgets (`budgets.json`):** Added `dist/wakuframe-core.{js,min.js}`, enforced per-component and theme gzip limits in `scripts/build.mjs` & `scripts/qa.mjs`, and added standalone CSS/JS isolation checks while keeping full `dist/wakuframe.*` bundles compatible.
+- **CI Real-Stack Smoke Tests (`tests/stacks/`):** Verified real **Laravel**, **Vite**, **Django**, and **Static** (`v0.4.0` release zip over HTTP & `file://`) apps in GitHub Actions Chromium checks (`375px` & `1280px`, persisted theme switch, dynamic fragment `Wakuframe.init()`).
+- **Validated Roadmap & Real-Phone Checks:** Published [docs/ROADMAP.md]({{root}}docs/ROADMAP.md) with recorded owner decisions and real-phone verification notes (`Samsung Galaxy Flip 5` and `iPhone 17 Pro`).
+
 ### `v0.4.0` (2026-12-15)
+
+> Release tag history note: `v0.3.1` and `v0.3.2` were never tagged; `v0.4.0` was the next release tag after `v0.2.0`.
 
 - **Cross-Browser CI Matrix (Chromium, Firefox, WebKit):** Added `.github/workflows/ci.yml` (`fast` + 3-engine `browsers` jobs across `320px`–`1440px` + `375px` touch emulation) and `--engines` / `--trace` flags in `scripts/qa-render.mjs` and `scripts/qa-site.mjs`, plus [docs/TESTING.md]({{root}}docs/TESTING.md) and [docs/REAL-DEVICE-CHECKLIST.md]({{root}}docs/REAL-DEVICE-CHECKLIST.md).
 - **Cross-Browser Fixes:** Wrapped `.wk-btn-group` below `480px`, added WebKit `touchstart` outside-tap closure on dropdowns and tooltips, scaled small-phone `h1` headings at `320px`, and avoided async `navigator.clipboard` hangs over `file://`.

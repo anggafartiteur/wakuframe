@@ -35,7 +35,7 @@
         <span class="wk-brand-mark" data-wk-brand-short>WK</span>
         <span class="wk-site-brand-meta">
           <span class="wk-site-brand-name" data-wk-brand>Wakuframe</span>
-          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.4.0</span></span>
+          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.5.0</span></span>
         </span>
       </a>
 
@@ -89,7 +89,7 @@
       <div class="wk-container">
         <div class="wk-hero-grid">
           <div class="wk-hero-copy">
-            <span class="wk-site-kicker">Pre-1.0 (v0.4.0) · Free &amp; Open Source</span>
+            <span class="wk-site-kicker">Pre-1.0 (v0.5.0) · Free &amp; Open Source</span>
             <h1 class="wk-hero-title">Bold, high-contrast neo-brutalist admin UI ready to drop in.</h1>
             <p class="wk-hero-desc">Built with plain HTML, CSS, and JavaScript — thick ink borders, flat color blocks, and ready-made layouts, forms, and tables for any backend or static page.</p>
             <div class="wk-hero-actions">
@@ -237,9 +237,9 @@
           <summary>Technical details</summary>
           <div class="wk-tech-details-body">
             <ul class="wk-site-list">
-              <li>Gzipped bundle sizes: dist/wakuframe.min.css (~10 KB, QA byte budget &lt;= 12 KB) and dist/wakuframe.min.js (~8 KB, QA byte budget &lt;= 8 KB), zero external runtime dependencies.</li>
+              <li>Core gzipped sizes (budgets.json): dist/wakuframe-core.min.css (5.30 KB &lt;= 6.50 KB) and dist/wakuframe-core.min.js (2.78 KB &lt;= 3.50 KB); monolithic full bundles track informational ceilings (12 KB CSS / 8 KB JS).</li>
               <li>Explicit CSS cascade order: @layer tokens, base, layout, components, utilities, overrides; powered by 79 semantic --wk-* CSS custom properties over --wk-raw-* palette tokens.</li>
-              <li>Ships as file://-ready IIFE modules on window.Wakuframe plus an ESM wrapper (dist/wakuframe.esm.js) and per-component bundles in dist/components/.</li>
+              <li>Ships as file://-ready IIFE modules on window.Wakuframe plus an ESM wrapper (dist/wakuframe.esm.js) and dependency-isolated modules in dist/components/.</li>
             </ul>
             <div>
               <a class="wk-btn wk-btn--sm wk-btn--secondary" href="docs/tokens-theming/index.html">Read bundle sizes &amp; tokens docs</a>
@@ -411,11 +411,11 @@
 
           <article class="wk-card wk-card--accent">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">Not tested on real phones yet</h3>
+              <h3 class="wk-card-title">Checked on 2 real phones; broader coverage unverified</h3>
               <span class="wk-badge wk-badge--warning">Scope</span>
             </header>
             <div class="wk-card-body">
-              <p class="wk-mb-4">Not tested on a real iPhone or real Android phone yet — checks so far ran in automated browser engines.</p>
+              <p class="wk-mb-4">Checked on real phones (Samsung Galaxy Flip 5 and iPhone 17 Pro) and worked; other phone models and OS versions remain untested.</p>
               <div class="wk-flex wk-flex-wrap wk-gap-3">
                 <a class="wk-btn wk-btn--secondary" href="KNOWN-ISSUES.md">Read Known Issues</a>
                 <a class="wk-btn wk-btn--secondary" href="docs/REAL-DEVICE-CHECKLIST.md">Real-Device Checklist</a>
@@ -429,8 +429,8 @@
           <div class="wk-tech-details-body">
             <ul class="wk-site-list">
               <li>Automated CI checks run scripts/qa.mjs, scripts/qa-render.mjs, and scripts/qa-site.mjs across Chromium, Firefox, and WebKit at 320px, 375px, 414px, 768px, 1024px, and 1440px.</li>
-              <li>375px touch emulation verifies &gt;= 44x44px interactive targets, 16px mobile inputs, outside-tap dropdown/tooltip dismissal, .wk-table--stack, and .wk-bottom-nav.</li>
-              <li>Programmatic WCAG AA contrast &gt;= 4.5:1 verified across default, dark, and mint themes; non-breaking cosmetic engine notes are recorded in KNOWN-ISSUES.md.</li>
+              <li>Live CI stack smoke suite verifies Laravel, Vite, Django, and Static (HTTP &amp; file://) including dynamic fragment re-initialization.</li>
+              <li>Programmatic WCAG AA contrast &gt;= 4.5:1 verified across default, dark, and mint themes; hardware check notes (Samsung Galaxy Flip 5 and iPhone 17 Pro) and engine details live in KNOWN-ISSUES.md.</li>
             </ul>
             <div>
               <a class="wk-btn wk-btn--sm wk-btn--secondary" href="docs/accessibility-browsers/index.html">Read accessibility &amp; browser docs</a>
@@ -488,35 +488,35 @@
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">06 · Status &amp; roadmap</span>
           <h2>Pre-1.0 status and upcoming milestones</h2>
-          <p class="wk-site-lead">Wakuframe is currently at v0.4.0 (pre-1.0). Class names, theme variables, and JavaScript helpers may still change before v1.0.0.</p>
+          <p class="wk-site-lead">Wakuframe is currently at v0.5.0 (pre-1.0). Class names, theme variables, and JavaScript helpers may still change before v1.0.0.</p>
         </div>
 
         <div class="wk-grid wk-grid-cols-3 wk-gap-5 wk-mb-6">
           <article class="wk-card">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">Install via npm &amp; Composer</h3>
-              <span class="wk-badge wk-badge--primary">Next</span>
+              <h3 class="wk-card-title">Proved in Laravel, Vite, Django &amp; Static</h3>
+              <span class="wk-badge wk-badge--primary">Done · v0.5.0</span>
             </header>
             <div class="wk-card-body">
-              <p>Publishing verified packages so PHP and JavaScript projects can pull Wakuframe with one command.</p>
+              <p>Booted real project apps in automated checks alongside per-piece size limits.</p>
             </div>
           </article>
           <article class="wk-card">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">Plugin &amp; stack compatibility</h3>
-              <span class="wk-badge wk-badge--primary">Next</span>
+              <h3 class="wk-card-title">Color scales &amp; theme customizer</h3>
+              <span class="wk-badge wk-badge--primary">Next · v0.6.0–0.7.0</span>
             </header>
             <div class="wk-card-body">
-              <p>Testing Python, Rails, Go, Java, and .NET starter templates in their native runtimes.</p>
+              <p>Full color palette system, light and dark switches, accent color, font, and corner settings.</p>
             </div>
           </article>
           <article class="wk-card">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">Real iPhone &amp; Android checks</h3>
-              <span class="wk-badge wk-badge--primary">Planned</span>
+              <h3 class="wk-card-title">Install via npm, Composer &amp; PyPI</h3>
+              <span class="wk-badge wk-badge--primary">Next · v0.8.0</span>
             </header>
             <div class="wk-card-body">
-              <p>Running the 10-minute physical device checklist before locking the v1.0 API.</p>
+              <p>Publishing verified packages so JavaScript, PHP, and Python projects can install with one command.</p>
             </div>
           </article>
         </div>
@@ -561,7 +561,7 @@
             <span class="wk-brand-mark" data-wk-brand-short>WK</span>
             <div>
               <strong class="wk-text-lg" data-wk-brand>Wakuframe</strong>
-              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.4.0</span></div>
+              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.5.0</span></div>
             </div>
           </div>
           <p class="wk-text-sm wk-text-muted">A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source under the MIT License.</p>
@@ -603,7 +603,7 @@
 
       <div class="wk-site-footer-bottom">
         <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; by Wakuteka &middot; MIT License</p>
-        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.4.0</span> (pre-1.0)</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.5.0</span> (pre-1.0)</p>
       </div>
     </div>
   </footer>

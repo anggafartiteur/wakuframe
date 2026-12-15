@@ -13,7 +13,7 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 - **Done when:** Tagged `v0.4.0`, GitHub Release published with `dist/`, three-browser CI green (`39/0` kit, `278/0` site), and live install links updated to `@v0.4.0`.
 - **Risks:** Real-phone coverage beyond `Samsung Galaxy Flip 5` and `iPhone 17 Pro` remains unverified.
 
-### 0.5.0 — Size Budgets & Real Stack Smoke Tests
+### 0.5.0 — Size Budgets & Real Stack Smoke Tests *(Done; Tag Pending Approval)*
 - **Goal:** Fix JS/CSS size headroom structurally via `wakuframe-core` + `budgets.json` and boot real Laravel, Vite, Django, and Static apps in CI.
 - **Scope:**
   - Owner roadmap decisions recorded (`docs/ROADMAP.md`, `docs/roadmap/*`, `CHANGELOG.md`, `KNOWN-ISSUES.md`)

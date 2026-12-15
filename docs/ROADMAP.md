@@ -5,7 +5,7 @@ Wakuframe is an original, pre-1.0 neo-brutalist admin UI kit built with plain HT
 ## Current State (Honest Snapshot)
 
 - **Released (`v0.4.0`):** `v0.4.0` is tagged and published on GitHub (`v0.3.1` and `v0.3.2` were never tagged; `v0.4.0` was the next release tag after `v0.2.0`). Automated cross-browser CI (`chromium`, `firefox`, `webkit`) passes all 6 kit demo pages (`39/0` checks per engine) and all public website pages (`278/0` checks per engine) across `320px` to `1440px` plus `375px` touch emulation.
-- **Install & stack status:** `plain-html`, local `npm pack` + Vite 8 build, and PHP CLI / `composer validate` checks are verified. Full Laravel, Vite/Next.js, Django, and Tier 2 starters are being proven with live CI smoke tests in `0.5.0`.
+- **0.5.0 Proving & Size Governance (Merged prep on `main`):** Fixed size headroom structurally via `wakuframe-core.min.js` + `budgets.json` + component dependency isolation checks, and proved real **Laravel**, **Vite**, **Django**, and **Static** (`v0.4.0` release zip) apps in Chromium CI (`run 49512719171`). (`CodeIgniter 4`, `Next.js`, and remaining Tier 2 starters remain unverified.)
 - **Real-device checks:** Checked on real phones (**Samsung Galaxy Flip 5** and **iPhone 17 Pro**) and worked; broader coverage across other phones and OS versions remains unverified (see [REAL-DEVICE-CHECKLIST.md](REAL-DEVICE-CHECKLIST.md) and [KNOWN-ISSUES.md](../KNOWN-ISSUES.md)).
 - **Current gzip budget status:** Monolithic `dist/wakuframe.min.css` is `10.17 KB` (`10,170 B` / `12 KB` budget) and `dist/wakuframe.min.js` is `~8.0 KB` (`8,029 B` min+gzip), which `0.5.0` resolves structurally via per-component budgets and `wakuframe-core.min.js`.
 
@@ -53,7 +53,7 @@ Every `0.x` release is done only when all of the following pass:
 | Version | Goal | Status |
 | :--- | :--- | :--- |
 | **0.4.0** | Automated Chromium, Firefox, and WebKit CI checks (next tag after `v0.2.0`; `v0.3.1`/`v0.3.2` were never tagged) | Released |
-| **0.5.0** | Split modular size budgets (`wakuframe-core` + `budgets.json`), prove one real app per major stack in CI (`Laravel`, `Vite`, `Django`, `Static`), record owner decisions | In progress |
+| **0.5.0** | Split modular size budgets (`wakuframe-core` + `budgets.json`), prove one real app per major stack in CI (`Laravel`, `Vite`, `Django`, `Static`), record owner decisions | Done (merged prep; tag pending approval) |
 
 ### Phase 2 — Color, Theme & Package Distribution
 
