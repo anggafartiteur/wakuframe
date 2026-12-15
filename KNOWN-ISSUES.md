@@ -1,11 +1,15 @@
 # Known Issues & Scope Boundaries
 
-This document tracks intentional scope limits and verified testing boundaries in Wakuframe `0.2.0`.
+This document tracks intentional scope limits, engine notes, and verified testing boundaries in Wakuframe `0.4.0`.
 
-1. **Playwright Rendering Verified in Chromium Only (Firefox/WebKit Not Installed):**
-   All 6 demo pages (`pages/showcase.html`, `dashboard.html`, `list.html`, `form.html`, `login.html`, `404.html`) plus `integrations/plain-html/index.html` were rendered via headless Chromium (`scripts/qa-render.mjs`) at `320`, `375`, `414`, `768`, `1024`, and `1440` px widths (0 console errors, 0 horizontal overflow, 375px touch tests passing). Firefox and WebKit binaries were not installed in this build environment, so Gecko/WebKit visual checks remain unverified.
+1. **Automated Cross-Browser Verified (Chromium, Firefox, WebKit); Physical Devices Still Unverified:**
+   All 6 kit pages (`pages/*.html`) and all public website pages are verified automatically in GitHub Actions CI across **Chromium, Firefox, and WebKit** (`320`, `375`, `414`, `768`, `1024`, `1440` px widths + `375px` touch emulation, zero broken layouts/overflow/runtime errors). However, Wakuframe has **not yet been tested on a physical iPhone (real Safari) or physical Android phone**. Use [docs/REAL-DEVICE-CHECKLIST.md](docs/REAL-DEVICE-CHECKLIST.md) for hands-on checks.
 
-2. **Tier 2 & Full-Stack Framework Runtimes Not Executed in Build Environment:**
+2. **Minor Cosmetic Differences Between Engines (Non-Breaking):**
+   - **Native form control chrome (`Firefox`, `WebKit`):** Unstyled scrollbars inside `.wk-table-wrap` and `.wk-demo-gallery`, plus default focus/font smoothing metrics in `<select>`/`<input>` controls, reflect native engine rendering (`showcase.html`, `form.html`, `list.html` in CI engine renders).
+   - **Mobile checkbox/radio `isMobile` emulation (`Firefox`):** Playwright's `isMobile` context flag is unsupported in Firefox and omitted during Firefox touch runs; layout and tap-target sizing remain verified at `375x812` with `hasTouch: true`.
+
+3. **Tier 2 & Full-Stack Framework Runtimes Not Executed in Build/CI Environment:**
    Python, Ruby on Rails, Go, Java, .NET, Elixir/Phoenix, and Hugo/Jekyll starters (`integrations/`) were not executed because their runtimes are unavailable in this build environment. Likewise, Next.js, Nuxt, SvelteKit, Astro, Express, full Laravel/CodeIgniter apps, and live jsDelivr/unpkg CDN URLs were not booted end-to-end (only `npm pack` + Vite 8 build, `plain-html`, and PHP CLI / `composer validate` / `php -l` / `wakuframe-publish` smoke tests ran).
 
 3. **CSS-Only Tooltips Do Not Auto-Flip at Viewport Edges:**

@@ -35,7 +35,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-site-version>0.3.2</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.4.0</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -257,13 +257,13 @@
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Getting Started</span>
-            <span class="wk-badge wk-badge--outline">v0.3.2</span>
+            <span class="wk-badge wk-badge--outline">v0.4.0</span>
           </div>
         </div>
 
         <article class="wk-doc-prose">
 <h2 id="overview">Overview <a class="wk-doc-anchor" href="#overview" aria-label="Link to section: Overview">#</a></h2>
-<p>Wakuframe (<code>v0.3.2</code>) is a neo-brutalist admin UI kit built with plain HTML, layered CSS custom properties, and lightweight vanilla JavaScript. It is designed for internal dashboards, admin consoles, and server-rendered web applications that want crisp geometric framing without adopting a JavaScript framework or runtime bundler.</p>
+<p>Wakuframe (<code>v0.4.0</code>) is a neo-brutalist admin UI kit built with plain HTML, layered CSS custom properties, and lightweight vanilla JavaScript. It is designed for internal dashboards, admin consoles, and server-rendered web applications that want crisp geometric framing without adopting a JavaScript framework or runtime bundler.</p>
 <p>Key characteristics:</p>
 <ul>
 <li><strong>Zero runtime dependencies:</strong> Only compiled CSS and JavaScript bundles in <code>dist/</code>.</li>
@@ -281,13 +281,13 @@
 </ol>
 <h2 id="pre-1-0-status">Pre-1.0 Status <a class="wk-doc-anchor" href="#pre-1-0-status" aria-label="Link to section: Pre-1.0 Status">#</a></h2>
 <blockquote>
-<p><strong>Pre-1.0 Notice (<code>v0.3.2</code>):</strong> Wakuframe is currently in active pre-1.0 development. Within the <code>0.3.x</code> series, class names, semantic tokens, and JavaScript hooks remain consistent, while breaking refinements may still occur before <code>v1.0.0</code>.</p>
+<p><strong>Pre-1.0 Notice (<code>v0.4.0</code>):</strong> Wakuframe is currently in active pre-1.0 development. Within the <code>0.4.x</code> series, class names, semantic tokens, and JavaScript hooks remain consistent, while breaking refinements may still occur before <code>v1.0.0</code>.</p>
 </blockquote>
 <p>Before deploying to production, review the verified testing scope and known boundaries:</p>
 <ul>
-<li><strong>Verified browser engine:</strong> Headless Playwright Chromium across <code>320px</code>, <code>375px</code>, <code>414px</code>, <code>768px</code>, <code>1024px</code>, and <code>1440px</code> viewports, plus <code>375x812</code> touch emulation.</li>
-<li><strong>Unverified browser engines:</strong> Firefox and WebKit/Safari binaries are not installed in the build environment, so Gecko and WebKit rendering remain unverified.</li>
-<li><strong>Package registries:</strong> Public <code>npm</code>, <code>Packagist</code>, and <code>PyPI</code> registry releases are <strong>coming soon (not yet published)</strong>. Today, install via GitHub Releases, the pinned jsDelivr GitHub path, or copying <code>dist/</code>.</li>
+<li><strong>Verified browser engines (CI automated):</strong> GitHub Actions CI verifies Chromium, Firefox, and WebKit across <code>320px</code>, <code>375px</code>, <code>414px</code>, <code>768px</code>, <code>1024px</code>, and <code>1440px</code> viewports plus <code>375x812</code> touch emulation (<code>39</code> kit checks and <code>278</code> site checks per engine).</li>
+<li><strong>Real mobile devices (still unverified):</strong> Wakuframe has not yet been tested on a physical iPhone (real Safari) or physical Android phone. See <a href="../docs/REAL-DEVICE-CHECKLIST.md">docs/REAL-DEVICE-CHECKLIST.md</a>.</li>
+<li><strong>Package registries:</strong> Public <code>npm</code>, <code>Packagist</code>, and <code>PyPI</code> registry releases are <strong>coming soon (not yet published)</strong>. Today, install via GitHub Releases (<code>v0.2.0</code>), the pinned jsDelivr GitHub path (<code>@v0.2.0</code>), or copying <code>dist/</code>.</li>
 </ul>
 <h2 id="clean-room-promise">Clean-Room Promise <a class="wk-doc-anchor" href="#clean-room-promise" aria-label="Link to section: Clean-Room Promise">#</a></h2>
 <p>Every stylesheet (<code>src/css/</code>), JavaScript module (<code>src/js/</code>), HTML template (<code>pages/</code>), and SVG icon (<code>src/js/icons.js</code>) is authored from scratch in a clean-room environment:</p>
@@ -311,7 +311,7 @@
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit this page on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.3.2) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.4.0) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
@@ -331,7 +331,7 @@
             <a class="wk-site-footer-link" href="../CHANGELOG.md">Changelog</a>
             <a class="wk-site-footer-link" href="../LICENSE">MIT License</a>
             <a class="wk-site-footer-link" href="../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.3.2</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.4.0</span> (pre-1.0)</span>
           </div>
         </div>
       </footer>

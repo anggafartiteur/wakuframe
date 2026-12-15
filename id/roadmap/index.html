@@ -35,7 +35,7 @@
         <span class="wk-brand-mark" data-wk-brand-short>WK</span>
         <span class="wk-site-brand-meta">
           <span class="wk-site-brand-name" data-wk-brand>Wakuframe</span>
-          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.3.2</span></span>
+          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.4.0</span></span>
         </span>
       </a>
 
@@ -88,7 +88,7 @@
     <section class="wk-site-section">
       <div class="wk-container">
         <div class="wk-site-section-head">
-          <span class="wk-site-kicker">Peta Jalan Produk · v0.3.2 (Pra-1.0)</span>
+          <span class="wk-site-kicker">Peta Jalan Produk · v0.4.0 (Pra-1.0)</span>
           <h1>Peta Jalan Produk Wakuframe</h1>
           <p class="wk-site-lead">Peta jalan ini merangkum fitur produk yang sudah rilis dan rencana ke depan. Wakuframe tetap gratis dan open source di bawah Lisensi MIT.</p>
         </div>
@@ -97,7 +97,7 @@
           <span class="wk-alert-icon" aria-hidden="true"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg></span>
           <div class="wk-alert-body">
             <p class="wk-alert-title">Status Pra-1.0</p>
-            <p class="wk-alert-desc">Wakuframe saat ini berada di versi v0.3.2. Nama kelas dan beberapa detail masih bisa disempurnakan sebelum rilis v1.0.0.</p>
+            <p class="wk-alert-desc">Wakuframe saat ini berada di versi v0.4.0. Nama kelas dan beberapa detail masih bisa disempurnakan sebelum rilis v1.0.0.</p>
           </div>
         </div>
 
@@ -126,36 +126,36 @@
           </div>
           <ul class="wk-site-list">
             <li>Tiga tema kontras tinggi siap pakai (Default, Dark, dan Mint) yang bisa diganti seketika.</li>
-            <li>Polesan layar sentuh di ponsel (tombol nyaman disentuh, input 16px, tabel bertumpuk, dan navigasi bawah) yang dicek di Chromium.</li>
+            <li>Polesan layar sentuh di ponsel (tombol nyaman disentuh, input 16px, tabel bertumpuk, dan navigasi bawah).</li>
             <li>Pembaruan komponen untuk konten dinamis, paket terpisah per komponen, dan starter PHP serta Node.</li>
           </ul>
         </article>
         <article class="wk-roadmap-item">
           <div class="wk-roadmap-head">
-            <h2 class="wk-card-title">Instalasi Lewat npm, Composer &amp; PyPI</h2>
+            <h2 class="wk-card-title">Uji Otomatis Chrome, Firefox &amp; WebKit + Daftar Cek Ponsel</h2>
+            <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
+              <span class="wk-badge wk-badge--outline">v0.4.0</span>
+              <span class="wk-badge wk-badge--success">Selesai</span>
+            </div>
+          </div>
+          <ul class="wk-site-list">
+            <li>Lolos pengujian otomatis penuh di Chrome (Chromium), Firefox, dan mesin Safari (WebKit) dari lebar 320px sampai 1440px.</li>
+            <li>Perbaikan pembungkus grup tombol di 320px, penutupan dropdown/tooltip saat sentuh luar di WebKit, dan ukuran judul di layar sangat sempit.</li>
+            <li>Panduan uji 10 menit untuk perangkat iPhone dan Android nyata.</li>
+          </ul>
+        </article>
+        <article class="wk-roadmap-item">
+          <div class="wk-roadmap-head">
+            <h2 class="wk-card-title">Instalasi Lewat npm, Composer &amp; PyPI + Uji Perangkat Nyata</h2>
             <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
               <span class="wk-badge wk-badge--outline">Berikutnya</span>
               <span class="wk-badge wk-badge--primary">Prioritas</span>
             </div>
           </div>
           <ul class="wk-site-list">
-            <li>Merilis paket resmi ke npm agar proyek JavaScript modern bisa memasang Wakuframe dalam satu perintah.</li>
-            <li>Menerbitkan paket Composer PHP beserta komponen Blade dan helper CodeIgniter di Packagist.</li>
-            <li>Menyediakan paket Python statis di PyPI untuk proyek Django, Flask, dan FastAPI.</li>
-          </ul>
-        </article>
-        <article class="wk-roadmap-item">
-          <div class="wk-roadmap-head">
-            <h2 class="wk-card-title">Kompatibilitas Plugin, Firefox/Safari &amp; Uji Perangkat Nyata</h2>
-            <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
-              <span class="wk-badge wk-badge--outline">Terencana</span>
-              <span class="wk-badge wk-badge--warning">Menuju v1.0</span>
-            </div>
-          </div>
-          <ul class="wk-site-list">
-            <li>Menjalankan pengujian otomatis di Firefox dan Safari sebagai pelengkap Chromium.</li>
+            <li>Merilis paket resmi ke npm, Packagist (PHP), dan PyPI setelah verifikasi akhir.</li>
             <li>Menguji kompatibilitas plugin dan starter Python, Rails, Go, Java, .NET, serta Phoenix langsung di runtime masing-masing.</li>
-            <li>Menguji tampilan di ponsel iPhone/Android nyata dan menstabilkan rilis v1.0.0.</li>
+            <li>Menjalankan daftar cek 10 menit langsung di iPhone dan ponsel Android sungguhan menuju stabilisasi v1.0.0.</li>
           </ul>
         </article>
         </div>
@@ -165,8 +165,9 @@
           <div class="wk-tech-details-body">
             <ul class="wk-site-list">
               <li>v0.1.0: Token --wk-* inti, skrip JS IIFE yang aman untuk file://, serta build.mjs dan qa.mjs tanpa dependensi.</li>
-              <li>v0.2.0: Kaskade CSS @layer, 3 tema terverifikasi WCAG AA, QA Playwright Chromium (320px–1440px + 375px sentuh), modul ESM, dan pencarian dokumentasi offline.</li>
-              <li>Pra-1.0 berikutnya: CI otomatis untuk Gecko (Firefox) &amp; WebKit/Safari serta uji runtime langsung untuk starter Tier 2 (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll).</li>
+              <li>v0.2.0: Kaskade CSS @layer, 3 tema terverifikasi WCAG AA, modul ESM, dan pencarian dokumentasi offline.</li>
+              <li>v0.4.0: Matriks CI otomatis lintas browser (Chromium, Firefox, WebKit) dari 320px hingga 1440px + emulasi sentuh 375px.</li>
+              <li>Pra-1.0 berikutnya: Uji runtime langsung starter Tier 2 (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll) serta uji perangkat nyata iOS/Android.</li>
             </ul>
             <div>
               <a class="wk-btn wk-btn--sm wk-btn--secondary" href="../../docs/changelog-versioning/index.html">Baca dokumentasi changelog &amp; versi</a>
@@ -195,7 +196,7 @@
             <span class="wk-brand-mark" data-wk-brand-short>WK</span>
             <div>
               <strong class="wk-text-lg" data-wk-brand>Wakuframe</strong>
-              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.3.2</span></div>
+              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.4.0</span></div>
             </div>
           </div>
           <p class="wk-text-sm wk-text-muted">Kit UI admin neo-brutalist bergaris tegas yang tinggal pasang di proyek web apa pun. Gratis dan open source di bawah Lisensi MIT.</p>
@@ -237,7 +238,7 @@
 
       <div class="wk-site-footer-bottom">
         <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; oleh Wakuteka &middot; MIT License</p>
-        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.3.2</span> (pre-1.0)</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.4.0</span> (pre-1.0)</p>
       </div>
     </div>
   </footer>

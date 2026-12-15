@@ -35,7 +35,7 @@
         <span class="wk-brand-mark" data-wk-brand-short>WK</span>
         <span class="wk-site-brand-meta">
           <span class="wk-site-brand-name" data-wk-brand>Wakuframe</span>
-          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.3.2</span></span>
+          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.4.0</span></span>
         </span>
       </a>
 
@@ -88,7 +88,7 @@
     <section class="wk-site-section">
       <div class="wk-container">
         <div class="wk-site-section-head">
-          <span class="wk-site-kicker">Product Roadmap · v0.3.2 (Pre-1.0)</span>
+          <span class="wk-site-kicker">Product Roadmap · v0.4.0 (Pre-1.0)</span>
           <h1>Public Product Roadmap</h1>
           <p class="wk-site-lead">What has shipped in the kit so far and what comes next. Wakuframe stays free and open source under the MIT License.</p>
         </div>
@@ -97,7 +97,7 @@
           <span class="wk-alert-icon" aria-hidden="true"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg></span>
           <div class="wk-alert-body">
             <p class="wk-alert-title">Pre-1.0 Notice</p>
-            <p class="wk-alert-desc">Wakuframe is currently at v0.3.2. Class names and helper APIs may still evolve before v1.0.0.</p>
+            <p class="wk-alert-desc">Wakuframe is currently at v0.4.0. Class names and helper APIs may still evolve before v1.0.0.</p>
           </div>
         </div>
 
@@ -126,36 +126,36 @@
           </div>
           <ul class="wk-site-list">
             <li>Three high-contrast themes (Default, Dark, and Mint) with instant stylesheet switching.</li>
-            <li>Mobile touch polish (comfortable touch targets, 16px mobile inputs, stacked card tables, and bottom nav) checked in Chromium.</li>
+            <li>Mobile touch polish (comfortable touch targets, 16px mobile inputs, stacked card tables, and bottom nav).</li>
             <li>Modular component files plus starter templates for PHP, Node, Python, Rails, Go, Java, and .NET.</li>
           </ul>
         </article>
         <article class="wk-roadmap-item">
           <div class="wk-roadmap-head">
-            <h2 class="wk-card-title">Install via npm, Composer &amp; PyPI</h2>
+            <h2 class="wk-card-title">Automated Chrome, Firefox &amp; WebKit Checks + Phone Checklist</h2>
+            <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
+              <span class="wk-badge wk-badge--outline">v0.4.0</span>
+              <span class="wk-badge wk-badge--success">Done</span>
+            </div>
+          </div>
+          <ul class="wk-site-list">
+            <li>Passing automated checks across Chrome (Chromium), Firefox, and Safari’s engine (WebKit) from 320px to 1440px plus 375px touch tests.</li>
+            <li>Fixes for button-group wrapping at 320px, outside-tap dismissal for dropdowns/tooltips on WebKit, and small-phone headings.</li>
+            <li>Short 10-minute physical device checklist for testing on real iPhone and Android phones.</li>
+          </ul>
+        </article>
+        <article class="wk-roadmap-item">
+          <div class="wk-roadmap-head">
+            <h2 class="wk-card-title">Install via npm, Composer &amp; PyPI + Real-Device Checks</h2>
             <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
               <span class="wk-badge wk-badge--outline">Next</span>
               <span class="wk-badge wk-badge--primary">Up Next</span>
             </div>
           </div>
           <ul class="wk-site-list">
-            <li>Publishing the wakuframe package on npm for one-command front-end and bundler installs.</li>
-            <li>Publishing the Composer package with Laravel Blade components and CodeIgniter helpers on Packagist.</li>
-            <li>Publishing the static assets package on PyPI for Django, Flask, and FastAPI backends.</li>
-          </ul>
-        </article>
-        <article class="wk-roadmap-item">
-          <div class="wk-roadmap-head">
-            <h2 class="wk-card-title">Plugin Compatibility, Firefox/Safari &amp; Real-Device Checks</h2>
-            <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
-              <span class="wk-badge wk-badge--outline">Planned</span>
-              <span class="wk-badge wk-badge--warning">Toward v1.0</span>
-            </div>
-          </div>
-          <ul class="wk-site-list">
-            <li>Automated layout and interaction checks in Firefox and Safari alongside Chromium.</li>
+            <li>Publishing verified packages on npm, Packagist (PHP), and PyPI for one-command installs.</li>
             <li>Verifying plugin compatibility and Python, Rails, Go, Java, .NET, and Phoenix starters inside their real runtimes.</li>
-            <li>Testing on physical iOS and Android devices and stabilizing the v1.0.0 release.</li>
+            <li>Running the real-device checklist on physical iPhones and Android phones toward v1.0.0 stability.</li>
           </ul>
         </article>
         </div>
@@ -165,8 +165,9 @@
           <div class="wk-tech-details-body">
             <ul class="wk-site-list">
               <li>v0.1.0: Core --wk-* custom properties, zero-dependency file:// IIFE JavaScript modules, and scripts/build.mjs + scripts/qa.mjs.</li>
-              <li>v0.2.0: Explicit CSS @layer cascade, 3 WCAG AA verified themes, Playwright Chromium QA (320px–1440px + 375px touch), ESM bundle wrapper, and client-side docs search.</li>
-              <li>Pre-1.0 next: Automated Gecko (Firefox) &amp; WebKit/Safari CI checks plus live runtime verification for Tier 2 integration starters (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll).</li>
+              <li>v0.2.0: Explicit CSS @layer cascade, 3 WCAG AA verified themes, ESM bundle wrapper, and client-side docs search.</li>
+              <li>v0.4.0: Automated cross-browser CI matrix across Chromium, Firefox, and WebKit (320px–1440px + 375px touch emulation).</li>
+              <li>Pre-1.0 next: Live runtime verification for Tier 2 starters (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll) and physical iOS/Android checks.</li>
             </ul>
             <div>
               <a class="wk-btn wk-btn--sm wk-btn--secondary" href="../docs/changelog-versioning/index.html">Read changelog &amp; versioning docs</a>
@@ -195,7 +196,7 @@
             <span class="wk-brand-mark" data-wk-brand-short>WK</span>
             <div>
               <strong class="wk-text-lg" data-wk-brand>Wakuframe</strong>
-              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.3.2</span></div>
+              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.4.0</span></div>
             </div>
           </div>
           <p class="wk-text-sm wk-text-muted">A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source under the MIT License.</p>
@@ -237,7 +238,7 @@
 
       <div class="wk-site-footer-bottom">
         <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; by Wakuteka &middot; MIT License</p>
-        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.3.2</span> (pre-1.0)</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.4.0</span> (pre-1.0)</p>
       </div>
     </div>
   </footer>

@@ -35,7 +35,7 @@
         <span class="wk-brand-mark" data-wk-brand-short>WK</span>
         <span class="wk-site-brand-meta">
           <span class="wk-site-brand-name" data-wk-brand>Wakuframe</span>
-          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.3.2</span></span>
+          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.4.0</span></span>
         </span>
       </a>
 
@@ -89,7 +89,7 @@
       <div class="wk-container">
         <div class="wk-hero-grid">
           <div class="wk-hero-copy">
-            <span class="wk-site-kicker">Pre-1.0 (v0.3.2) · Free &amp; Open Source</span>
+            <span class="wk-site-kicker">Pre-1.0 (v0.4.0) · Free &amp; Open Source</span>
             <h1 class="wk-hero-title">Bold, high-contrast neo-brutalist admin UI ready to drop in.</h1>
             <p class="wk-hero-desc">Built with plain HTML, CSS, and JavaScript — thick ink borders, flat color blocks, and ready-made layouts, forms, and tables for any backend or static page.</p>
             <div class="wk-hero-actions">
@@ -294,7 +294,7 @@
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">03 · Get started</span>
           <h2>Ways to add Wakuframe today</h2>
-          <p class="wk-site-lead">Use any of the working options below (latest published Release and CDN tag is v0.2.0 while v0.3.2 awaits tagging). Public registry packages are not published yet.</p>
+          <p class="wk-site-lead">Use any of the working options below (latest published Release and CDN tag is v0.2.0 while v0.4.0 awaits tagging). Public registry packages are not published yet.</p>
         </div>
 
         <div class="wk-grid wk-grid-cols-2 wk-gap-6 wk-mb-6">
@@ -390,35 +390,35 @@
       <div class="wk-container">
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">04 · Mobile &amp; accessibility</span>
-          <h2>Checked on small and large screens, honest about limits</h2>
+          <h2>Checked in Chrome, Firefox, and Safari engine — honest about limits</h2>
           <p class="wk-site-lead">Controls stay easy to tap on phones, tables collapse neatly on narrow screens, and text contrast stays readable across all three themes.</p>
         </div>
 
         <div class="wk-grid wk-grid-cols-2 wk-gap-6">
           <article class="wk-card">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">Checked in Chromium</h3>
-              <span class="wk-badge wk-badge--success">Chromium</span>
+              <h3 class="wk-card-title">Checked in 3 browser engines</h3>
+              <span class="wk-badge wk-badge--success">Chrome · Firefox · WebKit</span>
             </header>
             <div class="wk-card-body">
               <ul class="wk-site-list">
-                <li>No sideways scrolling from narrow phone widths up to wide desktops.</li>
-                <li>Comfortable tap targets, 16px mobile inputs, and stacked card tables on small screens.</li>
-                <li>Clear keyboard focus rings and high-contrast colors across all three themes.</li>
+                <li>Checked automatically in Chrome, Firefox, and Safari’s engine (WebKit) with zero sideways scrolling from 320px phones to wide desktops.</li>
+                <li>Comfortable tap targets, 16px mobile inputs, drawer navigation, dropdowns, and tooltips verified in all three engines.</li>
+                <li>Clear keyboard focus rings and high-contrast colors checked across all three themes.</li>
               </ul>
             </div>
           </article>
 
           <article class="wk-card wk-card--accent">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">Not tested yet</h3>
+              <h3 class="wk-card-title">Not tested on real phones yet</h3>
               <span class="wk-badge wk-badge--warning">Scope</span>
             </header>
             <div class="wk-card-body">
-              <p class="wk-mb-4">I have not tested Wakuframe in Firefox, Safari, or on a real iPhone or iPad yet, so I only claim what I checked in Chromium.</p>
+              <p class="wk-mb-4">Not tested on a real iPhone or real Android phone yet — checks so far ran in automated browser engines.</p>
               <div class="wk-flex wk-flex-wrap wk-gap-3">
                 <a class="wk-btn wk-btn--secondary" href="KNOWN-ISSUES.md">Read Known Issues</a>
-                <a class="wk-btn wk-btn--secondary" href="pages/showcase.html">View Component Showcase</a>
+                <a class="wk-btn wk-btn--secondary" href="docs/REAL-DEVICE-CHECKLIST.md">Real-Device Checklist</a>
               </div>
             </div>
           </article>
@@ -428,9 +428,9 @@
           <summary>Technical details</summary>
           <div class="wk-tech-details-body">
             <ul class="wk-site-list">
-              <li>Automated checks run via scripts/qa.mjs and scripts/qa-render.mjs in headless Playwright Chromium across 320px, 375px, 414px, 768px, 1024px, and 1440px.</li>
-              <li>375px touch emulation verifies &gt;= 44x44px interactive touch targets, 16px mobile inputs, .wk-table--stack, and .wk-bottom-nav.</li>
-              <li>Programmatic WCAG AA contrast &gt;= 4.5:1 verified across default, dark, and mint themes alongside ARIA landmark/state checks.</li>
+              <li>Automated CI checks run scripts/qa.mjs, scripts/qa-render.mjs, and scripts/qa-site.mjs across Chromium, Firefox, and WebKit at 320px, 375px, 414px, 768px, 1024px, and 1440px.</li>
+              <li>375px touch emulation verifies &gt;= 44x44px interactive targets, 16px mobile inputs, outside-tap dropdown/tooltip dismissal, .wk-table--stack, and .wk-bottom-nav.</li>
+              <li>Programmatic WCAG AA contrast &gt;= 4.5:1 verified across default, dark, and mint themes; non-breaking cosmetic engine notes are recorded in KNOWN-ISSUES.md.</li>
             </ul>
             <div>
               <a class="wk-btn wk-btn--sm wk-btn--secondary" href="docs/accessibility-browsers/index.html">Read accessibility &amp; browser docs</a>
@@ -488,7 +488,7 @@
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">06 · Status &amp; roadmap</span>
           <h2>Pre-1.0 status and upcoming milestones</h2>
-          <p class="wk-site-lead">Wakuframe is currently at v0.3.2 (pre-1.0). Class names, theme variables, and JavaScript helpers may still change before v1.0.0.</p>
+          <p class="wk-site-lead">Wakuframe is currently at v0.4.0 (pre-1.0). Class names, theme variables, and JavaScript helpers may still change before v1.0.0.</p>
         </div>
 
         <div class="wk-grid wk-grid-cols-3 wk-gap-5 wk-mb-6">
@@ -512,11 +512,11 @@
           </article>
           <article class="wk-card">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">Firefox &amp; Safari checks</h3>
+              <h3 class="wk-card-title">Real iPhone &amp; Android checks</h3>
               <span class="wk-badge wk-badge--primary">Planned</span>
             </header>
             <div class="wk-card-body">
-              <p>Checking components and mobile layouts in Firefox, Safari, and on real devices.</p>
+              <p>Running the 10-minute physical device checklist before locking the v1.0 API.</p>
             </div>
           </article>
         </div>
@@ -561,7 +561,7 @@
             <span class="wk-brand-mark" data-wk-brand-short>WK</span>
             <div>
               <strong class="wk-text-lg" data-wk-brand>Wakuframe</strong>
-              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.3.2</span></div>
+              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.4.0</span></div>
             </div>
           </div>
           <p class="wk-text-sm wk-text-muted">A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source under the MIT License.</p>
@@ -603,7 +603,7 @@
 
       <div class="wk-site-footer-bottom">
         <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; by Wakuteka &middot; MIT License</p>
-        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.3.2</span> (pre-1.0)</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.4.0</span> (pre-1.0)</p>
       </div>
     </div>
   </footer>

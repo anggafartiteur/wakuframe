@@ -1,4 +1,4 @@
-# Installing Wakuframe (`v0.3.2`)
+# Installing Wakuframe (`v0.4.0`)
 
 Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runtime dependencies. Choose the tier that matches your stack.
 
@@ -58,7 +58,7 @@ Available theme overrides (`dist/themes/`):
 ```sh
 # Inside a local clone of https://github.com/anggafartiteur/wakuframe
 npm pack
-# Then install the generated wakuframe-0.3.2.tgz in your project
+# Then install the generated wakuframe-0.4.0.tgz in your project
 ```
 
 Import the compiled CSS and either the IIFE global bundle or the typed ESM module (`dist/wakuframe.esm.js` + `dist/wakuframe.d.ts`):

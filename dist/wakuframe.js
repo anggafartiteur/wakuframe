@@ -8,7 +8,7 @@
   "brandName": "Wakuframe",
   "brandShort": "WK",
   "tagline": "Neo-Brutalist Admin UI Kit",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "copyrightYear": "2026"
 };
 

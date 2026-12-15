@@ -35,7 +35,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-site-version>0.3.2</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.4.0</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -258,7 +258,7 @@
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Reference</span>
-            <span class="wk-badge wk-badge--outline">v0.3.2</span>
+            <span class="wk-badge wk-badge--outline">v0.4.0</span>
           </div>
         </div>
 
@@ -269,9 +269,10 @@
   <table class="wk-table wk-table--striped">
     <thead><tr><th scope="col">Engine / Browser</th><th scope="col">Status</th><th scope="col">Scope &amp; Notes</th></tr></thead>
     <tbody>
-<tr><td>Chromium (Playwright headless)</td><td><strong>Verified</strong></td><td>Demo pages (<code>pages/*.html</code>), <code>integrations/plain-html/index.html</code>, and all public site &amp; docs pages rendered across <code>320px</code>, <code>375px</code>, <code>414px</code>, <code>768px</code>, <code>1024px</code>, and <code>1440px</code> with <code>0</code> horizontal overflow and <code>0</code> console/page errors, plus <code>375x812</code> touch-emulation tests.</td></tr>
-<tr><td>Firefox (Gecko)</td><td><strong>Unverified</strong></td><td>Firefox binaries are not installed in the current build environment.</td></tr>
-<tr><td>WebKit / Safari (macOS / iOS)</td><td><strong>Unverified</strong></td><td>WebKit binaries and real iOS/macOS devices are not tested in the current build environment.</td></tr>
+<tr><td>Chromium (Chrome / Edge engine)</td><td><strong>Verified (CI)</strong></td><td><code>39/39</code> kit render &amp; touch checks (<code>pages/*.html</code>) plus <code>278/278</code> site renders &amp; interactive checks across <code>320px</code>–<code>1440px</code> (<code>0</code> overflow, <code>0</code> failed requests).</td></tr>
+<tr><td>Firefox (Gecko engine)</td><td><strong>Verified (CI)</strong></td><td><code>39/39</code> kit render &amp; touch checks plus <code>278/278</code> site checks across <code>320px</code>–<code>1440px</code> (<code>isMobile</code> option omitted on Firefox touch contexts; <code>hasTouch: true</code> active).</td></tr>
+<tr><td>WebKit (Safari engine)</td><td><strong>Verified (CI)</strong></td><td><code>39/39</code> kit render &amp; touch checks plus <code>278/278</code> site checks across <code>320px</code>–<code>1440px</code> (dropdown &amp; tooltip outside-tap dismissal verified with <code>touchstart</code> handler).</td></tr>
+<tr><td>Physical iPhone / Android phones</td><td><strong>Unverified</strong></td><td>Real touchscreen hardware has not been tested yet. Run the 10-minute checklist in <a href="../../docs/REAL-DEVICE-CHECKLIST.md">docs/REAL-DEVICE-CHECKLIST.md</a>.</td></tr>
     </tbody>
   </table>
 </div>
@@ -315,10 +316,10 @@
 <p><code>scripts/qa.mjs</code> enforces strict compressed payload budgets on every build (<code>node scripts/build.mjs</code>):</p>
 <div class="wk-table-wrap">
   <table class="wk-table wk-table--striped">
-    <thead><tr><th scope="col">Bundle</th><th scope="col">QA Budget</th><th scope="col">Observed (<code>v0.3.2</code>)</th></tr></thead>
+    <thead><tr><th scope="col">Bundle</th><th scope="col">QA Budget</th><th scope="col">Observed (<code>v0.4.0</code>)</th></tr></thead>
     <tbody>
-<tr><td><code>dist/wakuframe.min.css</code> (gzip)</td><td><code>&lt;= 12.00 KB</code> (<code>12288 B</code>)</td><td><code>10154 B</code> (<code>9.92 KB</code>)</td></tr>
-<tr><td><code>dist/wakuframe.min.js</code> (gzip)</td><td><code>&lt;= 8.00 KB</code> (<code>8192 B</code>)</td><td><code>7921 B</code> (<code>7.74 KB</code>)</td></tr>
+<tr><td><code>dist/wakuframe.min.css</code> (gzip)</td><td><code>&lt;= 12.00 KB</code> (<code>12288 B</code>)</td><td><code>10170 B</code> (<code>9.93 KB</code>)</td></tr>
+<tr><td><code>dist/wakuframe.min.js</code> (gzip)</td><td><code>&lt;= 8.00 KB</code> (<code>8192 B</code>)</td><td><code>7974 B</code> (<code>7.79 KB</code>)</td></tr>
     </tbody>
   </table>
 </div>
@@ -330,7 +331,7 @@
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit this page on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.3.2) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.4.0) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
@@ -353,7 +354,7 @@
             <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
             <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.3.2</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.4.0</span> (pre-1.0)</span>
           </div>
         </div>
       </footer>

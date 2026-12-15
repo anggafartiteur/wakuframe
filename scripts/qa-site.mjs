@@ -355,8 +355,8 @@ function runStaticChecks() {
   const t0 = performance.now();
   console.log('\n[Site QA Tier 0] Static CSS, HTML, Metadata, Accessibility, Link & Copy Audit...');
 
-  // 0. Site version alignment (0.3.2)
-  const expectedSiteVersion = '0.3.2';
+  // 0. Site version alignment (0.4.0)
+  const expectedSiteVersion = '0.4.0';
   const wkConfig = JSON.parse(readUtf8('wakuframe.config.json'));
   const pkgJson = JSON.parse(readUtf8('package.json'));
   assert(
@@ -423,9 +423,9 @@ function runStaticChecks() {
     assert(!/official engineering notes/i.test(feedXml), 'RSS feed', `${feedSpec.rel} avoids formal "official engineering notes" copy`);
     assert(!/\bundefined\b/i.test(feedXml) && !/Invalid Date/i.test(feedXml), 'RSS feed', `${feedSpec.rel} contains no undefined or Invalid Date`);
     assert(
-      feedXml.includes(`v${expectedSiteVersion}`) && !feedXml.includes('v0.3.0') && !feedXml.includes('v0.3.1'),
+      feedXml.includes(`v${expectedSiteVersion}`) && !feedXml.includes('v0.3.0') && !feedXml.includes('v0.3.1') && !feedXml.includes('v0.3.2'),
       'RSS version',
-      `${feedSpec.rel} displays v${expectedSiteVersion} and no stale v0.3.0/v0.3.1`
+      `${feedSpec.rel} displays v${expectedSiteVersion} and no stale v0.3.x`
     );
 
     const rssItems = [...feedXml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
@@ -678,8 +678,8 @@ function runStaticChecks() {
         : `<img> missing numeric width/height: ${missingImgDims.join(', ')}`
     );
 
-    const hasUntaggedInstallRef = /(?:cdn\.jsdelivr\.net\/gh\/anggafartiteur\/wakuframe@v0\.3\.[12]|releases\/tag\/v0\.3\.[12])/.test(html);
-    assert(!hasUntaggedInstallRef, rel, 'Install URLs reference only published release tags (no @v0.3.1/@v0.3.2)');
+    const hasUntaggedInstallRef = /(?:cdn\.jsdelivr\.net\/gh\/anggafartiteur\/wakuframe@v0\.(?:3\.[12]|4\.0)|releases\/tag\/v0\.(?:3\.[12]|4\.0))/.test(html);
+    assert(!hasUntaggedInstallRef, rel, 'Install URLs reference only published release tags (no @v0.3.1/@v0.3.2/@v0.4.0)');
 
     const hasLegacyDataWkVersion = /<[^>]*\bdata-wk-version\b[^>]*>/i.test(html);
     const siteVerSpans = [...html.matchAll(/<span\b[^>]*\bdata-wk-site-version\b[^>]*>([\s\S]*?)<\/span>/gi)]
@@ -689,22 +689,21 @@ function runStaticChecks() {
     const siteFooterText = decodeBasicEntities(siteFooterHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
     const cardFooterHtml = rel === '404.html' ? (footerMatches.find((f) => /\bwk-card-footer\b/i.test(f)) || '') : '';
     const cardFooterText = decodeBasicEntities(cardFooterHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
-    const cardFooterOk = rel !== '404.html' || (Boolean(cardFooterHtml) && cardFooterText.includes(expectedSiteVersion) && !cardFooterText.includes('0.3.0') && !cardFooterText.includes('0.3.1'));
+    const cardFooterOk = rel !== '404.html' || (Boolean(cardFooterHtml) && cardFooterText.includes(expectedSiteVersion) && !/0\.3\.[012]/.test(cardFooterText));
     const brandVerMatch = html.match(/<span\b[^>]*class="[^"]*\bwk-(?:site-)?brand-ver(?:sion)?\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i);
     const brandVerText = brandVerMatch ? decodeBasicEntities(brandVerMatch[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()) : '';
-    const brandVerOk = brandVerText.includes(expectedSiteVersion) && !brandVerText.includes('v0.3.0') && !brandVerText.includes('v0.3.1');
+    const brandVerOk = brandVerText.includes(expectedSiteVersion) && !/v0\.3\.[012]/.test(brandVerText);
 
     assert(
       !hasLegacyDataWkVersion
         && siteVerSpans.length > 0
         && siteVerSpans.every((v) => v === expectedSiteVersion)
         && siteFooterText.includes(expectedSiteVersion)
-        && !siteFooterText.includes('0.3.0')
-        && !siteFooterText.includes('0.3.1')
+        && !/0\.3\.[012]/.test(siteFooterText)
         && cardFooterOk
         && brandVerOk,
       rel,
-      `Footer/version displays ${expectedSiteVersion} cleanly without v0.3.0/v0.3.1 or data-wk-version`
+      `Footer/version displays ${expectedSiteVersion} cleanly without v0.3.x or data-wk-version`
     );
   }
 
@@ -848,9 +847,9 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
         headerOverlaps,
         brokenImgs,
         gallery,
-        footerHas032: footerText.includes('0.3.2') && !footerText.includes('0.3.0') && !footerText.includes('0.3.1'),
-        cardFooterOk: relPath !== '404.html' || (Boolean(cardFooter) && cardFooterText.includes('0.3.2') && !cardFooterText.includes('0.3.0') && !cardFooterText.includes('0.3.1')),
-        siteVersionOk: siteVersionValues.length > 0 && siteVersionValues.every((v) => v === '0.3.2')
+        footerHas040: footerText.includes('0.4.0') && !/0\.3\.[012]/.test(footerText),
+        cardFooterOk: relPath !== '404.html' || (Boolean(cardFooter) && cardFooterText.includes('0.4.0') && !/0\.3\.[012]/.test(cardFooterText)),
+        siteVersionOk: siteVersionValues.length > 0 && siteVersionValues.every((v) => v === '0.4.0')
       };
     }, rel);
 
@@ -942,9 +941,9 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
     if (audit.hasOverflow) defects.push(`horizontal overflow (${audit.scrollWidth} > ${audit.innerWidth})`);
     if (audit.headerOverlaps.length) defects.push(audit.headerOverlaps.join('; '));
     if (audit.brokenImgs.length) defects.push(`broken images: ${audit.brokenImgs.join(', ')}`);
-    if (!audit.footerHas032) defects.push('site footer missing 0.3.2 or still shows 0.3.0/0.3.1 after hydration');
-    if (!audit.cardFooterOk) defects.push('card footer missing 0.3.2 or still shows 0.3.0/0.3.1 after hydration');
-    if (!audit.siteVersionOk) defects.push('[data-wk-site-version] did not preserve 0.3.2 after hydration');
+    if (!audit.footerHas040) defects.push('site footer missing 0.4.0 or still shows 0.3.x after hydration');
+    if (!audit.cardFooterOk) defects.push('card footer missing 0.4.0 or still shows 0.3.x after hydration');
+    if (!audit.siteVersionOk) defects.push('[data-wk-site-version] did not preserve 0.4.0 after hydration');
 
     recordCheck(
       defects.length === 0,

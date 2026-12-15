@@ -35,7 +35,7 @@
         <span class="wk-brand-mark" data-wk-brand-short>WK</span>
         <span class="wk-site-brand-meta">
           <span class="wk-site-brand-name" data-wk-brand>Wakuframe</span>
-          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.3.2</span></span>
+          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.4.0</span></span>
         </span>
       </a>
 
@@ -89,7 +89,7 @@
       <div class="wk-container">
         <div class="wk-hero-grid">
           <div class="wk-hero-copy">
-            <span class="wk-site-kicker">Pra-1.0 (v0.3.2) · Gratis &amp; Open Source</span>
+            <span class="wk-site-kicker">Pra-1.0 (v0.4.0) · Gratis &amp; Open Source</span>
             <h1 class="wk-hero-title">Bikin dashboard admin bergaya neo-brutalist yang tegas dan kontras tinggi.</h1>
             <p class="wk-hero-desc">Dibangun dengan HTML, CSS, dan sedikit JavaScript polos — tinggal pakai tata letak, formulir, tabel, dan tema siap jalan di backend apa pun.</p>
             <div class="wk-hero-actions">
@@ -294,7 +294,7 @@
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">03 · Mulai memakai</span>
           <h2>Cara memasang Wakuframe hari ini</h2>
-          <p class="wk-site-lead">Gunakan salah satu jalur aktif di bawah ini (tag rilis terbit terakhir saat ini v0.2.0 sebelum v0.3.2 di-tag). Paket npm, Packagist, dan PyPI belum dipublikasikan.</p>
+          <p class="wk-site-lead">Gunakan salah satu jalur aktif di bawah ini (tag rilis terbit terakhir saat ini v0.2.0 sebelum v0.4.0 di-tag). Paket npm, Packagist, dan PyPI belum dipublikasikan.</p>
         </div>
 
         <div class="wk-grid wk-grid-cols-2 wk-gap-6 wk-mb-6">
@@ -390,35 +390,35 @@
       <div class="wk-container">
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">04 · Mobile &amp; aksesibilitas</span>
-          <h2>Sudah dicek di layar kecil hingga lebar, jujur soal batasannya</h2>
+          <h2>Sudah dicek di Chrome, Firefox, dan mesin Safari — jujur soal batasannya</h2>
           <p class="wk-site-lead">Tombol nyaman disentuh di ponsel, tabel merapikan diri di layar sempit, dan teks tetap kontras di ketiga tema.</p>
         </div>
 
         <div class="wk-grid wk-grid-cols-2 wk-gap-6">
           <article class="wk-card">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">Sudah dicek di Chromium</h3>
-              <span class="wk-badge wk-badge--success">Chromium</span>
+              <h3 class="wk-card-title">Dicek otomatis di 3 mesin browser</h3>
+              <span class="wk-badge wk-badge--success">Chrome · Firefox · WebKit</span>
             </header>
             <div class="wk-card-body">
               <ul class="wk-site-list">
-                <li>Tanpa geser samping dari layar ponsel sempit sampai desktop lebar.</li>
-                <li>Tombol nyaman disentuh, input mobile 16px, dan tabel rapi menumpuk di ponsel.</li>
-                <li>Fokus keyboard jelas dan pasangan warna kontras tinggi di ketiga tema.</li>
+                <li>Sudah aku cek otomatis di Chrome, Firefox, dan mesin Safari (WebKit) tanpa geser samping dari 320px sampai 1440px.</li>
+                <li>Tombol nyaman disentuh, input ponsel 16px, menu drawer, dropdown, dan tooltip sudah dicek di ketiganya.</li>
+                <li>Fokus keyboard terlihat jelas dan pasangan warna kontras tinggi di ketiga tema.</li>
               </ul>
             </div>
           </article>
 
           <article class="wk-card wk-card--accent">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">Belum diuji</h3>
+              <h3 class="wk-card-title">Belum diuji di iPhone / HP asli</h3>
               <span class="wk-badge wk-badge--warning">Scope</span>
             </header>
             <div class="wk-card-body">
-              <p class="wk-mb-4">Aku belum menguji Wakuframe di Firefox, Safari, maupun langsung di iPhone atau iPad sungguhan.</p>
+              <p class="wk-mb-4">Belum diuji langsung di iPhone nyata atau HP Android nyata — baru uji otomatis di lingkungan desktop/CI.</p>
               <div class="wk-flex wk-flex-wrap wk-gap-3">
                 <a class="wk-btn wk-btn--secondary" href="../KNOWN-ISSUES.md">Baca Isu Diketahui</a>
-                <a class="wk-btn wk-btn--secondary" href="../pages/showcase.html">Lihat Pameran Komponen</a>
+                <a class="wk-btn wk-btn--secondary" href="../docs/REAL-DEVICE-CHECKLIST.md">Cek Daftar Ponsel Nyata</a>
               </div>
             </div>
           </article>
@@ -428,9 +428,9 @@
           <summary>Detail teknis</summary>
           <div class="wk-tech-details-body">
             <ul class="wk-site-list">
-              <li>Diperiksa otomatis lewat scripts/qa.mjs dan scripts/qa-render.mjs pada Playwright Chromium headless (lebar 320px, 375px, 414px, 768px, 1024px, dan 1440px).</li>
-              <li>Emulasi sentuh 375px memverifikasi target sentuh &gt;= 44x44px, input mobile 16px, .wk-table--stack, dan .wk-bottom-nav.</li>
-              <li>Kontras WCAG AA terprogram &gt;= 4.5:1 di seluruh pasangan warna tema default, dark, dan mint, serta atribut ARIA dan fokus keyboard.</li>
+              <li>Diperiksa otomatis lewat GitHub Actions CI (scripts/qa.mjs, scripts/qa-render.mjs, scripts/qa-site.mjs) pada Chromium, Firefox, dan WebKit headless (320px, 375px, 414px, 768px, 1024px, dan 1440px).</li>
+              <li>Emulasi sentuh 375px memverifikasi target sentuh &gt;= 44x44px, input mobile 16px, dropdown/tooltip outside-tap, .wk-table--stack, dan .wk-bottom-nav.</li>
+              <li>Kontras WCAG AA terprogram &gt;= 4.5:1 di seluruh pasangan warna tema default, dark, dan mint; catatan perbedaan kosmetik antar mesin tercatat di KNOWN-ISSUES.md.</li>
             </ul>
             <div>
               <a class="wk-btn wk-btn--sm wk-btn--secondary" href="../docs/accessibility-browsers/index.html">Baca catatan aksesibilitas &amp; browser</a>
@@ -488,7 +488,7 @@
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">06 · Status &amp; peta jalan</span>
           <h2>Status pra-1.0 dan langkah berikutnya</h2>
-          <p class="wk-site-lead">Wakuframe saat ini berada di versi v0.3.2 (pra-1.0). Nama kelas, variabel tema, dan fungsi JavaScript masih bisa disesuaikan sebelum rilis 1.0.</p>
+          <p class="wk-site-lead">Wakuframe saat ini berada di versi v0.4.0 (pra-1.0). Nama kelas, variabel tema, dan fungsi JavaScript masih bisa disesuaikan sebelum rilis 1.0.</p>
         </div>
 
         <div class="wk-grid wk-grid-cols-3 wk-gap-5 wk-mb-6">
@@ -512,11 +512,11 @@
           </article>
           <article class="wk-card">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">Uji Firefox &amp; Safari</h3>
+              <h3 class="wk-card-title">Uji di iPhone &amp; Android nyata</h3>
               <span class="wk-badge wk-badge--primary">Terencana</span>
             </header>
             <div class="wk-card-body">
-              <p>Memeriksa tata letak dan komponen di Firefox, Safari, serta perangkat ponsel sungguhan.</p>
+              <p>Menjalankan daftar cek 10 menit di perangkat fisik sebelum membekukan API v1.0.</p>
             </div>
           </article>
         </div>
@@ -561,7 +561,7 @@
             <span class="wk-brand-mark" data-wk-brand-short>WK</span>
             <div>
               <strong class="wk-text-lg" data-wk-brand>Wakuframe</strong>
-              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.3.2</span></div>
+              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.4.0</span></div>
             </div>
           </div>
           <p class="wk-text-sm wk-text-muted">Kit UI admin neo-brutalist bergaris tegas yang tinggal pasang di proyek web apa pun. Gratis dan open source di bawah Lisensi MIT.</p>
@@ -603,7 +603,7 @@
 
       <div class="wk-site-footer-bottom">
         <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; oleh Wakuteka &middot; MIT License</p>
-        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.3.2</span> (pre-1.0)</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.4.0</span> (pre-1.0)</p>
       </div>
     </div>
   </footer>
