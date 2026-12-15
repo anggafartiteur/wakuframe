@@ -1,0 +1,137 @@
+# Wakuframe Product Roadmap
+
+Wakuframe is an original, pre-1.0 neo-brutalist admin UI kit built with plain HTML, CSS, and minimal vanilla JavaScript.
+
+## Current State (Honest Snapshot)
+
+- **Released (`v0.4.0`):** `v0.4.0` is tagged and published on GitHub (`v0.3.1` and `v0.3.2` were never tagged; `v0.4.0` was the next release tag after `v0.2.0`). Automated cross-browser CI (`chromium`, `firefox`, `webkit`) passes all 6 kit demo pages (`39/0` checks per engine) and all public website pages (`278/0` checks per engine) across `320px` to `1440px` plus `375px` touch emulation.
+- **Install & stack status:** `plain-html`, local `npm pack` + Vite 8 build, and PHP CLI / `composer validate` checks are verified. Full Laravel, Vite/Next.js, Django, and Tier 2 starters are being proven with live CI smoke tests in `0.5.0`.
+- **Real-device checks:** Checked on real phones (**Samsung Galaxy Flip 5** and **iPhone 17 Pro**) and worked; broader coverage across other phones and OS versions remains unverified (see [REAL-DEVICE-CHECKLIST.md](REAL-DEVICE-CHECKLIST.md) and [KNOWN-ISSUES.md](../KNOWN-ISSUES.md)).
+- **Current gzip budget status:** Monolithic `dist/wakuframe.min.css` is `10.17 KB` (`10,170 B` / `12 KB` budget) and `dist/wakuframe.min.js` is `~8.0 KB` (`8,029 B` min+gzip), which `0.5.0` resolves structurally via per-component budgets and `wakuframe-core.min.js`.
+
+---
+
+## Standing Rules
+
+1. **Clean-Room Rule (Strict):** Every component, layout, page, `wk-` class name, markup pattern, copy block, and SVG/illustration in Wakuframe must be our own original implementation. Do not copy, paste, or adapt source code, markup structure, class names, copy, or assets from Tabler, Brutopia, Bootstrap, or any other UI kit.
+2. **Third-Party Plugins Are Never Bundled:** Wakuframe ships token-based override CSS, integration guides, and live demo examples only. Third-party plugin JS/CSS is installed or loaded separately by the user.
+3. **Tokens First, Zero Hard-Coded Colors:** Every component and page reads from CSS custom properties (`--wk-*`) only.
+4. **Logical CSS for RTL Readiness (New Rule):** From `0.5.0` onward, all new CSS must use CSS logical properties (`margin-inline-start`, `padding-inline`, `inset-inline`, `text-align: start`, etc.) instead of physical `left`/`right`. A one-time audit of existing CSS runs inside `0.6.0` right before color expansion.
+5. **Honest Status Labeling:** Never mark an ecosystem, browser, or device as verified unless the actual test ran and passed. Use `planned` and release order rather than calendar dates.
+6. **Public Product Scope:** This roadmap covers product features, quality gates, and release ordering only.
+
+---
+
+## Standard Definition of Done (Every Release)
+
+Every `0.x` release is done only when all of the following pass:
+
+- [ ] Dedicated documentation page and live interactive demo for every item in scope
+- [ ] Keyboard navigation and screen-reader basics verified (focus visibility, landmarks, labels, ARIA states)
+- [ ] Zero horizontal page overflow and clean responsive behavior from `320px` to `1440px`, with `>= 44x44px` mobile tap targets and `>= 16px` mobile input text
+- [ ] Three-browser CI green across `chromium`, `firefox`, and `webkit` (plus Tier 0 static checks)
+- [ ] Themed strictly from design tokens (`--wk-*`), passing WCAG AA (`>= 4.5:1`) text contrast across shipped themes
+- [ ] New CSS written with logical properties (`inline`/`block`, `start`/`end`)
+- [ ] Documented in `CHANGELOG.md` and current `KNOWN-ISSUES.md`
+- [ ] Bundle and per-component size budgets green
+
+---
+
+## Detailed Documents
+
+- **Per-release goals, scope, dependencies, checklists, and risks:** [roadmap/releases.md](roadmap/releases.md)
+- **Per-item mini-spec table (components and pages):** [roadmap/items.md](roadmap/items.md)
+- **Third-party plugin candidates, verified licenses, and recommendations:** [roadmap/plugins.md](roadmap/plugins.md)
+- **Every change vs. the original wishlist (with one-line reasons):** [roadmap/CHANGES-FROM-WISHLIST.md](roadmap/CHANGES-FROM-WISHLIST.md)
+
+---
+
+## Validated Release Sequence (Updated With Owner Decisions)
+
+### Phase 1 — Proving Phase
+
+| Version | Goal | Status |
+| :--- | :--- | :--- |
+| **0.4.0** | Automated Chromium, Firefox, and WebKit CI checks (next tag after `v0.2.0`; `v0.3.1`/`v0.3.2` were never tagged) | Released |
+| **0.5.0** | Split modular size budgets (`wakuframe-core` + `budgets.json`), prove one real app per major stack in CI (`Laravel`, `Vite`, `Django`, `Static`), record owner decisions | In progress |
+
+### Phase 2 — Color, Theme & Package Distribution
+
+| Version | Goal | Status |
+| :--- | :--- | :--- |
+| **0.6.0** | One-time existing CSS logical-property (`RTL`) audit + full palette scales, semantic color tokens, automated contrast rules, and color docs (awaiting detailed color spec) | Planned |
+| **0.7.0** | Unified theme customization: light/dark mode, preset schemes, accent color picker, font family, corner radius, and persisted preference | Planned |
+| **0.8.0** | First public package releases on npm, Packagist, and PyPI with verified publish workflows | Planned |
+
+### Phase 3 — Core & Form Components
+
+| Version | Goal | Status |
+| :--- | :--- | :--- |
+| **0.9.0** | Overlays and interactive disclosures (`accordion`, `offcanvas`, `dropdowns`, `modals`, `confirm dialog`, `popover`, `tabs`, `toggler`) | Planned |
+| **0.9.1** | Core surfaces, banners, and status primitives (`cards` + actions + masonry, `banner`, `cookie banner`, `alerts`, `toast`, `avatars`, `badges`, `tags`, `buttons`, `switch`) | Planned |
+| **0.10.0** | Navigation, progress, and loading feedback (`navigation`, `pagination`, `steps`, `segmented control`, `scroll spy`, `progress`, `placeholder`, `text shimmer`, `page loader`) | Planned |
+| **0.10.1** | Lists, readable typography, keycaps, dividers, and copyable code (`list`, `icon list`, `typography`, `divider`, `kbd`, `inline code`, `code block`, `clipboard`) | Planned |
+| **0.11.0** | Core form elements, layouts, numeric/password helpers, and rating (`form elements`, `form layout`, `number input`, `password strength`, `star rating`) | Planned |
+| **0.11.1** | Advanced and formatted form controls (`input mask`, `OTP input`, `combobox`, `phone input`) | Planned |
+
+### Phase 4 — Priority Plugins, Data & Media Components
+
+| Version | Goal | Status |
+| :--- | :--- | :--- |
+| **0.12.0** | **Priority plugin themes** pulled forward (`charts`, `datatables`, `rich text editor`) — theme CSS + docs/examples only | Planned |
+| **0.13.0** | Structured data display and status timelines (`tables`, `data grid`, `signal`, `tracking`, `timeline`) | Planned |
+| **0.13.1** | Media galleries and device mockups (`carousel`, `gallery`, `photogrid`, `hover gallery`, `image labels`, `mockup browser`) | Planned |
+
+### Phase 5 — Application & Domain Pages
+
+| Version | Goal | Status |
+| :--- | :--- | :--- |
+| **0.14.0** | Authentication and account recovery pages (`sign in` variants, `sign up`, `forgot password`, `2-step verification`, `lock screen`) | Planned |
+| **0.14.1** | Onboarding, legal, error, and blank system pages (`onboarding`, `terms of service`, `404`, `500`, `maintenance`, `blank`, `empty`) | Planned |
+| **0.15.0** | Checkout, billing, cart, invoice templates, and `@media print` stylesheet (`billing`, `pay`, `shopping cart`, `invoice`, `print stylesheet`) | Planned |
+| **0.15.1** | Plan display, trial, and license management templates (`pricing cards`, `pricing table`, `settings plan`, `trial ended`, `license`) | Planned |
+| **0.16.0** | Admin operations and monitoring pages (`users`, `activity`, `logs`, `tasks`, `uptime monitor`, `widgets`) | Planned |
+| **0.16.1** | Workspace settings, self-service pages, and quick launcher (`settings`, `search results`, `FAQ`, `wizard`, `job listing`, `command palette`) | Planned |
+| **0.16.2** | Communication interface pages (`email inbox`, `chat`) | Planned |
+
+### Phase 6 — Remaining Plugin Themes (External Libraries, Theme CSS + Docs Only)
+
+| Version | Goal | Status |
+| :--- | :--- | :--- |
+| **0.17.0** | Remaining data & picker plugins (`date picker`, `color picker`) | Planned |
+| **0.17.1** | Interaction plugins (`dropzone`, `sortable`, `lightbox`, `tour`) | Planned |
+| **0.18.0** | Large plugins (`fullcalendar`, `map`) | Planned |
+
+### Phase 7 — Localization, Polish & 1.0 Stability
+
+| Version | Goal | Status |
+| :--- | :--- | :--- |
+| **0.19.0** | Built-in kit UI strings & plugin locale hooks (`English` + `Indonesian` first, more later) and full `RTL` layout verification (docs remain English-only until after `1.0.0`) | Planned |
+| **0.20.0** | Full accessibility audit, bundle/performance pass, and early-user feedback fixes | Planned |
+| **1.0.0** | Stable public release with locked CSS classes, token contract, and migration guide | Planned |
+
+---
+
+## Architecture Risks & Mitigations
+
+1. **Bundle Size Budget Pressure:** Monolithic `dist/wakuframe.min.js` hit `~8.0 KB` gzip. Adding `accordion`, `offcanvas`, `combobox`, `carousel`, `clipboard`, and `command palette` into one monolithic file will break mobile budgets.
+   - *Mitigation:* Starting in `0.5.0`, `wakuframe-core` stays strict under core gzip budgets, modular `dist/components/*` files carry individual per-component budgets + clean dependency checks, and the full bundle tracks an informational documented ceiling.
+2. **Naming & Token Stability Before `1.0.0`:** Publishing packages in `0.8.0` puts `--wk-*` tokens and `.wk-*` class names into external apps before all components exist.
+   - *Mitigation:* Freeze the core palette and semantic token contract in `0.6.0`–`0.7.0`, publish `0.8.0` under a `0.x` SemVer stability notice (one minor-version deprecation warning for renames once published), and lock public tokens/classes in `1.0.0`.
+3. **Why Colors (`0.6.0`), Logical CSS (`0.6.0`), and Themes (`0.7.0`) Precede Components:** Auditing existing CSS for logical properties and defining color scales/dark-mode/radius tokens before `0.9.0` avoids rewriting 40+ components later.
+4. **How Multi-Language Support Affects Components:** `date picker`, `fullcalendar`, `number input`, `phone input`, `password strength`, `clipboard` feedback, and validation summaries expose translatable strings or `RTL` geometry. Introduce a lightweight `Wakuframe.setStrings(...)` / `data-wk-i18n-*` hook in `0.11.x`–`0.12.0` ahead of full `0.19.0` localization (`English` + `Indonesian` first).
+
+---
+
+## After `1.0.0` / Ideas Backlog
+
+- **Deferred from pre-1.0 wishlist (approved):** `marketing` landing blocks, `music` player template, `signatures` generator page, `text features` showcase block.
+- **Additional docs languages:** Deep technical documentation remains English-only until after `1.0.0`.
+- **Optional pre-1.0 baseline check:** Native `<input type="file">` input styling (`0.11.0` or `0.17.1` companion if needed before Dropzone).
+
+---
+
+## Recorded Owner Decisions & Remaining Open Input
+
+1. **Recorded:** Tags `v0.3.1`/`v0.3.2` skipped (`v0.4.0` was the first tag after `v0.2.0`); `marketing`/`music`/`signatures`/`text features` deferred to After `1.0.0`; 8 missing items (`confirm dialog`, `popover`, `divider/kbd`, `OTP input`, `timeline`, `print stylesheet`, `command palette`, `RTL support`) scheduled; `0.19.0` targets kit strings & plugin locales (`EN` + `ID` first) with English-only docs until after `1.0.0`; **`datatables`, `charts`, and `rich text editor`** pulled forward to `0.12.0`.
+2. **Still Needed Before `0.6.0` Begins — Detailed Color Specification:** Palette names, base hues, shade step count, light/dark surface & ink mapping rules, contrast targets (AA vs AAA), brand defaults, status colors, and chart palette order.

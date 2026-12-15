@@ -1,0 +1,227 @@
+# Wakuframe Release Details
+
+Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP.md#standard-definition-of-done-every-release) in addition to the release-specific gates listed here. Status labels use **Planned** and version ordering instead of calendar dates.
+
+---
+
+## Proving Phase
+
+### 0.4.0 — Cross-Browser CI Verification *(Released; First Tag After `v0.2.0`)*
+- **Goal:** Prove every kit demo page and public site page across Chromium, Firefox, and WebKit automatically in CI.
+- **Scope:** `.github/workflows/ci.yml` (`fast` + `browsers` matrix), engine-aware `qa-render.mjs` & `qa-site.mjs`, minimal cross-browser fixes, `docs/TESTING.md`, `docs/REAL-DEVICE-CHECKLIST.md`. (`v0.3.1` and `v0.3.2` were never tagged; `v0.4.0` rolled everything forward.)
+- **Dependencies:** `v0.2.0` baseline.
+- **Done when:** Tagged `v0.4.0`, GitHub Release published with `dist/`, three-browser CI green (`39/0` kit, `278/0` site), and live install links updated to `@v0.4.0`.
+- **Risks:** Real-phone coverage beyond `Samsung Galaxy Flip 5` and `iPhone 17 Pro` remains unverified.
+
+### 0.5.0 — Size Budgets & Real Stack Smoke Tests
+- **Goal:** Fix JS/CSS size headroom structurally via `wakuframe-core` + `budgets.json` and boot real Laravel, Vite, Django, and Static apps in CI.
+- **Scope:**
+  - Owner roadmap decisions recorded (`docs/ROADMAP.md`, `docs/roadmap/*`, `CHANGELOG.md`, `KNOWN-ISSUES.md`)
+  - Modular size budgets (`budgets.json`), `wakuframe-core.min.js`, automatic component dependency sandbox checks in `scripts/qa.mjs`, per-file size table in `scripts/build.mjs`
+  - Live CI `stacks` smoke tests (`Laravel`, `Vite`, `Django`, `Static` from release zip + `file://`) verifying HTTP `200`, `375px`/`1280px` layout, drawer/modal/dropdown/tabs, theme persistence, and dynamic fragment re-initialization (`Wakuframe.init(slot)`)
+- **Dependencies:** `v0.4.0` tag and release zip on GitHub.
+- **Done when:** Budget checks and dependency rules pass in `fast`, all 4 stacks + 3 browser engines pass in CI, `docs/INSTALLATION.md` reflects verified CI statuses honestly, and `0.5.0` PR merges cleanly.
+- **Risks:** Stack CI runtimes downloading dependencies (`composer create-project`, `pip`); mitigate with CI caches and under-6m timeouts.
+
+---
+
+## Foundation & Distribution Phase
+
+### 0.6.0 — RTL CSS Audit & Color System *(Awaiting Owner Color Spec)*
+- **Goal:** Audit existing CSS for logical properties and define full palette scales, semantic color tokens, automated contrast verification, and color docs before adding components.
+- **Scope:**
+  - One-time audit of existing `src/css/` & `themes/` converting physical `left`/`right` properties to logical CSS (`margin-inline-start`, `padding-inline`, `inset-inline`, `text-align: start`)
+  - Multi-step palette scales in `src/css/tokens-core.css`, updated semantic roles in `src/css/tokens-semantic.css`, chart/accent palettes, automated WCAG AA/AAA contrast checks in `scripts/qa.mjs`, and dedicated Color documentation page
+- **Dependencies:** `0.5.0` + owner's detailed color specification.
+- **Done when:** All themes pass automated contrast matrices, existing core CSS uses logical properties cleanly, zero unused tokens exist, and `showcase.html` + `docs/` render full swatch scales.
+- **Risks:** Breaking `--wk-color-*` names after `0.8.0` publish; freeze core color token names here.
+
+### 0.7.0 — Theme Engine & Persisted Customization
+- **Goal:** Give users first-class light/dark switching, preset color schemes, accent color selection, font family, corner radius, and saved browser preferences.
+- **Scope:** Built-in light/dark tokens (expanding existing `themes/dark.css` seed), 3+ preset themes, live theme/accent/font/radius customizer panel, `localStorage` persistence.
+- **Dependencies:** `0.6.0` color tokens.
+- **Done when:** All components and demo pages pass contrast and `320–1440px` layout checks across light, dark, sharp/rounded radius, and font presets; preference persists across reloads and respects `prefers-color-scheme` fallback.
+- **Risks:** Neo-brutalist hard shadows staying legible in dark mode; verify dark shadow/border contrast tokens carefully.
+
+### 0.8.0 — First Public Package Release (npm, Packagist, PyPI)
+- **Goal:** Publish signed, clean `wakuframe` packages to npm, Packagist, and PyPI verified against `0.5.0` runtime smoke setups.
+- **Scope:** Final package metadata audit, registry publishes (`npm`, `Packagist`, `PyPI`), live `cdn.jsdelivr.net/npm/wakuframe@...` SRI snippets, and `docs/RELEASE-CHECKLIST.md` updates.
+- **Dependencies:** `0.5.0` (verified starters), `0.6.0`, `0.7.0`.
+- **Done when:** `npm install wakuframe`, `composer require wakuframe/wakuframe-php`, and `pip install wakuframe` install cleanly in fresh sandboxes and pass smoke checks; 2FA and provenance verified.
+- **Risks:** Naming collisions or broken package export paths; run dry-runs and name checks before publishing.
+
+---
+
+## Components Phase
+
+> **Standing Rules (`0.9.0+`):** New CSS must use logical properties (`inline`/`block`, `start`/`end`) instead of physical `left`/`right`. Modular `dist/components/*` files obey single-component budgets and `budgets.json` dependency checks.
+
+### 0.9.0 — Overlays, Confirmations & Popovers
+- **Goal:** Deliver accessible overlay, drawer, tab, confirm dialog, popover, and disclosure widgets with subtree re-init support.
+- **Scope:** `accordion`, `offcanvas`, `confirm dialog`, `popover`, `toggler`, plus verified refinements to existing `dropdowns`, `modals`, and `tabs`.
+- **Dependencies:** `0.7.0` theme tokens.
+- **Done when:** Focus trapping, `Escape` dismissal, `Arrow` keys, `aria-expanded`/`aria-controls`, confirm promise/event flow, and `Wakuframe.init()`/`destroy()` pass in all 3 CI engines.
+- **Risks:** Scroll-lock conflicts between nested `offcanvas`, `modal`, and mobile `.wk-sidebar`; share one lock reference counter.
+
+### 0.9.1 — Core Surfaces, Banners & Status Primitives
+- **Goal:** Complete foundational surface cards, inline/floating alerts, banners, and compact status tags.
+- **Scope:** `cards` (extended with `sample cards`, `card actions`, `card masonry`), `banner`, `cookie banner`, `alerts` (extend), `toast` (extend), `avatars` (extend with stacks/sizes), `badges` (extend), `tags` (removable/filter chips), `buttons` (extend), `switch` (extend).
+- **Dependencies:** `0.9.0` (`toggler` / `dropdowns` for card actions).
+- **Done when:** Masonry cards reflow cleanly (`320–1440px`), removable tags work by keyboard, cookie banner dismisses without layout shift, size budget respected.
+- **Risks:** Multi-column masonry tab-order quirks; use CSS layout preserving DOM reading order.
+
+### 0.10.0 — Navigation, Progress & Loading States
+- **Goal:** Provide step-by-step progress, segmented toggles, section tracking, and loading skeletons/loaders.
+- **Scope:** `navigation` (extend), `pagination` (extend), `steps`, `segmented control`, `scroll spy`, `progress` (extend), `placeholder` (skeleton blocks), `text shimmer`, `page loader`.
+- **Dependencies:** `0.7.0` theme tokens, `0.9.0` nav helpers.
+- **Done when:** `scroll spy` updates active links smoothly, `text shimmer` and `page loader` honor `prefers-reduced-motion`, and `segmented control` meets `44px` tap targets.
+- **Risks:** Animated shimmers/spinners failing reduced-motion checks; provide static high-contrast fallbacks.
+
+### 0.10.1 — Lists, Typography, Keycaps, Dividers & Copyable Code
+- **Goal:** Standardize vertical lists, dividers, keycaps (`kbd`), readable typography helpers, and copy-ready code blocks.
+- **Scope:** `list`, `icon list`, `typography`, `divider`, `kbd`, `inline code`, `code block`, `clipboard` (plus lightweight `setStrings` hook prep for copy feedback).
+- **Dependencies:** `0.7.0` font/theme tokens, `0.9.1` badges/buttons.
+- **Done when:** `clipboard` announces copy state via `aria-live`, works over `http://` and `file://`, and `code block` scrolls inside `320px` cards without page overflow.
+- **Risks:** Clipboard async races in offline contexts; preserve the `file://`-safe synchronous fallback.
+
+### 0.11.0 — Form Foundations & Numeric/Rating Inputs
+- **Goal:** Expand core inputs and form layouts with numeric steppers, password feedback, and accessible star ratings.
+- **Scope:** `form elements` (extend), `form layout`, `number input` (`+/-` steppers `>= 44px`), `password strength` meter (`aria-live`), `star rating`.
+- **Dependencies:** `0.9.1` buttons/badges, `0.10.0` progress bars.
+- **Done when:** Mobile inputs stay `>= 16px`, `star rating` uses keyboard-operable radio semantics, and `password strength` does not rely on color alone.
+- **Risks:** Stepper buttons cramping `320px` fields; enforce clean wrapping.
+
+### 0.11.1 — Advanced, Masked & OTP Form Controls
+- **Goal:** Deliver masked inputs, reusable OTP inputs, searchable comboboxes, and international phone inputs as standalone opt-in JS modules.
+- **Scope:** `input mask`, `OTP input`, `combobox` (searchable select + multi-select with tags), `phone input` (country prefix + validation).
+- **Dependencies:** `0.9.0` dropdowns, `0.9.1` tags, `0.11.0` form elements.
+- **Done when:** `combobox` implements ARIA listbox keyboard navigation cleanly across all 3 engines; `OTP input` supports paste and SMS `one-time-code`; all ship cleanly under `dist/components/`.
+- **Risks:** Android IME / composition events breaking cursor position in `input mask`; test input events defensively.
+
+---
+
+## Priority Plugins, Data & Media Components
+
+### 0.12.0 — Priority Plugin Themes (`charts`, `datatables`, `rich text editor`)
+- **Goal:** Ship neo-brutalist theme CSS, docs, and live examples for the owner's top 3 prioritized external plugins immediately after form components.
+- **Scope:** `charts` (`Chart.js` / `Apache ECharts`), `datatables` (`Tabulator` / `Grid.js`), `rich text editor` (`Quill` / `Tiptap` / `Lexical` — permissive TinyMCE alternatives).
+- **Dependencies:** `0.6.0` chart/color tokens, `0.7.0` theme switching, `0.11.x` form components.
+- **Done when:** Zero plugin vendor code is bundled in `dist/`, plugin themes respond automatically to `light`/`dark`/accent/RTL token changes, and `375px` touch + keyboard examples pass CI.
+- **Risks:** Licensing pitfalls (`TinyMCE` `GPLv2+`, `ApexCharts` `<$2M` limit, `DataTables Editor` commercial); enforce permissive defaults documented in [plugins.md](plugins.md).
+
+### 0.13.0 — Structured Data Display, Status & Timeline
+- **Goal:** Upgrade tables into structured data grids alongside signal, tracking, and vertical audit timelines.
+- **Scope:** `tables` (extend), `data grid`, `signal`, `tracking`, `timeline`.
+- **Dependencies:** `0.9.1` badges/buttons, `0.10.0` pagination, `0.11.0` form elements, `0.12.0` plugin alignment.
+- **Done when:** `data grid` supports `.wk-table-wrap` and `.wk-table--stack`; `timeline`, `signal`, and `tracking` convey state via text/ARIA, not color alone.
+- **Risks:** Sticky table headers colliding with sticky topbar z-index; lock z-index hierarchy against layout tokens.
+
+### 0.13.1 — Media, Carousels & Browser Mockups
+- **Goal:** Add clean-room media galleries, accessible image overlays, responsive carousels, and presentation frames.
+- **Scope:** `carousel`, `gallery`, `photogrid`, `hover gallery` (with tap/focus support), `image labels`, `mockup browser`.
+- **Dependencies:** `0.9.1` cards/badges, `0.10.0` steps/indicators.
+- **Done when:** `carousel` supports swipe, Prev/Next buttons, `prefers-reduced-motion`, and keyboard navigation; `hover gallery` works via tap and `:focus-within`; explicit aspect ratios avoid layout shift.
+- **Risks:** Clean-room media discipline; use generated/SVG assets or properly noticed sources only.
+
+---
+
+## Application & Domain Pages Phase
+
+### 0.14.0 — Authentication & Account Security Pages
+- **Goal:** Ship complete sign-in, sign-up, recovery, 2-step verification (reusing `OTP input`), and lock screen page templates.
+- **Scope:** `sign in` (extend), `sign in link`, `sign in with illustration`, `sign in with cover`, `sign up`, `forgot password`, `2-step verification`, `2-step verification code`, `lock screen`.
+- **Dependencies:** `0.11.0` form layout + password strength, `0.11.1` `OTP input` + `input mask`.
+- **Done when:** All 9 pages pass keyboard tab order, validation states, `320px` auth-card fit, and zero console errors across all 3 engines.
+- **Risks:** Duplicate markup across 4 sign-in variants; share one clean layout modifier pattern.
+
+### 0.14.1 — Onboarding, Legal & System Error Pages
+- **Goal:** Complete onboarding, terms of service, HTTP error, maintenance, and empty-shell starter templates.
+- **Scope:** `onboarding`, `terms of service`, `404` (extend), `500`, `maintenance`, `blank page`, `empty page`.
+- **Dependencies:** `0.9.1` cards/buttons, `0.10.0` steps/typography.
+- **Done when:** `500` and `maintenance` reuse the minimal error layout cleanly without extra scripts; `onboarding` steps work by keyboard and mobile touch.
+- **Risks:** Scope creep in `onboarding` (keep as template markup).
+
+### 0.15.0 — Billing, Checkout, Invoice & Print Stylesheet
+- **Goal:** Provide payment, cart, invoice, billing profile templates, and a clean `@media print` stylesheet.
+- **Scope:** `billing`, `pay`, `shopping cart`, `invoice`, `print stylesheet` (`@media print` rules for clean invoice/logs printing).
+- **Dependencies:** `0.11.0` number input/form layout, `0.11.1` input mask, `0.13.0` tables.
+- **Done when:** All 4 templates render cleanly at `320px`, `invoice` prints cleanly without sidebar/topbar clutter via `@media print`, and no real payment keys/scripts are included.
+- **Risks:** Complex line-item tables overflowing `320px`; enforce `.wk-table--stack` or responsive summary blocks.
+
+### 0.15.1 — Plan, Pricing Display, Trial & License Pages
+- **Goal:** Provide user-app admin UI templates for pricing displays, subscription plan switches, trial expiry, and software licenses.
+- **Scope:** `pricing cards`, `pricing table`, `settings plan`, `trial ended`, `license`. *(UI template layouts for user applications; Wakuframe itself remains free and open source.)*
+- **Dependencies:** `0.9.1` cards/badges/switch, `0.10.0` segmented control, `0.10.1` clipboard, `0.15.0` billing patterns.
+- **Done when:** Monthly/annual switch updates accessible prices/states cleanly; comparison table stacks cleanly on mobile; license key block integrates `clipboard`.
+- **Risks:** `pricing cards` and `pricing table` duplicating feature lists; share one template data structure.
+
+### 0.16.0 — Operations & Monitoring Pages
+- **Goal:** Build core admin operational pages for users, activity, logs, tasks, monitoring, and widgets.
+- **Scope:** `users`, `activity`, `logs`, `tasks`, `uptime monitor`, `widgets`.
+- **Dependencies:** `0.9.1` avatars/badges/tags, `0.12.0` charts/datatables, `0.13.0` data grid/signal/tracking/timeline, `0.15.0` print stylesheet (helpful for `logs`).
+- **Done when:** `logs` wraps cleanly at `320px`, `tasks` filters and `uptime monitor` bars work without hover-only tooltips, and all pages reuse library components only.
+- **Risks:** High component density hurting mobile readability; require stacked mobile cards for dense rows.
+
+### 0.16.1 — Workspace Settings, Search, FAQ, Wizard, Jobs & Command Palette
+- **Goal:** Deliver settings, search results, FAQ, wizard, job listing templates, plus the global `Ctrl+K` command palette.
+- **Scope:** `settings`, `search results`, `FAQ`, `wizard`, `job listing`, `command palette`.
+- **Dependencies:** `0.9.0` accordion/modals, `0.10.0` steps/pagination, `0.10.1` `kbd`, `0.11.1` combobox filtering.
+- **Done when:** `command palette` opens with keyboard shortcut & topbar trigger button (mobile touch), traps focus, and filters cleanly; `wizard` shifts focus on step changes.
+- **Risks:** Bloated JS bundle; ship `command palette` as an opt-in `dist/components/` module.
+
+### 0.16.2 — Communication Pages (Email Inbox & Chat)
+- **Goal:** Build responsive multi-pane inbox and chat templates suitable for desktop split views and narrow mobile screens.
+- **Scope:** `email inbox`, `chat`.
+- **Dependencies:** `0.9.0` offcanvas, `0.9.1` avatars/badges/buttons, `0.10.1` list, `0.11.0` forms.
+- **Done when:** Folder/conversation lists collapse into usable mobile panels at `320px–767px` without trapping focus or overflowing horizontally.
+- **Risks:** Split panes failing at `320px–767px`; build single-pane mobile drill-down first.
+
+---
+
+## Remaining Plugins Phase (External Libraries: Theme CSS + Docs + Examples Only)
+
+### 0.17.0 — Date & Color Picker Plugin Themes
+- **Goal:** Ship token-driven theme CSS and examples for date pickers and color pickers.
+- **Scope:** `date picker` (`Flatpickr` / `Vanilla Calendar Pro`), `color picker` (`Coloris` / `Pickr`).
+- **Dependencies:** `0.7.0` theme switching, `0.11.x` forms.
+- **Done when:** Popups adapt to `light`/`dark`/RTL modes, support keyboard & `375px` touch without viewport clipping, and respect `16px` mobile font sizes.
+- **Risks:** Fixed popup positioning overflowing `320px`; enforce responsive positioning helpers.
+
+### 0.17.1 — Interaction Plugin Themes
+- **Goal:** Theme and document dropzone uploaders, drag-and-drop sorting, media lightboxes, and product tours.
+- **Scope:** `dropzone` (`FilePond` / `Uppy` / `Dropzone`), `sortable` (`SortableJS` / `Dragula`), `lightbox` (`GLightbox` / `PhotoSwipe`), `tour` (`Driver.js` / `TourGuide JS`).
+- **Dependencies:** `0.7.0` theme tokens, `0.13.1` media galleries.
+- **Done when:** Docs show Move Up/Down keyboard controls for `sortable`; `lightbox`/`tour` restore focus on close; `AGPLv3`/commercial tour libraries remain excluded.
+- **Risks:** Keyboard a11y gaps in drag-and-drop; always pair drag handles with button controls.
+
+### 0.18.0 — Remaining Large Plugin Themes (`fullcalendar`, `map`)
+- **Goal:** Theme and document full calendars and interactive maps with permissive tile/license guidance.
+- **Scope:** `fullcalendar` (`FullCalendar Standard` / `EventCalendar`), `map` (`Leaflet` / `MapLibre GL JS`).
+- **Dependencies:** `0.7.0` theme tokens, `0.17.0` date picker patterns.
+- **Done when:** Standard/open-source calendar views theme cleanly in light/dark/RTL modes; map demos display `"© OpenStreetMap contributors"` and point to **OpenFreeMap** / self-hosted **Protomaps** instead of commercial `tile.openstreetmap.org`.
+- **Risks:** Premium scheduler add-ons and OSM tile rate limits confusing users; document boundaries clearly.
+
+---
+
+## Localization, Polish & 1.0 Stability Phase
+
+### 0.19.0 — Kit Localization (`EN` + `ID` First) & Full RTL Verification
+- **Goal:** Ship built-in kit UI string dictionaries (`English` + `Indonesian` first, extensible to more locales), plugin locale wiring, and complete `RTL` layout verification across all components (while keeping technical documentation English-only until after `1.0.0`).
+- **Scope:** `Wakuframe.setStrings(...)` / `data-wk-i18n-*` for built-in labels (`Close`, `Menu`, `Copy`/`Copied`, validation/password strings, pagination/dialog prompts), documented locale integration for `charts`/`datatables`/`date picker`/`fullcalendar`, and full `dir="rtl"` multi-viewport Playwright matrix in CI.
+- **Dependencies:** `0.6.0` logical CSS audit + all component & plugin releases through `0.18.0`.
+- **Done when:** Built-in EN and ID kit dictionaries swap cleanly at runtime, date/calendar/table plugins format locales cleanly, and `dir="rtl"` passes zero overflow across all 3 engines.
+- **Risks:** Long localized strings clipping narrow `320px` controls; include EN + ID + RTL stress checks in CI.
+
+### 0.20.0 — Final Polish, Performance & User Feedback Pass
+- **Goal:** Audit accessibility, optimize CSS/JS bundle weights and rendering performance, and resolve issues reported by early `0.8.0–0.19.0` users.
+- **Scope:** Full ARIA/keyboard/screen-reader audit, physical phone spot checks (`Samsung Galaxy Flip 5`, `iPhone 17 Pro`, plus additional hardware where available), dead-token cleanup, per-component size audit, and API ergonomics cleanup.
+- **Dependencies:** `0.19.0`.
+- **Done when:** Zero open P0/P1 issues in `KNOWN-ISSUES.md`, every component passes 3-engine CI, and deprecations are finalized before `1.0.0`.
+- **Risks:** Breaking API refinements discovered late; finalize all renames before tagging `1.0.0`.
+
+### 1.0.0 — Stable Release
+- **Goal:** Lock Wakuframe's CSS class contract, `--wk-*` design token architecture, and JS public API under strict SemVer stability.
+- **Scope:** Stable packages on npm, Packagist, and PyPI; `1.0` migration notes; long-term compatibility contract.
+- **Dependencies:** `0.20.0`.
+- **Done when:** Every `0.x` deprecation note is resolved, verified stacks install `1.0.0` cleanly, CI is 100% green across browsers and stacks, and release tag + SRI hashes are published.
+- **Risks:** Prematurely tagging `1.0.0` with unverified package entries; gate strictly on `0.20.0`.
