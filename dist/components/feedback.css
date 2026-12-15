@@ -295,7 +295,7 @@
 }
 
 .wk-dropdown-item--danger {
-  color: var(--wk-color-danger);
+  color: var(--wk-role-danger-ink);
 }
 
 .wk-dropdown-item--danger:hover,

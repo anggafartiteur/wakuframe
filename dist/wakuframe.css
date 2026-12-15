@@ -3,37 +3,59 @@
 
 @layer tokens {
   :root {
-    /* === Raw Color Palette === */
-    --wk-raw-cream: #F4F1EA;
-    --wk-raw-cream-subtle: #EAE5D9;
-    --wk-raw-cream-muted: #DCD6C8;
-    --wk-raw-white: #FFFFFF;
-    --wk-raw-ink: #111111;
-    --wk-raw-gray-700: #4A4A4A;
+    /* === Neutral Anchors === */
+    --wk-neutral-black: #111111;
+    --wk-neutral-white: #FFFFFF;
+    --wk-neutral-paper: #FFFBF0;
 
-    --wk-raw-yellow: #FFE500;
-    --wk-raw-yellow-hover: #F2D600;
-    --wk-raw-yellow-soft: #FFF7B2;
+    /* === Hue Families (12): fill / on-fill / ink (Pop Classic Light Anchors) === */
+    --wk-hue-blue-fill: #5B8DFF;
+    --wk-hue-blue-on-fill: var(--wk-neutral-black);
+    --wk-hue-blue-ink: #4368BD;
 
-    --wk-raw-indigo: #5B3DF5;
-    --wk-raw-indigo-hover: #4829E0;
-    --wk-raw-indigo-soft: #EDE9FE;
+    --wk-hue-azure-fill: #55B8FF;
+    --wk-hue-azure-on-fill: var(--wk-neutral-black);
+    --wk-hue-azure-ink: #35729E;
 
-    --wk-raw-green: #22C55E;
-    --wk-raw-green-hover: #16A34A;
-    --wk-raw-green-soft: #DCFCE7;
+    --wk-hue-indigo-fill: #8B6CFF;
+    --wk-hue-indigo-on-fill: var(--wk-neutral-black);
+    --wk-hue-indigo-ink: #6F56CC;
 
-    --wk-raw-amber: #FF9F1C;
-    --wk-raw-amber-hover: #E68A00;
-    --wk-raw-amber-soft: #FEF3C7;
+    --wk-hue-purple-fill: #C27CFF;
+    --wk-hue-purple-on-fill: var(--wk-neutral-black);
+    --wk-hue-purple-ink: #8857B2;
 
-    --wk-raw-red: #D62828;
-    --wk-raw-red-hover: #B91C1C;
-    --wk-raw-red-soft: #FEE2E2;
+    --wk-hue-pink-fill: #FF7EB6;
+    --wk-hue-pink-on-fill: var(--wk-neutral-black);
+    --wk-hue-pink-ink: #A35174;
 
-    --wk-raw-sky: #38BDF8;
-    --wk-raw-sky-hover: #0EA5E9;
-    --wk-raw-sky-soft: #E0F2FE;
+    --wk-hue-red-fill: #FF5A5F;
+    --wk-hue-red-on-fill: var(--wk-neutral-black);
+    --wk-hue-red-ink: #BD4346;
+
+    --wk-hue-orange-fill: #FF9F43;
+    --wk-hue-orange-on-fill: var(--wk-neutral-black);
+    --wk-hue-orange-ink: #995F28;
+
+    --wk-hue-yellow-fill: #FFD93D;
+    --wk-hue-yellow-on-fill: var(--wk-neutral-black);
+    --wk-hue-yellow-ink: #7A681D;
+
+    --wk-hue-lime-fill: #B8F23A;
+    --wk-hue-lime-on-fill: var(--wk-neutral-black);
+    --wk-hue-lime-ink: #58741C;
+
+    --wk-hue-green-fill: #3DDC84;
+    --wk-hue-green-on-fill: var(--wk-neutral-black);
+    --wk-hue-green-ink: #227B4A;
+
+    --wk-hue-teal-fill: #2EDFC0;
+    --wk-hue-teal-on-fill: var(--wk-neutral-black);
+    --wk-hue-teal-ink: #197868;
+
+    --wk-hue-cyan-fill: #4CD9F0;
+    --wk-hue-cyan-on-fill: var(--wk-neutral-black);
+    --wk-hue-cyan-ink: #297582;
 
     --wk-raw-backdrop: rgba(17, 17, 17, 0.55);
 
@@ -96,48 +118,78 @@
 /* === src/css/tokens-semantic.css === */
 @layer tokens {
   :root {
-    /* === Semantic Color Roles === */
-    --wk-color-bg: var(--wk-raw-cream);
-    --wk-color-surface: var(--wk-raw-white);
-    --wk-color-surface-subtle: var(--wk-raw-cream-subtle);
-    --wk-color-surface-muted: var(--wk-raw-cream-muted);
+    /* === Theme Roles (9: primary, secondary, success, warning, danger, info, black, white, paper) === */
+    --wk-role-black: var(--wk-neutral-black);
+    --wk-role-white: var(--wk-neutral-white);
+    --wk-role-paper: var(--wk-neutral-paper);
 
-    --wk-color-ink: var(--wk-raw-ink);
-    --wk-color-ink-muted: var(--wk-raw-gray-700);
-    --wk-color-ink-inverse: var(--wk-raw-white);
-    --wk-color-border: var(--wk-raw-ink);
+    --wk-role-primary-fill: var(--wk-hue-indigo-fill);
+    --wk-role-primary-on-fill: var(--wk-hue-indigo-on-fill);
+    --wk-role-primary-ink: var(--wk-hue-indigo-ink);
 
-    --wk-color-primary: var(--wk-raw-yellow);
-    --wk-color-primary-hover: var(--wk-raw-yellow-hover);
-    --wk-color-primary-soft: var(--wk-raw-yellow-soft);
-    --wk-color-primary-ink: var(--wk-raw-ink);
+    --wk-role-secondary-fill: var(--wk-hue-pink-fill);
+    --wk-role-secondary-on-fill: var(--wk-hue-pink-on-fill);
+    --wk-role-secondary-ink: var(--wk-hue-pink-ink);
 
-    --wk-color-accent: var(--wk-raw-indigo);
-    --wk-color-accent-hover: var(--wk-raw-indigo-hover);
-    --wk-color-accent-soft: var(--wk-raw-indigo-soft);
-    --wk-color-accent-ink: var(--wk-raw-white);
+    --wk-role-success-fill: var(--wk-hue-green-fill);
+    --wk-role-success-on-fill: var(--wk-hue-green-on-fill);
+    --wk-role-success-ink: var(--wk-hue-green-ink);
 
-    --wk-color-success: var(--wk-raw-green);
-    --wk-color-success-hover: var(--wk-raw-green-hover);
-    --wk-color-success-soft: var(--wk-raw-green-soft);
-    --wk-color-success-ink: var(--wk-raw-ink);
+    --wk-role-warning-fill: var(--wk-hue-yellow-fill);
+    --wk-role-warning-on-fill: var(--wk-hue-yellow-on-fill);
+    --wk-role-warning-ink: var(--wk-hue-yellow-ink);
 
-    --wk-color-warning: var(--wk-raw-amber);
-    --wk-color-warning-hover: var(--wk-raw-amber-hover);
-    --wk-color-warning-soft: var(--wk-raw-amber-soft);
-    --wk-color-warning-ink: var(--wk-raw-ink);
+    --wk-role-danger-fill: var(--wk-hue-red-fill);
+    --wk-role-danger-on-fill: var(--wk-hue-red-on-fill);
+    --wk-role-danger-ink: var(--wk-hue-red-ink);
 
-    --wk-color-danger: var(--wk-raw-red);
-    --wk-color-danger-hover: var(--wk-raw-red-hover);
-    --wk-color-danger-soft: var(--wk-raw-red-soft);
-    --wk-color-danger-ink: var(--wk-raw-white);
+    --wk-role-info-fill: var(--wk-hue-cyan-fill);
+    --wk-role-info-on-fill: var(--wk-hue-cyan-on-fill);
+    --wk-role-info-ink: var(--wk-hue-cyan-ink);
 
-    --wk-color-info: var(--wk-raw-sky);
-    --wk-color-info-hover: var(--wk-raw-sky-hover);
-    --wk-color-info-soft: var(--wk-raw-sky-soft);
-    --wk-color-info-ink: var(--wk-raw-ink);
+    /* === Semantic Color Roles (Component Interface) === */
+    --wk-color-bg: var(--wk-role-paper);
+    --wk-color-surface: var(--wk-role-white);
+    --wk-color-surface-subtle: color-mix(in srgb, var(--wk-role-paper) 92%, var(--wk-role-black));
+    --wk-color-surface-muted: color-mix(in srgb, var(--wk-role-paper) 84%, var(--wk-role-black));
 
-    --wk-color-focus: var(--wk-raw-indigo);
+    --wk-color-ink: var(--wk-role-black);
+    --wk-color-ink-muted: color-mix(in srgb, var(--wk-role-black) 75%, var(--wk-role-paper));
+    --wk-color-ink-inverse: var(--wk-role-white);
+    --wk-color-border: var(--wk-role-black);
+    --wk-color-shadow: var(--wk-color-border);
+
+    --wk-color-primary: var(--wk-role-primary-fill);
+    --wk-color-primary-hover: color-mix(in srgb, var(--wk-role-primary-fill) 86%, var(--wk-role-white));
+    --wk-color-primary-soft: color-mix(in srgb, var(--wk-role-primary-fill) 18%, var(--wk-role-paper));
+    --wk-color-primary-ink: var(--wk-role-primary-on-fill);
+
+    --wk-color-accent: var(--wk-role-secondary-fill);
+    --wk-color-accent-hover: color-mix(in srgb, var(--wk-role-secondary-fill) 86%, var(--wk-role-white));
+    --wk-color-accent-soft: color-mix(in srgb, var(--wk-role-secondary-fill) 18%, var(--wk-role-paper));
+    --wk-color-accent-ink: var(--wk-role-secondary-on-fill);
+
+    --wk-color-success: var(--wk-role-success-fill);
+    --wk-color-success-hover: color-mix(in srgb, var(--wk-role-success-fill) 86%, var(--wk-role-white));
+    --wk-color-success-soft: color-mix(in srgb, var(--wk-role-success-fill) 18%, var(--wk-role-paper));
+    --wk-color-success-ink: var(--wk-role-success-on-fill);
+
+    --wk-color-warning: var(--wk-role-warning-fill);
+    --wk-color-warning-hover: color-mix(in srgb, var(--wk-role-warning-fill) 86%, var(--wk-role-white));
+    --wk-color-warning-soft: color-mix(in srgb, var(--wk-role-warning-fill) 18%, var(--wk-role-paper));
+    --wk-color-warning-ink: var(--wk-role-warning-on-fill);
+
+    --wk-color-danger: var(--wk-role-danger-fill);
+    --wk-color-danger-hover: color-mix(in srgb, var(--wk-role-danger-fill) 86%, var(--wk-role-white));
+    --wk-color-danger-soft: color-mix(in srgb, var(--wk-role-danger-fill) 18%, var(--wk-role-paper));
+    --wk-color-danger-ink: var(--wk-role-danger-on-fill);
+
+    --wk-color-info: var(--wk-role-info-fill);
+    --wk-color-info-hover: color-mix(in srgb, var(--wk-role-info-fill) 86%, var(--wk-role-white));
+    --wk-color-info-soft: color-mix(in srgb, var(--wk-role-info-fill) 18%, var(--wk-role-paper));
+    --wk-color-info-ink: var(--wk-role-info-on-fill);
+
+    --wk-color-focus: var(--wk-role-primary-ink);
     --wk-color-backdrop: var(--wk-raw-backdrop);
 
     /* === Borders & Radius === */
@@ -146,10 +198,10 @@
     --wk-radius: var(--wk-raw-radius);
 
     /* === Hard Offset Shadows (No Blur) === */
-    --wk-shadow-none: 0 0 0 0 var(--wk-color-border);
-    --wk-shadow-sm: 2px 2px 0 0 var(--wk-color-border);
-    --wk-shadow-md: 4px 4px 0 0 var(--wk-color-border);
-    --wk-shadow-lg: 6px 6px 0 0 var(--wk-color-border);
+    --wk-shadow-none: 0 0 0 0 var(--wk-color-shadow);
+    --wk-shadow-sm: 2px 2px 0 0 var(--wk-color-shadow);
+    --wk-shadow-md: 4px 4px 0 0 var(--wk-color-shadow);
+    --wk-shadow-lg: 6px 6px 0 0 var(--wk-color-shadow);
 
     /* === Spacing Scale === */
     --wk-space-0: var(--wk-raw-space-0);
@@ -200,6 +252,34 @@
     --wk-container-max: var(--wk-raw-container-max);
     --wk-touch-target: var(--wk-raw-touch-target);
   }
+}
+
+@layer overrides {
+  [data-wk-primary="blue"] { --wk-role-primary-fill: var(--wk-hue-blue-fill); --wk-role-primary-on-fill: var(--wk-hue-blue-on-fill); --wk-role-primary-ink: var(--wk-hue-blue-ink); }
+  [data-wk-primary="azure"] { --wk-role-primary-fill: var(--wk-hue-azure-fill); --wk-role-primary-on-fill: var(--wk-hue-azure-on-fill); --wk-role-primary-ink: var(--wk-hue-azure-ink); }
+  [data-wk-primary="indigo"] { --wk-role-primary-fill: var(--wk-hue-indigo-fill); --wk-role-primary-on-fill: var(--wk-hue-indigo-on-fill); --wk-role-primary-ink: var(--wk-hue-indigo-ink); }
+  [data-wk-primary="purple"] { --wk-role-primary-fill: var(--wk-hue-purple-fill); --wk-role-primary-on-fill: var(--wk-hue-purple-on-fill); --wk-role-primary-ink: var(--wk-hue-purple-ink); }
+  [data-wk-primary="pink"] { --wk-role-primary-fill: var(--wk-hue-pink-fill); --wk-role-primary-on-fill: var(--wk-hue-pink-on-fill); --wk-role-primary-ink: var(--wk-hue-pink-ink); }
+  [data-wk-primary="red"] { --wk-role-primary-fill: var(--wk-hue-red-fill); --wk-role-primary-on-fill: var(--wk-hue-red-on-fill); --wk-role-primary-ink: var(--wk-hue-red-ink); }
+  [data-wk-primary="orange"] { --wk-role-primary-fill: var(--wk-hue-orange-fill); --wk-role-primary-on-fill: var(--wk-hue-orange-on-fill); --wk-role-primary-ink: var(--wk-hue-orange-ink); }
+  [data-wk-primary="yellow"] { --wk-role-primary-fill: var(--wk-hue-yellow-fill); --wk-role-primary-on-fill: var(--wk-hue-yellow-on-fill); --wk-role-primary-ink: var(--wk-hue-yellow-ink); }
+  [data-wk-primary="lime"] { --wk-role-primary-fill: var(--wk-hue-lime-fill); --wk-role-primary-on-fill: var(--wk-hue-lime-on-fill); --wk-role-primary-ink: var(--wk-hue-lime-ink); }
+  [data-wk-primary="green"] { --wk-role-primary-fill: var(--wk-hue-green-fill); --wk-role-primary-on-fill: var(--wk-hue-green-on-fill); --wk-role-primary-ink: var(--wk-hue-green-ink); }
+  [data-wk-primary="teal"] { --wk-role-primary-fill: var(--wk-hue-teal-fill); --wk-role-primary-on-fill: var(--wk-hue-teal-on-fill); --wk-role-primary-ink: var(--wk-hue-teal-ink); }
+  [data-wk-primary="cyan"] { --wk-role-primary-fill: var(--wk-hue-cyan-fill); --wk-role-primary-on-fill: var(--wk-hue-cyan-on-fill); --wk-role-primary-ink: var(--wk-hue-cyan-ink); }
+
+  [data-wk-secondary="blue"] { --wk-role-secondary-fill: var(--wk-hue-blue-fill); --wk-role-secondary-on-fill: var(--wk-hue-blue-on-fill); --wk-role-secondary-ink: var(--wk-hue-blue-ink); }
+  [data-wk-secondary="azure"] { --wk-role-secondary-fill: var(--wk-hue-azure-fill); --wk-role-secondary-on-fill: var(--wk-hue-azure-on-fill); --wk-role-secondary-ink: var(--wk-hue-azure-ink); }
+  [data-wk-secondary="indigo"] { --wk-role-secondary-fill: var(--wk-hue-indigo-fill); --wk-role-secondary-on-fill: var(--wk-hue-indigo-on-fill); --wk-role-secondary-ink: var(--wk-hue-indigo-ink); }
+  [data-wk-secondary="purple"] { --wk-role-secondary-fill: var(--wk-hue-purple-fill); --wk-role-secondary-on-fill: var(--wk-hue-purple-on-fill); --wk-role-secondary-ink: var(--wk-hue-purple-ink); }
+  [data-wk-secondary="pink"] { --wk-role-secondary-fill: var(--wk-hue-pink-fill); --wk-role-secondary-on-fill: var(--wk-hue-pink-on-fill); --wk-role-secondary-ink: var(--wk-hue-pink-ink); }
+  [data-wk-secondary="red"] { --wk-role-secondary-fill: var(--wk-hue-red-fill); --wk-role-secondary-on-fill: var(--wk-hue-red-on-fill); --wk-role-secondary-ink: var(--wk-hue-red-ink); }
+  [data-wk-secondary="orange"] { --wk-role-secondary-fill: var(--wk-hue-orange-fill); --wk-role-secondary-on-fill: var(--wk-hue-orange-on-fill); --wk-role-secondary-ink: var(--wk-hue-orange-ink); }
+  [data-wk-secondary="yellow"] { --wk-role-secondary-fill: var(--wk-hue-yellow-fill); --wk-role-secondary-on-fill: var(--wk-hue-yellow-on-fill); --wk-role-secondary-ink: var(--wk-hue-yellow-ink); }
+  [data-wk-secondary="lime"] { --wk-role-secondary-fill: var(--wk-hue-lime-fill); --wk-role-secondary-on-fill: var(--wk-hue-lime-on-fill); --wk-role-secondary-ink: var(--wk-hue-lime-ink); }
+  [data-wk-secondary="green"] { --wk-role-secondary-fill: var(--wk-hue-green-fill); --wk-role-secondary-on-fill: var(--wk-hue-green-on-fill); --wk-role-secondary-ink: var(--wk-hue-green-ink); }
+  [data-wk-secondary="teal"] { --wk-role-secondary-fill: var(--wk-hue-teal-fill); --wk-role-secondary-on-fill: var(--wk-hue-teal-on-fill); --wk-role-secondary-ink: var(--wk-hue-teal-ink); }
+  [data-wk-secondary="cyan"] { --wk-role-secondary-fill: var(--wk-hue-cyan-fill); --wk-role-secondary-on-fill: var(--wk-hue-cyan-on-fill); --wk-role-secondary-ink: var(--wk-hue-cyan-ink); }
 }
 
 /* === src/css/base.css === */
@@ -288,7 +368,7 @@ p:last-child {
 }
 
 a {
-  color: var(--wk-color-accent);
+  color: var(--wk-role-secondary-ink);
   font-weight: var(--wk-font-bold);
   text-decoration: underline;
   text-decoration-thickness: var(--wk-border-width);
@@ -296,7 +376,7 @@ a {
 }
 
 a:hover {
-  color: var(--wk-color-accent-hover);
+  color: var(--wk-role-primary-ink);
 }
 
 ul,
@@ -886,7 +966,7 @@ textarea {
 }
 
 .wk-breadcrumb-list a:hover {
-  color: var(--wk-color-accent);
+  color: var(--wk-role-secondary-ink);
   text-decoration: underline;
 }
 
@@ -1266,7 +1346,7 @@ textarea {
 
 .wk-label--required::after {
   content: " *";
-  color: var(--wk-color-danger);
+  color: var(--wk-role-danger-ink);
   font-weight: var(--wk-font-black);
 }
 
@@ -2129,8 +2209,8 @@ textarea {
 }
 
 .wk-breadcrumb-item a:hover {
-  color: var(--wk-color-accent);
-  border-bottom-color: var(--wk-color-accent);
+  color: var(--wk-role-secondary-ink);
+  border-block-end-color: var(--wk-role-secondary-ink);
 }
 
 .wk-breadcrumb-current {
@@ -2889,7 +2969,7 @@ textarea {
 }
 
 .wk-dropdown-item--danger {
-  color: var(--wk-color-danger);
+  color: var(--wk-role-danger-ink);
 }
 
 .wk-dropdown-item--danger:hover,
@@ -3417,6 +3497,12 @@ textarea {
 
 .wk-text-muted { color: var(--wk-color-ink-muted); }
 .wk-text-inverse { color: var(--wk-color-ink-inverse); }
+.wk-text-primary { color: var(--wk-role-primary-ink); }
+.wk-text-secondary { color: var(--wk-role-secondary-ink); }
+.wk-text-success { color: var(--wk-role-success-ink); }
+.wk-text-warning { color: var(--wk-role-warning-ink); }
+.wk-text-danger { color: var(--wk-role-danger-ink); }
+.wk-text-info { color: var(--wk-role-info-ink); }
 
 .wk-font-normal { font-weight: var(--wk-font-normal); }
 .wk-font-medium { font-weight: var(--wk-font-medium); }

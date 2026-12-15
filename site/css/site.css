@@ -826,7 +826,7 @@
 }
 
 .wk-site-footer-link:hover {
-  color: var(--wk-color-accent);
+  color: var(--wk-role-secondary-ink);
 }
 
 .wk-site-footer-bottom {

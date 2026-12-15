@@ -142,6 +142,10 @@ window.WAKUFRAME_SEARCH_INDEX = [
         "text": "Tier 2: Semantic Tokens (--wk-*)"
       },
       {
+        "id": "color-usage-rules-fill-on-fill-ink",
+        "text": "Color Usage Rules (fill, on-fill, ink)"
+      },
+      {
         "id": "built-in-themes-default-dark-mint",
         "text": "Built-In Themes (default, dark, mint)"
       },
