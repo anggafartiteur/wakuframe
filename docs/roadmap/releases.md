@@ -13,7 +13,7 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 - **Done when:** Tagged `v0.4.0`, GitHub Release published with `dist/`, three-browser CI green (`39/0` kit, `278/0` site), and live install links updated to `@v0.4.0`.
 - **Risks:** Real-phone coverage beyond `Samsung Galaxy Flip 5` and `iPhone 17 Pro` remains unverified.
 
-### 0.5.0 — Size Budgets & Real Stack Smoke Tests *(Done; Tag Pending Approval)*
+### 0.5.0 — Size Budgets & Real Stack Smoke Tests *(Released)*
 - **Goal:** Fix JS/CSS size headroom structurally via `wakuframe-core` + `budgets.json` and boot real Laravel, Vite, Django, and Static apps in CI.
 - **Scope:**
   - Owner roadmap decisions recorded (`docs/ROADMAP.md`, `docs/roadmap/*`, `CHANGELOG.md`, `KNOWN-ISSUES.md`)
@@ -27,21 +27,31 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 
 ## Foundation & Distribution Phase
 
-### 0.6.0 — RTL CSS Audit & Color System *(Awaiting Owner Color Spec)*
-- **Goal:** Audit existing CSS for logical properties and define full palette scales, semantic color tokens, automated contrast verification, and color docs before adding components.
+### 0.6.0 — Colors, Palettes, Light/Dark & Landing Customizer *(Planned)*
+- **Goal:** Ship Wakuframe's 12-hue semantic role architecture, three dual-mode palettes, zero-flash theme engine, and interactive landing-page color customizer.
 - **Scope:**
-  - One-time audit of existing `src/css/` & `themes/` converting physical `left`/`right` properties to logical CSS (`margin-inline-start`, `padding-inline`, `inset-inline`, `text-align: start`)
-  - Multi-step palette scales in `src/css/tokens-core.css`, updated semantic roles in `src/css/tokens-semantic.css`, chart/accent palettes, automated WCAG AA/AAA contrast checks in `scripts/qa.mjs`, and dedicated Color documentation page
-- **Dependencies:** `0.5.0` + owner's detailed color specification.
-- **Done when:** All themes pass automated contrast matrices, existing core CSS uses logical properties cleanly, zero unused tokens exist, and `showcase.html` + `docs/` render full swatch scales.
-- **Risks:** Breaking `--wk-color-*` names after `0.8.0` publish; freeze core color token names here.
+  - `12` hue families (`blue`, `azure`, `indigo`, `purple`, `pink`, `red`, `orange`, `yellow`, `lime`, `green`, `teal`, `cyan`) exposing `fill`, `on-fill`, and `ink` tokens, `3` neutrals (`black`, `white`, `paper`), and `9` semantic roles (`primary`, `secondary`, `success`, `warning`, `danger`, `info`, `black`, `white`, `paper`)
+  - Three palettes (`Pop Classic`, `Candy Pastel`, `Acid Mono`) with Light, Dark, and System modes, maintaining AA contrast across every palette x mode x hue combination
+  - External synchronous `<head>` boot script (no flash), optional `Wakuframe.theme` JS module (`get`, `set`, `reset`, `wk:theme-change`), interactive landing-page customizer (`Try the colors` / `Coba warnanya`), auto-generated Colors docs page, and updated `showcase.html`
+- **Dependencies:** `0.5.0` modular budgets.
+- **Done when:** Automated contrast matrix (`3` palettes x `2` modes x `12` hues + dark border/shadow visibility) passes, customizer persists safely with blocked-storage fallback, all three browser engines pass, and new CSS uses logical properties.
+- **Risks:** Neo-brutalist hard shadows disappearing against dark paper; enforce non-black border/shadow tokens in dark variants and check automatically in CI.
 
-### 0.7.0 — Theme Engine & Persisted Customization
-- **Goal:** Give users first-class light/dark switching, preset color schemes, accent color selection, font family, corner radius, and saved browser preferences.
-- **Scope:** Built-in light/dark tokens (expanding existing `themes/dark.css` seed), 3+ preset themes, live theme/accent/font/radius customizer panel, `localStorage` persistence.
-- **Dependencies:** `0.6.0` color tokens.
-- **Done when:** All components and demo pages pass contrast and `320–1440px` layout checks across light, dark, sharp/rounded radius, and font presets; preference persists across reloads and respects `prefers-color-scheme` fallback.
-- **Risks:** Neo-brutalist hard shadows staying legible in dark mode; verify dark shadow/border contrast tokens carefully.
+### 0.6.1 — Full 11-Step Color Scales, Contrast Warnings & RTL CSS Audit *(Planned)*
+- **Goal:** Expand the 12 color hues into full 11-step scales, add custom-palette contrast warnings and hand-tuned ink refinements, and finish the one-time RTL logical-property audit of existing CSS.
+- **Scope:**
+  - Full `11`-step hue scales derived from `0.6.0` anchors, owner hand-tuned ink refinements, and runtime/helper contrast warnings for user-defined palettes
+  - One-time audit of remaining physical `left`/`right` declarations in pre-`0.5.0` `src/css/` & `themes/` files converted to CSS logical properties (`margin-inline-start`, `padding-inline`, `inset-inline`, `text-align: start`)
+- **Dependencies:** `0.6.0` color roles and palettes.
+- **Done when:** All 11-step scales generate cleanly without unused tokens, custom-palette warnings flag AA failures clearly, and existing core CSS uses logical properties cleanly.
+- **Risks:** Breaking `--wk-color-*` names before `0.8.0` publish; keep `0.6.0` role names stable.
+
+### 0.7.0 — Typography, Corner Radius & Kit-Wide Preferences *(Planned)*
+- **Goal:** Add font family and corner radius customization on top of the `0.6.x` color system and apply all user choices cleanly across the whole kit.
+- **Scope:** Font family presets, corner radius scale choices (`0` sharp default through subtle rounded options), unified preference persistence across pages and demo templates, and expanded customizer controls.
+- **Dependencies:** `0.6.0` theme engine and `0.6.1` color scales.
+- **Done when:** All components and demo pages pass contrast and `320–1440px` layout checks across palette, light/dark, font, and corner-radius combinations.
+- **Risks:** Radius or font metric shifts causing wrapping/overflow at `320px`; re-run full three-browser CI across presets.
 
 ### 0.8.0 — First Public Package Release (npm, Packagist, PyPI)
 - **Goal:** Publish signed, clean `wakuframe` packages to npm, Packagist, and PyPI verified against `0.5.0` runtime smoke setups.
