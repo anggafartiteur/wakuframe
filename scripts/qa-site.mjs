@@ -1074,6 +1074,9 @@ async function runBrowserChecks(opts) {
             });
             if (!tab2Active) localFail = true;
             track(tab2Active, 'Live tabs', 'Landing page .wk-tabs switches panels interactively');
+          } catch (err) {
+            localFail = true;
+            track(false, 'Landing interactive', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
           } finally {
             if (opts.trace) {
               if (localFail) {
@@ -1118,6 +1121,9 @@ async function runBrowserChecks(opts) {
             const isClosed = await page.evaluate(() => !document.getElementById('wk-site-nav')?.classList.contains('wk-site-nav--open'));
             if (!isClosed) localFail = true;
             track(isClosed, 'Mobile drawer', 'Closes on close button tap');
+          } catch (err) {
+            localFail = true;
+            track(false, 'Mobile drawer', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
           } finally {
             if (opts.trace) {
               if (localFail) {
@@ -1216,6 +1222,9 @@ async function runBrowserChecks(opts) {
             const docThemeOk = docThemeAttr === 'dark';
             if (!docThemeOk) localFail = true;
             track(docThemeOk, 'Docs theme preview', 'Live theme switcher switches docs page to dark theme');
+          } catch (err) {
+            localFail = true;
+            track(false, 'Docs interactive', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
           } finally {
             if (opts.trace) {
               if (localFail) {
@@ -1260,6 +1269,9 @@ async function runBrowserChecks(opts) {
             const sidebarClosed = await page.evaluate(() => !document.getElementById('wk-sidebar')?.classList.contains('wk-sidebar--open'));
             if (!sidebarClosed) localFail = true;
             track(sidebarClosed, 'Docs mobile drawer', 'Closes on close button tap');
+          } catch (err) {
+            localFail = true;
+            track(false, 'Docs mobile drawer', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
           } finally {
             if (opts.trace) {
               if (localFail) {

@@ -82,6 +82,7 @@ jobs:
         run: node scripts/qa-render.mjs --engines=${{ matrix.engine }} --trace
 
       - name: Run site multi-viewport & interactive QA (${{ matrix.engine }})
+        if: success() || failure()
         run: node scripts/qa-site.mjs --tier1 --engines=${{ matrix.engine }} --widths=320,375,414,768,1024,1440 --trace
 
       - name: Upload failure screenshots, traces, and HTML reports

@@ -424,7 +424,7 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
 
       // Sidebar drawer: open via tap, measure drawer touch targets, close via backdrop
       const toggle = page.locator('[data-wk-sidebar-toggle]');
-      await toggle.tap();
+      await page.locator('[data-wk-sidebar-toggle]').tap({ timeout: 5000 });
       const afterOpen = await page.evaluate(() => ({
         sidebarOpen: document.querySelector('.wk-sidebar')?.classList.contains('wk-sidebar--open'),
         bodyLocked: document.body.classList.contains('wk-body-locked')
@@ -436,7 +436,7 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
       const drawerTargets = await measureTargets(page, ['.wk-sidebar-close'], ['.wk-sidebar .wk-nav-link']);
       defects.push(...drawerTargets);
 
-      await page.locator('.wk-sidebar-backdrop').tap({ position: { x: 340, y: 400 } });
+      await page.locator('.wk-sidebar-backdrop').tap({ position: { x: 340, y: 400 }, timeout: 5000 });
       const afterBackdrop = await page.evaluate(() => ({
         sidebarOpen: document.querySelector('.wk-sidebar')?.classList.contains('wk-sidebar--open'),
         bodyLocked: document.body.classList.contains('wk-body-locked')
@@ -446,7 +446,7 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
       }
 
       // Reopen, Escape closes & restores focus to toggle
-      await toggle.tap();
+      await toggle.tap({ timeout: 5000 });
       await page.keyboard.press('Escape');
       const afterEsc = await page.evaluate(() => ({
         sidebarOpen: document.querySelector('.wk-sidebar')?.classList.contains('wk-sidebar--open'),
@@ -458,14 +458,14 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
       }
 
       // Reopen, tap .wk-nav-link closes drawer cleanly
-      await toggle.tap();
+      await toggle.tap({ timeout: 5000 });
       await page.evaluate(() => {
         const firstLink = document.querySelector('.wk-sidebar .wk-nav-link');
         if (firstLink) {
           firstLink.addEventListener('click', (e) => e.preventDefault(), { once: true });
         }
       });
-      await page.locator('.wk-sidebar .wk-nav-link').first().tap();
+      await page.locator('.wk-sidebar .wk-nav-link').first().tap({ timeout: 5000 });
       const afterNavLink = await page.evaluate(() => ({
         sidebarOpen: document.querySelector('.wk-sidebar')?.classList.contains('wk-sidebar--open'),
         bodyLocked: document.body.classList.contains('wk-body-locked')
@@ -476,7 +476,7 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
 
       // Dropdown tap open & outside tap close
       const ddToggle = page.locator('#dropdowns-tabs [data-wk-dropdown-toggle]').first();
-      await ddToggle.tap();
+      await ddToggle.tap({ timeout: 5000 });
       const ddOpen = await page.evaluate(() =>
         document.querySelector('#dropdowns-tabs .wk-dropdown')?.classList.contains('wk-dropdown--open')
       );
@@ -486,17 +486,19 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
       const ddTargets = await measureTargets(page, [], ['#dropdowns-tabs .wk-dropdown--open .wk-dropdown-item']);
       defects.push(...ddTargets);
 
-      await page.locator('#dropdowns-tabs-heading').tap();
+      await page.locator('#dropdowns-tabs-heading').tap({ timeout: 5000 });
       const ddClosed = await page.evaluate(() =>
         !document.querySelector('#dropdowns-tabs .wk-dropdown')?.classList.contains('wk-dropdown--open')
       );
       if (!ddClosed) {
         defects.push('Dropdown outside tap close failed');
+        // Force close via Escape so remaining controls underneath can be tested cleanly.
+        await page.keyboard.press('Escape');
       }
 
       // Tabs tap second tab
       const secondTab = page.locator('#dropdowns-tabs [role="tab"]').nth(1);
-      await secondTab.tap();
+      await secondTab.tap({ timeout: 5000 });
       const tabOk = await page.evaluate(() => {
         const t = document.querySelectorAll('#dropdowns-tabs [role="tab"]')[1];
         const p = document.getElementById('wk-demo-panel-audit');
@@ -593,6 +595,18 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
         await page.screenshot({ path: shotPath, fullPage: false, animations: 'disabled' });
         savedShot = path.relative(ROOT_DIR, shotPath).replace(/\\/g, '/');
       }
+    } catch (err) {
+      defects.push(`touch exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
+      try {
+        const activePages = context.pages();
+        if (activePages.length > 0) {
+          fs.mkdirSync(path.dirname(shotPath), { recursive: true });
+          await activePages[0].screenshot({ path: shotPath, fullPage: false, animations: 'disabled' });
+          savedShot = path.relative(ROOT_DIR, shotPath).replace(/\\/g, '/');
+        }
+      } catch {
+        // Ignore screenshot fallback errors.
+      }
     } finally {
       if (traceEnabled) {
         if (defects.length > 0) {
@@ -657,6 +671,18 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
         await page.screenshot({ path: shotPath, fullPage: false, animations: 'disabled' });
         savedShot = path.relative(ROOT_DIR, shotPath).replace(/\\/g, '/');
       }
+    } catch (err) {
+      defects.push(`touch exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
+      try {
+        const activePages = context.pages();
+        if (activePages.length > 0) {
+          fs.mkdirSync(path.dirname(shotPath), { recursive: true });
+          await activePages[0].screenshot({ path: shotPath, fullPage: false, animations: 'disabled' });
+          savedShot = path.relative(ROOT_DIR, shotPath).replace(/\\/g, '/');
+        }
+      } catch {
+        // Ignore screenshot fallback errors.
+      }
     } finally {
       if (traceEnabled) {
         if (defects.length > 0) {
@@ -714,6 +740,18 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
         fs.mkdirSync(path.dirname(shotPath), { recursive: true });
         await page.screenshot({ path: shotPath, fullPage: false, animations: 'disabled' });
         savedShot = path.relative(ROOT_DIR, shotPath).replace(/\\/g, '/');
+      }
+    } catch (err) {
+      defects.push(`touch exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
+      try {
+        const activePages = context.pages();
+        if (activePages.length > 0) {
+          fs.mkdirSync(path.dirname(shotPath), { recursive: true });
+          await activePages[0].screenshot({ path: shotPath, fullPage: false, animations: 'disabled' });
+          savedShot = path.relative(ROOT_DIR, shotPath).replace(/\\/g, '/');
+        }
+      } catch {
+        // Ignore screenshot fallback errors.
       }
     } finally {
       if (traceEnabled) {
