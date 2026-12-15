@@ -1,6 +1,6 @@
 # Wakuframe
 
-**Wakuframe** (`v0.2.0`) is a clean-room, zero-dependency **neo-brutalist admin UI kit** built with plain semantic HTML, `@layer`-ordered CSS custom properties, and progressive IIFE/ESM JavaScript. It works directly over `file://`, behind PHP/Python/Ruby/Go/Java/.NET backends, or inside modern bundlers like Vite.
+**Wakuframe** (`v0.3.2`) is a clean-room, zero-dependency **neo-brutalist admin UI kit** built with plain semantic HTML, `@layer`-ordered CSS custom properties, and progressive IIFE/ESM JavaScript. It works directly over `file://`, behind PHP/Python/Ruby/Go/Java/.NET backends, or inside modern bundlers like Vite.
 
 - **Crisp Neo-Brutalist Visuals:** `2px`/`3px` ink borders, `0px` corners, hard-offset shadows, `>= 4.5:1` WCAG AA contrast across `default`, `dark`, and `mint` themes.
 - **Mobile-First Hardened:** `>= 44x44px` touch targets, `16px` mobile inputs, `safe-area-inset` padding, stacked `.wk-table--stack` mobile tables, `.wk-bottom-nav`, and `prefers-reduced-motion`.
@@ -38,18 +38,18 @@ See [integrations/plain-html/index.html](integrations/plain-html/index.html) or 
 
 ### 2. jsDelivr CDN (GitHub Release Tag)
 
-Load the prebuilt `v0.2.0` bundle directly from GitHub via jsDelivr:
+Load the latest published release bundle (`v0.2.0`) directly from GitHub via jsDelivr:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.css">
 <script src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.js" defer></script>
 ```
 
-See [integrations/cdn/README.md](integrations/cdn/README.md) for theme overrides and Subresource Integrity (`sha384`) instructions. *(Note: npm and Packagist registry packages are coming soon and not yet published; you can download the release archive from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.2.0) or install from a local tarball.)*
+See [integrations/cdn/README.md](integrations/cdn/README.md) for theme overrides and Subresource Integrity (`sha384`) instructions. *(Note: `v0.2.0` is the latest published GitHub Release tag while `v0.3.2` awaits tagging; npm and Packagist registry packages are coming soon and not yet published. You can download the `v0.2.0` release archive from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.2.0) or install `0.3.2` from a local tarball.)*
 
 ### 3. PHP / Laravel / CodeIgniter
 
-Download `dist/` from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.2.0) and copy it to `public/vendor/wakuframe/` (a local Composer path starter is also in [integrations/php/](integrations/php/README.md); Packagist release coming soon):
+Download `dist/` from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.2.0) (latest published tag `v0.2.0`) and copy it to `public/vendor/wakuframe/` (a local Composer path starter is also in [integrations/php/](integrations/php/README.md); Packagist release coming soon):
 
 ```php
 <?php

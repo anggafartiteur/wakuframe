@@ -8,11 +8,11 @@ slug: quick-start
 
 ## Active Distribution Channels Today
 
-Wakuframe `v0.2.0` distributes prebuilt CSS and JavaScript bundles in `dist/` with zero runtime dependencies. Choose one of the active channels below.
+Wakuframe `v0.3.2` distributes prebuilt CSS and JavaScript bundles in `dist/` with zero runtime dependencies. The latest published GitHub Release and CDN tag is `v0.2.0` until `v0.3.2` is tagged. Choose one of the active channels below.
 
 ## Option 1: Plain HTML (`file://` or Static Server)
 
-Download the `v0.2.0` release archive from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.2.0), copy `dist/` into your project, and include `wakuframe.min.css` and `wakuframe.min.js` with relative paths:
+Download the latest published `v0.2.0` release archive from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.2.0), copy `dist/` into your project, and include `wakuframe.min.css` and `wakuframe.min.js` with relative paths:
 
 ```html
 <!DOCTYPE html>
@@ -31,7 +31,7 @@ Download the `v0.2.0` release archive from [GitHub Releases](https://github.com/
           <span class="wk-brand-mark">WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name">Wakuframe</strong>
-            <span class="wk-brand-version">v0.2.0</span>
+            <span class="wk-brand-version">v0.3.2</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -78,7 +78,7 @@ Download the `v0.2.0` release archive from [GitHub Releases](https://github.com/
         <article class="wk-card">
           <header class="wk-card-header">
             <h2 class="wk-card-title">Ready</h2>
-            <span class="wk-badge wk-badge--success">v0.2.0</span>
+            <span class="wk-badge wk-badge--success">v0.3.2</span>
           </header>
           <div class="wk-card-body">
             <p>Wakuframe CSS and JS are active with zero build step.</p>
@@ -95,9 +95,9 @@ Download the `v0.2.0` release archive from [GitHub Releases](https://github.com/
 
 Open the HTML file directly from disk (`file://`) or serve it with any static HTTP server. See the working starter in [integrations/plain-html/index.html]({{root}}integrations/plain-html/index.html).
 
-## Option 2: jsDelivr CDN (GitHub Path `@v0.2.0`)
+## Option 2: jsDelivr CDN (Latest Published Tag `@v0.2.0`)
 
-For online prototypes or backends where you prefer CDN delivery, load the pinned GitHub tag `@v0.2.0` from jsDelivr:
+For online prototypes or backends where you prefer CDN delivery, load the latest published GitHub tag `@v0.2.0` from jsDelivr (this pointer flips to `@v0.3.2` once tagged):
 
 ```html
 <link
@@ -138,4 +138,4 @@ If your page uses `[data-wk-brand]`, `[data-wk-brand-short]`, `[data-wk-tagline]
 > - `composer require wakuframe/wakuframe-php` — **Coming soon (not yet published to Packagist)**
 > - `pip install wakuframe-static` — **Coming soon (not yet published to PyPI)**
 
-If you clone the repository locally, you can test the npm package tarball via `npm pack` (`wakuframe-0.2.0.tgz`) or inspect all ecosystem starters in the [Installation Guide]({{root}}docs/installation/index.html).
+If you clone the repository locally, you can test the npm package tarball via `npm pack` (`wakuframe-0.3.2.tgz`) or inspect all ecosystem starters in the [Installation Guide]({{root}}docs/installation/index.html).

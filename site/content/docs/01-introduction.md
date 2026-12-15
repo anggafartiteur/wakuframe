@@ -8,7 +8,7 @@ slug: ""
 
 ## Overview
 
-Wakuframe (`v0.2.0`) is a neo-brutalist admin UI kit built with plain HTML, layered CSS custom properties, and lightweight vanilla JavaScript. It is designed for internal dashboards, admin consoles, and server-rendered web applications that want crisp geometric framing without adopting a JavaScript framework or runtime bundler.
+Wakuframe (`v0.3.2`) is a neo-brutalist admin UI kit built with plain HTML, layered CSS custom properties, and lightweight vanilla JavaScript. It is designed for internal dashboards, admin consoles, and server-rendered web applications that want crisp geometric framing without adopting a JavaScript framework or runtime bundler.
 
 Key characteristics:
 
@@ -28,7 +28,7 @@ Most operational admin interfaces are built behind server-rendered backends (PHP
 
 ## Pre-1.0 Status
 
-> **Pre-1.0 Notice (`v0.2.0`):** Wakuframe is currently in active pre-1.0 development. Within the `0.2.x` series, class names, semantic tokens, and JavaScript hooks remain consistent, while breaking refinements may still occur before `v1.0.0`.
+> **Pre-1.0 Notice (`v0.3.2`):** Wakuframe is currently in active pre-1.0 development. Within the `0.3.x` series, class names, semantic tokens, and JavaScript hooks remain consistent, while breaking refinements may still occur before `v1.0.0`.
 
 Before deploying to production, review the verified testing scope and known boundaries:
 

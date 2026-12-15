@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="wk-page-title" content="Changelog &amp; Versioning">
   <title>Changelog &amp; Versioning — Wakuframe Docs</title>
-  <meta name="description" content="Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 and v0.2.0 releases.">
+  <meta name="description" content="Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.3.2 releases.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/changelog-versioning/">
   <meta property="og:title" content="Changelog &amp; Versioning — Wakuframe Docs">
-  <meta property="og:description" content="Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 and v0.2.0 releases.">
+  <meta property="og:description" content="Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.3.2 releases.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/changelog-versioning/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Changelog &amp; Versioning — Wakuframe Docs">
-  <meta name="twitter:description" content="Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 and v0.2.0 releases.">
+  <meta name="twitter:description" content="Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.3.2 releases.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/docs/changelog-versioning/">
   <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/docs/">
@@ -35,7 +35,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-site-version>0.3.1</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.3.2</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -254,11 +254,11 @@
               </ol>
             </nav>
             <h1 class="wk-page-title">Changelog &amp; Versioning</h1>
-            <p class="wk-page-subtitle">Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 and v0.2.0 releases.</p>
+            <p class="wk-page-subtitle">Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.3.2 releases.</p>
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Reference</span>
-            <span class="wk-badge wk-badge--outline">v0.3.1</span>
+            <span class="wk-badge wk-badge--outline">v0.3.2</span>
           </div>
         </div>
 
@@ -266,11 +266,21 @@
 <h2 id="pre-1-0-semantic-versioning-policy">Pre-1.0 Semantic Versioning Policy <a class="wk-doc-anchor" href="#pre-1-0-semantic-versioning-policy" aria-label="Link to section: Pre-1.0 Semantic Versioning Policy">#</a></h2>
 <p>Wakuframe follows Semantic Versioning (<code>0.MINOR.PATCH</code> while pre-1.0) and <a href="https://keepachangelog.com/en/1.1.0/" target="_blank" rel="noopener noreferrer">Keep a Changelog</a> formatting in <a href="../../CHANGELOG.md">CHANGELOG.md</a>.</p>
 <ul>
-<li><strong>Pre-1.0 status (<code>v0.2.0</code>):</strong> Wakuframe has not yet reached <code>v1.0.0</code>. Additive features bump <code>MINOR</code>, fixes bump <code>PATCH</code>, and breaking adjustments may still occur prior to <code>1.0.0</code>.</li>
+<li><strong>Pre-1.0 status (<code>v0.3.2</code>):</strong> Wakuframe has not yet reached <code>v1.0.0</code>. Additive features bump <code>MINOR</code>, fixes bump <code>PATCH</code>, and breaking adjustments may still occur prior to <code>1.0.0</code>.</li>
 <li><strong>API stability surface:</strong> Within a <code>0.x</code> minor series (and across <code>1.x+</code> major releases), public <code>.wk-*</code> class names, semantic <code>--wk-*</code> tokens, <code>data-wk-*</code> attribute hooks, <code>window.Wakuframe</code> methods, and <code>wk:*</code> custom event names are treated as public API and will not be changed without a deprecation notice in <code>CHANGELOG.md</code>.</li>
-<li><strong>Single-source version sync:</strong> <code>wakuframe.config.json</code> and <code>package.json</code> share the authoritative version string (<code>0.2.0</code>), compiled into <code>src/js/config.js</code> and <code>dist/</code> on every <code>node scripts/build.mjs</code> run.</li>
+<li><strong>Single-source version sync:</strong> <code>wakuframe.config.json</code> and <code>package.json</code> share the authoritative version string (<code>0.3.2</code>), compiled into <code>src/js/config.js</code> and <code>dist/</code> on every <code>node scripts/build.mjs</code> run.</li>
 </ul>
 <h2 id="release-summary">Release Summary <a class="wk-doc-anchor" href="#release-summary" aria-label="Link to section: Release Summary">#</a></h2>
+<h3 id="v0-3-2-2026-12-15"><code>v0.3.2</code> (2026-12-15) <a class="wk-doc-anchor" href="#v0-3-2-2026-12-15" aria-label="Link to section: v0.3.2 (2026-12-15)">#</a></h3>
+<ul>
+<li><strong>Version &amp; Install Link Alignment:</strong> Updated <code>package.json</code>, <code>wakuframe.config.json</code>, <code>dist/</code>, footers, <code>README.md</code>, and docs to <code>0.3.2</code>, while keeping public CDN and Release links pinned to the latest existing tag (<code>v0.2.0</code>) until <code>v0.3.2</code> is tagged.</li>
+<li><strong>Per-Language Feeds &amp; Friendly Blog Tags:</strong> Split RSS feeds into <code>/blog/feed.xml</code> (EN) and <code>/id/blog/feed.xml</code> (ID) with build-time <code>lastBuildDate</code>, renamed tags to <code>story</code>, <code>looks</code>, <code>mobile</code>, <code>devlog</code>, <code>release</code> with redirect stubs on old tag URLs, and shortened Indonesian post titles.</li>
+<li><strong>Plain Landing Copy:</strong> Reordered Get Started (<code>1</code>, <code>2</code>, <code>3</code>), updated hero/stat tiles/Section 04/Roadmap wording in EN and ID, enforced first-person voice (<code>I</code>/<code>aku</code>), and expanded the non-technical avoided-terms check.</li>
+</ul>
+<h3 id="v0-3-1-2026-12-15"><code>v0.3.1</code> (2026-12-15) <a class="wk-doc-anchor" href="#v0-3-1-2026-12-15" aria-label="Link to section: v0.3.1 (2026-12-15)">#</a></h3>
+<ul>
+<li><strong>Site Copy, Compact Gallery &amp; Blog Voice:</strong> Rewrote public copy for plain readability, replaced tall mobile screenshots with <code>1024x768</code> <code>4:3</code> crops in a single-row swipeable gallery, and rewrote the 4 seed devlogs in first-person voice.</li>
+</ul>
 <h3 id="v0-2-0-2026-12-14"><code>v0.2.0</code> (2026-12-14) <a class="wk-doc-anchor" href="#v0-2-0-2026-12-14" aria-label="Link to section: v0.2.0 (2026-12-14)">#</a></h3>
 <ul>
 <li><strong>Playwright Visual &amp; Touch QA (<code>scripts/qa-render.mjs</code>):</strong> Automated Chromium rendering across <code>320</code>, <code>375</code>, <code>414</code>, <code>768</code>, <code>1024</code>, and <code>1440</code> px viewports plus <code>375x812</code> touch-emulation tests.</li>
@@ -296,7 +306,7 @@
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit this page on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.3.1) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.3.2) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
@@ -319,7 +329,7 @@
             <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
             <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.3.1</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.3.2</span> (pre-1.0)</span>
           </div>
         </div>
       </footer>

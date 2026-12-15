@@ -24,7 +24,7 @@ Wakuframe provides a two-column admin layout via `.wk-shell` (`display: flex; mi
         <span class="wk-brand-mark" data-wk-brand-short>WK</span>
         <span class="wk-brand-text">
           <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-          <span class="wk-brand-version">v<span data-wk-version>0.2.0</span></span>
+          <span class="wk-brand-version">v<span data-wk-version>0.3.2</span></span>
         </span>
       </a>
       <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -79,7 +79,7 @@ Wakuframe provides a two-column admin layout via `.wk-shell` (`display: flex; mi
     <footer class="wk-footer">
       <div class="wk-footer-inner">
         <span>&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong></span>
-        <span class="wk-font-mono wk-text-xs">v<span data-wk-version>0.2.0</span></span>
+        <span class="wk-font-mono wk-text-xs">v<span data-wk-version>0.3.2</span></span>
       </div>
     </footer>
   </div>

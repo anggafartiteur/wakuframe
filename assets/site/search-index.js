@@ -42,8 +42,8 @@ window.WAKUFRAME_SEARCH_INDEX = [
         "text": "Option 1: Plain HTML (file:// or Static Server)"
       },
       {
-        "id": "option-2-jsdelivr-cdn-github-path-v0-2-0",
-        "text": "Option 2: jsDelivr CDN (GitHub Path @v0.2.0)"
+        "id": "option-2-jsdelivr-cdn-latest-published-tag-v0-2-0",
+        "text": "Option 2: jsDelivr CDN (Latest Published Tag @v0.2.0)"
       },
       {
         "id": "option-3-github-release-download",
@@ -421,7 +421,7 @@ window.WAKUFRAME_SEARCH_INDEX = [
   },
   {
     "title": "Changelog & Versioning",
-    "description": "Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 and v0.2.0 releases.",
+    "description": "Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.3.2 releases.",
     "group": "Reference",
     "url": "docs/changelog-versioning/index.html",
     "headings": [
@@ -432,6 +432,14 @@ window.WAKUFRAME_SEARCH_INDEX = [
       {
         "id": "release-summary",
         "text": "Release Summary"
+      },
+      {
+        "id": "v0-3-2-2026-12-15",
+        "text": "v0.3.2 (2026-12-15)"
+      },
+      {
+        "id": "v0-3-1-2026-12-15",
+        "text": "v0.3.1 (2026-12-15)"
       },
       {
         "id": "v0-2-0-2026-12-14",

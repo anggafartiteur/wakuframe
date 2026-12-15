@@ -2,6 +2,13 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.3.2] - 2026-12-15
+
+### Changed
+- **Version & Install Link Alignment:** Updated the kit and all built `dist/` files to `0.3.2`, while pointing live GitHub Release and CDN install snippets at the latest published tag (`v0.2.0`) so every download link resolves cleanly.
+- **Language-Specific Blog Feeds & Friendlier Tags:** Split RSS feeds into English (`/blog/feed.xml`) and Indonesian (`/id/blog/feed.xml`) with friendlier channel notes, renamed technical blog tags (`story`, `mobile`, `devlog`, `looks`, `release`) with redirect stubs at old tag URLs, and shortened Indonesian post titles.
+- **Clearer Landing Page Copy:** Simplified hero, stat tiles, get-started ordering (`1`, `2`, `3`), mobile check notes, and product roadmap wording in English and Indonesian.
+
 ## [0.3.1] - 2026-12-15
 
 ### Changed
