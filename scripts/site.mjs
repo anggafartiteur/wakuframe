@@ -90,30 +90,30 @@ async function generateOgBanner(cfg) {
         </div>
         <div class="wk-flex wk-items-center wk-gap-2">
           <span class="wk-badge wk-badge--primary">v${escapeHtml(cfg.version)}</span>
-          <span class="wk-badge wk-badge--outline">MIT License</span>
+          <span class="wk-badge wk-badge--outline">Open Source</span>
         </div>
       </div>
       <div class="wk-card-body">
         <div class="wk-hero-grid">
           <div class="wk-flex wk-flex-col wk-gap-4">
             <span class="wk-site-kicker">Neo-Brutalist Admin UI Kit</span>
-            <h1 class="wk-hero-title">Plain HTML, CSS &amp; a little JS.</h1>
-            <p class="wk-hero-desc">Drop-in admin layouts, forms, tables, and 3 themes. No framework required.</p>
+            <h1 class="wk-hero-title">Bold, high-contrast admin UI.</h1>
+            <p class="wk-hero-desc">Drop-in admin layouts, forms, tables, and 3 themes for any backend or static page.</p>
             <div class="wk-flex wk-flex-wrap wk-gap-2">
-              <span class="wk-badge wk-badge--success">No Build Step</span>
-              <span class="wk-badge wk-badge--info">Works via file://</span>
+              <span class="wk-badge wk-badge--success">Ready to Drop In</span>
+              <span class="wk-badge wk-badge--info">Works Offline &amp; Online</span>
               <span class="wk-badge wk-badge--accent">3 Themes</span>
             </div>
           </div>
           <div class="wk-flex wk-flex-col wk-gap-4">
             <div class="wk-stat-card">
               <div class="wk-stat-header">
-                <span class="wk-stat-label">Bundle Size</span>
-                <span class="wk-badge wk-badge--primary">Lightweight</span>
+                <span class="wk-stat-label">Ready-Made Kit</span>
+                <span class="wk-badge wk-badge--primary">6 Starter Pages</span>
               </div>
-              <div class="wk-stat-value">~10 KB CSS</div>
+              <div class="wk-stat-value">18 Components</div>
               <div class="wk-stat-footer">
-                <span class="wk-stat-delta wk-stat-delta--up">Zero runtime dependencies</span>
+                <span class="wk-stat-delta wk-stat-delta--up">3 built-in themes included</span>
               </div>
             </div>
             <div class="wk-alert wk-alert--info">
@@ -250,7 +250,7 @@ function renderLayout(opts) {
         footerLicense: 'Lisensi MIT',
         footerNotices: 'Pemberitahuan Pihak Ketiga',
         footerRepo: 'Repositori GitHub',
-        footerSummary: 'Kit UI admin neo-brutalist dalam HTML, CSS, dan sedikit JS. Tetap gratis dan berlisensi MIT.',
+        footerSummary: 'Kit UI admin neo-brutalist bergaris tegas yang tinggal pasang di proyek web apa pun. Gratis dan open source di bawah Lisensi MIT.',
         footerMoreLabel: 'Halaman Proyek',
         footerBy: 'oleh Wakuteka'
       }
@@ -282,7 +282,7 @@ function renderLayout(opts) {
         footerLicense: 'MIT License',
         footerNotices: 'Third-Party Notices',
         footerRepo: 'GitHub Repository',
-        footerSummary: 'A neo-brutalist admin UI kit in plain HTML, CSS, and a little JavaScript. Free and MIT-licensed.',
+        footerSummary: 'A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source under the MIT License.',
         footerMoreLabel: 'Project Pages',
         footerBy: 'by Wakuteka'
       };
@@ -500,38 +500,39 @@ function renderLandingPage(cfg, lang, relRoot) {
 
   const copyText = isId
     ? {
-        heroKicker: `Pra-1.0 (v${cfg.version}) · Gratis & Lisensi MIT`,
-        heroTitle: 'Bikin dashboard admin yang tegas tanpa ribet framework JavaScript.',
-        heroDesc: 'Dibangun dengan HTML, CSS, dan sedikit JavaScript biasa. Langsung pakai tata letak, formulir, tabel, dan tema siap pakai — jalan dari file lokal maupun backend apa pun.',
+        heroKicker: `Pra-1.0 (v${cfg.version}) · Gratis & Open Source`,
+        heroTitle: 'Bikin dashboard admin bergaya neo-brutalist yang tegas dan kontras tinggi.',
+        heroDesc: 'Dibangun dengan HTML, CSS, dan sedikit JavaScript polos — tinggal pakai tata letak, formulir, tabel, dan tema siap jalan di backend apa pun.',
         heroCtaDemo: 'Lihat demo langsung',
         heroCtaStart: 'Mulai sekarang',
         heroCtaSupport: 'Dukung di Trakteer',
-        heroBadges: ['Tanpa Build Step', 'Bisa Lewat file://', '3 Tema Bawaan'],
+        heroBadges: ['Tinggal Pasang', 'Jalan Lokal & Online', '3 Tema Bawaan'],
         shotLabel: 'pages/dashboard.html · 1024×768',
         shotAlt: 'Pratinjau halaman dashboard Wakuframe menampilkan navigasi sidebar, kartu statistik, dan tata letak.',
         shotCaption: 'Pratinjau langsung pages/dashboard.html (tangkapan layar 1024×768).',
 
         sec2Kicker: '01 · Isi paket',
-        sec2Title: 'Komponen admin siap pakai yang langsung jalan di halaman Anda',
+        sec2Title: 'Komponen admin siap pakai yang langsung jalan di halamanmu',
         sec2Lead: 'Tata letak aplikasi, formulir, tabel responsif, notifikasi, modal, 6 halaman contoh, dan 3 tema kontras tinggi. Semua contoh di bawah ini memakai komponen Wakuframe asli.',
-        stat1Label: 'Dependensi Eksternal',
-        stat1Val: '0',
-        stat1Delta: 'HTML, CSS & JS biasa',
-        stat2Label: 'Ukuran CSS Inti',
-        stat2Val: '~10 KB',
-        stat2Delta: 'Berkas CSS terkompresi',
-        stat3Label: 'Ikon Bawaan',
-        stat3Val: '34',
-        stat3Delta: 'Ikon SVG inline siap pakai',
+        stat1Label: 'Halaman Contoh',
+        stat1Val: '6',
+        stat1Delta: 'Dashboard, daftar, formulir, login, 404, showcase',
+        stat2Label: 'Komponen UI',
+        stat2Val: '18',
+        stat2Delta: 'Tombol, formulir, tabel, modal, tab & lainnya',
+        stat3Label: 'Tema Bawaan',
+        stat3Val: '3',
+        stat3Delta: 'Default, Dark, dan Mint siap langsung dipilih',
         tab1Label: 'Shell & Umpan Balik',
         tab2Label: 'Formulir & Progres',
         tab3Label: 'Tema & Halaman Demo',
-        tab1AlertTitle: 'Komponen interaktif tanpa framework tambahan',
-        tab1AlertDesc: 'Tab, modal, dropdown, toast, dan menu drawer mobile langsung aktif otomatis, serta mudah diinisialisasi ulang saat ada konten baru.',
-        tab1BtnsLabel: 'Aksi cepat:',
+        tab1AlertTitle: 'Komponen interaktif langsung aktif otomatis',
+        tab1AlertDesc: 'Tab, modal, dropdown, toast, dan menu drawer mobile langsung jalan otomatis, termasuk saat kamu memperbarui isi halaman.',
+        tab1BtnsLabel: 'Tombol:',
         tab1Btn1: 'Aksi Utama',
         tab1Btn2: 'Sekunder',
         tab1Btn3: 'Aksen',
+        tab1BadgesLabel: 'Label status:',
         tab1Badge1: 'Aktif',
         tab1Badge2: 'Peringatan',
         tab1Badge3: 'Berhasil',
@@ -547,39 +548,39 @@ function renderLandingPage(cfg, lang, relRoot) {
           'Urutan kaskade CSS eksplisit: @layer tokens, base, layout, components, utilities, overrides; dengan 79 CSS custom properties semantik (--wk-*) di atas palet --wk-raw-*.',
           'Mendukung skrip IIFE (window.Wakuframe untuk file://) maupun modul ESM (dist/wakuframe.esm.js) serta komponen terpisah per modul di dist/components/.'
         ],
-        sec2TechDocLinkLabel: 'Baca panduan token & tema',
+        sec2TechDocLinkLabel: 'Baca panduan ukuran & token',
 
         sec3Kicker: '02 · Mengapa Wakuframe',
         sec3Title: 'Cocok untuk aplikasi backend dan alat internal',
-        sec3Lead: 'Kebanyakan panel admin tidak butuh aplikasi SPA berat atau konfigurasi bundler yang rumit. Wakuframe tinggal dipasang ke HTML yang sudah Anda buat.',
+        sec3Lead: 'Kebanyakan panel admin internal lebih cepat dibuat dengan HTML yang sudah dirender dari server, tanpa aplikasi front-end berat atau konfigurasi rumit. Wakuframe tinggal dipasang ke halaman yang sudah ada.',
         whoCards: [
           {
             title: 'Aplikasi Backend (SSR)',
-            desc: 'Cukup pasang dua berkas statis di template PHP (Laravel, CodeIgniter), Python (Django, Flask, FastAPI), Go, Rails, Java, atau .NET.',
+            desc: 'Cukup tautkan dua berkas statis di templat PHP (Laravel, CodeIgniter), Python (Django, Flask, FastAPI), Go, Rails, Java, atau .NET milikmu.',
             badge: 'Ramah Backend'
           },
           {
-            title: 'HTML Statis & File Lokal',
-            desc: 'Buka langsung dari disk (file://) tanpa server lokal atau langkah kompilasi. Praktis untuk prototipe cepat, alat offline, dan dokumentasi internal.',
-            badge: 'Tanpa Build Step'
+            title: 'HTML Statis & Alat Offline',
+            desc: 'Buka halaman langsung dari folder lokal tanpa server atau kompilasi. Praktis untuk prototipe cepat, alat offline, dan panduan internal.',
+            badge: 'Tanpa Kompilasi'
           },
           {
             title: 'Mudah Disesuaikan',
-            desc: 'Ubah warna, garis tepi, atau jarak tampilan lewat satu berkas CSS tambahan tanpa perlu mengotak-atik kode inti kit.',
+            desc: 'Ubah warna, garis tepi, atau jarak tampilan lewat satu berkas CSS tambahan tanpa perlu mengotak-atik berkas inti kit.',
             badge: 'Kustomisasi Rapi'
           }
         ],
 
         sec4Kicker: '03 · Mulai memakai',
         sec4Title: 'Cara memasang Wakuframe hari ini',
-        sec4Lead: 'Gunakan jalur yang sudah aktif di bawah ini (tag Rilis/CDN terbit terakhir adalah ' + PUBLISHED_TAG + ' sebelum v' + cfg.version + ' di-tag). Paket registri publik (npm, Packagist, PyPI) belum dipublikasikan.',
+        sec4Lead: 'Gunakan salah satu jalur aktif di bawah ini (tag rilis terbit terakhir saat ini ' + PUBLISHED_TAG + ' sebelum v' + cfg.version + ' di-tag). Paket npm, Packagist, dan PyPI belum dipublikasikan.',
         installGhTitle: '1. Unduh Rilis GitHub',
-        installGhDesc: 'Ambil arsip rilis terbit terakhir (' + PUBLISHED_TAG + ') langsung dari GitHub Releases dan salin folder dist/ ke proyek Anda.',
+        installGhDesc: 'Ambil arsip rilis terbit terakhir (' + PUBLISHED_TAG + ') langsung dari GitHub Releases dan salin folder dist/ ke proyekmu.',
         installGhBtn: 'Unduh Rilis ' + PUBLISHED_TAG,
         installCdnTitle: '2. CDN jsDelivr (Jalur GitHub)',
         installCdnCodeTitle: 'HTML · CDN jsDelivr ' + PUBLISHED_TAG,
         installHtmlTitle: '3. Salin HTML Polos (dist/)',
-        installHtmlCodeTitle: 'HTML · Templat Minimal file://',
+        installHtmlCodeTitle: 'HTML · Templat Awal Minimal',
         copyBtn: 'Salin',
         copiedBtn: 'Tersalin',
         registryTitle: 'Status Paket Registri (Belum Dipublikasikan)',
@@ -596,16 +597,15 @@ function renderLandingPage(cfg, lang, relRoot) {
 
         sec5Kicker: '04 · Mobile & aksesibilitas',
         sec5Title: 'Sudah dicek di layar kecil hingga lebar, jujur soal batasannya',
-        sec5Lead: 'Tombol nyaman disentuh di ponsel, tabel merapikan diri di layar sempit, dan teks tetap kontras serta mudah dibaca di ketiga tema.',
-        a11yVerifiedTitle: 'Sudah diperiksa (Chromium)',
+        sec5Lead: 'Tombol nyaman disentuh di ponsel, tabel merapikan diri di layar sempit, dan teks tetap kontras di ketiga tema.',
+        a11yVerifiedTitle: 'Sudah dicek di Chromium',
         a11yVerifiedItems: [
-          'Tanpa geser samping (horizontal scroll) dari lebar ponsel hingga desktop (320px sampai 1440px).',
-          'Tombol dan menu ramah sentuhan di layar 375px, input mobile 16px, tabel bertumpuk untuk ponsel, dan bilah navigasi bawah.',
-          'Pasangan warna kontras tinggi diperiksa di seluruh tema Default, Dark, dan Mint.',
-          'Garis fokus keyboard yang jelas, struktur halaman semantik, dan dukungan preferensi pengurangan animasi.'
+          'Tanpa geser samping dari layar ponsel sempit sampai desktop lebar.',
+          'Tombol nyaman disentuh, input mobile 16px, dan tabel rapi menumpuk di ponsel.',
+          'Fokus keyboard jelas dan pasangan warna kontras tinggi di ketiga tema.'
         ],
-        a11yLimitTitle: 'Yang belum diuji',
-        a11yLimitDesc: 'Firefox dan Safari/WebKit belum diuji di lingkungan pengujian kami saat ini. Kami tidak mengklaim pengujian perangkat iOS/Safari sampai pengujian nyata dilakukan.',
+        a11yLimitTitle: 'Belum diuji',
+        a11yLimitDesc: 'Aku belum menguji Wakuframe di Firefox, Safari, maupun langsung di iPhone atau iPad sungguhan.',
         a11yLinkIssues: 'Baca Isu Diketahui',
         a11yLinkShowcase: 'Lihat Pameran Komponen',
         sec5TechSummary: 'Detail teknis',
@@ -622,7 +622,7 @@ function renderLandingPage(cfg, lang, relRoot) {
         themeLabel: 'Tema aktif:',
         themeBtns: { default: 'Default', dark: 'Dark', mint: 'Mint' },
         themePreviewTitle: 'Pratinjau Komponen Langsung',
-        themePreviewDesc: 'Kartu, badge, kotak peringatan, dan tombol ini langsung mengikuti tema yang Anda pilih.',
+        themePreviewDesc: 'Kartu, badge, kotak peringatan, dan tombol ini langsung mengikuti tema yang kamu pilih.',
         themePreviewAlertTitle: 'Tetap jelas dibaca di semua tema',
         themePreviewAlertDesc: 'Warna teks, garis tepi, dan latar pada tema Default, Dark, dan Mint tetap tajam dan nyaman dilihat.',
 
@@ -630,26 +630,26 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec7Title: 'Status pra-1.0 dan langkah berikutnya',
         sec7Lead: 'Wakuframe saat ini berada di versi v' + cfg.version + ' (pra-1.0). Nama kelas, variabel tema, dan fungsi JavaScript masih bisa disesuaikan sebelum rilis 1.0.',
         roadmapItems: [
-          { tag: 'Aktif', title: 'Situs publik & panduan dwibahasa', desc: 'Menyempurnakan beranda EN/ID, pusat demo, serta panduan penggunaan yang lebih ringkas.' },
-          { tag: 'Berikutnya', title: 'Publikasi registri paket', desc: 'Menerbitkan paket resmi ke npm, Packagist, dan PyPI setelah uji integrasi selesai.' },
-          { tag: 'Terencana', title: 'Uji lintas browser', desc: 'Menjalankan pemeriksaan tampilan otomatis di Firefox dan WebKit selain Chromium.' }
+          { tag: 'Berikutnya', title: 'Pasang lewat npm & Composer', desc: 'Merilis paket resmi agar proyek JavaScript dan PHP bisa memasang Wakuframe dengan satu perintah.' },
+          { tag: 'Berikutnya', title: 'Kompatibilitas plugin & backend', desc: 'Menguji langsung starter Python, Rails, Go, Java, dan .NET di lingkungan masing-masing.' },
+          { tag: 'Terencana', title: 'Uji Firefox & Safari', desc: 'Memeriksa tata letak dan komponen di Firefox, Safari, serta perangkat ponsel sungguhan.' }
         ],
         changelogBtn: 'Baca CHANGELOG.md',
 
         sec8Kicker: '07 · Dukung proyek ini',
-        sec8Title: 'Bantu menjaga Wakuframe tetap gratis dan berlisensi MIT',
-        sec8Desc: 'Wakuframe dikembangkan secara terbuka dan gratis. Jika kit ini membantu Anda membangun panel admin lebih cepat, dukungan sukarela di Trakteer membantu mendanai waktu pengembangan, pengujian di perangkat nyata, dan penyusunan panduan yang lebih jelas.',
-        sec8Note: 'Tanpa skrip pelacak atau widget pihak ketiga — hanya tautan langsung ke Trakteer. Wakuframe tetap gratis dan open-source di bawah lisensi MIT.',
+        sec8Title: 'Bantu menjaga Wakuframe tetap gratis dan open source',
+        sec8Desc: 'Wakuframe gratis dan open source. Jika kit ini membantumu membangun panel admin lebih cepat, dukungan sukarela di Trakteer membantu mendanai waktu pengembangan, pengujian di perangkat nyata, dan panduan yang lebih jelas.',
+        sec8Note: 'Tanpa skrip pelacak atau widget pihak ketiga — hanya tautan langsung ke Trakteer. Gratis dan open source di bawah Lisensi MIT.',
         sec8Btn: 'Dukung di Trakteer'
       }
     : {
-        heroKicker: `Pre-1.0 (v${cfg.version}) · Free & MIT`,
-        heroTitle: 'Build crisp admin dashboards without a JavaScript framework.',
-        heroDesc: 'Built with plain HTML, CSS, and a little JavaScript. Drop in ready-made layouts, forms, tables, and themes — works directly from local files or behind any backend.',
+        heroKicker: `Pre-1.0 (v${cfg.version}) · Free & Open Source`,
+        heroTitle: 'Bold, high-contrast neo-brutalist admin UI ready to drop in.',
+        heroDesc: 'Built with plain HTML, CSS, and JavaScript — thick ink borders, flat color blocks, and ready-made layouts, forms, and tables for any backend or static page.',
         heroCtaDemo: 'View live demo',
         heroCtaStart: 'Get started',
         heroCtaSupport: 'Support on Trakteer',
-        heroBadges: ['No Build Step', 'Works via file://', '3 Built-in Themes'],
+        heroBadges: ['Ready to Drop In', 'Works Offline & Online', '3 Built-in Themes'],
         shotLabel: 'pages/dashboard.html · 1024×768',
         shotAlt: 'Above-the-fold preview of the Wakuframe dashboard demo page showing sidebar navigation, stat cards, and layout.',
         shotCaption: 'Live preview of pages/dashboard.html (1024×768 capture).',
@@ -657,24 +657,25 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec2Kicker: '01 · What you get',
         sec2Title: 'Ready-to-use admin blocks you can drop straight into your pages',
         sec2Lead: 'Responsive app shell, forms, mobile-friendly tables, alerts, modals, 6 starter pages, and 3 high-contrast themes. Everything below is live Wakuframe HTML.',
-        stat1Label: 'External Dependencies',
-        stat1Val: '0',
-        stat1Delta: 'Plain HTML, CSS & JS',
-        stat2Label: 'Core Stylesheet',
-        stat2Val: '~10 KB',
-        stat2Delta: 'Compressed CSS bundle',
-        stat3Label: 'Built-in Icons',
-        stat3Val: '34',
-        stat3Delta: 'Crisp inline SVG icons',
+        stat1Label: 'Starter Pages',
+        stat1Val: '6',
+        stat1Delta: 'Dashboard, list, form, login, 404, showcase',
+        stat2Label: 'UI Components',
+        stat2Val: '18',
+        stat2Delta: 'Buttons, forms, tables, modals, tabs & more',
+        stat3Label: 'Built-in Themes',
+        stat3Val: '3',
+        stat3Delta: 'Default, Dark, and Mint included out of the box',
         tab1Label: 'Shell & Feedback',
         tab2Label: 'Forms & Progress',
         tab3Label: 'Themes & Demo Pages',
-        tab1AlertTitle: 'Interactive components without a framework',
-        tab1AlertDesc: 'Tabs, modals, dropdowns, toast alerts, and the mobile navigation drawer work automatically and re-initialize cleanly when you update page sections.',
-        tab1BtnsLabel: 'Quick actions:',
+        tab1AlertTitle: 'Interactive components ready out of the box',
+        tab1AlertDesc: 'Tabs, modals, dropdowns, toast alerts, and the mobile navigation drawer start working automatically, even after you swap fresh sections into a page.',
+        tab1BtnsLabel: 'Buttons:',
         tab1Btn1: 'Primary Action',
         tab1Btn2: 'Secondary',
         tab1Btn3: 'Accent',
+        tab1BadgesLabel: 'Status badges:',
         tab1Badge1: 'Active',
         tab1Badge2: 'Warning',
         tab1Badge3: 'Verified',
@@ -686,15 +687,15 @@ function renderLandingPage(cfg, lang, relRoot) {
         tab3Btn: 'Open Component Showcase',
         sec2TechSummary: 'Technical details',
         sec2TechItems: [
-          'Gzipped bundle sizes: dist/wakuframe.min.css (~10 KB, QA byte budget <= 12 KB) and dist/wakuframe.min.js (~8 KB, QA byte budget <= 8 KB).',
+          'Gzipped bundle sizes: dist/wakuframe.min.css (~10 KB, QA byte budget <= 12 KB) and dist/wakuframe.min.js (~8 KB, QA byte budget <= 8 KB), zero external runtime dependencies.',
           'Explicit CSS cascade order: @layer tokens, base, layout, components, utilities, overrides; powered by 79 semantic --wk-* CSS custom properties over --wk-raw-* palette tokens.',
           'Ships as file://-ready IIFE modules on window.Wakuframe plus an ESM wrapper (dist/wakuframe.esm.js) and per-component bundles in dist/components/.'
         ],
-        sec2TechDocLinkLabel: 'Read tokens & theming docs',
+        sec2TechDocLinkLabel: 'Read bundle sizes & tokens docs',
 
         sec3Kicker: '02 · Why Wakuframe',
         sec3Title: 'Made for server-rendered apps and internal tools',
-        sec3Lead: 'Most internal dashboards do not need a heavy single-page app or complex build tooling. Wakuframe drops straight into the HTML you already serve.',
+        sec3Lead: 'Most internal dashboards do not need a heavy front-end stack or complicated tooling. Wakuframe drops straight into the HTML your app already renders.',
         whoCards: [
           {
             title: 'Server-Rendered Backends',
@@ -702,27 +703,27 @@ function renderLandingPage(cfg, lang, relRoot) {
             badge: 'Backend Friendly'
           },
           {
-            title: 'Static HTML & Local Files',
-            desc: 'Open pages straight from your hard drive (file://) without a dev server or bundler. Handy for quick prototypes, offline tools, and internal guides.',
-            badge: 'No Build Step'
+            title: 'Static HTML & Offline Tools',
+            desc: 'Open pages straight from a local folder without running a local compiler or bundler. Handy for quick prototypes, offline tools, and internal guides.',
+            badge: 'Zero Setup'
           },
           {
             title: 'Easy to Customize',
-            desc: 'Change brand colors, borders, or spacing in one stylesheet without editing any core kit files or fighting specificity.',
+            desc: 'Change brand colors, borders, or spacing in one override stylesheet without editing any core kit files.',
             badge: 'Clean Overrides'
           }
         ],
 
         sec4Kicker: '03 · Get started',
         sec4Title: 'Ways to add Wakuframe today',
-        sec4Lead: 'Use any of the working options below (latest published Release/CDN tag is ' + PUBLISHED_TAG + ' while v' + cfg.version + ' awaits tagging). Public package registry releases (npm, Packagist, PyPI) are not published yet.',
+        sec4Lead: 'Use any of the working options below (latest published Release and CDN tag is ' + PUBLISHED_TAG + ' while v' + cfg.version + ' awaits tagging). Public registry packages are not published yet.',
         installGhTitle: '1. GitHub Release Download',
         installGhDesc: 'Download the latest published ' + PUBLISHED_TAG + ' release archive from GitHub Releases and copy dist/ into your project.',
         installGhBtn: 'Download ' + PUBLISHED_TAG + ' Release',
         installCdnTitle: '2. jsDelivr CDN (GitHub Path)',
         installCdnCodeTitle: 'HTML · jsDelivr GitHub CDN ' + PUBLISHED_TAG,
         installHtmlTitle: '3. Plain HTML Copy (dist/)',
-        installHtmlCodeTitle: 'HTML · Minimal file:// Template',
+        installHtmlCodeTitle: 'HTML · Minimal Starter Template',
         copyBtn: 'Copy',
         copiedBtn: 'Copied',
         registryTitle: 'Package Registry Status (Not Yet Published)',
@@ -740,15 +741,14 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec5Kicker: '04 · Mobile & accessibility',
         sec5Title: 'Checked on small and large screens, honest about limits',
         sec5Lead: 'Controls stay easy to tap on phones, tables collapse neatly on narrow screens, and text contrast stays readable across all three themes.',
-        a11yVerifiedTitle: 'Checked today (Chromium)',
+        a11yVerifiedTitle: 'Checked in Chromium',
         a11yVerifiedItems: [
-          'Zero horizontal scrolling across phone, tablet, and desktop widths (320px to 1440px).',
-          'Touch-friendly buttons and menu controls at 375px, comfortable 16px mobile inputs, stacked mobile tables, and a bottom navigation bar.',
-          'High-contrast color pairs checked across Default, Dark, and Mint themes.',
-          'Clear keyboard focus outlines, proper page landmarks, and support for reduced-motion preferences.'
+          'No sideways scrolling from narrow phone widths up to wide desktops.',
+          'Comfortable tap targets, 16px mobile inputs, and stacked card tables on small screens.',
+          'Clear keyboard focus rings and high-contrast colors across all three themes.'
         ],
-        a11yLimitTitle: 'What is not checked yet',
-        a11yLimitDesc: 'Firefox and Safari/WebKit have not been tested yet in our automated environment, and we do not claim real-device iOS/Safari testing until we run those checks.',
+        a11yLimitTitle: 'Not tested yet',
+        a11yLimitDesc: 'I have not tested Wakuframe in Firefox, Safari, or on a real iPhone or iPad yet, so I only claim what I checked in Chromium.',
         a11yLinkIssues: 'Read Known Issues',
         a11yLinkShowcase: 'View Component Showcase',
         sec5TechSummary: 'Technical details',
@@ -773,16 +773,16 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec7Title: 'Pre-1.0 status and upcoming milestones',
         sec7Lead: 'Wakuframe is currently at v' + cfg.version + ' (pre-1.0). Class names, theme variables, and JavaScript helpers may still change before v1.0.0.',
         roadmapItems: [
-          { tag: 'In Progress', title: 'Public site & bilingual guides', desc: 'Polishing the EN/ID homepage, demo hub, and clear getting-started documentation.' },
-          { tag: 'Next', title: 'Public registry publishing', desc: 'Publishing verified packages to npm, Packagist, and PyPI.' },
-          { tag: 'Planned', title: 'Firefox & WebKit checks', desc: 'Adding automated layout checks for Firefox and WebKit alongside Chromium.' }
+          { tag: 'Next', title: 'Install via npm & Composer', desc: 'Publishing verified packages so PHP and JavaScript projects can pull Wakuframe with one command.' },
+          { tag: 'Next', title: 'Plugin & stack compatibility', desc: 'Testing Python, Rails, Go, Java, and .NET starter templates in their native runtimes.' },
+          { tag: 'Planned', title: 'Firefox & Safari checks', desc: 'Checking components and mobile layouts in Firefox, Safari, and on real devices.' }
         ],
         changelogBtn: 'Read CHANGELOG.md',
 
         sec8Kicker: '07 · Support the project',
-        sec8Title: 'Help keep Wakuframe free and MIT-licensed',
-        sec8Desc: 'Wakuframe is free and MIT-licensed. If it saves you time building internal tools or admin panels, a voluntary tip on Trakteer helps fund development time, real-device testing, and clearer guides.',
-        sec8Note: 'No tracking widgets or third-party scripts — just a plain link to Trakteer. Wakuframe stays free and MIT-licensed.',
+        sec8Title: 'Help keep Wakuframe free and open source',
+        sec8Desc: 'Wakuframe is free and open source. If it saves you time building internal tools or admin panels, a voluntary tip on Trakteer helps fund development time, real-device testing, and clearer guides.',
+        sec8Note: 'No tracking widgets or third-party scripts — just a plain link to Trakteer. Free and open source under the MIT License.',
         sec8Btn: 'Support on Trakteer'
       };
 
@@ -887,14 +887,19 @@ function renderLandingPage(cfg, lang, relRoot) {
                   <p class="wk-alert-desc">${escapeHtml(copyText.tab1AlertDesc)}</p>
                 </div>
               </div>
-              <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-3">
-                <span class="wk-font-mono wk-text-xs wk-font-bold">${escapeHtml(copyText.tab1BtnsLabel)}</span>
-                <button type="button" class="wk-btn wk-btn--primary">${escapeHtml(copyText.tab1Btn1)}</button>
-                <button type="button" class="wk-btn wk-btn--secondary">${escapeHtml(copyText.tab1Btn2)}</button>
-                <button type="button" class="wk-btn wk-btn--accent">${escapeHtml(copyText.tab1Btn3)}</button>
-                <span class="wk-badge wk-badge--primary">${escapeHtml(copyText.tab1Badge1)}</span>
-                <span class="wk-badge wk-badge--warning">${escapeHtml(copyText.tab1Badge2)}</span>
-                <span class="wk-badge wk-badge--success">${escapeHtml(copyText.tab1Badge3)}</span>
+              <div class="wk-flex wk-flex-col wk-gap-3">
+                <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-3">
+                  <span class="wk-font-mono wk-text-xs wk-font-bold">${escapeHtml(copyText.tab1BtnsLabel)}</span>
+                  <button type="button" class="wk-btn wk-btn--primary">${escapeHtml(copyText.tab1Btn1)}</button>
+                  <button type="button" class="wk-btn wk-btn--secondary">${escapeHtml(copyText.tab1Btn2)}</button>
+                  <button type="button" class="wk-btn wk-btn--accent">${escapeHtml(copyText.tab1Btn3)}</button>
+                </div>
+                <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
+                  <span class="wk-font-mono wk-text-xs wk-font-bold">${escapeHtml(copyText.tab1BadgesLabel)}</span>
+                  <span class="wk-badge wk-badge--primary">${escapeHtml(copyText.tab1Badge1)}</span>
+                  <span class="wk-badge wk-badge--warning">${escapeHtml(copyText.tab1Badge2)}</span>
+                  <span class="wk-badge wk-badge--success">${escapeHtml(copyText.tab1Badge3)}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -977,6 +982,25 @@ function renderLandingPage(cfg, lang, relRoot) {
         </div>
 
         <div class="wk-grid wk-grid-cols-2 wk-gap-6 wk-mb-6">
+          <article class="wk-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">${escapeHtml(copyText.installGhTitle)}</h3>
+              <span class="wk-badge wk-badge--primary">${escapeHtml(PUBLISHED_TAG)}</span>
+            </header>
+            <div class="wk-card-body">
+              <p class="wk-mb-4">${escapeHtml(copyText.installGhDesc)}</p>
+              <div class="wk-flex wk-flex-wrap wk-gap-3">
+                <a class="wk-btn wk-btn--primary" href="${escapeHtml(releaseUrl)}" target="_blank" rel="noopener noreferrer">
+                  ${icon('download')}
+                  <span>${escapeHtml(copyText.installGhBtn)}</span>
+                </a>
+                <a class="wk-btn wk-btn--secondary" href="${relRoot}docs/installation/index.html">${escapeHtml(copyText.installLinkGuide)}</a>
+                <a class="wk-btn wk-btn--secondary" href="${relRoot}integrations/plain-html/index.html">${escapeHtml(copyText.installLinkPlain)}</a>
+                <a class="wk-btn wk-btn--secondary" href="${relRoot}integrations/cdn/README.md">${escapeHtml(copyText.installLinkCdn)}</a>
+              </div>
+            </div>
+          </article>
+
           <div class="wk-card">
             <header class="wk-card-header">
               <h3 class="wk-card-title">${escapeHtml(copyText.installCdnTitle)}</h3>
@@ -994,11 +1018,13 @@ function renderLandingPage(cfg, lang, relRoot) {
               </div>
             </div>
           </div>
+        </div>
 
+        <div class="wk-grid wk-grid-cols-2 wk-gap-6">
           <div class="wk-card">
             <header class="wk-card-header">
               <h3 class="wk-card-title">${escapeHtml(copyText.installHtmlTitle)}</h3>
-              <span class="wk-badge wk-badge--success">file://</span>
+              <span class="wk-badge wk-badge--success">dist/</span>
             </header>
             <div class="wk-card-body">
               <div class="wk-code-block">
@@ -1012,26 +1038,6 @@ function renderLandingPage(cfg, lang, relRoot) {
               </div>
             </div>
           </div>
-        </div>
-
-        <div class="wk-grid wk-grid-cols-2 wk-gap-6">
-          <article class="wk-card">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">${escapeHtml(copyText.installGhTitle)}</h3>
-            </header>
-            <div class="wk-card-body">
-              <p class="wk-mb-4">${escapeHtml(copyText.installGhDesc)}</p>
-              <div class="wk-flex wk-flex-wrap wk-gap-3">
-                <a class="wk-btn wk-btn--primary" href="${escapeHtml(releaseUrl)}" target="_blank" rel="noopener noreferrer">
-                  ${icon('download')}
-                  <span>${escapeHtml(copyText.installGhBtn)}</span>
-                </a>
-                <a class="wk-btn wk-btn--secondary" href="${relRoot}docs/installation/index.html">${escapeHtml(copyText.installLinkGuide)}</a>
-                <a class="wk-btn wk-btn--secondary" href="${relRoot}integrations/plain-html/index.html">${escapeHtml(copyText.installLinkPlain)}</a>
-                <a class="wk-btn wk-btn--secondary" href="${relRoot}integrations/cdn/README.md">${escapeHtml(copyText.installLinkCdn)}</a>
-              </div>
-            </div>
-          </article>
 
           <article class="wk-card">
             <header class="wk-card-header">
@@ -1252,7 +1258,7 @@ function renderDemoHubPage(cfg, lang, relRoot) {
         ],
         plainTitle: 'Starter HTML Polos (integrations/plain-html/index.html)',
         plainBadge: 'Starter',
-        plainDesc: 'Templat awal paling ringkas untuk langsung disalin ke server statis atau dibuka lewat file://.',
+        plainDesc: 'Templat awal paling ringkas untuk langsung disalin ke server statis atau dibuka dari folder lokal.',
         plainBtn: 'Buka Starter HTML Polos'
       }
     : {
@@ -1304,7 +1310,7 @@ function renderDemoHubPage(cfg, lang, relRoot) {
         ],
         plainTitle: 'Plain HTML Starter (integrations/plain-html/index.html)',
         plainBadge: 'Starter',
-        plainDesc: 'Minimal copy-paste starter layout that works directly from local files (file://).',
+        plainDesc: 'Minimal copy-paste starter layout you can upload to a static host or open from a local folder.',
         plainBtn: 'Open Plain HTML Starter'
       };
 
@@ -2593,7 +2599,7 @@ function renderSupportPage(cfg, lang, relRoot) {
     ? {
         kicker: `Dukungan Sukarela · v${cfg.version}`,
         title: 'Dukung Pengembangan Wakuframe',
-        lead: 'Wakuframe gratis dan berlisensi MIT. Kalau kit ini membantu kerja Anda lebih cepat, dukungan sukarela lewat Trakteer sangat berarti untuk menjaga proyek ini terus jalan — tanpa paksaan sama sekali.',
+        lead: 'Wakuframe gratis dan open source. Kalau kit ini membantu kerjamu lebih cepat, dukungan sukarela lewat Trakteer sangat berarti untuk menjaga proyek ini terus jalan — tanpa paksaan sama sekali.',
         boxKicker: 'Trakteer',
         boxTitle: 'Dukung lewat Trakteer',
         boxDesc: 'Tombol di bawah ini adalah tautan biasa ke halaman Trakteer. Situs Wakuframe tidak memasang widget pihak ketiga, skrip pelacak, atau cookie.',
@@ -2628,7 +2634,7 @@ function renderSupportPage(cfg, lang, relRoot) {
           },
           {
             q: 'Kenapa tidak ada penghitung donatur atau widget Trakteer?',
-            a: 'Supaya halaman tetap cepat, bisa dibuka langsung lewat file://, dan bebas dari pelacak atau skrip pihak ketiga.'
+            a: 'Supaya halaman tetap cepat, bisa dibuka langsung dari folder lokal, dan bebas dari pelacak atau skrip pihak ketiga.'
           },
           {
             q: 'Bagaimana cara membantu selain berdonasi?',
@@ -2642,7 +2648,7 @@ function renderSupportPage(cfg, lang, relRoot) {
     : {
         kicker: `Voluntary Support · v${cfg.version}`,
         title: 'Support Wakuframe Development',
-        lead: 'Wakuframe is free and MIT-licensed. If it helps you ship an admin UI faster, voluntary support on Trakteer helps keep the project moving — with zero pressure.',
+        lead: 'Wakuframe is free and open source. If it helps you ship an admin UI faster, voluntary support on Trakteer helps keep the project moving — with zero pressure.',
         boxKicker: 'Trakteer',
         boxTitle: 'Support via Trakteer',
         boxDesc: 'This is a plain link to Trakteer. No tracking widgets, pop-ups, or third-party cookies are loaded here.',
@@ -2669,15 +2675,15 @@ function renderSupportPage(cfg, lang, relRoot) {
         faqs: [
           {
             q: 'Does Wakuframe stay free?',
-            a: 'Yes. Wakuframe is open-source under the MIT License and stays free forever.'
+            a: 'Yes. Wakuframe is free and open source under the MIT License forever.'
           },
           {
             q: 'Are there paid plans or locked components?',
-            a: 'No. Every component, theme, icon, and starter template lives in the same public MIT repository.'
+            a: 'No. Every component, theme, icon, and starter template lives in the same public open-source repository.'
           },
           {
             q: 'Why is there no embedded Trakteer widget or supporter counter?',
-            a: 'To keep every page fast, file:// compatible, and free of third-party cookies or tracking scripts.'
+            a: 'To keep every page fast, working straight from a local folder, and free of third-party cookies or tracking scripts.'
           },
           {
             q: 'How else can I help without donating?',
@@ -2773,7 +2779,7 @@ function renderRoadmapPage(cfg, lang, relRoot) {
     ? {
         kicker: `Peta Jalan Produk · v${cfg.version} (Pra-1.0)`,
         title: 'Peta Jalan Produk Wakuframe',
-        lead: 'Peta jalan ini merangkum fitur yang sudah rilis dan rencana ke depan. Wakuframe tetap gratis dan berlisensi MIT.',
+        lead: 'Peta jalan ini merangkum fitur produk yang sudah rilis dan rencana ke depan. Wakuframe tetap gratis dan open source di bawah Lisensi MIT.',
         noticeTitle: 'Status Pra-1.0',
         noticeDesc: `Wakuframe saat ini berada di versi v${cfg.version}. Nama kelas dan beberapa detail masih bisa disempurnakan sebelum rilis v1.0.0.`,
         backBtn: 'Kembali ke Beranda',
@@ -2794,7 +2800,7 @@ function renderRoadmapPage(cfg, lang, relRoot) {
             title: 'Kit Inti, Tata Letak Shell & 6 Halaman Demo',
             items: [
               'Gaya dasar, tata letak sidebar responsif, formulir, tabel, dan komponen notifikasi serta modal.',
-              'Komponen interaktif (sidebar, dropdown, modal, tab, toast) dan 34 ikon bawaan yang bisa dibuka langsung lewat file://.',
+              'Komponen interaktif (sidebar, dropdown, modal, tab, toast) dan 34 ikon bawaan yang bisa dibuka langsung dari folder lokal.',
               'Enam halaman demo siap pakai (dashboard, daftar data, formulir, showcase komponen, login, dan 404).'
             ]
           },
@@ -2802,33 +2808,33 @@ function renderRoadmapPage(cfg, lang, relRoot) {
             version: 'v0.2.0',
             status: 'Selesai',
             badgeCls: 'wk-badge--success',
-            title: '3 Tema, Poles Layar Sentuh & Panduan Awal',
+            title: '3 Tema, Poles Layar Sentuh & Starter Framework',
             items: [
               'Tiga tema kontras tinggi siap pakai (Default, Dark, dan Mint) yang bisa diganti seketika.',
-              'Polesan layar sentuh di ponsel (tombol >= 44px, input 16px, tabel bertumpuk, dan navigasi bawah) yang dicek di Chromium 320px–1440px.',
-              'Inisialisasi ulang komponen untuk konten dinamis, paket modular per komponen, dan dokumentasi teknis lengkap dengan pencarian lokal.'
+              'Polesan layar sentuh di ponsel (tombol nyaman disentuh, input 16px, tabel bertumpuk, dan navigasi bawah) yang dicek di Chromium.',
+              'Pembaruan komponen untuk konten dinamis, paket terpisah per komponen, dan starter PHP serta Node.'
             ]
           },
           {
-            version: 'v0.3.0',
-            status: 'Sedang Berjalan',
+            version: 'Berikutnya',
+            status: 'Prioritas',
             badgeCls: 'wk-badge--primary',
-            title: 'Situs Publik, Blog Dwibahasa & Penyempurnaan Teks',
+            title: 'Instalasi Lewat npm, Composer & PyPI',
             items: [
-              'Blog dwibahasa EN/ID, halaman topik tag, dan umpan RSS 2.0 (blog/feed.xml).',
-              'Halaman Tentang Wakuteka, Peta Jalan publik, dan halaman Dukungan yang jujur serta tanpa pelacak.',
-              'Penyempurnaan bahasa yang lebih ramah dibaca dan peningkatan aksesibilitas keyboard maupun pembaca layar.'
+              'Merilis paket resmi ke npm agar proyek JavaScript modern bisa memasang Wakuframe dalam satu perintah.',
+              'Menerbitkan paket Composer PHP beserta komponen Blade dan helper CodeIgniter di Packagist.',
+              'Menyediakan paket Python statis di PyPI untuk proyek Django, Flask, dan FastAPI.'
             ]
           },
           {
-            version: 'Pra-1.0',
-            status: 'Terencana',
+            version: 'Terencana',
+            status: 'Menuju v1.0',
             badgeCls: 'wk-badge--warning',
-            title: 'Uji Lintas Browser, Publikasi Paket & Stabilisasi v1.0',
+            title: 'Kompatibilitas Plugin, Firefox/Safari & Uji Perangkat Nyata',
             items: [
-              'Menambahkan pengecekan tampilan otomatis untuk Firefox dan WebKit/Safari.',
-              'Menerbitkan paket resmi ke npm, Packagist, dan PyPI setelah verifikasi akhir.',
-              'Menguji langsung templat backend tambahan (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll) dan menstabilkan rilis v1.0.0.'
+              'Menjalankan pengujian otomatis di Firefox dan Safari sebagai pelengkap Chromium.',
+              'Menguji kompatibilitas plugin dan starter Python, Rails, Go, Java, .NET, serta Phoenix langsung di runtime masing-masing.',
+              'Menguji tampilan di ponsel iPhone/Android nyata dan menstabilkan rilis v1.0.0.'
             ]
           }
         ]
@@ -2836,7 +2842,7 @@ function renderRoadmapPage(cfg, lang, relRoot) {
     : {
         kicker: `Product Roadmap · v${cfg.version} (Pre-1.0)`,
         title: 'Public Product Roadmap',
-        lead: 'What has shipped so far and what comes next. Wakuframe stays free and MIT-licensed.',
+        lead: 'What has shipped in the kit so far and what comes next. Wakuframe stays free and open source under the MIT License.',
         noticeTitle: 'Pre-1.0 Notice',
         noticeDesc: `Wakuframe is currently at v${cfg.version}. Class names and helper APIs may still evolve before v1.0.0.`,
         backBtn: 'Back to Home',
@@ -2856,8 +2862,8 @@ function renderRoadmapPage(cfg, lang, relRoot) {
             badgeCls: 'wk-badge--success',
             title: 'Core Kit, App Shell & 6 Demo Pages',
             items: [
-              'Core styles, responsive 960px sidebar shell, forms, data tables, feedback banners, and utility classes.',
-              'Interactive modules (sidebar, dropdown, modal, tabs, toast) and 34 inline SVG icons that work directly from local files.',
+              'Core styles, responsive sidebar shell, forms, data tables, feedback banners, and utility classes.',
+              'Interactive modules (sidebar, dropdown, modal, tabs, toast) and 34 inline SVG icons that open straight from local files.',
               'Six standalone demo pages (dashboard, list, form, showcase, login, 404).'
             ]
           },
@@ -2865,33 +2871,33 @@ function renderRoadmapPage(cfg, lang, relRoot) {
             version: 'v0.2.0',
             status: 'Done',
             badgeCls: 'wk-badge--success',
-            title: '3 Themes, Mobile Touch Polish & Framework Starters',
+            title: '3 Themes, Mobile Touch Polish & Starter Templates',
             items: [
               'Three high-contrast themes (Default, Dark, and Mint) with instant stylesheet switching.',
-              'Mobile touch polish (comfortable touch targets, 16px mobile inputs, stacked card tables, and bottom nav) checked across 320px–1440px in Chromium.',
-              'Subtree re-initialization for dynamic page fragments, modular component files, and English documentation with offline search.'
+              'Mobile touch polish (comfortable touch targets, 16px mobile inputs, stacked card tables, and bottom nav) checked in Chromium.',
+              'Modular component files plus starter templates for PHP, Node, Python, Rails, Go, Java, and .NET.'
             ]
           },
           {
-            version: 'v0.3.0',
-            status: 'In Progress',
+            version: 'Next',
+            status: 'Up Next',
             badgeCls: 'wk-badge--primary',
-            title: 'Public Website, Bilingual Blog & Accessibility Polish',
+            title: 'Install via npm, Composer & PyPI',
             items: [
-              'Bilingual EN/ID blog, tag archive pages, and RSS 2.0 feed (blog/feed.xml).',
-              'Dedicated About Wakuteka, public Product Roadmap, and transparent Support pages.',
-              'Clearer product copy, additional Indonesian guides, and ongoing keyboard/screen-reader improvements.'
+              'Publishing the wakuframe package on npm for one-command front-end and bundler installs.',
+              'Publishing the Composer package with Laravel Blade components and CodeIgniter helpers on Packagist.',
+              'Publishing the static assets package on PyPI for Django, Flask, and FastAPI backends.'
             ]
           },
           {
-            version: 'Pre-1.0',
-            status: 'Planned',
+            version: 'Planned',
+            status: 'Toward v1.0',
             badgeCls: 'wk-badge--warning',
-            title: 'More Browsers, Package Registries & v1.0 Stability',
+            title: 'Plugin Compatibility, Firefox/Safari & Real-Device Checks',
             items: [
-              'Automated layout checks in Firefox and WebKit/Safari alongside Chromium.',
-              'Publishing verified packages to npm, Packagist, and PyPI.',
-              'Live runtime checks for additional backend starters (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll) and v1.0.0 API freeze.'
+              'Automated layout and interaction checks in Firefox and Safari alongside Chromium.',
+              'Verifying plugin compatibility and Python, Rails, Go, Java, .NET, and Phoenix starters inside their real runtimes.',
+              'Testing on physical iOS and Android devices and stabilizing the v1.0.0 release.'
             ]
           }
         ]
@@ -2976,7 +2982,7 @@ function renderAboutPage(cfg, lang, relRoot) {
         philBadge: 'Original',
         philItems: [
           'Seluruh kelas CSS (wk-*), variabel warna, dan 34 ikon bawaan ditulis sendiri dari nol tanpa menyalin kode dari kit UI lain.',
-          'Tanpa dependensi runtime — cukup pasang dist/wakuframe.min.css dan dist/wakuframe.min.js, langsung jalan dari file:// maupun di belakang backend apa pun.',
+          'Tanpa dependensi tambahan — cukup pasang dist/wakuframe.min.css dan dist/wakuframe.min.js, langsung jalan dari folder lokal maupun di belakang backend apa pun.',
           'Warna kontras tinggi dan navigasi keyboard yang jelas diperiksa secara otomatis sebelum setiap rilis.'
         ],
         techSummary: 'Detail teknis',
@@ -2987,7 +2993,7 @@ function renderAboutPage(cfg, lang, relRoot) {
         ],
         techDocLabel: 'Baca dokumen pengenalan',
         legalTitle: 'Lisensi & Keterbukaan',
-        legalDesc: 'Wakuframe berlisensi MIT. Alat bantu build dan pengujian dicatat secara terbuka beserta batasan pengujian yang berlaku saat ini.',
+        legalDesc: 'Wakuframe gratis dan open source di bawah Lisensi MIT. Alat bantu build dan pengujian dicatat secara terbuka beserta batasan pengujian yang berlaku saat ini.',
         contribTitle: 'Cara Berkontribusi',
         contribDesc: 'Laporkan bug, temuan aksesibilitas, atau kirim pull request melalui GitHub. Pastikan perubahan mengikuti gaya kode dari nol dan lolos pemeriksaan otomatis.',
         repoBtn: 'Buka Repositori GitHub',
@@ -3008,7 +3014,7 @@ function renderAboutPage(cfg, lang, relRoot) {
         philBadge: 'Original',
         philItems: [
           'Authored from scratch with wk-* class names, theme variables, and 34 geometric SVG icons — zero code or markup copied from external UI kits.',
-          'Zero runtime dependencies — dist/wakuframe.min.css and dist/wakuframe.min.js run directly over file:// or behind any backend.',
+          'Zero extra dependencies — dist/wakuframe.min.css and dist/wakuframe.min.js run straight from local HTML files or behind any backend.',
           'High-contrast color pairs and keyboard focus indicators are checked automatically before every release.'
         ],
         techSummary: 'Technical details',
@@ -3019,7 +3025,7 @@ function renderAboutPage(cfg, lang, relRoot) {
         ],
         techDocLabel: 'Read introduction docs',
         legalTitle: 'Licensing & Open Documentation',
-        legalDesc: 'Wakuframe is MIT-licensed. Build-time and testing tools are documented openly alongside current testing boundaries.',
+        legalDesc: 'Wakuframe is free and open source under the MIT License. Build-time and testing tools are documented openly alongside current testing boundaries.',
         contribTitle: 'How to Contribute',
         contribDesc: 'Open an issue for bugs or usability findings, or submit an original pull request on GitHub that passes automated checks.',
         repoBtn: 'GitHub Repository',
@@ -3213,7 +3219,7 @@ async function main() {
       out: 'index.html',
       lang: 'en',
       pageTitle: 'Neo-Brutalist Admin UI Kit',
-      description: 'Build crisp admin dashboards with plain HTML, CSS, and a little JavaScript. No framework or build step required.',
+      description: 'Bold, high-contrast neo-brutalist admin dashboards, forms, tables, and themes — drop-in UI ready for any backend or static page.',
       canonicalPath: 'index.html',
       enHref: 'index.html',
       idHref: 'id/index.html',
@@ -3227,7 +3233,7 @@ async function main() {
       out: 'id/index.html',
       lang: 'id',
       pageTitle: 'Kit UI Admin Neo-Brutalist',
-      description: 'Bangun dashboard admin dengan HTML, CSS, dan sedikit JavaScript biasa. Tanpa framework dan tanpa build step.',
+      description: 'Dashboard admin neo-brutalist bergaris tegas dan kontras tinggi, lengkap dengan formulir, tabel, dan 3 tema bawaan.',
       canonicalPath: 'id/index.html',
       enHref: '../index.html',
       idHref: 'index.html',
@@ -3269,7 +3275,7 @@ async function main() {
       out: 'blog/index.html',
       lang: 'en',
       pageTitle: 'Blog & Devlogs',
-      description: 'Notes, devlogs, and honest progress updates from building Wakuframe (pre-1.0, MIT-licensed).',
+      description: 'Notes, devlogs, and honest progress updates from building Wakuframe (free, open-source, pre-1.0).',
       canonicalPath: 'blog/index.html',
       enHref: 'index.html',
       idHref: '../id/blog/index.html',
@@ -3283,7 +3289,7 @@ async function main() {
       out: 'id/blog/index.html',
       lang: 'id',
       pageTitle: 'Blog & Catatan Pengembangan',
-      description: 'Catatan pengembangan dan cerita progres membangun Wakuframe (pra-1.0, lisensi MIT).',
+      description: 'Catatan pengembangan dan cerita progres membangun Wakuframe (gratis, open source, pra-1.0).',
       canonicalPath: 'id/blog/index.html',
       enHref: '../../blog/index.html',
       idHref: 'index.html',
@@ -3297,7 +3303,7 @@ async function main() {
       out: 'support/index.html',
       lang: 'en',
       pageTitle: 'Support Wakuframe',
-      description: 'Support Wakuframe via Trakteer — keeping the admin UI kit free and MIT-licensed.',
+      description: 'Support Wakuframe via Trakteer — keeping the admin UI kit free and open source.',
       canonicalPath: 'support/index.html',
       enHref: 'index.html',
       idHref: '../id/support/index.html',
@@ -3311,7 +3317,7 @@ async function main() {
       out: 'id/support/index.html',
       lang: 'id',
       pageTitle: 'Dukung Wakuframe',
-      description: 'Dukung Wakuframe lewat Trakteer — agar kit UI admin ini tetap gratis dan berlisensi MIT.',
+      description: 'Dukung Wakuframe lewat Trakteer — agar kit UI admin ini tetap gratis dan open source.',
       canonicalPath: 'id/support/index.html',
       enHref: '../../support/index.html',
       idHref: 'index.html',
