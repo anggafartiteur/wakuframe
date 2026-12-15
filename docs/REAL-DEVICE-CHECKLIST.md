@@ -1,6 +1,10 @@
-# Real-Device 10-Minute Checklist (`v0.4.0`)
+# Real-Device 10-Minute Checklist
 
-Use this quick checklist on a **physical iPhone (Safari)** and a **physical Android phone (Chrome)**. Wakuframe passes automated Chromium, Firefox, and WebKit checks in CI, and this checklist covers what only real touch hardware can confirm (rubber-band scrolling, notch safe-area spacing, keyboard pop-ups, and touch responsiveness).
+Use this quick checklist on physical mobile hardware. Wakuframe passes automated Chromium, Firefox, and WebKit checks in CI, and this checklist covers what only real touch hardware can confirm (rubber-band scrolling, notch safe-area spacing, keyboard pop-ups, and touch responsiveness).
+
+## Recorded Checks
+
+- Checked on real phones (**Samsung Galaxy Flip 5** and **iPhone 17 Pro**) and worked. Broader coverage across additional phones, tablets, and OS versions remains unverified.
 
 ## Before You Start
 

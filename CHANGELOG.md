@@ -4,6 +4,8 @@ All notable changes to Wakuframe are documented in this file following [Keep a C
 
 ## [0.4.0] - 2026-12-15
 
+> Release tag history note: `v0.3.1` and `v0.3.2` were never tagged; the next GitHub Release tag after `v0.2.0` was `v0.4.0`.
+
 ### Added
 - **Automated Cross-Browser Testing:** Verified all kit demo pages and public website pages in automated Chromium, Firefox, and WebKit (Safari engine) checks from `320px` to `1440px`, plus `375px` touch interaction checks.
 - **Testing & Real-Device Guides:** Added [docs/TESTING.md](docs/TESTING.md) and a 10-minute [docs/REAL-DEVICE-CHECKLIST.md](docs/REAL-DEVICE-CHECKLIST.md) for hands-on checks on physical iPhone and Android devices.
