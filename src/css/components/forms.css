@@ -268,7 +268,7 @@
 
 .wk-label--required::after {
   content: " *";
-  color: var(--wk-color-danger);
+  color: var(--wk-role-danger-ink);
   font-weight: var(--wk-font-black);
 }
 

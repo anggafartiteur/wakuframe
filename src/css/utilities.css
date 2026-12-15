@@ -142,6 +142,12 @@
 
 .wk-text-muted { color: var(--wk-color-ink-muted); }
 .wk-text-inverse { color: var(--wk-color-ink-inverse); }
+.wk-text-primary { color: var(--wk-role-primary-ink); }
+.wk-text-secondary { color: var(--wk-role-secondary-ink); }
+.wk-text-success { color: var(--wk-role-success-ink); }
+.wk-text-warning { color: var(--wk-role-warning-ink); }
+.wk-text-danger { color: var(--wk-role-danger-ink); }
+.wk-text-info { color: var(--wk-role-info-ink); }
 
 .wk-font-normal { font-weight: var(--wk-font-normal); }
 .wk-font-medium { font-weight: var(--wk-font-medium); }

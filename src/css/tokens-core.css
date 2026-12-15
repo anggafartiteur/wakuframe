@@ -2,37 +2,59 @@
 
 @layer tokens {
   :root {
-    /* === Raw Color Palette === */
-    --wk-raw-cream: #F4F1EA;
-    --wk-raw-cream-subtle: #EAE5D9;
-    --wk-raw-cream-muted: #DCD6C8;
-    --wk-raw-white: #FFFFFF;
-    --wk-raw-ink: #111111;
-    --wk-raw-gray-700: #4A4A4A;
+    /* === Neutral Anchors === */
+    --wk-neutral-black: #111111;
+    --wk-neutral-white: #FFFFFF;
+    --wk-neutral-paper: #FFFBF0;
 
-    --wk-raw-yellow: #FFE500;
-    --wk-raw-yellow-hover: #F2D600;
-    --wk-raw-yellow-soft: #FFF7B2;
+    /* === Hue Families (12): fill / on-fill / ink (Pop Classic Light Anchors) === */
+    --wk-hue-blue-fill: #5B8DFF;
+    --wk-hue-blue-on-fill: var(--wk-neutral-black);
+    --wk-hue-blue-ink: #4368BD;
 
-    --wk-raw-indigo: #5B3DF5;
-    --wk-raw-indigo-hover: #4829E0;
-    --wk-raw-indigo-soft: #EDE9FE;
+    --wk-hue-azure-fill: #55B8FF;
+    --wk-hue-azure-on-fill: var(--wk-neutral-black);
+    --wk-hue-azure-ink: #35729E;
 
-    --wk-raw-green: #22C55E;
-    --wk-raw-green-hover: #16A34A;
-    --wk-raw-green-soft: #DCFCE7;
+    --wk-hue-indigo-fill: #8B6CFF;
+    --wk-hue-indigo-on-fill: var(--wk-neutral-black);
+    --wk-hue-indigo-ink: #6F56CC;
 
-    --wk-raw-amber: #FF9F1C;
-    --wk-raw-amber-hover: #E68A00;
-    --wk-raw-amber-soft: #FEF3C7;
+    --wk-hue-purple-fill: #C27CFF;
+    --wk-hue-purple-on-fill: var(--wk-neutral-black);
+    --wk-hue-purple-ink: #8857B2;
 
-    --wk-raw-red: #D62828;
-    --wk-raw-red-hover: #B91C1C;
-    --wk-raw-red-soft: #FEE2E2;
+    --wk-hue-pink-fill: #FF7EB6;
+    --wk-hue-pink-on-fill: var(--wk-neutral-black);
+    --wk-hue-pink-ink: #A35174;
 
-    --wk-raw-sky: #38BDF8;
-    --wk-raw-sky-hover: #0EA5E9;
-    --wk-raw-sky-soft: #E0F2FE;
+    --wk-hue-red-fill: #FF5A5F;
+    --wk-hue-red-on-fill: var(--wk-neutral-black);
+    --wk-hue-red-ink: #BD4346;
+
+    --wk-hue-orange-fill: #FF9F43;
+    --wk-hue-orange-on-fill: var(--wk-neutral-black);
+    --wk-hue-orange-ink: #995F28;
+
+    --wk-hue-yellow-fill: #FFD93D;
+    --wk-hue-yellow-on-fill: var(--wk-neutral-black);
+    --wk-hue-yellow-ink: #7A681D;
+
+    --wk-hue-lime-fill: #B8F23A;
+    --wk-hue-lime-on-fill: var(--wk-neutral-black);
+    --wk-hue-lime-ink: #58741C;
+
+    --wk-hue-green-fill: #3DDC84;
+    --wk-hue-green-on-fill: var(--wk-neutral-black);
+    --wk-hue-green-ink: #227B4A;
+
+    --wk-hue-teal-fill: #2EDFC0;
+    --wk-hue-teal-on-fill: var(--wk-neutral-black);
+    --wk-hue-teal-ink: #197868;
+
+    --wk-hue-cyan-fill: #4CD9F0;
+    --wk-hue-cyan-on-fill: var(--wk-neutral-black);
+    --wk-hue-cyan-ink: #297582;
 
     --wk-raw-backdrop: rgba(17, 17, 17, 0.55);
 

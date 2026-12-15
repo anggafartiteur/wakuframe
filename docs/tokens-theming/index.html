@@ -308,6 +308,13 @@
     </tbody>
   </table>
 </div>
+<h3 id="color-usage-rules-fill-on-fill-ink">Color Usage Rules (<code>fill</code>, <code>on-fill</code>, <code>ink</code>) <a class="wk-doc-anchor" href="#color-usage-rules-fill-on-fill-ink" aria-label="Link to section: Color Usage Rules (fill, on-fill, ink)">#</a></h3>
+<p>Every hue (<code>blue</code>, <code>azure</code>, <code>indigo</code>, <code>purple</code>, <code>pink</code>, <code>red</code>, <code>orange</code>, <code>yellow</code>, <code>lime</code>, <code>green</code>, <code>teal</code>, <code>cyan</code>) and every semantic color role (<code>primary</code>, <code>secondary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>) exposes three companion tokens: <code>--wk-role-&lt;name&gt;-fill</code>, <code>--wk-role-&lt;name&gt;-on-fill</code>, and <code>--wk-role-&lt;name&gt;-ink</code>, alongside the three neutrals (<code>--wk-role-black</code>, <code>--wk-role-white</code>, <code>--wk-role-paper</code>):</p>
+<ol>
+<li><strong>A <code>fill</code> never carries text except its <code>on-fill</code> color:</strong> Solid fills use <code>--wk-neutral-black</code> (<code>on-fill</code>) for AA contrast across bright and pastel hues.</li>
+<li><strong>A <code>fill</code> on paper always needs the thick black border:</strong> Solid colored elements sitting on <code>--wk-role-paper</code> rely on the thick border (<code>var(--wk-border-width-thick)</code>) for crisp visual separation rather than background luminance contrast alone.</li>
+<li><strong>Never use <code>fill</code> as text color on paper — use <code>ink</code>:</strong> Links, colored labels, and inline icons over paper/surface backgrounds always read <code>--wk-role-&lt;name&gt;-ink</code>.</li>
+</ol>
 <h2 id="built-in-themes-default-dark-mint">Built-In Themes (<code>default</code>, <code>dark</code>, <code>mint</code>) <a class="wk-doc-anchor" href="#built-in-themes-default-dark-mint" aria-label="Link to section: Built-In Themes (default, dark, mint)">#</a></h2>
 <p>Wakuframe includes three WCAG AA verified (<code>&gt;= 4.5:1</code>) themes in <code>dist/themes/</code>:</p>
 <ul>

@@ -83,7 +83,7 @@ p:last-child {
 }
 
 a {
-  color: var(--wk-color-accent);
+  color: var(--wk-role-secondary-ink);
   font-weight: var(--wk-font-bold);
   text-decoration: underline;
   text-decoration-thickness: var(--wk-border-width);
@@ -91,7 +91,7 @@ a {
 }
 
 a:hover {
-  color: var(--wk-color-accent-hover);
+  color: var(--wk-role-primary-ink);
 }
 
 ul,

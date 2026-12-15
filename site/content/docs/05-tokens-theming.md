@@ -48,6 +48,14 @@ All layout, component, and utility stylesheets consume semantic tokens exclusive
 | `--wk-space-0` .. `--wk-space-12` | Spacing scale (`0` to `3rem`) |
 | `--wk-touch-target` | Minimum `44px` (`2.75rem`) interactive target size |
 
+### Color Usage Rules (`fill`, `on-fill`, `ink`)
+
+Every hue (`blue`, `azure`, `indigo`, `purple`, `pink`, `red`, `orange`, `yellow`, `lime`, `green`, `teal`, `cyan`) and every semantic color role (`primary`, `secondary`, `success`, `warning`, `danger`, `info`) exposes three companion tokens: `--wk-role-<name>-fill`, `--wk-role-<name>-on-fill`, and `--wk-role-<name>-ink`, alongside the three neutrals (`--wk-role-black`, `--wk-role-white`, `--wk-role-paper`):
+
+1. **A `fill` never carries text except its `on-fill` color:** Solid fills use `--wk-neutral-black` (`on-fill`) for AA contrast across bright and pastel hues.
+2. **A `fill` on paper always needs the thick black border:** Solid colored elements sitting on `--wk-role-paper` rely on the thick border (`var(--wk-border-width-thick)`) for crisp visual separation rather than background luminance contrast alone.
+3. **Never use `fill` as text color on paper — use `ink`:** Links, colored labels, and inline icons over paper/surface backgrounds always read `--wk-role-<name>-ink`.
+
 ## Built-In Themes (`default`, `dark`, `mint`)
 
 Wakuframe includes three WCAG AA verified (`>= 4.5:1`) themes in `dist/themes/`:

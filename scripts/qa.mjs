@@ -217,22 +217,71 @@ function contrastRatio(hexA, hexB) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+function mixHex(hexA, weightA, hexB) {
+  const [r1, g1, b1] = hexToRgb(hexA);
+  const [r2, g2, b2] = hexToRgb(hexB);
+  const mix = [
+    Math.round(r1 * weightA + r2 * (1 - weightA)),
+    Math.round(g1 * weightA + g2 * (1 - weightA)),
+    Math.round(b1 * weightA + b2 * (1 - weightA))
+  ];
+  return `#${mix.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+function extractRootDeclarations(css) {
+  const map = new Map();
+  const rootMatch = css.match(/:root\s*\{([\s\S]*?)\}/);
+  const scope = rootMatch ? rootMatch[1] : css;
+  const declRe = /(--wk-[a-z0-9-]+)\s*:\s*([^;]+);/g;
+  let match;
+  while ((match = declRe.exec(scope)) !== null) {
+    map.set(match[1], match[2].trim());
+  }
+  return map;
+}
+
+function resolveCssColorExpr(expr, rawDeclMap, cache, depth = 0) {
+  if (!expr || depth > 12) return null;
+  const trimmed = expr.trim();
+  if (/^#[0-9a-fA-F]{3,6}$/.test(trimmed)) return trimmed;
+
+  const varMatch = trimmed.match(/^var\(\s*(--wk-[a-z0-9-]+)\s*\)$/);
+  if (varMatch) {
+    const key = varMatch[1];
+    if (cache.has(key)) return cache.get(key);
+    const val = resolveCssColorExpr(rawDeclMap.get(key), rawDeclMap, cache, depth + 1);
+    if (val) cache.set(key, val);
+    return val;
+  }
+
+  const mixMatch = trimmed.match(/^color-mix\(\s*in\s+srgb\s*,\s*(.+?)\s+(\d+(?:\.\d+)?)%\s*,\s*(.+?)\s*\)$/i);
+  if (mixMatch) {
+    const hexA = resolveCssColorExpr(mixMatch[1], rawDeclMap, cache, depth + 1);
+    const pctA = Number(mixMatch[2]) / 100;
+    const hexB = resolveCssColorExpr(mixMatch[3], rawDeclMap, cache, depth + 1);
+    if (hexA && hexB && Number.isFinite(pctA)) {
+      return mixHex(hexA, pctA, hexB);
+    }
+  }
+  return null;
+}
+
 function resolveDefaultColorMap() {
   const coreCss = stripCssComments(readUtf8('src/css/tokens-core.css'));
   const semanticCss = stripCssComments(readUtf8('src/css/tokens-semantic.css'));
-  const rawMap = new Map();
-  const rawRe = /(--wk-raw-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,6})\s*;/g;
-  let match;
-  while ((match = rawRe.exec(coreCss)) !== null) {
-    rawMap.set(match[1], match[2]);
-  }
+  const declMap = new Map([
+    ...extractRootDeclarations(coreCss),
+    ...extractRootDeclarations(semanticCss)
+  ]);
 
+  const cache = new Map();
   const colorMap = new Map();
-  const varDeclRe = /(--wk-color-[a-z0-9-]+)\s*:\s*var\(\s*(--wk-raw-[a-z0-9-]+)\s*\)\s*;/g;
-  while ((match = varDeclRe.exec(semanticCss)) !== null) {
-    const resolved = rawMap.get(match[2]);
-    if (resolved) {
-      colorMap.set(match[1], resolved);
+  for (const [token] of declMap.entries()) {
+    if (token.startsWith('--wk-color-') || token.startsWith('--wk-role-') || token.startsWith('--wk-hue-')) {
+      const hex = resolveCssColorExpr(`var(${token})`, declMap, cache);
+      if (hex) {
+        colorMap.set(token, hex);
+      }
     }
   }
   return colorMap;

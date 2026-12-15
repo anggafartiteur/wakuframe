@@ -461,7 +461,7 @@
 }
 
 .wk-breadcrumb-list a:hover {
-  color: var(--wk-color-accent);
+  color: var(--wk-role-secondary-ink);
   text-decoration: underline;
 }
 

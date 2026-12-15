@@ -472,8 +472,8 @@
 }
 
 .wk-breadcrumb-item a:hover {
-  color: var(--wk-color-accent);
-  border-bottom-color: var(--wk-color-accent);
+  color: var(--wk-role-secondary-ink);
+  border-block-end-color: var(--wk-role-secondary-ink);
 }
 
 .wk-breadcrumb-current {
