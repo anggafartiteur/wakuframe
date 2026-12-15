@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script src="../../dist/components/theme-init.min.js"></script>
+  <meta name="wk-page-title" content="Colors">
+  <title>Colors — Wakuframe Docs</title>
+  <meta name="description" content="Complete 12-hue, 3-neutral, and 9-role color matrix across Pop Classic, Candy Pastel, and Acid Mono in Light and Dark modes, plus theme customization APIs.">
+  <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/colors/">
+  <meta property="og:title" content="Colors — Wakuframe Docs">
+  <meta property="og:description" content="Complete 12-hue, 3-neutral, and 9-role color matrix across Pop Classic, Candy Pastel, and Acid Mono in Light and Dark modes, plus theme customization APIs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/colors/">
+  <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Colors — Wakuframe Docs">
+  <meta name="twitter:description" content="Complete 12-hue, 3-neutral, and 9-role color matrix across Pop Classic, Candy Pastel, and Acid Mono in Light and Dark modes, plus theme customization APIs.">
+  <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
+  <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/docs/colors/">
+  <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/docs/">
+  <link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/docs/colors/">
+  <link rel="alternate" type="application/rss+xml" title="Wakuframe Blog (EN)" href="../../blog/feed.xml">
+  <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
+  <link rel="stylesheet" href="../../dist/wakuframe.min.css">
+  <link rel="stylesheet" href="../../dist/themes/palettes.min.css">
+  <link rel="stylesheet" href="../../assets/site/site.css">
+</head>
+<body data-wk-site-root="../../">
+  <a class="wk-site-skip" href="#main-content">Skip to main content</a>
+
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Documentation navigation">
+      <div class="wk-sidebar-brand">
+        <a href="../../index.html" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>WK</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.6.0</span> Docs</span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
+        </button>
+      </div>
+
+      <nav class="wk-sidebar-nav" aria-label="Documentation navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Getting Started</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Introduction</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/quick-start/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Quick Start</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/installation/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Installation</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Foundations</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/layout/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Layout Shell</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/tokens-theming/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Tokens &amp; Theming</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/colors/index.html" class="wk-nav-link wk-nav-link--active" aria-current="page">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Colors</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Components</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/components-forms/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Forms &amp; Buttons</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-data/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Data Display</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/components-feedback/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-components"></use></svg>
+                <span class="wk-nav-text">Feedback &amp; Overlays</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">JavaScript &amp; Extending</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/javascript-api/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">JavaScript API</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/extending/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
+                <span class="wk-nav-text">Extending Wakuframe</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Reference</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../docs/accessibility-browsers/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Accessibility &amp; Browsers</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/changelog-versioning/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Changelog &amp; Versioning</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/contributing-license/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">Contributing &amp; License</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Site</span>
+          <ul class="wk-nav-list">
+            <li>
+              <a href="../../index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-home"></use></svg>
+                <span class="wk-nav-text">Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../demo/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Demo Hub</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../blog/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-list"></use></svg>
+                <span class="wk-nav-text">Blog</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../roadmap/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-clock"></use></svg>
+                <span class="wk-nav-text">Roadmap</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../about/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
+                <span class="wk-nav-text">About</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../support/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-check-circle"></use></svg>
+                <span class="wk-nav-text">Support</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://trakteer.id/anggafartiteur" class="wk-nav-link" target="_blank" rel="noopener noreferrer">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-bell"></use></svg>
+                <span class="wk-nav-text">Support on Trakteer</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+          </button>
+          <div class="wk-topbar-search wk-doc-search" role="search" data-wk-doc-search>
+            <label for="wk-doc-search-input" class="wk-sr-only">Search documentation</label>
+            <svg class="wk-icon wk-topbar-search-icon" aria-hidden="true"><use href="#wk-icon-search"></use></svg>
+            <input
+              id="wk-doc-search-input"
+              type="search"
+              class="wk-topbar-search-input"
+              placeholder="Search docs..."
+              autocomplete="off"
+              aria-controls="wk-doc-search-results"
+              aria-expanded="false"
+            >
+            <div id="wk-doc-search-results" class="wk-doc-search-results" role="region" aria-label="Documentation search results" hidden></div>
+          </div>
+        </div>
+
+        <div class="wk-topbar-actions">
+          <div class="wk-doc-top-links">
+            <a class="wk-doc-top-link" href="../../index.html">Home</a>
+            <a class="wk-doc-top-link" href="../../demo/index.html">Demo Hub</a>
+            <a class="wk-doc-top-link" href="../../blog/index.html">Blog</a>
+            <a class="wk-doc-top-link" href="../../support/index.html">Support</a>
+          </div>
+          <div class="wk-lang-switch" role="group" aria-label="Language selector">
+            <a class="wk-lang-link wk-lang-link--active" href="index.html" hreflang="en" lang="en" aria-current="true">EN</a>
+            <a class="wk-lang-link" href="../../id/docs/index.html" hreflang="id" lang="id">ID</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="wk-content">
+        <div class="wk-page-header">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb-list">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../docs/index.html">Docs</a></li>
+                <li aria-current="page">Colors</li>
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">Colors</h1>
+            <p class="wk-page-subtitle">Complete 12-hue, 3-neutral, and 9-role color matrix across Pop Classic, Candy Pastel, and Acid Mono in Light and Dark modes, plus theme customization APIs.</p>
+          </div>
+          <div class="wk-page-actions">
+            <span class="wk-badge wk-badge--primary">Foundations</span>
+            <span class="wk-badge wk-badge--outline">v0.6.0</span>
+          </div>
+        </div>
+
+        <article class="wk-doc-prose">
+<h2 id="color-architecture-rules">Color Architecture &amp; Rules <a class="wk-doc-anchor" href="#color-architecture-rules" aria-label="Link to section: Color Architecture &amp; Rules">#</a></h2>
+<p>Wakuframe separates color choices into three layers inside <code>src/css/tokens-core.css</code>, <code>src/css/tokens-semantic.css</code>, and <code>themes/*.css</code>:</p>
+<ol>
+<li><strong>Neutrals (<code>3</code>):</strong> <code>--wk-neutral-black</code> (<code>#111111</code>), <code>--wk-neutral-white</code> (<code>#FFFFFF</code>), and <code>--wk-neutral-paper</code> (default <code>#FFFBF0</code> in light mode, near-black <code>#121216</code>–<code>#17131D</code> in dark mode).</li>
+<li><strong>Hue families (<code>12</code>):</strong> <code>blue</code>, <code>azure</code>, <code>indigo</code>, <code>purple</code>, <code>pink</code>, <code>red</code>, <code>orange</code>, <code>yellow</code>, <code>lime</code>, <code>green</code>, <code>teal</code>, and <code>cyan</code>. Every hue exposes three custom properties:<ul>
+<li><code>--wk-hue-&lt;name&gt;-fill</code>: saturated or pastel background fill</li>
+<li><code>--wk-hue-&lt;name&gt;-on-fill</code>: foreground text color placed on top of the fill (always <code>--wk-neutral-black</code> <code>#111111</code>)</li>
+<li><code>--wk-hue-&lt;name&gt;-ink</code>: high-contrast ink for text links and colored icons on paper or card surfaces</li>
+</ul>
+</li>
+<li><strong>Theme roles (<code>9</code>):</strong> <code>primary</code>, <code>secondary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code> (each exposing <code>-fill</code>, <code>-on-fill</code>, <code>-ink</code>), plus <code>black</code>, <code>white</code>, and <code>paper</code>. Components read roles only — never hue tokens directly — so switching palettes or assigning <code>[data-wk-primary]</code> / <code>[data-wk-secondary]</code> recolors the entire UI consistently.</li>
+</ol>
+<h3 id="non-negotiable-contrast-rules">Non-Negotiable Contrast Rules <a class="wk-doc-anchor" href="#non-negotiable-contrast-rules" aria-label="Link to section: Non-Negotiable Contrast Rules">#</a></h3>
+<ul>
+<li><strong>A <code>fill</code> never carries text except its <code>on-fill</code> color:</strong> Every shipped fill pairs with <code>#111111</code> (<code>on-fill</code>) at <code>&gt;= 4.5:1</code>. Do not place white text or other muted inks onto colored fills.</li>
+<li><strong>A <code>fill</code> on paper always needs a thick border:</strong> Fills and paper share bright luminance by design (<code>Pop</code> and <code>Candy</code> especially), so filled controls rely on <code>--wk-color-border</code> (<code>2px</code> / <code>3px</code>) for crisp visual boundaries.</li>
+<li><strong>Never use <code>fill</code> as text color on paper — use <code>ink</code>:</strong> Text links, error stars, and danger menu labels always read <code>--wk-role-*-ink</code> (or <code>--wk-color-ink</code> / <code>--wk-color-ink-muted</code>), never raw <code>fill</code>.</li>
+</ul>
+<h2 id="build-time-verified-color-contrast-matrix">Build-Time Verified Color &amp; Contrast Matrix <a class="wk-doc-anchor" href="#build-time-verified-color-contrast-matrix" aria-label="Link to section: Build-Time Verified Color &amp; Contrast Matrix">#</a></h2>
+<p>All tables below are generated directly from the CSS token and theme files during the build via <code>scripts/lib/color-matrix.mjs</code> (<code>&gt;= 4.5:1</code> required for <code>on-fill</code> vs <code>fill</code> and <code>ink</code> vs <code>paper</code> / <code>surface</code>; <code>&gt;= 3.0:1</code> required for dark-mode borders and hard shadows).</p>
+<h3 id="surface-border-shadow-visibility-3-palettes-x-2-modes">Surface, Border &amp; Shadow Visibility (<code>3 Palettes x 2 Modes</code>) <a class="wk-doc-anchor" href="#surface-border-shadow-visibility-3-palettes-x-2-modes" aria-label="Link to section: Surface, Border &amp; Shadow Visibility (3 Palettes x 2 Modes)">#</a></h3>
+<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr><th scope="col">Palette</th><th scope="col">Mode</th><th scope="col">Paper</th><th scope="col">Surface</th><th scope="col">Ink</th><th scope="col">Border</th><th scope="col">Shadow</th><th scope="col">Ink vs Paper</th><th scope="col">Shadow vs Paper</th></tr></thead>
+    <tbody>
+<tr><td>Pop Classic</td><td>light</td><td><code>#FFFBF0</code></td><td><code>#FFFFFF</code></td><td><code>#111111</code></td><td><code>#111111</code></td><td><code>#111111</code></td><td>18.26:1</td><td>18.26:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>#14141A</code></td><td><code>#1E1E28</code></td><td><code>#F4F4F0</code></td><td><code>#EAEAF2</code></td><td><code>#787892</code></td><td>16.64:1</td><td>4.28:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>#FFF7EE</code></td><td><code>#FFFFFF</code></td><td><code>#111111</code></td><td><code>#111111</code></td><td><code>#111111</code></td><td>17.80:1</td><td>17.80:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>#17131D</code></td><td><code>#221C2A</code></td><td><code>#FAF5F0</code></td><td><code>#F2EBF8</code></td><td><code>#85759E</code></td><td>16.90:1</td><td>4.39:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>#F4F4F0</code></td><td><code>#FFFFFF</code></td><td><code>#111111</code></td><td><code>#111111</code></td><td><code>#111111</code></td><td>17.13:1</td><td>17.13:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>#121216</code></td><td><code>#1B1B22</code></td><td><code>#F4F4F0</code></td><td><code>#F0F0EC</code></td><td><code>#787886</code></td><td>16.95:1</td><td>4.30:1</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="default-theme-roles-6-color-roles-x-3-palettes-x-light-dark">Default Theme Roles (<code>6 Color Roles x 3 Palettes x Light / Dark</code>) <a class="wk-doc-anchor" href="#default-theme-roles-6-color-roles-x-3-palettes-x-light-dark" aria-label="Link to section: Default Theme Roles (6 Color Roles x 3 Palettes x Light / Dark)">#</a></h3>
+<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr><th scope="col">Palette</th><th scope="col">Mode</th><th scope="col">Role</th><th scope="col">Fill</th><th scope="col">On-Fill</th><th scope="col">Ink</th><th scope="col">On-Fill vs Fill</th><th scope="col">Ink vs Paper</th><th scope="col">Ink vs Surface</th></tr></thead>
+    <tbody>
+<tr><td>Pop Classic</td><td>light</td><td><code>primary</code></td><td><code>#5B8DFF</code></td><td><code>#111111</code></td><td><code>#4368BD</code></td><td>6.02:1</td><td>5.14:1</td><td>5.31:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>secondary</code></td><td><code>#FF6FB1</code></td><td><code>#111111</code></td><td><code>#A34272</code></td><td>7.34:1</td><td>5.67:1</td><td>5.87:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>success</code></td><td><code>#2FD67B</code></td><td><code>#111111</code></td><td><code>#1E7545</code></td><td>9.91:1</td><td>5.51:1</td><td>5.70:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>warning</code></td><td><code>#FFD23F</code></td><td><code>#111111</code></td><td><code>#7A6314</code></td><td>13.08:1</td><td>5.61:1</td><td>5.80:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>danger</code></td><td><code>#FF4D4D</code></td><td><code>#111111</code></td><td><code>#BA3232</code></td><td>5.77:1</td><td>5.66:1</td><td>5.85:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>info</code></td><td><code>#4CC9F0</code></td><td><code>#111111</code></td><td><code>#1F728C</code></td><td>9.82:1</td><td>5.28:1</td><td>5.46:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>primary</code></td><td><code>#5B8DFF</code></td><td><code>#111111</code></td><td><code>#82A9FF</code></td><td>6.02:1</td><td>7.92:1</td><td>7.13:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>secondary</code></td><td><code>#FF6FB1</code></td><td><code>#111111</code></td><td><code>#FF8EC2</code></td><td>7.34:1</td><td>8.65:1</td><td>7.79:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>success</code></td><td><code>#2FD67B</code></td><td><code>#111111</code></td><td><code>#4CE390</code></td><td>9.91:1</td><td>11.09:1</td><td>9.99:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>warning</code></td><td><code>#FFD23F</code></td><td><code>#111111</code></td><td><code>#FFD93D</code></td><td>13.08:1</td><td>13.32:1</td><td>11.99:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>danger</code></td><td><code>#FF4D4D</code></td><td><code>#111111</code></td><td><code>#FF8585</code></td><td>5.77:1</td><td>7.81:1</td><td>7.04:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>info</code></td><td><code>#4CC9F0</code></td><td><code>#111111</code></td><td><code>#5CE0F5</code></td><td>9.82:1</td><td>11.74:1</td><td>10.57:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>primary</code></td><td><code>#B8A1FF</code></td><td><code>#111111</code></td><td><code>#5D48A8</code></td><td>8.61:1</td><td>6.69:1</td><td>7.10:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>secondary</code></td><td><code>#FFB5C8</code></td><td><code>#111111</code></td><td><code>#9E435D</code></td><td>11.42:1</td><td>5.80:1</td><td>6.15:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>success</code></td><td><code>#A7F0C5</code></td><td><code>#111111</code></td><td><code>#1F7347</code></td><td>14.31:1</td><td>5.50:1</td><td>5.83:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>warning</code></td><td><code>#FFE08A</code></td><td><code>#111111</code></td><td><code>#785F12</code></td><td>14.64:1</td><td>5.75:1</td><td>6.10:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>danger</code></td><td><code>#FF9AA2</code></td><td><code>#111111</code></td><td><code>#A83E49</code></td><td>9.35:1</td><td>5.74:1</td><td>6.09:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>info</code></td><td><code>#9AD9FF</code></td><td><code>#111111</code></td><td><code>#2C6A94</code></td><td>12.36:1</td><td>5.50:1</td><td>5.84:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>primary</code></td><td><code>#B8A1FF</code></td><td><code>#111111</code></td><td><code>#C3B0FF</code></td><td>8.61:1</td><td>9.57:1</td><td>8.66:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>secondary</code></td><td><code>#FFB5C8</code></td><td><code>#111111</code></td><td><code>#FFC2D2</code></td><td>11.42:1</td><td>12.11:1</td><td>10.97:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>success</code></td><td><code>#A7F0C5</code></td><td><code>#111111</code></td><td><code>#B3F2CE</code></td><td>14.31:1</td><td>14.39:1</td><td>13.02:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>warning</code></td><td><code>#FFE08A</code></td><td><code>#111111</code></td><td><code>#FFE499</code></td><td>14.64:1</td><td>14.65:1</td><td>13.26:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>danger</code></td><td><code>#FF9AA2</code></td><td><code>#111111</code></td><td><code>#FFA6AD</code></td><td>9.35:1</td><td>9.86:1</td><td>8.92:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>info</code></td><td><code>#9AD9FF</code></td><td><code>#111111</code></td><td><code>#A6DEFF</code></td><td>12.36:1</td><td>12.65:1</td><td>11.45:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>primary</code></td><td><code>#C6FF3D</code></td><td><code>#111111</code></td><td><code>#476600</code></td><td>15.98:1</td><td>6.01:1</td><td>6.63:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>secondary</code></td><td><code>#FF3DCB</code></td><td><code>#111111</code></td><td><code>#A1227E</code></td><td>6.10:1</td><td>6.25:1</td><td>6.90:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>success</code></td><td><code>#3DDC84</code></td><td><code>#111111</code></td><td><code>#196E3F</code></td><td>10.58:1</td><td>5.70:1</td><td>6.28:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>warning</code></td><td><code>#FFE600</code></td><td><code>#111111</code></td><td><code>#6E6300</code></td><td>14.90:1</td><td>5.52:1</td><td>6.09:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>danger</code></td><td><code>#FF3B30</code></td><td><code>#111111</code></td><td><code>#BA241C</code></td><td>5.32:1</td><td>5.67:1</td><td>6.26:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>info</code></td><td><code>#3DD6FF</code></td><td><code>#111111</code></td><td><code>#16657A</code></td><td>11.03:1</td><td>6.00:1</td><td>6.61:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>primary</code></td><td><code>#C6FF3D</code></td><td><code>#111111</code></td><td><code>#CCFF52</code></td><td>15.98:1</td><td>16.01:1</td><td>14.67:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>secondary</code></td><td><code>#FF3DCB</code></td><td><code>#111111</code></td><td><code>#FF70D9</code></td><td>6.10:1</td><td>7.63:1</td><td>6.99:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>success</code></td><td><code>#3DDC84</code></td><td><code>#111111</code></td><td><code>#5AE397</code></td><td>10.58:1</td><td>11.45:1</td><td>10.49:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>warning</code></td><td><code>#FFE600</code></td><td><code>#111111</code></td><td><code>#FFE838</code></td><td>14.90:1</td><td>14.99:1</td><td>13.74:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>danger</code></td><td><code>#FF3B30</code></td><td><code>#111111</code></td><td><code>#FF6E66</code></td><td>5.32:1</td><td>6.83:1</td><td>6.26:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>info</code></td><td><code>#3DD6FF</code></td><td><code>#111111</code></td><td><code>#66DFFF</code></td><td>11.03:1</td><td>12.07:1</td><td>11.06:1</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="all-12-hues-3-palettes-x-light-dark-x-12-hues-72-states">All 12 Hues (<code>3 Palettes x Light / Dark x 12 Hues = 72 States</code>) <a class="wk-doc-anchor" href="#all-12-hues-3-palettes-x-light-dark-x-12-hues-72-states" aria-label="Link to section: All 12 Hues (3 Palettes x Light / Dark x 12 Hues = 72 States)">#</a></h3>
+<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr><th scope="col">Palette</th><th scope="col">Mode</th><th scope="col">Hue</th><th scope="col">Fill</th><th scope="col">On-Fill</th><th scope="col">Ink</th><th scope="col">On-Fill vs Fill</th><th scope="col">Ink vs Paper</th><th scope="col">Ink vs Surface</th></tr></thead>
+    <tbody>
+<tr><td>Pop Classic</td><td>light</td><td><code>blue</code></td><td><code>#5B8DFF</code></td><td><code>#111111</code></td><td><code>#4368BD</code></td><td>6.02:1</td><td>5.14:1</td><td>5.31:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>azure</code></td><td><code>#55B8FF</code></td><td><code>#111111</code></td><td><code>#35729E</code></td><td>8.71:1</td><td>5.01:1</td><td>5.18:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>indigo</code></td><td><code>#8B6CFF</code></td><td><code>#111111</code></td><td><code>#6F56CC</code></td><td>5.11:1</td><td>5.24:1</td><td>5.41:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>purple</code></td><td><code>#C27CFF</code></td><td><code>#111111</code></td><td><code>#8857B2</code></td><td>6.85:1</td><td>5.01:1</td><td>5.18:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>pink</code></td><td><code>#FF7EB6</code></td><td><code>#111111</code></td><td><code>#A35174</code></td><td>8.01:1</td><td>5.09:1</td><td>5.27:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>red</code></td><td><code>#FF5A5F</code></td><td><code>#111111</code></td><td><code>#BD4346</code></td><td>6.19:1</td><td>5.01:1</td><td>5.18:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>orange</code></td><td><code>#FF9F43</code></td><td><code>#111111</code></td><td><code>#995F28</code></td><td>9.25:1</td><td>5.05:1</td><td>5.22:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>yellow</code></td><td><code>#FFD93D</code></td><td><code>#111111</code></td><td><code>#7A681D</code></td><td>13.71:1</td><td>5.31:1</td><td>5.49:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>lime</code></td><td><code>#B8F23A</code></td><td><code>#111111</code></td><td><code>#58741C</code></td><td>14.21:1</td><td>5.17:1</td><td>5.34:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>green</code></td><td><code>#3DDC84</code></td><td><code>#111111</code></td><td><code>#227B4A</code></td><td>10.58:1</td><td>5.08:1</td><td>5.25:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>teal</code></td><td><code>#2EDFC0</code></td><td><code>#111111</code></td><td><code>#197868</code></td><td>11.18:1</td><td>5.17:1</td><td>5.35:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>cyan</code></td><td><code>#4CD9F0</code></td><td><code>#111111</code></td><td><code>#297582</code></td><td>11.23:1</td><td>5.13:1</td><td>5.30:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>blue</code></td><td><code>#5B8DFF</code></td><td><code>#111111</code></td><td><code>#82A9FF</code></td><td>6.02:1</td><td>7.92:1</td><td>7.13:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>azure</code></td><td><code>#55B8FF</code></td><td><code>#111111</code></td><td><code>#6EC3FF</code></td><td>8.71:1</td><td>9.53:1</td><td>8.58:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>indigo</code></td><td><code>#8B6CFF</code></td><td><code>#111111</code></td><td><code>#A78FFF</code></td><td>5.11:1</td><td>7.00:1</td><td>6.30:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>purple</code></td><td><code>#C27CFF</code></td><td><code>#111111</code></td><td><code>#D199FF</code></td><td>6.85:1</td><td>8.48:1</td><td>7.64:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>pink</code></td><td><code>#FF7EB6</code></td><td><code>#111111</code></td><td><code>#FF94C2</code></td><td>8.01:1</td><td>8.97:1</td><td>8.07:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>red</code></td><td><code>#FF5A5F</code></td><td><code>#111111</code></td><td><code>#FF7A7E</code></td><td>6.19:1</td><td>7.28:1</td><td>6.56:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>orange</code></td><td><code>#FF9F43</code></td><td><code>#111111</code></td><td><code>#FFAA57</code></td><td>9.25:1</td><td>9.73:1</td><td>8.76:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>yellow</code></td><td><code>#FFD93D</code></td><td><code>#111111</code></td><td><code>#FFD93D</code></td><td>13.71:1</td><td>13.32:1</td><td>11.99:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>lime</code></td><td><code>#B8F23A</code></td><td><code>#111111</code></td><td><code>#B8F23A</code></td><td>14.21:1</td><td>13.80:1</td><td>12.43:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>green</code></td><td><code>#3DDC84</code></td><td><code>#111111</code></td><td><code>#4CE390</code></td><td>10.58:1</td><td>11.09:1</td><td>9.99:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>teal</code></td><td><code>#2EDFC0</code></td><td><code>#111111</code></td><td><code>#45E8CC</code></td><td>11.18:1</td><td>11.94:1</td><td>10.75:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>cyan</code></td><td><code>#4CD9F0</code></td><td><code>#111111</code></td><td><code>#5CE0F5</code></td><td>11.23:1</td><td>11.74:1</td><td>10.57:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>blue</code></td><td><code>#9DC2FF</code></td><td><code>#111111</code></td><td><code>#3B5FA6</code></td><td>10.43:1</td><td>5.87:1</td><td>6.23:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>azure</code></td><td><code>#9AD9FF</code></td><td><code>#111111</code></td><td><code>#2C6A94</code></td><td>12.36:1</td><td>5.50:1</td><td>5.84:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>indigo</code></td><td><code>#B8A1FF</code></td><td><code>#111111</code></td><td><code>#5D48A8</code></td><td>8.61:1</td><td>6.69:1</td><td>7.10:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>purple</code></td><td><code>#D6ACFF</code></td><td><code>#111111</code></td><td><code>#754A9E</code></td><td>10.07:1</td><td>6.13:1</td><td>6.50:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>pink</code></td><td><code>#FFB5C8</code></td><td><code>#111111</code></td><td><code>#9E435D</code></td><td>11.42:1</td><td>5.80:1</td><td>6.15:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>red</code></td><td><code>#FF9AA2</code></td><td><code>#111111</code></td><td><code>#A83E49</code></td><td>9.35:1</td><td>5.74:1</td><td>6.09:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>orange</code></td><td><code>#FFC48C</code></td><td><code>#111111</code></td><td><code>#96541C</code></td><td>12.16:1</td><td>5.53:1</td><td>5.86:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>yellow</code></td><td><code>#FFE08A</code></td><td><code>#111111</code></td><td><code>#785F12</code></td><td>14.64:1</td><td>5.75:1</td><td>6.10:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>lime</code></td><td><code>#CCF58C</code></td><td><code>#111111</code></td><td><code>#4C6E15</code></td><td>15.29:1</td><td>5.58:1</td><td>5.92:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>green</code></td><td><code>#A7F0C5</code></td><td><code>#111111</code></td><td><code>#1F7347</code></td><td>14.31:1</td><td>5.50:1</td><td>5.83:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>teal</code></td><td><code>#99EFE0</code></td><td><code>#111111</code></td><td><code>#186E62</code></td><td>14.19:1</td><td>5.74:1</td><td>6.09:1</td></tr>
+<tr><td>Candy Pastel</td><td>light</td><td><code>cyan</code></td><td><code>#A3ECFA</code></td><td><code>#111111</code></td><td><code>#1F6B7A</code></td><td>14.33:1</td><td>5.75:1</td><td>6.10:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>blue</code></td><td><code>#9DC2FF</code></td><td><code>#111111</code></td><td><code>#A8C9FF</code></td><td>10.43:1</td><td>10.86:1</td><td>9.83:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>azure</code></td><td><code>#9AD9FF</code></td><td><code>#111111</code></td><td><code>#A6DEFF</code></td><td>12.36:1</td><td>12.65:1</td><td>11.45:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>indigo</code></td><td><code>#B8A1FF</code></td><td><code>#111111</code></td><td><code>#C3B0FF</code></td><td>8.61:1</td><td>9.57:1</td><td>8.66:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>purple</code></td><td><code>#D6ACFF</code></td><td><code>#111111</code></td><td><code>#DFBDFF</code></td><td>10.07:1</td><td>11.21:1</td><td>10.15:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>pink</code></td><td><code>#FFB5C8</code></td><td><code>#111111</code></td><td><code>#FFC2D2</code></td><td>11.42:1</td><td>12.11:1</td><td>10.97:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>red</code></td><td><code>#FF9AA2</code></td><td><code>#111111</code></td><td><code>#FFA6AD</code></td><td>9.35:1</td><td>9.86:1</td><td>8.92:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>orange</code></td><td><code>#FFC48C</code></td><td><code>#111111</code></td><td><code>#FFCCA0</code></td><td>12.16:1</td><td>12.55:1</td><td>11.36:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>yellow</code></td><td><code>#FFE08A</code></td><td><code>#111111</code></td><td><code>#FFE499</code></td><td>14.64:1</td><td>14.65:1</td><td>13.26:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>lime</code></td><td><code>#CCF58C</code></td><td><code>#111111</code></td><td><code>#D4F79C</code></td><td>15.29:1</td><td>15.33:1</td><td>13.87:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>green</code></td><td><code>#A7F0C5</code></td><td><code>#111111</code></td><td><code>#B3F2CE</code></td><td>14.31:1</td><td>14.39:1</td><td>13.02:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>teal</code></td><td><code>#99EFE0</code></td><td><code>#111111</code></td><td><code>#A6F2E5</code></td><td>14.19:1</td><td>14.34:1</td><td>12.98:1</td></tr>
+<tr><td>Candy Pastel</td><td>dark</td><td><code>cyan</code></td><td><code>#A3ECFA</code></td><td><code>#111111</code></td><td><code>#B0EFFB</code></td><td>14.33:1</td><td>14.46:1</td><td>13.08:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>blue</code></td><td><code>#4D96FF</code></td><td><code>#111111</code></td><td><code>#2E5DA3</code></td><td>6.40:1</td><td>5.93:1</td><td>6.54:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>azure</code></td><td><code>#3DC7FF</code></td><td><code>#111111</code></td><td><code>#1E698C</code></td><td>9.72:1</td><td>5.51:1</td><td>6.08:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>indigo</code></td><td><code>#8C73FF</code></td><td><code>#111111</code></td><td><code>#5A43BA</code></td><td>5.41:1</td><td>6.46:1</td><td>7.13:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>purple</code></td><td><code>#D26BFF</code></td><td><code>#111111</code></td><td><code>#7D3B9E</code></td><td>6.55:1</td><td>6.37:1</td><td>7.02:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>pink</code></td><td><code>#FF3DCB</code></td><td><code>#111111</code></td><td><code>#A1227E</code></td><td>6.10:1</td><td>6.25:1</td><td>6.90:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>red</code></td><td><code>#FF3B30</code></td><td><code>#111111</code></td><td><code>#BA241C</code></td><td>5.32:1</td><td>5.67:1</td><td>6.26:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>orange</code></td><td><code>#FF851B</code></td><td><code>#111111</code></td><td><code>#944908</code></td><td>7.75:1</td><td>5.92:1</td><td>6.53:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>yellow</code></td><td><code>#FFE600</code></td><td><code>#111111</code></td><td><code>#6E6300</code></td><td>14.90:1</td><td>5.52:1</td><td>6.09:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>lime</code></td><td><code>#C6FF3D</code></td><td><code>#111111</code></td><td><code>#476600</code></td><td>15.98:1</td><td>6.01:1</td><td>6.63:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>green</code></td><td><code>#3DDC84</code></td><td><code>#111111</code></td><td><code>#196E3F</code></td><td>10.58:1</td><td>5.70:1</td><td>6.28:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>teal</code></td><td><code>#26F2CE</code></td><td><code>#111111</code></td><td><code>#126B5B</code></td><td>13.20:1</td><td>5.81:1</td><td>6.40:1</td></tr>
+<tr><td>Acid Mono</td><td>light</td><td><code>cyan</code></td><td><code>#3DD6FF</code></td><td><code>#111111</code></td><td><code>#16657A</code></td><td>11.03:1</td><td>6.00:1</td><td>6.61:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>blue</code></td><td><code>#4D96FF</code></td><td><code>#111111</code></td><td><code>#78B0FF</code></td><td>6.40:1</td><td>8.41:1</td><td>7.71:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>azure</code></td><td><code>#3DC7FF</code></td><td><code>#111111</code></td><td><code>#6ED5FF</code></td><td>9.72:1</td><td>11.23:1</td><td>10.29:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>indigo</code></td><td><code>#8C73FF</code></td><td><code>#111111</code></td><td><code>#A894FF</code></td><td>5.41:1</td><td>7.43:1</td><td>6.80:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>purple</code></td><td><code>#D26BFF</code></td><td><code>#111111</code></td><td><code>#DD8FFF</code></td><td>6.55:1</td><td>8.41:1</td><td>7.70:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>pink</code></td><td><code>#FF3DCB</code></td><td><code>#111111</code></td><td><code>#FF70D9</code></td><td>6.10:1</td><td>7.63:1</td><td>6.99:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>red</code></td><td><code>#FF3B30</code></td><td><code>#111111</code></td><td><code>#FF6E66</code></td><td>5.32:1</td><td>6.83:1</td><td>6.26:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>orange</code></td><td><code>#FF851B</code></td><td><code>#111111</code></td><td><code>#FF9E47</code></td><td>7.75:1</td><td>9.11:1</td><td>8.34:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>yellow</code></td><td><code>#FFE600</code></td><td><code>#111111</code></td><td><code>#FFE838</code></td><td>14.90:1</td><td>14.99:1</td><td>13.74:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>lime</code></td><td><code>#C6FF3D</code></td><td><code>#111111</code></td><td><code>#CCFF52</code></td><td>15.98:1</td><td>16.01:1</td><td>14.67:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>green</code></td><td><code>#3DDC84</code></td><td><code>#111111</code></td><td><code>#5AE397</code></td><td>10.58:1</td><td>11.45:1</td><td>10.49:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>teal</code></td><td><code>#26F2CE</code></td><td><code>#111111</code></td><td><code>#4CF5D7</code></td><td>13.20:1</td><td>13.66:1</td><td>12.52:1</td></tr>
+<tr><td>Acid Mono</td><td>dark</td><td><code>cyan</code></td><td><code>#3DD6FF</code></td><td><code>#111111</code></td><td><code>#66DFFF</code></td><td>11.03:1</td><td>12.07:1</td><td>11.06:1</td></tr>
+    </tbody>
+  </table>
+</div>
+<h2 id="theme-and-customization">Theme and Customization <a class="wk-doc-anchor" href="#theme-and-customization" aria-label="Link to section: Theme and Customization">#</a></h2>
+<p>You can control the active palette, light/dark preference, and main/secondary hue either declaratively via <code>&lt;html&gt;</code> attributes or programmatically with <code>Wakuframe.theme</code>.</p>
+<h3 id="data-attributes-on">Data Attributes on <code>&lt;html&gt;</code> <a class="wk-doc-anchor" href="#data-attributes-on" aria-label="Link to section: Data Attributes on &lt;html&gt;">#</a></h3>
+<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr><th scope="col">Attribute</th><th scope="col">Values</th><th scope="col">Default</th><th scope="col">Effect</th></tr></thead>
+    <tbody>
+<tr><td><code>data-wk-palette</code></td><td><code>pop</code>, <code>candy</code>, <code>acid</code></td><td><code>pop</code></td><td>Selects one of the three dual-mode color palettes from <code>dist/themes/palettes.min.css</code></td></tr>
+<tr><td><code>data-wk-mode</code></td><td><code>light</code>, <code>dark</code>, <code>system</code></td><td><code>system</code></td><td>Locks light/dark mode or follows OS <code>prefers-color-scheme</code></td></tr>
+<tr><td><code>data-wk-primary</code></td><td>Any of the 12 hue names</td><td>Palette default</td><td>Overrides <code>--wk-role-primary-{fill,on-fill,ink}</code> with the chosen hue</td></tr>
+<tr><td><code>data-wk-secondary</code></td><td>Any of the 12 hue names</td><td>Palette default</td><td>Overrides <code>--wk-role-secondary-{fill,on-fill,ink}</code> with the chosen hue</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="zero-flash-early-boot-script">Zero-Flash Early Boot Script (<code>&lt;head&gt;</code>) <a class="wk-doc-anchor" href="#zero-flash-early-boot-script" aria-label="Link to section: Zero-Flash Early Boot Script (&lt;head&gt;)">#</a></h3>
+<p>Load <code>dist/components/theme-init.min.js</code> (<code>508 B</code> gzip) synchronously inside <code>&lt;head&gt;</code> before your stylesheets so saved preferences in <code>localStorage</code> apply before first paint (wrapped in <code>try/catch</code>, falling back to <code>pop</code> + <code>system</code> when storage is blocked or private):</p>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, viewport-fit=cover&quot;&gt;
+  &lt;script src=&quot;dist/components/theme-init.min.js&quot;&gt;&lt;/script&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;dist/wakuframe.min.css&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;dist/themes/palettes.min.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Your admin UI --&gt;
+  &lt;script src=&quot;dist/wakuframe.min.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;dist/components/theme.min.js&quot; defer&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+<h3 id="javascript-api-wakuframe-theme">JavaScript API (<code>Wakuframe.theme</code>) <a class="wk-doc-anchor" href="#javascript-api-wakuframe-theme" aria-label="Link to section: JavaScript API (Wakuframe.theme)">#</a></h3>
+<p>Load <code>dist/components/theme.min.js</code> (<code>1496 B</code> gzip) to read, update, and persist theme preferences and react to <code>wk:theme-change</code> events:</p>
+<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">JS</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>// Read current preference &amp; resolved OS mode (&#39;light&#39; or &#39;dark&#39;)
+const state = window.Wakuframe.theme.get();
+
+// Update any subset of options (persists safely to localStorage when available)
+window.Wakuframe.theme.set({
+  palette: &#39;candy&#39;,
+  mode: &#39;dark&#39;,
+  primary: &#39;orange&#39;,
+  secondary: &#39;teal&#39;
+});
+
+// Listen for changes (including OS prefers-color-scheme updates in &#39;system&#39; mode)
+document.addEventListener(&#39;wk:theme-change&#39;, function (event) {
+  console.log(&#39;Active theme:&#39;, event.detail);
+});
+
+// Clear saved preference and return to { palette: &#39;pop&#39;, mode: &#39;system&#39;, primary: null, secondary: null }
+window.Wakuframe.theme.reset();</code></pre>
+</div>
+
+        </article>
+
+        <div class="wk-doc-meta-bar">
+          <a class="wk-btn wk-btn--secondary wk-btn--sm" href="https://github.com/anggafartiteur/wakuframe/blob/main/site/content/docs/05a-colors.md" target="_blank" rel="noopener noreferrer">
+            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
+            <span>Edit this page on GitHub</span>
+          </a>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.6.0) &middot; MIT License</span>
+        </div>
+
+        <nav class="wk-doc-pager" aria-label="Documentation pagination">
+          <a class="wk-doc-pager-card" href="../../docs/tokens-theming/index.html">
+        <span class="wk-doc-pager-dir"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg> Previous</span>
+        <span class="wk-doc-pager-title">Tokens &amp; Theming</span>
+      </a>
+          <a class="wk-doc-pager-card wk-doc-pager-card--next" href="../../docs/components-forms/index.html">
+        <span class="wk-doc-pager-dir">Next <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg></span>
+        <span class="wk-doc-pager-title">Forms &amp; Buttons</span>
+      </a>
+        </nav>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; MIT License</p>
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
+            <a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a>
+            <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
+            <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
+            <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.0</span> (pre-1.0)</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../dist/wakuframe.min.js" defer></script>
+  <script src="../../dist/components/theme.min.js" defer></script>
+  <script src="../../assets/site/search-index.js" defer></script>
+  <script src="../../assets/site/site.js" defer></script>
+</body>
+</html>

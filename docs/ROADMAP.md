@@ -7,7 +7,7 @@ Wakuframe is an original, pre-1.0 neo-brutalist admin UI kit built with plain HT
 - **Released (`v0.4.0`):** `v0.4.0` is tagged and published on GitHub (`v0.3.1` and `v0.3.2` were never tagged; `v0.4.0` was the next release tag after `v0.2.0`). Automated cross-browser CI (`chromium`, `firefox`, `webkit`) passes all 6 kit demo pages (`39/0` checks per engine) and all public website pages (`278/0` checks per engine) across `320px` to `1440px` plus `375px` touch emulation.
 - **Released (`v0.5.0`):** Tagged `v0.5.0` and published on GitHub (`47f9cf6`, release `wakuframe-v0.5.0-dist.zip`). Fixed size headroom structurally via `wakuframe-core.min.js` + `budgets.json` + component dependency isolation checks, and proved real **Laravel**, **Vite**, **Django**, and **Static** (`v0.4.0` release zip) apps in Chromium CI. (`CodeIgniter 4`, `Next.js`, and remaining Tier 2 starters remain unverified.)
 - **Real-device checks:** Checked on real phones (**Samsung Galaxy Flip 5** and **iPhone 17 Pro**) and worked; broader coverage across other phones and OS versions remains unverified (see [REAL-DEVICE-CHECKLIST.md](REAL-DEVICE-CHECKLIST.md) and [KNOWN-ISSUES.md](../KNOWN-ISSUES.md)).
-- **Current gzip budget status:** Monolithic `dist/wakuframe.min.css` is `10.17 KB` (`10,170 B` / `12 KB` budget) and `dist/wakuframe.min.js` is `~8.0 KB` (`8,029 B` min+gzip), which `0.5.0` resolves structurally via per-component budgets and `wakuframe-core.min.js`.
+- **0.6.0 Color Architecture, Palettes & Customizer (`release-0.6.0` on `main` prep):** Added 12 color hues (`fill`, `on-fill`, `ink`), 3 neutrals, 9 roles, dual-mode `Pop Classic` / `Candy Pastel` / `Acid Mono` themes, zero-flash `<head>` boot script, `Wakuframe.theme` API, automated `3x2x12` WCAG AA contrast enforcement, build-time `Colors` docs, and EN/ID landing-page customizer synced across site & demo pages.
 
 ---
 
@@ -59,7 +59,7 @@ Every `0.x` release is done only when all of the following pass:
 
 | Version | Goal | Status |
 | :--- | :--- | :--- |
-| **0.6.0** | Core color architecture (`12 hues` x `fill`/`on-fill`/`ink`, `3 neutrals`, `9 roles`), 3 palettes (`Pop Classic`, `Candy Pastel`, `Acid Mono`), light/dark/system modes, zero-flash early boot script, and landing-page customizer | Planned |
+| **0.6.0** | Core color architecture (`12 hues` x `fill`/`on-fill`/`ink`, `3 neutrals`, `9 roles`), 3 palettes (`Pop Classic`, `Candy Pastel`, `Acid Mono`), light/dark/system modes, zero-flash early boot script, and landing-page customizer | Done (release prep; tag pending approval) |
 | **0.6.1** | Full 11-step hue scales, custom-palette contrast warnings, hand-tuned ink values, and one-time RTL logical-property audit of existing CSS | Planned |
 | **0.7.0** | Font family selection, corner radius presets, and applying typography/radius/color choices across the whole kit | Planned |
 | **0.8.0** | First public package releases on npm, Packagist, and PyPI with verified publish workflows | Planned |

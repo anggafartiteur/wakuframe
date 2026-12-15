@@ -36,7 +36,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-site-version>0.5.0</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.6.0</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -82,6 +82,12 @@
               <a href="../../docs/tokens-theming/index.html" class="wk-nav-link">
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
                 <span class="wk-nav-text">Tokens &amp; Theming</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/colors/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Colors</span>
               </a>
             </li>
           </ul>
@@ -259,7 +265,7 @@
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">JavaScript &amp; Extending</span>
-            <span class="wk-badge wk-badge--outline">v0.5.0</span>
+            <span class="wk-badge wk-badge--outline">v0.6.0</span>
           </div>
         </div>
 
@@ -282,12 +288,23 @@
 <li><code>Wakuframe.openModal(idOrElement)</code> / <code>Wakuframe.closeModal(optionalEl)</code> — opens a <code>.wk-modal</code> by ID or DOM node, or closes the top modal on the stack.</li>
 <li><code>Wakuframe.toast({ title, message, variant, duration })</code> — mounts a toast (<code>variant</code>: <code>&#39;info&#39; | &#39;success&#39; | &#39;warning&#39; | &#39;danger&#39;</code>, default <code>duration: 4000</code>, pass <code>0</code> for persistent toast) and returns the <code>.wk-toast</code> element.</li>
 </ul>
+<h3 id="wakuframe-theme-dist-components-theme-min-js"><code>Wakuframe.theme</code> (<code>dist/components/theme.min.js</code>) <a class="wk-doc-anchor" href="#wakuframe-theme-dist-components-theme-min-js" aria-label="Link to section: Wakuframe.theme (dist/components/theme.min.js)">#</a></h3>
+<p>Optional runtime helper (<code>1496 B</code> gzip) for managing dual-mode palettes and hue overrides:</p>
+<ul>
+<li><code>Wakuframe.theme.get()</code> — returns <code>{ palette, mode, resolvedMode, primary, secondary }</code>.</li>
+<li><code>Wakuframe.theme.set({ palette, mode, primary, secondary })</code> — updates <code>&lt;html&gt;</code> attributes, saves <code>{ palette, mode, primary, secondary }</code> inside <code>try/catch</code> to <code>localStorage</code>, and dispatches <code>wk:theme-change</code>.</li>
+<li><code>Wakuframe.theme.reset()</code> — clears saved preference and restores <code>palette: &#39;pop&#39;</code>, <code>mode: &#39;system&#39;</code>, <code>primary: null</code>, <code>secondary: null</code>.</li>
+<li>Pair with synchronous <code>dist/components/theme-init.min.js</code> (<code>508 B</code> gzip) in <code>&lt;head&gt;</code> to prevent flash of wrong theme before first paint.</li>
+</ul>
 <h2 id="data-wk-attribute-reference"><code>data-wk-*</code> Attribute Reference <a class="wk-doc-anchor" href="#data-wk-attribute-reference" aria-label="Link to section: data-wk-* Attribute Reference">#</a></h2>
 <div class="wk-table-wrap">
   <table class="wk-table wk-table--striped">
     <thead><tr><th scope="col">Attribute</th><th scope="col">Purpose</th></tr></thead>
     <tbody>
-<tr><td><code>data-wk-theme</code></td><td>Placed on <code>&lt;html&gt;</code> (<code>default</code>, <code>dark</code>, <code>mint</code>)</td></tr>
+<tr><td><code>data-wk-palette</code>, <code>data-wk-mode</code></td><td>Placed on <code>&lt;html&gt;</code> (<code>pop | candy | acid</code> and <code>light | dark | system</code>)</td></tr>
+<tr><td><code>data-wk-primary</code>, <code>data-wk-secondary</code></td><td>Optional hue name (<code>blue</code>..<code>cyan</code>) overriding primary/secondary roles</td></tr>
+<tr><td><code>data-wk-palette-set</code>, <code>data-wk-mode-set</code>, <code>data-wk-theme-reset</code></td><td>Declarative button triggers handled by <code>dist/components/theme.min.js</code></td></tr>
+<tr><td><code>data-wk-theme</code></td><td>Legacy theme selector (<code>default</code>, <code>dark</code>, <code>mint</code>)</td></tr>
 <tr><td><code>data-wk-brand</code>, <code>data-wk-brand-short</code>, <code>data-wk-tagline</code>, <code>data-wk-version</code>, <code>data-wk-year</code></td><td>Hydrated from <code>Wakuframe.config</code></td></tr>
 <tr><td><code>data-wk-sidebar-toggle</code>, <code>data-wk-sidebar-close</code>, <code>data-wk-sidebar-collapse</code>, <code>data-wk-sidebar-backdrop</code></td><td>Mobile drawer open/close and desktop rail collapse hooks</td></tr>
 <tr><td><code>data-wk-dropdown</code>, <code>data-wk-dropdown-toggle</code>, <code>data-wk-dropdown-menu</code>, <code>data-wk-dropdown-keep-open</code></td><td>Dropdown container, trigger, menu, and keep-open item flag</td></tr>
@@ -313,6 +330,7 @@
 <tr><td><code>wk:modal:close</code></td><td><code>.wk-modal</code></td><td><code>{ modal }</code></td></tr>
 <tr><td><code>wk:tab:change</code></td><td><code>[role=&quot;tab&quot;]</code></td><td><code>{ tab, panel, container }</code></td></tr>
 <tr><td><code>wk:toast:show</code></td><td><code>.wk-toast</code></td><td><code>{ toast, title, message, variant, duration }</code></td></tr>
+<tr><td><code>wk:theme-change</code></td><td><code>document</code></td><td><code>{ palette, mode, resolvedMode, primary, secondary }</code></td></tr>
     </tbody>
   </table>
 </div>
@@ -380,7 +398,7 @@ window.Wakuframe.destroy(containerElement);</code></pre>
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit this page on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.5.0) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.6.0) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
@@ -403,7 +421,7 @@ window.Wakuframe.destroy(containerElement);</code></pre>
             <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
             <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.5.0</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.0</span> (pre-1.0)</span>
           </div>
         </div>
       </footer>

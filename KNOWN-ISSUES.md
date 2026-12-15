@@ -1,6 +1,6 @@
 # Known Issues & Scope Boundaries
 
-This document tracks intentional scope limits, engine notes, and verified testing boundaries in Wakuframe `0.5.0`.
+This document tracks intentional scope limits, engine notes, and verified testing boundaries in Wakuframe `0.6.0`.
 
 1. **Automated Cross-Browser Verified (Chromium, Firefox, WebKit); Limited Real-Phone Check:**
    All 6 kit pages (`pages/*.html`) and all public website pages are verified automatically in GitHub Actions CI across **Chromium, Firefox, and WebKit** (`320`, `375`, `414`, `768`, `1024`, `1440` px widths + `375px` touch emulation, zero broken layouts/overflow/runtime errors). Checked on real phones (`Samsung Galaxy Flip 5` and `iPhone 17 Pro`) and worked; broader coverage across other phones, tablets, and OS versions remains unverified. Use [docs/REAL-DEVICE-CHECKLIST.md](docs/REAL-DEVICE-CHECKLIST.md) when verifying additional hardware.

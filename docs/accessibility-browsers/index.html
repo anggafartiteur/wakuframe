@@ -36,7 +36,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-site-version>0.5.0</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.6.0</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -82,6 +82,12 @@
               <a href="../../docs/tokens-theming/index.html" class="wk-nav-link">
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
                 <span class="wk-nav-text">Tokens &amp; Theming</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/colors/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Colors</span>
               </a>
             </li>
           </ul>
@@ -259,7 +265,7 @@
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Reference</span>
-            <span class="wk-badge wk-badge--outline">v0.5.0</span>
+            <span class="wk-badge wk-badge--outline">v0.6.0</span>
           </div>
         </div>
 
@@ -270,27 +276,27 @@
   <table class="wk-table wk-table--striped">
     <thead><tr><th scope="col">Engine / Browser</th><th scope="col">Status</th><th scope="col">Scope &amp; Notes</th></tr></thead>
     <tbody>
-<tr><td>Chromium (Chrome / Edge engine)</td><td><strong>Verified (CI)</strong></td><td><code>39/39</code> kit render &amp; touch checks (<code>pages/*.html</code>) plus <code>278/278</code> site renders &amp; interactive checks across <code>320px</code>–<code>1440px</code> (<code>0</code> overflow, <code>0</code> failed requests).</td></tr>
-<tr><td>Firefox (Gecko engine)</td><td><strong>Verified (CI)</strong></td><td><code>39/39</code> kit render &amp; touch checks plus <code>278/278</code> site checks across <code>320px</code>–<code>1440px</code> (<code>isMobile</code> option omitted on Firefox touch contexts; <code>hasTouch: true</code> active).</td></tr>
-<tr><td>WebKit (Safari engine)</td><td><strong>Verified (CI)</strong></td><td><code>39/39</code> kit render &amp; touch checks plus <code>278/278</code> site checks across <code>320px</code>–<code>1440px</code> (dropdown &amp; tooltip outside-tap dismissal verified with <code>touchstart</code> handler).</td></tr>
+<tr><td>Chromium (Chrome / Edge engine)</td><td><strong>Verified (CI)</strong></td><td>Automated kit render &amp; touch checks (<code>pages/*.html</code>) plus site renders, interactive widgets, and theme persistence/customizer checks across <code>320px</code>–<code>1440px</code> (<code>0</code> overflow, <code>0</code> failed requests).</td></tr>
+<tr><td>Firefox (Gecko engine)</td><td><strong>Verified (CI)</strong></td><td>Automated kit &amp; site checks across <code>320px</code>–<code>1440px</code> including theme persistence, OS <code>prefers-color-scheme</code>, and customizer controls (<code>isMobile</code> option omitted on Firefox touch contexts; <code>hasTouch: true</code> active).</td></tr>
+<tr><td>WebKit (Safari engine)</td><td><strong>Verified (CI)</strong></td><td>Automated kit &amp; site checks across <code>320px</code>–<code>1440px</code> including theme persistence, OS <code>prefers-color-scheme</code>, and outside-tap dismissal.</td></tr>
 <tr><td>Real phones (<code>Samsung Galaxy Flip 5</code>, <code>iPhone 17 Pro</code>)</td><td><strong>Checked (2 devices)</strong></td><td>Checked on <code>Samsung Galaxy Flip 5</code> and <code>iPhone 17 Pro</code> and worked; broader coverage across other phones, tablets, and OS versions remains unverified. See <a href="../../docs/REAL-DEVICE-CHECKLIST.md">docs/REAL-DEVICE-CHECKLIST.md</a>.</td></tr>
     </tbody>
   </table>
 </div>
 <p>For current scope limits, see <a href="../../KNOWN-ISSUES.md">KNOWN-ISSUES.md</a>.</p>
 <h2 id="wcag-aa-contrast-verification-4-5-1">WCAG AA Contrast Verification (<code>&gt;= 4.5:1</code>) <a class="wk-doc-anchor" href="#wcag-aa-contrast-verification-4-5-1" aria-label="Link to section: WCAG AA Contrast Verification (&gt;= 4.5:1)">#</a></h2>
-<p><code>scripts/qa.mjs</code> programmatically parses <code>src/css/tokens-core.css</code>, <code>src/css/tokens-semantic.css</code>, and <code>themes/*.css</code> to verify relative luminance contrast across all <code>26</code> semantic foreground/surface pairs:</p>
+<p><code>scripts/qa.mjs</code> and <code>scripts/lib/color-matrix.mjs</code> programmatically verify WCAG AA contrast (<code>&gt;= 4.5:1</code> for text/ink and <code>&gt;= 3.0:1</code> for dark-mode borders and hard shadows) across legacy themes (<code>default</code>, <code>dark</code>, <code>mint</code>) and all <code>3</code> dual-mode palettes (<code>pop</code>, <code>candy</code>, <code>acid</code> x <code>light</code> / <code>dark</code> x <code>12</code> hues = <code>72</code> hue states + <code>36</code> default role states):</p>
 <div class="wk-table-wrap">
   <table class="wk-table wk-table--striped">
-    <thead><tr><th scope="col">Theme</th><th scope="col">Pairs Checked</th><th scope="col">Minimum Observed Ratio</th><th scope="col">Threshold</th></tr></thead>
+    <thead><tr><th scope="col">Suite / Palette</th><th scope="col">States Checked</th><th scope="col">Minimum Observed Text / Fill Ratio</th><th scope="col">Threshold</th></tr></thead>
     <tbody>
-<tr><td>Core (<code>tokens-semantic.css</code>)</td><td>26</td><td><code>5.01:1</code> (<code>--wk-color-danger-ink</code> on <code>--wk-color-danger</code>)</td><td><code>&gt;= 4.5:1</code></td></tr>
-<tr><td><code>default</code> (<code>themes/default.css</code>)</td><td>26</td><td><code>5.01:1</code></td><td><code>&gt;= 4.5:1</code></td></tr>
-<tr><td><code>dark</code> (<code>themes/dark.css</code>)</td><td>26</td><td><code>5.73:1</code></td><td><code>&gt;= 4.5:1</code></td></tr>
-<tr><td><code>mint</code> (<code>themes/mint.css</code>)</td><td>26</td><td><code>5.01:1</code></td><td><code>&gt;= 4.5:1</code></td></tr>
+<tr><td>Core (<code>tokens-semantic.css</code>)</td><td>26 semantic pairs</td><td><code>5.11:1</code></td><td><code>&gt;= 4.5:1</code></td></tr>
+<tr><td><code>pop</code>, <code>candy</code>, <code>acid</code> Matrix (<code>light</code> &amp; <code>dark</code>)</td><td>72 hue states + 36 role states + 6 border/shadow sets</td><td><code>5.11:1</code> on-fill, <code>5.01:1</code> ink, <code>3.85:1</code> dark shadow</td><td><code>&gt;= 4.5:1</code> (<code>&gt;= 3.0:1</code> borders/shadows)</td></tr>
+<tr><td>Legacy <code>default</code>, <code>dark</code>, <code>mint</code></td><td>26 pairs each</td><td><code>5.01:1</code> (<code>dark</code>: <code>5.73:1</code>)</td><td><code>&gt;= 4.5:1</code></td></tr>
     </tbody>
   </table>
 </div>
+<p>See <a href="../../docs/colors/index.html">Colors</a> for the complete generated hex and contrast matrix.</p>
 <h2 id="focus-motion-touch-accessibility">Focus, Motion &amp; Touch Accessibility <a class="wk-doc-anchor" href="#focus-motion-touch-accessibility" aria-label="Link to section: Focus, Motion &amp; Touch Accessibility">#</a></h2>
 <ul>
 <li><strong>Focus rings:</strong> <code>:focus-visible</code> renders a high-contrast <code>3px solid var(--wk-color-focus)</code> outline with <code>2px</code> offset (<code>src/css/base.css</code>).</li>
@@ -317,14 +323,14 @@
 <p><code>scripts/build.mjs</code> and <code>scripts/qa.mjs</code> enforce strict per-file compressed payload budgets from <a href="../../budgets.json">budgets.json</a>, while tracking the full bundles against informational ceilings:</p>
 <div class="wk-table-wrap">
   <table class="wk-table wk-table--striped">
-    <thead><tr><th scope="col">Bundle / Group</th><th scope="col">Policy</th><th scope="col">Budget / Ceiling (<code>min+gzip</code>)</th><th scope="col">Observed (<code>v0.5.0</code>)</th></tr></thead>
+    <thead><tr><th scope="col">Bundle / Group</th><th scope="col">Policy</th><th scope="col">Budget / Ceiling (<code>min+gzip</code>)</th><th scope="col">Observed (<code>v0.6.0</code>)</th></tr></thead>
     <tbody>
-<tr><td><code>dist/wakuframe-core.min.css</code></td><td><strong>Enforced</strong></td><td><code>&lt;= 6656 B</code> (<code>6.50 KB</code>)</td><td><code>5428 B</code> (<code>5.30 KB</code>)</td></tr>
+<tr><td><code>dist/wakuframe-core.min.css</code></td><td><strong>Enforced</strong></td><td><code>&lt;= 6656 B</code> (<code>6.50 KB</code>)</td><td><code>6317 B</code> (<code>6.17 KB</code>)</td></tr>
 <tr><td><code>dist/wakuframe-core.min.js</code></td><td><strong>Enforced</strong></td><td><code>&lt;= 3584 B</code> (<code>3.50 KB</code>)</td><td><code>2843 B</code> (<code>2.78 KB</code>)</td></tr>
-<tr><td><code>dist/components/*.min.css</code></td><td><strong>Enforced</strong></td><td><code>896 B</code>–<code>3200 B</code> per component</td><td><code>669 B</code>–<code>2587 B</code></td></tr>
-<tr><td><code>dist/components/*.min.js</code></td><td><strong>Enforced</strong></td><td><code>896 B</code>–<code>2368 B</code> per module</td><td><code>635 B</code>–<code>1887 B</code></td></tr>
-<tr><td><code>dist/themes/*.min.css</code></td><td><strong>Enforced</strong></td><td><code>&lt;= 512 B</code> per theme</td><td><code>371 B</code>–<code>381 B</code></td></tr>
-<tr><td><code>dist/wakuframe.min.css</code></td><td><strong>Informational ceiling</strong></td><td><code>12288 B</code> (<code>12.00 KB</code>)</td><td><code>10170 B</code> (<code>9.93 KB</code>)</td></tr>
+<tr><td><code>dist/components/*.min.css</code></td><td><strong>Enforced</strong></td><td><code>896 B</code>–<code>3200 B</code> per component</td><td><code>669 B</code>–<code>2600 B</code></td></tr>
+<tr><td><code>dist/components/*.min.js</code></td><td><strong>Enforced</strong></td><td><code>640 B</code>–<code>2368 B</code> per module (<code>theme-init</code> <code>508 B</code>, <code>theme</code> <code>~1.5 KB</code>)</td><td><code>508 B</code>–<code>1887 B</code></td></tr>
+<tr><td><code>dist/themes/*.min.css</code></td><td><strong>Enforced</strong></td><td><code>512 B</code> legacy / <code>1024 B</code>–<code>2368 B</code> dual-mode palettes</td><td><code>371 B</code>–<code>1877 B</code></td></tr>
+<tr><td><code>dist/wakuframe.min.css</code></td><td><strong>Informational ceiling</strong></td><td><code>12288 B</code> (<code>12.00 KB</code>)</td><td><code>11069 B</code> (<code>10.81 KB</code>)</td></tr>
 <tr><td><code>dist/wakuframe.min.js</code></td><td><strong>Informational ceiling</strong></td><td><code>8192 B</code> (<code>8.00 KB</code>)</td><td><code>7974 B</code> (<code>7.79 KB</code>)</td></tr>
     </tbody>
   </table>
@@ -337,7 +343,7 @@
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit this page on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.5.0) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.6.0) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
@@ -360,7 +366,7 @@
             <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
             <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.5.0</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.0</span> (pre-1.0)</span>
           </div>
         </div>
       </footer>
