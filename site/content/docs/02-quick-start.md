@@ -41,7 +41,7 @@ Download the latest published `v0.5.0` release archive from [GitHub Releases](ht
           <span class="wk-brand-mark">WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name">Wakuframe</strong>
-            <span class="wk-brand-version">v0.5.0</span>
+            <span class="wk-brand-version">v0.6.0</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -88,7 +88,7 @@ Download the latest published `v0.5.0` release archive from [GitHub Releases](ht
         <article class="wk-card">
           <header class="wk-card-header">
             <h2 class="wk-card-title">Ready</h2>
-            <span class="wk-badge wk-badge--success">v0.5.0</span>
+            <span class="wk-badge wk-badge--success">v0.6.0</span>
           </header>
           <div class="wk-card-body">
             <p>Wakuframe CSS and JS are active with zero build step.</p>
@@ -105,34 +105,38 @@ Download the latest published `v0.5.0` release archive from [GitHub Releases](ht
 
 Open the HTML file directly from disk (`file://`) or serve it with any static HTTP server. See the working starter in [integrations/plain-html/index.html]({{root}}integrations/plain-html/index.html).
 
-## Option 2: jsDelivr CDN (Latest Published Tag `@v0.5.0`)
+## Option 2: jsDelivr CDN (Latest Published Tag `@v0.6.0`)
 
-For online prototypes or backends where you prefer CDN delivery, load the latest published GitHub tag `@v0.5.0` from jsDelivr:
+For online prototypes or backends where you prefer CDN delivery, load the latest published GitHub tag `@v0.6.0` from jsDelivr:
 
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.5.0/dist/wakuframe.min.css"
+  href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.0/dist/wakuframe.min.css"
   crossorigin="anonymous"
 >
 <script
-  src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.5.0/dist/wakuframe.min.js"
+  src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.0/dist/wakuframe.min.js"
   crossorigin="anonymous"
   defer
 ></script>
 ```
 
-Available theme overrides on the same `@v0.5.0` GitHub CDN path:
+Available theme overrides on the same `@v0.6.0` GitHub CDN path:
 
-- `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.5.0/dist/themes/default.min.css`
-- `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.5.0/dist/themes/dark.min.css`
-- `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.5.0/dist/themes/mint.min.css`
+- `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.0/dist/themes/palettes.min.css`
+- `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.0/dist/themes/pop.min.css`
+- `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.0/dist/themes/candy.min.css`
+- `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.0/dist/themes/acid.min.css`
+- `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.0/dist/themes/default.min.css`
+- `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.0/dist/themes/dark.min.css`
+- `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.0/dist/themes/mint.min.css`
 
 For production deployments, generate `sha384` Subresource Integrity (SRI) hashes as documented in [integrations/cdn/README.md]({{root}}integrations/cdn/README.md).
 
 ## Option 3: GitHub Release Download
 
-1. Download the `v0.5.0` release archive from [github.com/anggafartiteur/wakuframe/releases/tag/v0.5.0](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.5.0).
+1. Download the `v0.6.0` release archive from [github.com/anggafartiteur/wakuframe/releases/tag/v0.6.0](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.6.0).
 2. Extract `dist/` into your public assets directory (for example `public/assets/wakuframe/` or `static/wakuframe/`).
 3. Include `wakuframe.min.css` in `<head>` (plus an optional `themes/*.min.css` file) and `wakuframe.min.js` before `</body>`.
 
