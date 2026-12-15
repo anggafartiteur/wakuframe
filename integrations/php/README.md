@@ -4,7 +4,7 @@ Server-rendered PHP applications pair naturally with Wakuframe's zero-build CSS/
 
 ## 1. Composer Installation (Local Path Repo — Packagist Coming Soon)
 
-> **Coming soon:** `wakuframe/wakuframe-php` is not yet published on Packagist. Today, either copy `dist/` directly from the [GitHub Release](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.4.0), or point Composer to `integrations/php/` as a local path repository in your `composer.json`.
+> **Coming soon:** `wakuframe/wakuframe-php` is not yet published on Packagist. Today, either copy `dist/` directly from the [GitHub Release](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.5.0), or point Composer to `integrations/php/` as a local path repository in your `composer.json`.
 
 ## 2. Publish Static Assets
 
