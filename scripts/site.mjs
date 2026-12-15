@@ -544,9 +544,9 @@ function renderLandingPage(cfg, lang, relRoot) {
         tab3Btn: 'Buka Pameran Komponen',
         sec2TechSummary: 'Detail teknis',
         sec2TechItems: [
-          'Ukuran bundel gzipped: dist/wakuframe.min.css (~10 KB, batas QA <= 12 KB) dan dist/wakuframe.min.js (~8 KB, batas QA <= 8 KB).',
+          'Ukuran bundel inti gzipped (budgets.json): dist/wakuframe-core.min.css (5.30 KB <= 6.50 KB) dan dist/wakuframe-core.min.js (2.78 KB <= 3.50 KB); bundel lengkap bersifat informasional (CSS 9.93 KB / batas 12 KB, JS 7.79 KB / batas 8 KB).',
           'Urutan kaskade CSS eksplisit: @layer tokens, base, layout, components, utilities, overrides; dengan 79 CSS custom properties semantik (--wk-*) di atas palet --wk-raw-*.',
-          'Mendukung skrip IIFE (window.Wakuframe untuk file://) maupun modul ESM (dist/wakuframe.esm.js) serta komponen terpisah per modul di dist/components/.'
+          'Mendukung skrip IIFE (window.Wakuframe untuk file://) maupun modul ESM (dist/wakuframe.esm.js) serta komponen terpisah yang terisolasi di dist/components/.'
         ],
         sec2TechDocLinkLabel: 'Baca panduan ukuran & token',
 
@@ -605,15 +605,15 @@ function renderLandingPage(cfg, lang, relRoot) {
           'Tombol nyaman disentuh, input ponsel 16px, menu drawer, dropdown, dan tooltip sudah dicek di ketiganya.',
           'Fokus keyboard terlihat jelas dan pasangan warna kontras tinggi di ketiga tema.'
         ],
-        a11yLimitTitle: 'Belum diuji di iPhone / HP asli',
-        a11yLimitDesc: 'Belum diuji langsung di iPhone nyata atau HP Android nyata — baru uji otomatis di lingkungan desktop/CI.',
+        a11yLimitTitle: 'Dicek di 2 ponsel nyata; perangkat lain belum diuji',
+        a11yLimitDesc: 'Sudah dicek di Samsung Galaxy Flip 5 dan iPhone 17 Pro dan berjalan lancar; ponsel dan versi sistem lain belum dites.',
         a11yLinkIssues: 'Baca Isu Diketahui',
         a11yLinkShowcase: 'Cek Daftar Ponsel Nyata',
         sec5TechSummary: 'Detail teknis',
         sec5TechItems: [
           'Diperiksa otomatis lewat GitHub Actions CI (scripts/qa.mjs, scripts/qa-render.mjs, scripts/qa-site.mjs) pada Chromium, Firefox, dan WebKit headless (320px, 375px, 414px, 768px, 1024px, dan 1440px).',
-          'Emulasi sentuh 375px memverifikasi target sentuh >= 44x44px, input mobile 16px, dropdown/tooltip outside-tap, .wk-table--stack, dan .wk-bottom-nav.',
-          'Kontras WCAG AA terprogram >= 4.5:1 di seluruh pasangan warna tema default, dark, dan mint; catatan perbedaan kosmetik antar mesin tercatat di KNOWN-ISSUES.md.'
+          'Uji nyata di Laravel, Vite, Django, dan berkas statis (HTTP & file://) lewat matriks stacks di CI.',
+          'Kontras WCAG AA terprogram >= 4.5:1 di seluruh pasangan warna tema default, dark, dan mint; catatan perbedaan kosmetik antar mesin serta pemeriksaan Samsung Galaxy Flip 5 dan iPhone 17 Pro tercatat di KNOWN-ISSUES.md.'
         ],
         sec5TechDocLinkLabel: 'Baca catatan aksesibilitas & browser',
 
@@ -631,9 +631,9 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec7Title: 'Status pra-1.0 dan langkah berikutnya',
         sec7Lead: 'Wakuframe saat ini berada di versi v' + cfg.version + ' (pra-1.0). Nama kelas, variabel tema, dan fungsi JavaScript masih bisa disesuaikan sebelum rilis 1.0.',
         roadmapItems: [
-          { tag: 'Berikutnya', title: 'Pasang lewat npm & Composer', desc: 'Merilis paket resmi agar proyek JavaScript dan PHP bisa memasang Wakuframe dengan satu perintah.' },
-          { tag: 'Berikutnya', title: 'Kompatibilitas plugin & backend', desc: 'Menguji langsung starter Python, Rails, Go, Java, dan .NET di lingkungan masing-masing.' },
-          { tag: 'Terencana', title: 'Uji di iPhone & Android nyata', desc: 'Menjalankan daftar cek 10 menit di perangkat fisik sebelum membekukan API v1.0.' }
+          { tag: 'Selesai · v0.5.0', title: 'Dibuktikan di Laravel, Vite, Django & Statis', desc: 'Menjalankan proyek sungguhan tiap ekosistem dengan batas ukuran modul yang ketat.' },
+          { tag: 'Berikutnya · v0.6.0–0.7.0', title: 'Skala warna & kustomisasi tema', desc: 'Audit properti logis CSS, skala warna lengkap, mode terang/gelap, dan pemilihan aksen.' },
+          { tag: 'Berikutnya · v0.8.0', title: 'Pasang lewat npm, Composer & PyPI', desc: 'Merilis paket resmi agar proyek JavaScript, PHP, dan Python dapat memasangnya dengan satu perintah.' }
         ],
         changelogBtn: 'Baca CHANGELOG.md',
 
@@ -688,9 +688,9 @@ function renderLandingPage(cfg, lang, relRoot) {
         tab3Btn: 'Open Component Showcase',
         sec2TechSummary: 'Technical details',
         sec2TechItems: [
-          'Gzipped bundle sizes: dist/wakuframe.min.css (~10 KB, QA byte budget <= 12 KB) and dist/wakuframe.min.js (~8 KB, QA byte budget <= 8 KB), zero external runtime dependencies.',
+          'Core gzipped sizes (budgets.json): dist/wakuframe-core.min.css (5.30 KB <= 6.50 KB) and dist/wakuframe-core.min.js (2.78 KB <= 3.50 KB); monolithic full bundles track informational ceilings (12 KB CSS / 8 KB JS).',
           'Explicit CSS cascade order: @layer tokens, base, layout, components, utilities, overrides; powered by 79 semantic --wk-* CSS custom properties over --wk-raw-* palette tokens.',
-          'Ships as file://-ready IIFE modules on window.Wakuframe plus an ESM wrapper (dist/wakuframe.esm.js) and per-component bundles in dist/components/.'
+          'Ships as file://-ready IIFE modules on window.Wakuframe plus an ESM wrapper (dist/wakuframe.esm.js) and dependency-isolated modules in dist/components/.'
         ],
         sec2TechDocLinkLabel: 'Read bundle sizes & tokens docs',
 
@@ -749,15 +749,15 @@ function renderLandingPage(cfg, lang, relRoot) {
           'Comfortable tap targets, 16px mobile inputs, drawer navigation, dropdowns, and tooltips verified in all three engines.',
           'Clear keyboard focus rings and high-contrast colors checked across all three themes.'
         ],
-        a11yLimitTitle: 'Not tested on real phones yet',
-        a11yLimitDesc: 'Not tested on a real iPhone or real Android phone yet — checks so far ran in automated browser engines.',
+        a11yLimitTitle: 'Checked on 2 real phones; broader coverage unverified',
+        a11yLimitDesc: 'Checked on real phones (Samsung Galaxy Flip 5 and iPhone 17 Pro) and worked; other phone models and OS versions remain untested.',
         a11yLinkIssues: 'Read Known Issues',
         a11yLinkShowcase: 'Real-Device Checklist',
         sec5TechSummary: 'Technical details',
         sec5TechItems: [
           'Automated CI checks run scripts/qa.mjs, scripts/qa-render.mjs, and scripts/qa-site.mjs across Chromium, Firefox, and WebKit at 320px, 375px, 414px, 768px, 1024px, and 1440px.',
-          '375px touch emulation verifies >= 44x44px interactive targets, 16px mobile inputs, outside-tap dropdown/tooltip dismissal, .wk-table--stack, and .wk-bottom-nav.',
-          'Programmatic WCAG AA contrast >= 4.5:1 verified across default, dark, and mint themes; non-breaking cosmetic engine notes are recorded in KNOWN-ISSUES.md.'
+          'Live CI stack smoke suite verifies Laravel, Vite, Django, and Static (HTTP & file://) including dynamic fragment re-initialization.',
+          'Programmatic WCAG AA contrast >= 4.5:1 verified across default, dark, and mint themes; hardware check notes (Samsung Galaxy Flip 5 and iPhone 17 Pro) and engine details live in KNOWN-ISSUES.md.'
         ],
         sec5TechDocLinkLabel: 'Read accessibility & browser docs',
 
@@ -775,9 +775,9 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec7Title: 'Pre-1.0 status and upcoming milestones',
         sec7Lead: 'Wakuframe is currently at v' + cfg.version + ' (pre-1.0). Class names, theme variables, and JavaScript helpers may still change before v1.0.0.',
         roadmapItems: [
-          { tag: 'Next', title: 'Install via npm & Composer', desc: 'Publishing verified packages so PHP and JavaScript projects can pull Wakuframe with one command.' },
-          { tag: 'Next', title: 'Plugin & stack compatibility', desc: 'Testing Python, Rails, Go, Java, and .NET starter templates in their native runtimes.' },
-          { tag: 'Planned', title: 'Real iPhone & Android checks', desc: 'Running the 10-minute physical device checklist before locking the v1.0 API.' }
+          { tag: 'Done · v0.5.0', title: 'Proved in Laravel, Vite, Django & Static', desc: 'Booted real project apps in automated checks alongside per-piece size limits.' },
+          { tag: 'Next · v0.6.0–0.7.0', title: 'Color scales & theme customizer', desc: 'Full color palette system, light and dark switches, accent color, font, and corner settings.' },
+          { tag: 'Next · v0.8.0', title: 'Install via npm, Composer & PyPI', desc: 'Publishing verified packages so JavaScript, PHP, and Python projects can install with one command.' }
         ],
         changelogBtn: 'Read CHANGELOG.md',
 
@@ -2792,7 +2792,8 @@ function renderRoadmapPage(cfg, lang, relRoot) {
           'v0.1.0: Token --wk-* inti, skrip JS IIFE yang aman untuk file://, serta build.mjs dan qa.mjs tanpa dependensi.',
           'v0.2.0: Kaskade CSS @layer, 3 tema terverifikasi WCAG AA, modul ESM, dan pencarian dokumentasi offline.',
           'v0.4.0: Matriks CI otomatis lintas browser (Chromium, Firefox, WebKit) dari 320px hingga 1440px + emulasi sentuh 375px.',
-          'Pra-1.0 berikutnya: Uji runtime langsung starter Tier 2 (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll) serta uji perangkat nyata iOS/Android.'
+          'v0.5.0: Anggaran ukuran per modul lewat budgets.json + dist/wakuframe-core.min.js dan uji proyek nyata di CI (Laravel, Vite, Django, Statis).',
+          'Berikutnya: Audit properti logis CSS (RTL) & skala warna (v0.6.0), kustomisasi tema (v0.7.0), dan rilis paket registri (v0.8.0).'
         ],
         techDocLabel: 'Baca dokumentasi changelog & versi',
         milestones: [
@@ -2826,18 +2827,29 @@ function renderRoadmapPage(cfg, lang, relRoot) {
             items: [
               'Lolos pengujian otomatis penuh di Chrome (Chromium), Firefox, dan mesin Safari (WebKit) dari lebar 320px sampai 1440px.',
               'Perbaikan pembungkus grup tombol di 320px, penutupan dropdown/tooltip saat sentuh luar di WebKit, dan ukuran judul di layar sangat sempit.',
-              'Panduan uji 10 menit untuk perangkat iPhone dan Android nyata.'
+              'Panduan uji 10 menit untuk perangkat ponsel nyata (dicek di Samsung Galaxy Flip 5 dan iPhone 17 Pro).'
             ]
           },
           {
-            version: 'Berikutnya',
-            status: 'Prioritas',
-            badgeCls: 'wk-badge--primary',
-            title: 'Instalasi Lewat npm, Composer & PyPI + Uji Perangkat Nyata',
+            version: 'v0.5.0',
+            status: 'Selesai',
+            badgeCls: 'wk-badge--success',
+            title: 'Batas Ukuran Modular & Uji Proyek Nyata (Laravel, Vite, Django, Statis)',
             items: [
-              'Merilis paket resmi ke npm, Packagist (PHP), dan PyPI setelah verifikasi akhir.',
-              'Menguji kompatibilitas plugin dan starter Python, Rails, Go, Java, .NET, serta Phoenix langsung di runtime masing-masing.',
-              'Menjalankan daftar cek 10 menit langsung di iPhone dan ponsel Android sungguhan menuju stabilisasi v1.0.0.'
+              'Memisahkan paket inti berukuran ramping sehingga pengguna produksi cukup memuat bagian yang dipakai saja.',
+              'Membuktikan Wakuframe di proyek nyata Laravel, Vite, Django, dan halaman statis langsung dalam uji otomatis.',
+              'Menetapkan urutan peta jalan produk hingga v1.0.0 bersama prioritas grafik, tabel data, dan editor teks.'
+            ]
+          },
+          {
+            version: 'v0.6.0–0.8.0',
+            status: 'Berikutnya',
+            badgeCls: 'wk-badge--primary',
+            title: 'Skala Warna, Kustomisasi Tema & Rilis Paket Registri',
+            items: [
+              'Skala warna lengkap dengan cek kontras otomatis dan aturan penataan arah kanan-ke-kiri (v0.6.0).',
+              'Pengaturan tema terang/gelap, warna aksen, huruf, dan sudut kartu yang tersimpan di browser (v0.7.0).',
+              'Merilis paket resmi ke npm, Composer/Packagist, dan PyPI untuk instalasi satu perintah (v0.8.0).'
             ]
           }
         ]
@@ -2856,7 +2868,8 @@ function renderRoadmapPage(cfg, lang, relRoot) {
           'v0.1.0: Core --wk-* custom properties, zero-dependency file:// IIFE JavaScript modules, and scripts/build.mjs + scripts/qa.mjs.',
           'v0.2.0: Explicit CSS @layer cascade, 3 WCAG AA verified themes, ESM bundle wrapper, and client-side docs search.',
           'v0.4.0: Automated cross-browser CI matrix across Chromium, Firefox, and WebKit (320px–1440px + 375px touch emulation).',
-          'Pre-1.0 next: Live runtime verification for Tier 2 starters (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll) and physical iOS/Android checks.'
+          'v0.5.0: Per-component gzip budgets via budgets.json + wakuframe-core.min.js and automated CI smoke proofs for Laravel, Vite, Django, and Static.',
+          'Up next: CSS logical properties audit & color scales (v0.6.0), theme customizer (v0.7.0), and registry package releases (v0.8.0).'
         ],
         techDocLabel: 'Read changelog & versioning docs',
         milestones: [
@@ -2890,18 +2903,29 @@ function renderRoadmapPage(cfg, lang, relRoot) {
             items: [
               'Passing automated checks across Chrome (Chromium), Firefox, and Safari’s engine (WebKit) from 320px to 1440px plus 375px touch tests.',
               'Fixes for button-group wrapping at 320px, outside-tap dismissal for dropdowns/tooltips on WebKit, and small-phone headings.',
-              'Short 10-minute physical device checklist for testing on real iPhone and Android phones.'
+              'Short 10-minute physical device checklist (verified on Samsung Galaxy Flip 5 and iPhone 17 Pro).'
             ]
           },
           {
-            version: 'Next',
+            version: 'v0.5.0',
+            status: 'Done',
+            badgeCls: 'wk-badge--success',
+            title: 'Modular Size Limits & Real-Stack CI Proofs (Laravel, Vite, Django, Static)',
+            items: [
+              'Added a compact core script and per-part size limits so production pages only load what they use.',
+              'Booted and tested real Laravel, Vite, Django, and Static apps in automated checks including live content swaps.',
+              'Published the validated roadmap toward v1.0.0 with prioritized charts, datatables, and editor support.'
+            ]
+          },
+          {
+            version: 'v0.6.0–0.8.0',
             status: 'Up Next',
             badgeCls: 'wk-badge--primary',
-            title: 'Install via npm, Composer & PyPI + Real-Device Checks',
+            title: 'Color System, Theme Customizer & Public Package Releases',
             items: [
-              'Publishing verified packages on npm, Packagist (PHP), and PyPI for one-command installs.',
-              'Verifying plugin compatibility and Python, Rails, Go, Java, .NET, and Phoenix starters inside their real runtimes.',
-              'Running the real-device checklist on physical iPhones and Android phones toward v1.0.0 stability.'
+              'Full color scales, automatic contrast checks, and right-to-left layout preparation (v0.6.0).',
+              'Light/dark mode, accent selector, font family, and corner rounding saved in the browser (v0.7.0).',
+              'Publishing verified packages on npm, Packagist (PHP), and PyPI for one-command installs (v0.8.0).'
             ]
           }
         ]

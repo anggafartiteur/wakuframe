@@ -2,6 +2,13 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.5.0] - 2026-12-15
+
+### Added
+- **Modular Core JS & Enforced Size Budgets (`budgets.json`):** Added `dist/wakuframe-core.{js,min.js}` (`2.78 KB` gzipped), enforced per-component and theme gzip limits in `scripts/build.mjs` and `scripts/qa.mjs` with a full per-file size report, and added automatic CSS/JS component isolation checks while keeping full `dist/wakuframe.*` bundles compatible.
+- **Real-Project CI Smoke Tests (`tests/stacks/`):** Added automated Chromium checks in CI verifying real **Laravel**, **Vite**, **Django**, and **Static** (`v0.4.0` release zip over HTTP and `file://`) apps across `375px` and `1280px` including theme persistence and dynamic fragment re-initialization.
+- **Validated Product Roadmap & Device Records:** Recorded owner roadmap decisions (`docs/ROADMAP.md`, `docs/roadmap/*`) including the logical-CSS rule for RTL readiness and real-phone verification notes (`Samsung Galaxy Flip 5` and `iPhone 17 Pro`).
+
 ## [0.4.0] - 2026-12-15
 
 > Release tag history note: `v0.3.1` and `v0.3.2` were never tagged; the next GitHub Release tag after `v0.2.0` was `v0.4.0`.

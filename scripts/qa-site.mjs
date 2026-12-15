@@ -355,8 +355,8 @@ function runStaticChecks() {
   const t0 = performance.now();
   console.log('\n[Site QA Tier 0] Static CSS, HTML, Metadata, Accessibility, Link & Copy Audit...');
 
-  // 0. Site version alignment (0.4.0)
-  const expectedSiteVersion = '0.4.0';
+  // 0. Site version alignment (0.5.0)
+  const expectedSiteVersion = '0.5.0';
   const wkConfig = JSON.parse(readUtf8('wakuframe.config.json'));
   const pkgJson = JSON.parse(readUtf8('package.json'));
   assert(
@@ -847,9 +847,9 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
         headerOverlaps,
         brokenImgs,
         gallery,
-        footerHas040: footerText.includes('0.4.0') && !/0\.3\.[012]/.test(footerText),
-        cardFooterOk: relPath !== '404.html' || (Boolean(cardFooter) && cardFooterText.includes('0.4.0') && !/0\.3\.[012]/.test(cardFooterText)),
-        siteVersionOk: siteVersionValues.length > 0 && siteVersionValues.every((v) => v === '0.4.0')
+        footerHas050: footerText.includes('0.5.0') && !/0\.3\.[012]/.test(footerText),
+        cardFooterOk: relPath !== '404.html' || (Boolean(cardFooter) && cardFooterText.includes('0.5.0') && !/0\.3\.[012]/.test(cardFooterText)),
+        siteVersionOk: siteVersionValues.length > 0 && siteVersionValues.every((v) => v === '0.5.0')
       };
     }, rel);
 
@@ -941,9 +941,9 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
     if (audit.hasOverflow) defects.push(`horizontal overflow (${audit.scrollWidth} > ${audit.innerWidth})`);
     if (audit.headerOverlaps.length) defects.push(audit.headerOverlaps.join('; '));
     if (audit.brokenImgs.length) defects.push(`broken images: ${audit.brokenImgs.join(', ')}`);
-    if (!audit.footerHas040) defects.push('site footer missing 0.4.0 or still shows 0.3.x after hydration');
-    if (!audit.cardFooterOk) defects.push('card footer missing 0.4.0 or still shows 0.3.x after hydration');
-    if (!audit.siteVersionOk) defects.push('[data-wk-site-version] did not preserve 0.4.0 after hydration');
+    if (!audit.footerHas050) defects.push('site footer missing 0.5.0 or still shows 0.3.x after hydration');
+    if (!audit.cardFooterOk) defects.push('card footer missing 0.5.0 or still shows 0.3.x after hydration');
+    if (!audit.siteVersionOk) defects.push('[data-wk-site-version] did not preserve 0.5.0 after hydration');
 
     recordCheck(
       defects.length === 0,

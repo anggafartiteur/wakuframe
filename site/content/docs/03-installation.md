@@ -12,29 +12,32 @@ Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runti
 
 | Ecosystem | Tier | Install Method Today | Verification Status |
 | --- | --- | --- | --- |
-| Plain HTML / Static (`file://`) | Tier 1 | Copy `dist/` from latest published GitHub Release (`v0.4.0`) | Verified (`qa.mjs`, `qa-render.mjs`, `integrations/plain-html/index.html` in Chromium) |
-| CDN (jsDelivr via GitHub) | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/...` (latest published tag) | Verified starter HTML & docs (`cdn.jsdelivr.net/npm` coming soon) |
-| npm (Package Manager) | Tier 1 | Coming soon — not yet published (local `npm pack` tarball tested) | Verified via local `npm pack` + Vite 8 build; registry publish coming soon |
-| Node Frameworks (Vite, Next.js, Nuxt, SvelteKit, Astro, Express) | Tier 1 | Local tarball or copied `dist/` (npm package coming soon) | Vite build verified via local tarball; Next.js, Nuxt, SvelteKit, Astro, Express starters not verified |
-| PHP / Laravel / CodeIgniter | Tier 1 | Copy `dist/` or Composer path repo (Packagist coming soon) | Verified (`composer validate --strict`, `php -l`, `wakuframe-publish`, PHP CLI render); full Laravel/CI apps not verified |
-| Python (Django / Flask / FastAPI) | Tier 2 | Copy `dist/` into `static/wakuframe/` (`pip install` coming soon) | Starter, not verified (runtime unavailable in build environment) |
-| Ruby on Rails | Tier 2 | Copy `dist/` + `wakuframe_turbo.js` | Starter, not verified (runtime unavailable in build environment) |
-| Go (`embed.FS` + `html/template`) | Tier 2 | Copy `dist/` to `static/wakuframe/` + `//go:embed` | Starter, not verified (runtime unavailable in build environment) |
-| Java / Spring Boot (Thymeleaf) | Tier 2 | `static/wakuframe/` or WebJar `META-INF/resources` | Starter, not verified (runtime unavailable in build environment) |
-| .NET (ASP.NET Core Razor / Blazor) | Tier 2 | Razor Class Library (`wwwroot/wakuframe/`) | Starter, not verified (runtime unavailable in build environment) |
-| Elixir / Phoenix (LiveView) | Tier 2 | `priv/static/assets/wakuframe/` + `WakuframeHook` | Starter, not verified (runtime unavailable in build environment) |
-| SSG (Hugo / Jekyll) | Tier 2 | Copy `dist/` to `static/wakuframe/` or `assets/wakuframe/` | Starter, not verified (runtime unavailable in build environment) |
+| Plain HTML / Static (`file://`) | Tier 1 | Copy `dist/` from latest published GitHub Release (`v0.4.0`) | **Verified in CI** (`2026-12-15`, [run 49512719171](https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171)) — Verified `v0.4.0` release zip layout and shell, form, table, interactive controls, and fragment re-init over HTTP & `file://`. |
+| CDN (jsDelivr via GitHub) | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/...` (latest published tag) | Verified starter HTML & live HTTP `200` (`cdn.jsdelivr.net/npm` coming soon) |
+| npm (Package Manager) | Tier 1 | Coming soon — not yet published (local tarball and `github:anggafartiteur/wakuframe#v0.4.0` tested) | **Verified via Vite CI smoke test** (`2026-12-15`, [run 49512719171](https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171)) & local `npm pack`; registry publish coming soon |
+| Vite (Node / JS) | Tier 1 | `github:anggafartiteur/wakuframe#v0.4.0` or copied `dist/` (`npm` coming soon) | **Verified in CI** (`2026-12-15`, [run 49512719171](https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171)) — Installed `v0.4.0`, imported `core.css` + components + theme, ran `vite build` & `vite preview` smoke checks. |
+| Next.js, Nuxt, SvelteKit, Astro, Express | Tier 1 | Local tarball or copied `dist/` (npm package coming soon) | Starter, not verified (`Next.js` optional CI stretch skipped) |
+| PHP / Laravel | Tier 1 | Copy `dist/` or `wakuframe-publish` / Composer path repo (`Packagist` coming soon) | **Verified in CI** (`2026-12-15`, [run 49512719171](https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171)) — Installed fresh Laravel app, published assets with `wakuframe-publish`, served Blade shell/form/table routes & fragment re-init. |
+| PHP / CodeIgniter 3 & 4 | Tier 1 | Copy `dist/` or Composer path repo (`Packagist` coming soon) | Starter, not verified (`CodeIgniter 4` optional CI stretch skipped; PHP CLI render verified only) |
+| Python / Django | Tier 2 | `STATICFILES_DIRS` + `collectstatic` or copy `dist/` (`pip install` coming soon) | **Verified in CI** (`2026-12-15`, [run 49512719171](https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171)) — Ran `collectstatic`, served Django shell/form/table templates, and passed all interactive & fragment checks. |
+| Python (Flask / FastAPI) | Tier 2 | Copy `dist/` into `static/wakuframe/` (`pip install` coming soon) | Starter, not verified (not run in CI) |
+| Ruby on Rails | Tier 2 | Copy `dist/` + `wakuframe_turbo.js` | Starter, not verified (not run in CI) |
+| Go (`embed.FS` + `html/template`) | Tier 2 | Copy `dist/` to `static/wakuframe/` + `//go:embed` | Starter, not verified (not run in CI) |
+| Java / Spring Boot (Thymeleaf) | Tier 2 | `static/wakuframe/` or WebJar `META-INF/resources` | Starter, not verified (not run in CI) |
+| .NET (ASP.NET Core Razor / Blazor) | Tier 2 | Razor Class Library (`wwwroot/wakuframe/`) | Starter, not verified (not run in CI) |
+| Elixir / Phoenix (LiveView) | Tier 2 | `priv/static/assets/wakuframe/` + `WakuframeHook` | Starter, not verified (not run in CI) |
+| SSG (Hugo / Jekyll) | Tier 2 | Copy `dist/` to `static/wakuframe/` or `assets/wakuframe/` | Starter, not verified (not run in CI) |
 | Any Other Stack | Tier 3 | Copy `dist/` into public webroot or load via GitHub jsDelivr | Stack-agnostic HTML/CSS/JS |
 
-For raw Markdown reference files in the repository, see [docs/INSTALLATION.md]({{root}}docs/INSTALLATION.md).
+For raw Markdown reference files in the repository, see [docs/INSTALLATION.md]({{root}}docs/INSTALLATION.md) and [tests/stacks/README.md]({{root}}tests/stacks/README.md).
 
 ## What Is Inside `dist/`
 
-Running `node scripts/build.mjs` compiles all source stylesheets and scripts into `dist/`:
+Running `node scripts/build.mjs` compiles all source stylesheets and scripts into `dist/` and checks every output against [budgets.json]({{root}}budgets.json):
 
-- **Full bundles:** `dist/wakuframe.css`, `dist/wakuframe.min.css`, `dist/wakuframe.js`, `dist/wakuframe.min.js`.
+- **Full bundles (informational ceiling):** `dist/wakuframe.css`, `dist/wakuframe.min.css`, `dist/wakuframe.js`, `dist/wakuframe.min.js`.
 - **ESM & TypeScript:** `dist/wakuframe.esm.js` and `dist/wakuframe.d.ts` for bundler workflows.
-- **Core-only CSS (without optional components):** `dist/wakuframe-core.css`, `dist/wakuframe-core.min.css`.
+- **Core-only production base:** `dist/wakuframe-core.css`, `dist/wakuframe-core.min.css`, `dist/wakuframe-core.js`, `dist/wakuframe-core.min.js`.
 - **Standalone component CSS/JS:** `dist/components/forms.min.css`, `dist/components/data-display.min.css`, `dist/components/feedback.min.css`, `dist/components/bottom-nav.min.css`, and individual JS modules (`config.js`, `icons.js`, `sidebar.js`, `dropdown.js`, `modal.js`, `tabs.js`, `toast.js`, `index.js`).
 - **Compiled theme overrides:** `dist/themes/default.min.css`, `dist/themes/dark.min.css`, `dist/themes/mint.min.css`.
 

@@ -35,7 +35,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-site-version>0.4.0</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.5.0</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -258,7 +258,7 @@
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Getting Started</span>
-            <span class="wk-badge wk-badge--outline">v0.4.0</span>
+            <span class="wk-badge wk-badge--outline">v0.5.0</span>
           </div>
         </div>
 
@@ -269,29 +269,32 @@
   <table class="wk-table wk-table--striped">
     <thead><tr><th scope="col">Ecosystem</th><th scope="col">Tier</th><th scope="col">Install Method Today</th><th scope="col">Verification Status</th></tr></thead>
     <tbody>
-<tr><td>Plain HTML / Static (<code>file://</code>)</td><td>Tier 1</td><td>Copy <code>dist/</code> from latest published GitHub Release (<code>v0.4.0</code>)</td><td>Verified (<code>qa.mjs</code>, <code>qa-render.mjs</code>, <code>integrations/plain-html/index.html</code> in Chromium)</td></tr>
-<tr><td>CDN (jsDelivr via GitHub)</td><td>Tier 1</td><td><code>cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/...</code> (latest published tag)</td><td>Verified starter HTML &amp; docs (<code>cdn.jsdelivr.net/npm</code> coming soon)</td></tr>
-<tr><td>npm (Package Manager)</td><td>Tier 1</td><td>Coming soon — not yet published (local <code>npm pack</code> tarball tested)</td><td>Verified via local <code>npm pack</code> + Vite 8 build; registry publish coming soon</td></tr>
-<tr><td>Node Frameworks (Vite, Next.js, Nuxt, SvelteKit, Astro, Express)</td><td>Tier 1</td><td>Local tarball or copied <code>dist/</code> (npm package coming soon)</td><td>Vite build verified via local tarball; Next.js, Nuxt, SvelteKit, Astro, Express starters not verified</td></tr>
-<tr><td>PHP / Laravel / CodeIgniter</td><td>Tier 1</td><td>Copy <code>dist/</code> or Composer path repo (Packagist coming soon)</td><td>Verified (<code>composer validate --strict</code>, <code>php -l</code>, <code>wakuframe-publish</code>, PHP CLI render); full Laravel/CI apps not verified</td></tr>
-<tr><td>Python (Django / Flask / FastAPI)</td><td>Tier 2</td><td>Copy <code>dist/</code> into <code>static/wakuframe/</code> (<code>pip install</code> coming soon)</td><td>Starter, not verified (runtime unavailable in build environment)</td></tr>
-<tr><td>Ruby on Rails</td><td>Tier 2</td><td>Copy <code>dist/</code> + <code>wakuframe_turbo.js</code></td><td>Starter, not verified (runtime unavailable in build environment)</td></tr>
-<tr><td>Go (<code>embed.FS</code> + <code>html/template</code>)</td><td>Tier 2</td><td>Copy <code>dist/</code> to <code>static/wakuframe/</code> + <code>//go:embed</code></td><td>Starter, not verified (runtime unavailable in build environment)</td></tr>
-<tr><td>Java / Spring Boot (Thymeleaf)</td><td>Tier 2</td><td><code>static/wakuframe/</code> or WebJar <code>META-INF/resources</code></td><td>Starter, not verified (runtime unavailable in build environment)</td></tr>
-<tr><td>.NET (ASP.NET Core Razor / Blazor)</td><td>Tier 2</td><td>Razor Class Library (<code>wwwroot/wakuframe/</code>)</td><td>Starter, not verified (runtime unavailable in build environment)</td></tr>
-<tr><td>Elixir / Phoenix (LiveView)</td><td>Tier 2</td><td><code>priv/static/assets/wakuframe/</code> + <code>WakuframeHook</code></td><td>Starter, not verified (runtime unavailable in build environment)</td></tr>
-<tr><td>SSG (Hugo / Jekyll)</td><td>Tier 2</td><td>Copy <code>dist/</code> to <code>static/wakuframe/</code> or <code>assets/wakuframe/</code></td><td>Starter, not verified (runtime unavailable in build environment)</td></tr>
+<tr><td>Plain HTML / Static (<code>file://</code>)</td><td>Tier 1</td><td>Copy <code>dist/</code> from latest published GitHub Release (<code>v0.4.0</code>)</td><td><strong>Verified in CI</strong> (<code>2026-12-15</code>, <a href="https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171" target="_blank" rel="noopener noreferrer">run 49512719171</a>) — Verified <code>v0.4.0</code> release zip layout and shell, form, table, interactive controls, and fragment re-init over HTTP &amp; <code>file://</code>.</td></tr>
+<tr><td>CDN (jsDelivr via GitHub)</td><td>Tier 1</td><td><code>cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/...</code> (latest published tag)</td><td>Verified starter HTML &amp; live HTTP <code>200</code> (<code>cdn.jsdelivr.net/npm</code> coming soon)</td></tr>
+<tr><td>npm (Package Manager)</td><td>Tier 1</td><td>Coming soon — not yet published (local tarball and <code>github:anggafartiteur/wakuframe#v0.4.0</code> tested)</td><td><strong>Verified via Vite CI smoke test</strong> (<code>2026-12-15</code>, <a href="https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171" target="_blank" rel="noopener noreferrer">run 49512719171</a>) &amp; local <code>npm pack</code>; registry publish coming soon</td></tr>
+<tr><td>Vite (Node / JS)</td><td>Tier 1</td><td><code>github:anggafartiteur/wakuframe#v0.4.0</code> or copied <code>dist/</code> (<code>npm</code> coming soon)</td><td><strong>Verified in CI</strong> (<code>2026-12-15</code>, <a href="https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171" target="_blank" rel="noopener noreferrer">run 49512719171</a>) — Installed <code>v0.4.0</code>, imported <code>core.css</code> + components + theme, ran <code>vite build</code> &amp; <code>vite preview</code> smoke checks.</td></tr>
+<tr><td>Next.js, Nuxt, SvelteKit, Astro, Express</td><td>Tier 1</td><td>Local tarball or copied <code>dist/</code> (npm package coming soon)</td><td>Starter, not verified (<code>Next.js</code> optional CI stretch skipped)</td></tr>
+<tr><td>PHP / Laravel</td><td>Tier 1</td><td>Copy <code>dist/</code> or <code>wakuframe-publish</code> / Composer path repo (<code>Packagist</code> coming soon)</td><td><strong>Verified in CI</strong> (<code>2026-12-15</code>, <a href="https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171" target="_blank" rel="noopener noreferrer">run 49512719171</a>) — Installed fresh Laravel app, published assets with <code>wakuframe-publish</code>, served Blade shell/form/table routes &amp; fragment re-init.</td></tr>
+<tr><td>PHP / CodeIgniter 3 &amp; 4</td><td>Tier 1</td><td>Copy <code>dist/</code> or Composer path repo (<code>Packagist</code> coming soon)</td><td>Starter, not verified (<code>CodeIgniter 4</code> optional CI stretch skipped; PHP CLI render verified only)</td></tr>
+<tr><td>Python / Django</td><td>Tier 2</td><td><code>STATICFILES_DIRS</code> + <code>collectstatic</code> or copy <code>dist/</code> (<code>pip install</code> coming soon)</td><td><strong>Verified in CI</strong> (<code>2026-12-15</code>, <a href="https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171" target="_blank" rel="noopener noreferrer">run 49512719171</a>) — Ran <code>collectstatic</code>, served Django shell/form/table templates, and passed all interactive &amp; fragment checks.</td></tr>
+<tr><td>Python (Flask / FastAPI)</td><td>Tier 2</td><td>Copy <code>dist/</code> into <code>static/wakuframe/</code> (<code>pip install</code> coming soon)</td><td>Starter, not verified (not run in CI)</td></tr>
+<tr><td>Ruby on Rails</td><td>Tier 2</td><td>Copy <code>dist/</code> + <code>wakuframe_turbo.js</code></td><td>Starter, not verified (not run in CI)</td></tr>
+<tr><td>Go (<code>embed.FS</code> + <code>html/template</code>)</td><td>Tier 2</td><td>Copy <code>dist/</code> to <code>static/wakuframe/</code> + <code>//go:embed</code></td><td>Starter, not verified (not run in CI)</td></tr>
+<tr><td>Java / Spring Boot (Thymeleaf)</td><td>Tier 2</td><td><code>static/wakuframe/</code> or WebJar <code>META-INF/resources</code></td><td>Starter, not verified (not run in CI)</td></tr>
+<tr><td>.NET (ASP.NET Core Razor / Blazor)</td><td>Tier 2</td><td>Razor Class Library (<code>wwwroot/wakuframe/</code>)</td><td>Starter, not verified (not run in CI)</td></tr>
+<tr><td>Elixir / Phoenix (LiveView)</td><td>Tier 2</td><td><code>priv/static/assets/wakuframe/</code> + <code>WakuframeHook</code></td><td>Starter, not verified (not run in CI)</td></tr>
+<tr><td>SSG (Hugo / Jekyll)</td><td>Tier 2</td><td>Copy <code>dist/</code> to <code>static/wakuframe/</code> or <code>assets/wakuframe/</code></td><td>Starter, not verified (not run in CI)</td></tr>
 <tr><td>Any Other Stack</td><td>Tier 3</td><td>Copy <code>dist/</code> into public webroot or load via GitHub jsDelivr</td><td>Stack-agnostic HTML/CSS/JS</td></tr>
     </tbody>
   </table>
 </div>
-<p>For raw Markdown reference files in the repository, see <a href="../../docs/INSTALLATION.md">docs/INSTALLATION.md</a>.</p>
+<p>For raw Markdown reference files in the repository, see <a href="../../docs/INSTALLATION.md">docs/INSTALLATION.md</a> and <a href="../../tests/stacks/README.md">tests/stacks/README.md</a>.</p>
 <h2 id="what-is-inside-dist">What Is Inside <code>dist/</code> <a class="wk-doc-anchor" href="#what-is-inside-dist" aria-label="Link to section: What Is Inside dist/">#</a></h2>
-<p>Running <code>node scripts/build.mjs</code> compiles all source stylesheets and scripts into <code>dist/</code>:</p>
+<p>Running <code>node scripts/build.mjs</code> compiles all source stylesheets and scripts into <code>dist/</code> and checks every output against <a href="../../budgets.json">budgets.json</a>:</p>
 <ul>
-<li><strong>Full bundles:</strong> <code>dist/wakuframe.css</code>, <code>dist/wakuframe.min.css</code>, <code>dist/wakuframe.js</code>, <code>dist/wakuframe.min.js</code>.</li>
+<li><strong>Full bundles (informational ceiling):</strong> <code>dist/wakuframe.css</code>, <code>dist/wakuframe.min.css</code>, <code>dist/wakuframe.js</code>, <code>dist/wakuframe.min.js</code>.</li>
 <li><strong>ESM &amp; TypeScript:</strong> <code>dist/wakuframe.esm.js</code> and <code>dist/wakuframe.d.ts</code> for bundler workflows.</li>
-<li><strong>Core-only CSS (without optional components):</strong> <code>dist/wakuframe-core.css</code>, <code>dist/wakuframe-core.min.css</code>.</li>
+<li><strong>Core-only production base:</strong> <code>dist/wakuframe-core.css</code>, <code>dist/wakuframe-core.min.css</code>, <code>dist/wakuframe-core.js</code>, <code>dist/wakuframe-core.min.js</code>.</li>
 <li><strong>Standalone component CSS/JS:</strong> <code>dist/components/forms.min.css</code>, <code>dist/components/data-display.min.css</code>, <code>dist/components/feedback.min.css</code>, <code>dist/components/bottom-nav.min.css</code>, and individual JS modules (<code>config.js</code>, <code>icons.js</code>, <code>sidebar.js</code>, <code>dropdown.js</code>, <code>modal.js</code>, <code>tabs.js</code>, <code>toast.js</code>, <code>index.js</code>).</li>
 <li><strong>Compiled theme overrides:</strong> <code>dist/themes/default.min.css</code>, <code>dist/themes/dark.min.css</code>, <code>dist/themes/mint.min.css</code>.</li>
 </ul>
@@ -360,7 +363,7 @@ window.Wakuframe.init(container);</code></pre>
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit this page on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.4.0) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.5.0) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
@@ -383,7 +386,7 @@ window.Wakuframe.init(container);</code></pre>
             <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
             <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.4.0</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.5.0</span> (pre-1.0)</span>
           </div>
         </div>
       </footer>
