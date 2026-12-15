@@ -40,7 +40,12 @@ const AVOIDED_TERM_PATTERNS = [
   { name: 'vanilla js', regex: /vanilla js/i },
   { name: 'test count(s)', regex: /test counts?/i },
   { name: 'phase <x>', regex: /\bphase\s+[a-z0-9]+\b/i },
-  { name: 'tier <1|2|3>', regex: /\btier\s+[123]\b/i }
+  { name: 'tier <1|2|3>', regex: /\btier\s+[123]\b/i },
+  { name: 'file://', regex: /file:\/\//i },
+  { name: 'build step', regex: /build\s+step/i },
+  { name: 'specificity', regex: /\bspecificity\b/i },
+  { name: 'single-page', regex: /single-page/i },
+  { name: 're-initialize', regex: /re-initializ(?:e|ing|ation)/i }
 ];
 
 const RETIRED_BLOG_TAGS = {
