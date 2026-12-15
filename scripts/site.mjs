@@ -11,7 +11,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const SITE_BASE_URL = 'https://anggafartiteur.github.io/wakuframe';
 const REPO_URL = 'https://github.com/anggafartiteur/wakuframe';
 const TRAKTEER_URL = 'https://trakteer.id/anggafartiteur';
-const PUBLISHED_TAG = 'v0.5.0';
+const PUBLISHED_TAG = 'v0.6.0';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(ROOT_DIR, relPath), 'utf8'));
