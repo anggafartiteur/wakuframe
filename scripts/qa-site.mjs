@@ -7,6 +7,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const SCREENSHOTS_DIR = path.join(ROOT_DIR, 'qa', 'site-screenshots');
+const TRACES_DIR = path.join(ROOT_DIR, 'qa', 'traces');
+const REPORTS_DIR = path.join(ROOT_DIR, 'qa', 'reports');
+const SUPPORTED_ENGINES = new Set(['chromium', 'firefox', 'webkit']);
 
 const TECHNICAL_PATH_ALLOWLIST = [
   'docs/',
@@ -60,12 +63,28 @@ function parseCliArgs(argv) {
   let tier1 = false;
   let widths = null;
   let pages = null;
+  let engines = null;
+  let trace = false;
 
   for (const arg of argv) {
     if (arg === '--tier0') {
       tier0 = true;
     } else if (arg === '--tier1') {
       tier1 = true;
+    } else if (arg === '--trace') {
+      trace = true;
+    } else if (arg.startsWith('--engines=')) {
+      const raw = arg.slice('--engines='.length).trim();
+      const list = raw.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+      if (list.length === 0) {
+        throw new Error(`Invalid --engines value: "${raw}"`);
+      }
+      for (const eng of list) {
+        if (!SUPPORTED_ENGINES.has(eng)) {
+          throw new Error(`Unsupported engine "${eng}". Use chromium, firefox, or webkit.`);
+        }
+      }
+      engines = [...new Set(list)];
     } else if (arg.startsWith('--widths=')) {
       const raw = arg.slice('--widths='.length).trim();
       const parsed = raw
@@ -98,7 +117,9 @@ function parseCliArgs(argv) {
     runTier0,
     runTier1,
     widths,
-    pages
+    pages,
+    engines: engines || ['chromium'],
+    trace
   };
 }
 
@@ -691,25 +712,79 @@ function runStaticChecks() {
   console.log(`\nTier 0 duration: ${tier0Ms}ms`);
 }
 
-async function checkPageAtWidth(browser, rel, width) {
+function escapeReportHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function writeSiteHtmlReport(reportPath, title, engineSummaries, rows) {
+  fs.mkdirSync(path.dirname(reportPath), { recursive: true });
+  const sumRows = engineSummaries
+    .map((s) => `<tr><td>${escapeReportHtml(s.engine)}</td><td>${s.passed}</td><td>${s.failed}</td><td>${(s.durationMs / 1000).toFixed(2)}s</td></tr>`)
+    .join('\n');
+  const itemRows = rows
+    .map((r) => `<tr><td>${escapeReportHtml(r.engine)}</td><td>${escapeReportHtml(r.section)}</td><td><strong>${r.ok ? 'PASS' : 'FAIL'}</strong></td><td>${escapeReportHtml(r.detail)}</td></tr>`)
+    .join('\n');
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>${escapeReportHtml(title)}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; line-height: 1.5; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+    th, td { border: 1px solid #222; padding: 8px 10px; text-align: left; }
+    th { background: #eee; }
+  </style>
+</head>
+<body>
+  <h1>${escapeReportHtml(title)}</h1>
+  <table><thead><tr><th>Engine</th><th>Passed</th><th>Failed</th><th>Duration</th></tr></thead><tbody>${sumRows}</tbody></table>
+  <table><thead><tr><th>Engine</th><th>Check</th><th>Status</th><th>Detail</th></tr></thead><tbody>${itemRows}</tbody></table>
+</body>
+</html>
+`;
+  fs.writeFileSync(reportPath, html, 'utf8');
+}
+
+async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
   const pageUrl = pathToFileURL(path.join(ROOT_DIR, rel)).href;
   const slug = rel.replace(/\.html$/i, '').replace(/[\\/]+/g, '-');
   const height = width < 768 ? 812 : 900;
+  const shotPath = path.join(SCREENSHOTS_DIR, engineName, `${slug}-${width}px.png`);
+  const tracePath = path.join(TRACES_DIR, `site-${engineName}-${slug}-${width}px.zip`);
+  fs.mkdirSync(path.dirname(shotPath), { recursive: true });
 
   const context = await browser.newContext({
     viewport: { width, height },
     reducedMotion: 'reduce'
   });
+  if (traceEnabled) {
+    await context.tracing.start({ screenshots: true, snapshots: true });
+  }
+  const pageAssertions = [];
+  let pageFailed = false;
+
   try {
     const page = await context.newPage();
     const consoleErrors = [];
     const pageErrors = [];
+    const failedRequests = [];
 
     page.on('console', (msg) => {
       if (msg.type() === 'error') consoleErrors.push(msg.text());
     });
     page.on('pageerror', (err) => {
       pageErrors.push(err.message || String(err));
+    });
+    page.on('requestfailed', (req) => {
+      failedRequests.push(`${req.url()} (${req.failure()?.errorText || 'failed'})`);
+    });
+    page.on('response', (res) => {
+      if (res.status() >= 400) failedRequests.push(`HTTP ${res.status()} ${res.url()}`);
     });
 
     await page.goto(pageUrl, { waitUntil: 'load' });
@@ -780,10 +855,16 @@ async function checkPageAtWidth(browser, rel, width) {
     }, rel);
 
     await page.screenshot({
-      path: path.join(SCREENSHOTS_DIR, `${slug}-${width}px.png`),
+      path: shotPath,
       fullPage: false,
       animations: 'disabled'
     });
+
+    const recordCheck = (ok, section, detail) => {
+      assert(ok, section, detail);
+      pageAssertions.push({ engine: engineName, section, ok, detail });
+      if (!ok) pageFailed = true;
+    };
 
     if (width === 375) {
       const mobileImgAudit = await page.evaluate(async () => {
@@ -823,33 +904,33 @@ async function checkPageAtWidth(browser, rel, width) {
         return { count: imgs.length, badNatural, badHeight };
       });
 
-      assert(
+      recordCheck(
         mobileImgAudit.badNatural.length === 0 && mobileImgAudit.badHeight.length === 0,
         'Mobile 375x812 images',
         mobileImgAudit.badNatural.length === 0 && mobileImgAudit.badHeight.length === 0
-          ? `${rel} @ 375x812 (${mobileImgAudit.count} visible <img> ok: naturalWidth > 0 and height <= 60vh)`
-          : `${rel} @ 375x812 image check failed -> naturalWidth=0: [${mobileImgAudit.badNatural.join(', ')}], height>60vh: [${mobileImgAudit.badHeight.join(', ')}]`
+          ? `[${engineName}] ${rel} @ 375x812 (${mobileImgAudit.count} visible <img> ok: naturalWidth > 0 and height <= 60vh)`
+          : `[${engineName}] ${rel} @ 375x812 image check failed -> naturalWidth=0: [${mobileImgAudit.badNatural.join(', ')}], height>60vh: [${mobileImgAudit.badHeight.join(', ')}]`
       );
     }
 
     if ((rel === 'demo/index.html' || rel === 'id/demo/index.html') && (width === 320 || width === 375)) {
       const g = audit.gallery;
       const isSwipeable = Boolean(g && g.cardCount === 4 && g.scrollWidth > g.clientWidth && !audit.hasOverflow);
-      assert(
+      recordCheck(
         isSwipeable,
         'Demo gallery mobile strip',
         g
-          ? `${rel} @ ${width}px: cards=${g.cardCount}, gallery scrollWidth=${g.scrollWidth} > clientWidth=${g.clientWidth}, page scrollWidth=${audit.scrollWidth} <= innerWidth=${audit.innerWidth}`
-          : `${rel} @ ${width}px: missing .wk-demo-gallery`
+          ? `[${engineName}] ${rel} @ ${width}px: cards=${g.cardCount}, gallery scrollWidth=${g.scrollWidth} > clientWidth=${g.clientWidth}, page scrollWidth=${audit.scrollWidth} <= innerWidth=${audit.innerWidth}`
+          : `[${engineName}] ${rel} @ ${width}px: missing .wk-demo-gallery`
       );
 
       if (width === 375) {
         const measuredHeight = g ? Math.round(g.height * 10) / 10 : -1;
-        console.log(`  Measured .wk-demo-gallery height at 375x812 (${rel}): ${measuredHeight}px`);
-        assert(
+        console.log(`  Measured .wk-demo-gallery height at 375x812 (${engineName}, ${rel}): ${measuredHeight}px`);
+        recordCheck(
           Boolean(g && g.height > 0 && g.height < 406),
           'Demo gallery height',
-          `Measured .wk-demo-gallery height at 375x812: ${measuredHeight}px (< 406px)`
+          `[${engineName}] Measured .wk-demo-gallery height at 375x812: ${measuredHeight}px (< 406px)`
         );
       }
     }
@@ -857,6 +938,7 @@ async function checkPageAtWidth(browser, rel, width) {
     const defects = [];
     if (consoleErrors.length) defects.push(`console errors: ${consoleErrors.join('; ')}`);
     if (pageErrors.length) defects.push(`page errors: ${pageErrors.join('; ')}`);
+    if (failedRequests.length) defects.push(`failed requests: ${failedRequests.join('; ')}`);
     if (audit.hasOverflow) defects.push(`horizontal overflow (${audit.scrollWidth} > ${audit.innerWidth})`);
     if (audit.headerOverlaps.length) defects.push(audit.headerOverlaps.join('; '));
     if (audit.brokenImgs.length) defects.push(`broken images: ${audit.brokenImgs.join(', ')}`);
@@ -864,20 +946,30 @@ async function checkPageAtWidth(browser, rel, width) {
     if (!audit.cardFooterOk) defects.push('card footer missing 0.3.2 or still shows 0.3.0/0.3.1 after hydration');
     if (!audit.siteVersionOk) defects.push('[data-wk-site-version] did not preserve 0.3.2 after hydration');
 
-    assert(
+    recordCheck(
       defects.length === 0,
       'Render',
-      defects.length === 0 ? `${rel} @ ${width}px (0 overflow, 0 errors)` : `${rel} @ ${width}px: ${defects.join(' | ')}`
+      defects.length === 0 ? `[${engineName}] ${rel} @ ${width}px (0 overflow, 0 errors)` : `[${engineName}] ${rel} @ ${width}px: ${defects.join(' | ')}`
     );
   } finally {
+    if (traceEnabled) {
+      if (pageFailed) {
+        fs.mkdirSync(TRACES_DIR, { recursive: true });
+        await context.tracing.stop({ path: tracePath });
+      } else {
+        await context.tracing.stop();
+      }
+    }
     await context.close();
   }
+  return pageAssertions;
 }
 
 async function runBrowserChecks(opts) {
   const t0 = performance.now();
-  console.log('\n[Site QA Tier 1] Playwright Chromium Multi-Viewport Render & Interactive Checks...');
+  console.log('\n[Site QA Tier 1] Playwright Cross-Engine Multi-Viewport Render & Interactive Checks...');
   fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
+  fs.mkdirSync(REPORTS_DIR, { recursive: true });
 
   let pagesToCheck = SITE_PAGES;
   if (opts.pages) {
@@ -902,219 +994,317 @@ async function runBrowserChecks(opts) {
     }
   }
 
-  const { chromium } = await import('playwright');
-  const browser = await chromium.launch({ headless: true });
-  try {
-    let nextIdx = 0;
-    const concurrency = Math.min(4, Math.max(1, tasks.length));
-    const workers = Array.from({ length: concurrency }, async () => {
-      while (nextIdx < tasks.length) {
-        const idx = nextIdx++;
-        const { rel, width } = tasks[idx];
-        await checkPageAtWidth(browser, rel, width);
-      }
-    });
-    await Promise.all(workers);
+  const pw = await import('playwright');
+  const engineSummaries = [];
+  const allReportRows = [];
 
-    const runIndexInteractive = !opts.pages || opts.pages.has('index.html');
-    if (runIndexInteractive) {
-      // Interactive behavior checks on index.html
-      {
-        const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
-        try {
-          const page = await context.newPage();
-          await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
+  for (const engineName of opts.engines) {
+    const tEng = performance.now();
+    const startPassed = passedCount;
+    const startFailed = failedCount;
+    const engineRows = [];
+    const launcher = pw[engineName];
+    const browser = await launcher.launch({ headless: true });
 
-          await page.click('[data-wk-theme-pick="dark"]');
-          const darkState = await page.evaluate(() => ({
-            attr: document.documentElement.getAttribute('data-wk-theme'),
-            href: document.getElementById('wk-site-theme-css')?.getAttribute('href') || ''
-          }));
-          assert(
-            darkState.attr === 'dark' && darkState.href.endsWith('dist/themes/dark.min.css'),
-            'Theme switcher',
-            'Switches to dark theme dynamically'
-          );
+    console.log(`\n[Site QA] Engine: ${engineName} (${tasks.length} renders)...`);
+    const track = (ok, section, detail) => {
+      const labeled = `[${engineName}] ${detail}`;
+      assert(ok, section, labeled);
+      engineRows.push({ engine: engineName, section, ok, detail: labeled });
+    };
 
-          await page.click('[data-wk-theme-pick="mint"]');
-          const mintState = await page.evaluate(() => ({
-            attr: document.documentElement.getAttribute('data-wk-theme'),
-            href: document.getElementById('wk-site-theme-css')?.getAttribute('href') || ''
-          }));
-          assert(
-            mintState.attr === 'mint' && mintState.href.endsWith('dist/themes/mint.min.css'),
-            'Theme switcher',
-            'Switches to mint theme dynamically'
-          );
-
-          await page.click('[data-wk-theme-pick="default"]');
-          const defaultAttr = await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'));
-          assert(defaultAttr === 'default', 'Theme switcher', 'Switches back to default theme');
-
-          await page.click('.wk-copy-btn');
-          const copyLabel = await page.locator('.wk-copy-btn [data-wk-copy-label]').first().textContent();
-          assert(copyLabel === 'Copied', 'Copy button', `Copy button updates label to "${copyLabel}"`);
-
-          await page.click('#tab-btn-2');
-          const tab2Active = await page.evaluate(() => {
-            const btn = document.getElementById('tab-btn-2');
-            const panel = document.getElementById('tab-panel-2');
-            return btn?.getAttribute('aria-selected') === 'true' && panel && !panel.hidden;
-          });
-          assert(tab2Active, 'Live tabs', 'Landing page .wk-tabs switches panels interactively');
-        } finally {
-          await context.close();
+    try {
+      let nextIdx = 0;
+      const concurrency = Math.min(4, Math.max(1, tasks.length));
+      const workers = Array.from({ length: concurrency }, async () => {
+        while (nextIdx < tasks.length) {
+          const idx = nextIdx++;
+          const { rel, width } = tasks[idx];
+          const rows = await checkPageAtWidth(browser, engineName, rel, width, opts.trace);
+          engineRows.push(...rows);
         }
-      }
+      });
+      await Promise.all(workers);
 
-      // Mobile drawer check @ 375px
-      {
-        const context = await browser.newContext({
-          viewport: { width: 375, height: 812 },
-          hasTouch: true,
-          isMobile: true,
-          reducedMotion: 'reduce'
-        });
-        try {
-          const page = await context.newPage();
-          await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
+      const runIndexInteractive = !opts.pages || opts.pages.has('index.html');
+      if (runIndexInteractive) {
+        {
+          const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+          if (opts.trace) await context.tracing.start({ screenshots: true, snapshots: true });
+          let localFail = false;
+          try {
+            const page = await context.newPage();
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
 
-          const toggleBox = await page.locator('[data-wk-site-menu-toggle]').boundingBox();
-          assert(
-            Boolean(toggleBox && toggleBox.width >= 44 && toggleBox.height >= 44),
-            'Mobile menu target',
-            `Menu toggle size = ${toggleBox ? `${toggleBox.width.toFixed(1)}x${toggleBox.height.toFixed(1)}` : 'missing'}`
-          );
-
-          await page.locator('[data-wk-site-menu-toggle]').tap();
-          const isOpen = await page.evaluate(() => document.getElementById('wk-site-nav')?.classList.contains('wk-site-nav--open'));
-          assert(Boolean(isOpen), 'Mobile drawer', 'Opens on tap');
-
-          await page.locator('[data-wk-site-menu-close]').tap();
-          const isClosed = await page.evaluate(() => !document.getElementById('wk-site-nav')?.classList.contains('wk-site-nav--open'));
-          assert(Boolean(isClosed), 'Mobile drawer', 'Closes on close button tap');
-        } finally {
-          await context.close();
-        }
-      }
-    }
-
-    const runDocsInteractive = !opts.pages || [
-      'docs/index.html',
-      'docs/components-feedback/index.html',
-      'docs/tokens-theming/index.html'
-    ].some((p) => opts.pages.has(p));
-
-    if (runDocsInteractive) {
-      // Docs client-side search & interactive preview checks
-      {
-        const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
-        try {
-          const page = await context.newPage();
-          await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/index.html')).href, { waitUntil: 'load' });
-
-          await page.fill('#wk-doc-search-input', 'modal');
-          const searchState = await page.evaluate(() => {
-            const results = document.getElementById('wk-doc-search-results');
-            const links = Array.from(document.querySelectorAll('.wk-doc-search-link')).map((a) => ({
-              text: a.textContent || '',
-              href: a.getAttribute('href') || ''
+            await page.click('[data-wk-theme-pick="dark"]');
+            const darkState = await page.evaluate(() => ({
+              attr: document.documentElement.getAttribute('data-wk-theme'),
+              href: document.getElementById('wk-site-theme-css')?.getAttribute('href') || ''
             }));
-            return {
-              visible: Boolean(results && !results.hidden),
-              count: links.length,
-              hasFeedbackMatch: links.some((l) => l.href.includes('components-feedback/index.html'))
-            };
+            const darkOk = darkState.attr === 'dark' && darkState.href.endsWith('dist/themes/dark.min.css');
+            if (!darkOk) localFail = true;
+            track(darkOk, 'Theme switcher', 'Switches to dark theme dynamically');
+
+            await page.click('[data-wk-theme-pick="mint"]');
+            const mintState = await page.evaluate(() => ({
+              attr: document.documentElement.getAttribute('data-wk-theme'),
+              href: document.getElementById('wk-site-theme-css')?.getAttribute('href') || ''
+            }));
+            const mintOk = mintState.attr === 'mint' && mintState.href.endsWith('dist/themes/mint.min.css');
+            if (!mintOk) localFail = true;
+            track(mintOk, 'Theme switcher', 'Switches to mint theme dynamically');
+
+            await page.click('[data-wk-theme-pick="default"]');
+            const defaultAttr = await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'));
+            const defOk = defaultAttr === 'default';
+            if (!defOk) localFail = true;
+            track(defOk, 'Theme switcher', 'Switches back to default theme');
+
+            await page.click('.wk-copy-btn');
+            const copyLabel = await page.locator('.wk-copy-btn [data-wk-copy-label]').first().textContent();
+            const copyOk = copyLabel === 'Copied';
+            if (!copyOk) localFail = true;
+            track(copyOk, 'Copy button', `Copy button updates label to "${copyLabel}"`);
+
+            await page.click('#tab-btn-2');
+            const tab2Active = await page.evaluate(() => {
+              const btn = document.getElementById('tab-btn-2');
+              const panel = document.getElementById('tab-panel-2');
+              return btn?.getAttribute('aria-selected') === 'true' && Boolean(panel && !panel.hidden);
+            });
+            if (!tab2Active) localFail = true;
+            track(tab2Active, 'Live tabs', 'Landing page .wk-tabs switches panels interactively');
+          } finally {
+            if (opts.trace) {
+              if (localFail) {
+                fs.mkdirSync(TRACES_DIR, { recursive: true });
+                await context.tracing.stop({ path: path.join(TRACES_DIR, `site-${engineName}-landing-interactive.zip`) });
+              } else {
+                await context.tracing.stop();
+              }
+            }
+            await context.close();
+          }
+        }
+
+        {
+          const context = await browser.newContext({
+            viewport: { width: 375, height: 812 },
+            hasTouch: true,
+            reducedMotion: 'reduce',
+            ...(engineName !== 'firefox' ? { isMobile: true } : {})
           });
-          assert(
-            searchState.visible && searchState.count > 0 && searchState.hasFeedbackMatch,
-            'Docs search',
-            'Client-side search filters docs and resolves relative URLs'
-          );
+          if (opts.trace) await context.tracing.start({ screenshots: true, snapshots: true });
+          let localFail = false;
+          try {
+            const page = await context.newPage();
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
 
-          await page.fill('#wk-doc-search-input', 'zzzz-no-such-doc-term');
-          const emptyText = await page.locator('.wk-doc-search-empty').textContent();
-          assert(
-            Boolean(emptyText && emptyText.includes('No documentation pages matched')),
-            'Docs search empty',
-            'Shows empty state message for unmatched query'
-          );
+            const toggleBox = await page.locator('[data-wk-site-menu-toggle]').boundingBox();
+            const targetOk = Boolean(toggleBox && toggleBox.width >= 44 && toggleBox.height >= 44);
+            if (!targetOk) localFail = true;
+            track(
+              targetOk,
+              'Mobile menu target',
+              `Menu toggle size = ${toggleBox ? `${toggleBox.width.toFixed(1)}x${toggleBox.height.toFixed(1)}` : 'missing'}`
+            );
 
-          await page.press('#wk-doc-search-input', 'Escape');
-          const searchHidden = await page.evaluate(() => Boolean(document.getElementById('wk-doc-search-results')?.hidden));
-          assert(searchHidden, 'Docs search Escape', 'Closes results panel on Escape');
+            await page.locator('[data-wk-site-menu-toggle]').tap();
+            const isOpen = await page.evaluate(() => Boolean(document.getElementById('wk-site-nav')?.classList.contains('wk-site-nav--open')));
+            if (!isOpen) localFail = true;
+            track(isOpen, 'Mobile drawer', 'Opens on tap');
 
-          await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/components-feedback/index.html')).href, { waitUntil: 'load' });
-
-          await page.click('.wk-preview-canvas [data-wk-dropdown-toggle]');
-          const dropdownOpen = await page.evaluate(() => {
-            const dd = document.querySelector('.wk-preview-canvas [data-wk-dropdown]');
-            const toggle = document.querySelector('.wk-preview-canvas [data-wk-dropdown-toggle]');
-            return Boolean(dd && dd.classList.contains('wk-dropdown--open') && toggle?.getAttribute('aria-expanded') === 'true');
-          });
-          assert(dropdownOpen, 'Docs preview dropdown', 'Live dropdown preview opens interactively');
-
-          await page.click('#doc-tab-btn-2');
-          const docTab2Open = await page.evaluate(() => {
-            const btn = document.getElementById('doc-tab-btn-2');
-            const panel = document.getElementById('doc-tab-panel-2');
-            return btn?.getAttribute('aria-selected') === 'true' && Boolean(panel && !panel.hidden);
-          });
-          assert(docTab2Open, 'Docs preview tabs', 'Live tabs preview switches panels interactively');
-
-          await page.click('[data-wk-modal-open="doc-modal-sample"]');
-          const modalOpen = await page.evaluate(() => Boolean(document.getElementById('doc-modal-sample')?.classList.contains('wk-modal--open')));
-          assert(modalOpen, 'Docs preview modal', 'Live modal preview opens interactively');
-          await page.keyboard.press('Escape');
-          const modalClosed = await page.evaluate(() => !document.getElementById('doc-modal-sample')?.classList.contains('wk-modal--open'));
-          assert(modalClosed, 'Docs preview modal', 'Closes on Escape');
-
-          await page.click('.wk-copy-btn');
-          const copyLabel = await page.locator('.wk-copy-btn [data-wk-copy-label]').first().textContent();
-          assert(copyLabel === 'Copied', 'Docs preview copy', `Copy button updates label to "${copyLabel}"`);
-
-          await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/tokens-theming/index.html')).href, { waitUntil: 'load' });
-          await page.click('[data-wk-theme-pick="dark"]');
-          const docThemeAttr = await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'));
-          assert(docThemeAttr === 'dark', 'Docs theme preview', 'Live theme switcher switches docs page to dark theme');
-        } finally {
-          await context.close();
+            await page.locator('[data-wk-site-menu-close]').tap();
+            const isClosed = await page.evaluate(() => !document.getElementById('wk-site-nav')?.classList.contains('wk-site-nav--open'));
+            if (!isClosed) localFail = true;
+            track(isClosed, 'Mobile drawer', 'Closes on close button tap');
+          } finally {
+            if (opts.trace) {
+              if (localFail) {
+                fs.mkdirSync(TRACES_DIR, { recursive: true });
+                await context.tracing.stop({ path: path.join(TRACES_DIR, `site-${engineName}-mobile-drawer.zip`) });
+              } else {
+                await context.tracing.stop();
+              }
+            }
+            await context.close();
+          }
         }
       }
 
-      // Mobile docs sidebar drawer check @ 375px
-      {
-        const context = await browser.newContext({
-          viewport: { width: 375, height: 812 },
-          hasTouch: true,
-          isMobile: true,
-          reducedMotion: 'reduce'
-        });
-        try {
-          const page = await context.newPage();
-          await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/index.html')).href, { waitUntil: 'load' });
+      const runDocsInteractive = !opts.pages || [
+        'docs/index.html',
+        'docs/components-feedback/index.html',
+        'docs/tokens-theming/index.html'
+      ].some((p) => opts.pages.has(p));
 
-          const docToggleBox = await page.locator('[data-wk-sidebar-toggle]').boundingBox();
-          assert(
-            Boolean(docToggleBox && docToggleBox.width >= 44 && docToggleBox.height >= 44),
-            'Docs mobile toggle target',
-            `Docs drawer toggle size = ${docToggleBox ? `${docToggleBox.width.toFixed(1)}x${docToggleBox.height.toFixed(1)}` : 'missing'}`
-          );
+      if (runDocsInteractive) {
+        {
+          const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+          if (opts.trace) await context.tracing.start({ screenshots: true, snapshots: true });
+          let localFail = false;
+          try {
+            const page = await context.newPage();
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/index.html')).href, { waitUntil: 'load' });
 
-          await page.locator('[data-wk-sidebar-toggle]').tap();
-          const sidebarOpen = await page.evaluate(() => document.getElementById('wk-sidebar')?.classList.contains('wk-sidebar--open'));
-          assert(Boolean(sidebarOpen), 'Docs mobile drawer', 'Opens on tap');
+            await page.fill('#wk-doc-search-input', 'modal');
+            const searchState = await page.evaluate(() => {
+              const results = document.getElementById('wk-doc-search-results');
+              const links = Array.from(document.querySelectorAll('.wk-doc-search-link')).map((a) => ({
+                text: a.textContent || '',
+                href: a.getAttribute('href') || ''
+              }));
+              return {
+                visible: Boolean(results && !results.hidden),
+                count: links.length,
+                hasFeedbackMatch: links.some((l) => l.href.includes('components-feedback/index.html'))
+              };
+            });
+            const searchOk = searchState.visible && searchState.count > 0 && searchState.hasFeedbackMatch;
+            if (!searchOk) localFail = true;
+            track(searchOk, 'Docs search', 'Client-side search filters docs and resolves relative URLs');
 
-          await page.locator('[data-wk-sidebar-close]').tap();
-          const sidebarClosed = await page.evaluate(() => !document.getElementById('wk-sidebar')?.classList.contains('wk-sidebar--open'));
-          assert(Boolean(sidebarClosed), 'Docs mobile drawer', 'Closes on close button tap');
-        } finally {
-          await context.close();
+            await page.fill('#wk-doc-search-input', 'zzzz-no-such-doc-term');
+            const emptyText = await page.locator('.wk-doc-search-empty').textContent();
+            const emptyOk = Boolean(emptyText && emptyText.includes('No documentation pages matched'));
+            if (!emptyOk) localFail = true;
+            track(emptyOk, 'Docs search empty', 'Shows empty state message for unmatched query');
+
+            await page.press('#wk-doc-search-input', 'Escape');
+            const searchHidden = await page.evaluate(() => Boolean(document.getElementById('wk-doc-search-results')?.hidden));
+            if (!searchHidden) localFail = true;
+            track(searchHidden, 'Docs search Escape', 'Closes results panel on Escape');
+
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/components-feedback/index.html')).href, { waitUntil: 'load' });
+
+            await page.click('.wk-preview-canvas [data-wk-dropdown-toggle]');
+            const dropdownOpen = await page.evaluate(() => {
+              const dd = document.querySelector('.wk-preview-canvas [data-wk-dropdown]');
+              const toggle = document.querySelector('.wk-preview-canvas [data-wk-dropdown-toggle]');
+              return Boolean(dd && dd.classList.contains('wk-dropdown--open') && toggle?.getAttribute('aria-expanded') === 'true');
+            });
+            if (!dropdownOpen) localFail = true;
+            track(dropdownOpen, 'Docs preview dropdown', 'Live dropdown preview opens interactively');
+
+            await page.click('#doc-tab-btn-2');
+            const docTab2Open = await page.evaluate(() => {
+              const btn = document.getElementById('doc-tab-btn-2');
+              const panel = document.getElementById('doc-tab-panel-2');
+              return btn?.getAttribute('aria-selected') === 'true' && Boolean(panel && !panel.hidden);
+            });
+            if (!docTab2Open) localFail = true;
+            track(docTab2Open, 'Docs preview tabs', 'Live tabs preview switches panels interactively');
+
+            await page.click('[data-wk-modal-open="doc-modal-sample"]');
+            const modalOpen = await page.evaluate(() => Boolean(document.getElementById('doc-modal-sample')?.classList.contains('wk-modal--open')));
+            if (!modalOpen) localFail = true;
+            track(modalOpen, 'Docs preview modal', 'Live modal preview opens interactively');
+            await page.keyboard.press('Escape');
+            const modalClosed = await page.evaluate(() => !document.getElementById('doc-modal-sample')?.classList.contains('wk-modal--open'));
+            if (!modalClosed) localFail = true;
+            track(modalClosed, 'Docs preview modal', 'Closes on Escape');
+
+            await page.click('.wk-copy-btn');
+            const copyLabel = await page.locator('.wk-copy-btn [data-wk-copy-label]').first().textContent();
+            const docCopyOk = copyLabel === 'Copied';
+            if (!docCopyOk) localFail = true;
+            track(docCopyOk, 'Docs preview copy', `Copy button updates label to "${copyLabel}"`);
+
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/tokens-theming/index.html')).href, { waitUntil: 'load' });
+            await page.click('[data-wk-theme-pick="dark"]');
+            const docThemeAttr = await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'));
+            const docThemeOk = docThemeAttr === 'dark';
+            if (!docThemeOk) localFail = true;
+            track(docThemeOk, 'Docs theme preview', 'Live theme switcher switches docs page to dark theme');
+          } finally {
+            if (opts.trace) {
+              if (localFail) {
+                fs.mkdirSync(TRACES_DIR, { recursive: true });
+                await context.tracing.stop({ path: path.join(TRACES_DIR, `site-${engineName}-docs-interactive.zip`) });
+              } else {
+                await context.tracing.stop();
+              }
+            }
+            await context.close();
+          }
+        }
+
+        {
+          const context = await browser.newContext({
+            viewport: { width: 375, height: 812 },
+            hasTouch: true,
+            reducedMotion: 'reduce',
+            ...(engineName !== 'firefox' ? { isMobile: true } : {})
+          });
+          if (opts.trace) await context.tracing.start({ screenshots: true, snapshots: true });
+          let localFail = false;
+          try {
+            const page = await context.newPage();
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/index.html')).href, { waitUntil: 'load' });
+
+            const docToggleBox = await page.locator('[data-wk-sidebar-toggle]').boundingBox();
+            const docToggleOk = Boolean(docToggleBox && docToggleBox.width >= 44 && docToggleBox.height >= 44);
+            if (!docToggleOk) localFail = true;
+            track(
+              docToggleOk,
+              'Docs mobile toggle target',
+              `Docs drawer toggle size = ${docToggleBox ? `${docToggleBox.width.toFixed(1)}x${docToggleBox.height.toFixed(1)}` : 'missing'}`
+            );
+
+            await page.locator('[data-wk-sidebar-toggle]').tap();
+            const sidebarOpen = await page.evaluate(() => Boolean(document.getElementById('wk-sidebar')?.classList.contains('wk-sidebar--open')));
+            if (!sidebarOpen) localFail = true;
+            track(sidebarOpen, 'Docs mobile drawer', 'Opens on tap');
+
+            await page.locator('[data-wk-sidebar-close]').tap();
+            const sidebarClosed = await page.evaluate(() => !document.getElementById('wk-sidebar')?.classList.contains('wk-sidebar--open'));
+            if (!sidebarClosed) localFail = true;
+            track(sidebarClosed, 'Docs mobile drawer', 'Closes on close button tap');
+          } finally {
+            if (opts.trace) {
+              if (localFail) {
+                fs.mkdirSync(TRACES_DIR, { recursive: true });
+                await context.tracing.stop({ path: path.join(TRACES_DIR, `site-${engineName}-docs-drawer.zip`) });
+              } else {
+                await context.tracing.stop();
+              }
+            }
+            await context.close();
+          }
         }
       }
+    } finally {
+      await browser.close();
     }
-  } finally {
-    await browser.close();
+
+    const engSummary = {
+      engine: engineName,
+      passed: passedCount - startPassed,
+      failed: failedCount - startFailed,
+      durationMs: Math.round(performance.now() - tEng)
+    };
+    engineSummaries.push(engSummary);
+    allReportRows.push(...engineRows);
+    writeSiteHtmlReport(
+      path.join(REPORTS_DIR, `site-${engineName}.html`),
+      `Wakuframe Site QA Report (${engineName})`,
+      [engSummary],
+      engineRows
+    );
+  }
+
+  writeSiteHtmlReport(
+    path.join(REPORTS_DIR, 'site-report.html'),
+    'Wakuframe Site QA Report (Combined)',
+    engineSummaries,
+    allReportRows
+  );
+
+  console.log('\nSite QA Engine Summary:');
+  console.log('Engine     | Passed | Failed | Duration');
+  console.log('-----------+--------+--------+---------');
+  for (const s of engineSummaries) {
+    console.log(`${s.engine.padEnd(10)} | ${String(s.passed).padStart(6)} | ${String(s.failed).padStart(6)} | ${`${(s.durationMs / 1000).toFixed(2)}s`.padStart(8)}`);
   }
 
   const tier1Ms = Math.round(performance.now() - t0);

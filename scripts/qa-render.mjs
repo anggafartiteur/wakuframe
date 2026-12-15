@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { performance } from 'node:perf_hooks';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium, firefox, webkit } from 'playwright';
 
@@ -8,6 +9,8 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const PAGES_DIR = path.join(ROOT_DIR, 'pages');
 const SCREENSHOTS_DIR = path.join(ROOT_DIR, 'qa', 'screenshots');
+const TRACES_DIR = path.join(ROOT_DIR, 'qa', 'traces');
+const REPORTS_DIR = path.join(ROOT_DIR, 'qa', 'reports');
 
 const PAGES = [
   'showcase.html',
@@ -19,27 +22,155 @@ const PAGES = [
 ];
 
 const VIEWPORT_WIDTHS = [320, 375, 414, 768, 1024, 1440];
+const ENGINE_MAP = { chromium, firefox, webkit };
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function parseCliArgs(argv) {
+  let engines = null;
+  let allBrowsers = false;
+  let widths = null;
+  let pages = null;
+  let trace = false;
+
+  for (const arg of argv) {
+    if (arg === '--all-browsers') {
+      allBrowsers = true;
+    } else if (arg === '--trace') {
+      trace = true;
+    } else if (arg.startsWith('--engines=')) {
+      const raw = arg.slice('--engines='.length).trim();
+      const list = raw.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+      if (list.length === 0) {
+        throw new Error(`Invalid --engines value: "${raw}"`);
+      }
+      for (const name of list) {
+        if (!Object.prototype.hasOwnProperty.call(ENGINE_MAP, name)) {
+          throw new Error(`Unsupported engine "${name}". Use chromium, firefox, or webkit.`);
+        }
+      }
+      engines = [...new Set(list)];
+    } else if (arg.startsWith('--widths=')) {
+      const raw = arg.slice('--widths='.length).trim();
+      const parsed = raw.split(',').map((s) => Number(s.trim())).filter((n) => Number.isFinite(n) && n > 0);
+      if (parsed.length === 0) {
+        throw new Error(`Invalid --widths value: "${raw}"`);
+      }
+      widths = parsed;
+    } else if (arg.startsWith('--pages=')) {
+      const raw = arg.slice('--pages='.length).trim();
+      const list = raw.split(',').map((s) => s.trim()).filter(Boolean);
+      if (list.length === 0) {
+        throw new Error(`Invalid --pages value: "${raw}"`);
+      }
+      for (const p of list) {
+        if (!PAGES.includes(p)) {
+          throw new Error(`Unknown kit page "${p}". Available: ${PAGES.join(', ')}`);
+        }
+      }
+      pages = list;
+    }
+  }
+
+  return { engines, allBrowsers, widths, pages, trace };
+}
 
 function getScreenshotPath(browserName, pageFile, width) {
   const pageBase = pageFile.replace(/\.html$/i, '');
-  const prefix = browserName === 'chromium' ? '' : `${browserName}-`;
-  return path.join(SCREENSHOTS_DIR, `${prefix}${pageBase}-${width}px.png`);
+  return path.join(SCREENSHOTS_DIR, browserName, `${pageBase}-${width}px.png`);
 }
 
-async function auditPageAtViewport(browser, browserName, pageFile, width) {
+function writeHtmlReport(reportPath, title, engineSummaries, results) {
+  fs.mkdirSync(path.dirname(reportPath), { recursive: true });
+  const summaryRows = engineSummaries
+    .map(
+      (s) => `<tr><td>${escapeHtml(s.engine)}</td><td>${s.passed}</td><td>${s.failed}</td><td>${(s.durationMs / 1000).toFixed(2)}s</td></tr>`
+    )
+    .join('\n');
+  const detailRows = results
+    .map((r) => {
+      const ok = r.defects.length === 0;
+      const status = ok ? 'PASS' : 'FAIL';
+      const note = ok ? 'OK' : r.defects.join('; ');
+      const shotLink = r.screenshot ? `<a href="../../${escapeHtml(r.screenshot)}">${escapeHtml(r.screenshot)}</a>` : '-';
+      const traceLink = r.trace ? `<a href="../../${escapeHtml(r.trace)}">trace.zip</a>` : '-';
+      return `<tr><td>${escapeHtml(r.browser)}</td><td>${escapeHtml(r.page)}</td><td>${r.width}px</td><td><strong>${status}</strong></td><td>${shotLink}</td><td>${traceLink}</td><td>${escapeHtml(note)}</td></tr>`;
+    })
+    .join('\n');
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>${escapeHtml(title)}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; line-height: 1.5; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+    th, td { border: 1px solid #222; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #eee; }
+  </style>
+</head>
+<body>
+  <h1>${escapeHtml(title)}</h1>
+  <h2>Engine Summary</h2>
+  <table>
+    <thead><tr><th>Engine</th><th>Passed</th><th>Failed</th><th>Duration</th></tr></thead>
+    <tbody>${summaryRows}</tbody>
+  </table>
+  <h2>Check Results (${results.length} total)</h2>
+  <table>
+    <thead><tr><th>Engine</th><th>Page / Suite</th><th>Width</th><th>Status</th><th>Screenshot</th><th>Trace</th><th>Details</th></tr></thead>
+    <tbody>${detailRows}</tbody>
+  </table>
+</body>
+</html>
+`;
+  fs.writeFileSync(reportPath, html, 'utf8');
+}
+
+function printEngineSummaryTable(engineSummaries) {
+  console.log('\nRender QA Engine Summary:');
+  console.log('Engine     | Passed | Failed | Duration');
+  console.log('-----------+--------+--------+---------');
+  for (const s of engineSummaries) {
+    const eng = s.engine.padEnd(10);
+    const p = String(s.passed).padStart(6);
+    const f = String(s.failed).padStart(6);
+    const d = `${(s.durationMs / 1000).toFixed(2)}s`.padStart(8);
+    console.log(`${eng} | ${p} | ${f} | ${d}`);
+  }
+}
+
+async function auditPageAtViewport(browser, browserName, pageFile, width, traceEnabled) {
   const height = width < 768 ? 812 : 900;
   const pageAbs = path.join(PAGES_DIR, pageFile);
   const pageUrl = pathToFileURL(pageAbs).href;
   const screenshotPath = getScreenshotPath(browserName, pageFile, width);
+  const pageBase = pageFile.replace(/\.html$/i, '');
+  const tracePath = path.join(TRACES_DIR, `render-${browserName}-${pageBase}-${width}px.zip`);
+  fs.mkdirSync(path.dirname(screenshotPath), { recursive: true });
 
   const defects = [];
   const consoleErrors = [];
   const pageErrors = [];
+  const failedRequests = [];
 
   const context = await browser.newContext({
-    viewport: { width, height }
+    viewport: { width, height },
+    reducedMotion: 'reduce'
   });
 
+  if (traceEnabled) {
+    await context.tracing.start({ screenshots: true, snapshots: true });
+  }
+
+  let savedTrace = null;
   try {
     const page = await context.newPage();
 
@@ -48,9 +179,16 @@ async function auditPageAtViewport(browser, browserName, pageFile, width) {
         consoleErrors.push(msg.text());
       }
     });
-
     page.on('pageerror', (err) => {
       pageErrors.push(err.message || String(err));
+    });
+    page.on('requestfailed', (req) => {
+      failedRequests.push(`${req.url()} (${req.failure()?.errorText || 'failed'})`);
+    });
+    page.on('response', (res) => {
+      if (res.status() >= 400) {
+        failedRequests.push(`HTTP ${res.status()} ${res.url()}`);
+      }
     });
 
     await page.goto(pageUrl, { waitUntil: 'load' });
@@ -139,13 +277,16 @@ async function auditPageAtViewport(browser, browserName, pageFile, width) {
       };
     });
 
-    await page.screenshot({ path: screenshotPath, fullPage: true });
+    await page.screenshot({ path: screenshotPath, fullPage: true, animations: 'disabled' });
 
     if (consoleErrors.length > 0) {
       defects.push(`console error(s): ${consoleErrors.join(' | ')}`);
     }
     if (pageErrors.length > 0) {
       defects.push(`pageerror(s): ${pageErrors.join(' | ')}`);
+    }
+    if (failedRequests.length > 0) {
+      defects.push(`failed request(s): ${failedRequests.join(' | ')}`);
     }
     if (domChecks.docOverflow) {
       defects.push(`document horizontal overflow: scrollWidth=${domChecks.scrollWidth} > innerWidth=${domChecks.innerWidth}`);
@@ -162,6 +303,15 @@ async function auditPageAtViewport(browser, browserName, pageFile, width) {
       );
     }
   } finally {
+    if (traceEnabled) {
+      if (defects.length > 0) {
+        fs.mkdirSync(TRACES_DIR, { recursive: true });
+        await context.tracing.stop({ path: tracePath });
+        savedTrace = path.relative(ROOT_DIR, tracePath).replace(/\\/g, '/');
+      } else {
+        await context.tracing.stop();
+      }
+    }
     await context.close();
   }
 
@@ -171,11 +321,12 @@ async function auditPageAtViewport(browser, browserName, pageFile, width) {
     width,
     height,
     screenshot: path.relative(ROOT_DIR, screenshotPath).replace(/\\/g, '/'),
+    trace: savedTrace,
     defects
   };
 }
 
-async function runTouchTests(browser, browserName, silent) {
+async function runTouchTests(browser, browserName, silent, traceEnabled, targetPages) {
   const touchResults = [];
 
   async function measureTargets(page, squareSelectors, heightSelectors) {
@@ -235,19 +386,38 @@ async function runTouchTests(browser, browserName, silent) {
     });
   }
 
-  // 1. showcase.html @ 375px touch
-  {
-    const defects = [];
-    const context = await browser.newContext({
+  function touchContextOptions() {
+    return {
       viewport: { width: 375, height: 812 },
       hasTouch: true,
-      isMobile: true
-    });
+      reducedMotion: 'reduce',
+      // Firefox throws "options.isMobile is not supported in Firefox"
+      ...(browserName !== 'firefox' ? { isMobile: true } : {})
+    };
+  }
+
+  function attachFailureListeners(page, errors, failedRequests) {
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('pageerror', (e) => errors.push(e.message || String(e)));
+    page.on('requestfailed', (req) => failedRequests.push(`${req.url()} (${req.failure()?.errorText || 'failed'})`));
+    page.on('response', (res) => { if (res.status() >= 400) failedRequests.push(`HTTP ${res.status()} ${res.url()}`); });
+  }
+
+  // 1. showcase.html @ 375px touch
+  if (!targetPages || targetPages.includes('showcase.html')) {
+    const defects = [];
+    const context = await browser.newContext(touchContextOptions());
+    const tracePath = path.join(TRACES_DIR, `render-${browserName}-touch-showcase.zip`);
+    const shotPath = path.join(SCREENSHOTS_DIR, browserName, 'touch-showcase-375px.png');
+    if (traceEnabled) await context.tracing.start({ screenshots: true, snapshots: true });
+
+    let savedTrace = null;
+    let savedShot = null;
     try {
       const page = await context.newPage();
       const errors = [];
-      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-      page.on('pageerror', (e) => errors.push(e.message || String(e)));
+      const failedRequests = [];
+      attachFailureListeners(page, errors, failedRequests);
 
       await page.goto(pathToFileURL(path.join(PAGES_DIR, 'showcase.html')).href, { waitUntil: 'load' });
       await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
@@ -401,17 +571,13 @@ async function runTouchTests(browser, browserName, silent) {
         defects.push(`Extension callout tap dismiss failed (before=${calloutBefore}, after=${calloutAfter.count}, event=${calloutAfter.fired})`);
       }
 
-      // Input font-size >= 16px
       defects.push(...(await checkInputFontSizes(page)));
-
-      // Page-wide touch target bounding boxes
       defects.push(...(await measureTargets(
         page,
         ['.wk-btn--icon', '.wk-topbar-menu-btn', '.wk-topbar-icon-btn', '.wk-page-link', '.wk-alert-close', '.wk-toast-close', '.wk-table-action-btn'],
         ['.wk-btn', '.wk-tab', '.wk-check', '.wk-switch']
       )));
 
-      // Stacked table cells display: block on 375px
       const stackIssues = await page.evaluate(() => {
         const tds = Array.from(document.querySelectorAll('.wk-table--stack tbody td'));
         if (tds.length === 0) return ['No .wk-table--stack td elements found'];
@@ -421,7 +587,22 @@ async function runTouchTests(browser, browserName, silent) {
       defects.push(...stackIssues);
 
       if (errors.length) defects.push(`runtime errors: ${errors.join(' | ')}`);
+      if (failedRequests.length) defects.push(`failed requests: ${failedRequests.join(' | ')}`);
+      if (defects.length > 0) {
+        fs.mkdirSync(path.dirname(shotPath), { recursive: true });
+        await page.screenshot({ path: shotPath, fullPage: false, animations: 'disabled' });
+        savedShot = path.relative(ROOT_DIR, shotPath).replace(/\\/g, '/');
+      }
     } finally {
+      if (traceEnabled) {
+        if (defects.length > 0) {
+          fs.mkdirSync(TRACES_DIR, { recursive: true });
+          await context.tracing.stop({ path: tracePath });
+          savedTrace = path.relative(ROOT_DIR, tracePath).replace(/\\/g, '/');
+        } else {
+          await context.tracing.stop();
+        }
+      }
       await context.close();
     }
     touchResults.push({
@@ -429,20 +610,28 @@ async function runTouchTests(browser, browserName, silent) {
       page: 'showcase.html (touch)',
       width: 375,
       height: 812,
+      screenshot: savedShot,
+      trace: savedTrace,
       defects
     });
   }
 
   // 2. form.html @ 375px touch
-  {
+  if (!targetPages || targetPages.includes('form.html')) {
     const defects = [];
-    const context = await browser.newContext({
-      viewport: { width: 375, height: 812 },
-      hasTouch: true,
-      isMobile: true
-    });
+    const context = await browser.newContext(touchContextOptions());
+    const tracePath = path.join(TRACES_DIR, `render-${browserName}-touch-form.zip`);
+    const shotPath = path.join(SCREENSHOTS_DIR, browserName, 'touch-form-375px.png');
+    if (traceEnabled) await context.tracing.start({ screenshots: true, snapshots: true });
+
+    let savedTrace = null;
+    let savedShot = null;
     try {
       const page = await context.newPage();
+      const errors = [];
+      const failedRequests = [];
+      attachFailureListeners(page, errors, failedRequests);
+
       await page.goto(pathToFileURL(path.join(PAGES_DIR, 'form.html')).href, { waitUntil: 'load' });
       await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
 
@@ -461,7 +650,23 @@ async function runTouchTests(browser, browserName, silent) {
         defects.push('Validation feedback messages not visible');
       }
       defects.push(...(await checkInputFontSizes(page)));
+      if (errors.length) defects.push(`runtime errors: ${errors.join(' | ')}`);
+      if (failedRequests.length) defects.push(`failed requests: ${failedRequests.join(' | ')}`);
+      if (defects.length > 0) {
+        fs.mkdirSync(path.dirname(shotPath), { recursive: true });
+        await page.screenshot({ path: shotPath, fullPage: false, animations: 'disabled' });
+        savedShot = path.relative(ROOT_DIR, shotPath).replace(/\\/g, '/');
+      }
     } finally {
+      if (traceEnabled) {
+        if (defects.length > 0) {
+          fs.mkdirSync(TRACES_DIR, { recursive: true });
+          await context.tracing.stop({ path: tracePath });
+          savedTrace = path.relative(ROOT_DIR, tracePath).replace(/\\/g, '/');
+        } else {
+          await context.tracing.stop();
+        }
+      }
       await context.close();
     }
     touchResults.push({
@@ -469,20 +674,28 @@ async function runTouchTests(browser, browserName, silent) {
       page: 'form.html (touch)',
       width: 375,
       height: 812,
+      screenshot: savedShot,
+      trace: savedTrace,
       defects
     });
   }
 
   // 3. dashboard.html bottom-nav @ 375px touch & 1024px desktop
-  {
+  if (!targetPages || targetPages.includes('dashboard.html')) {
     const defects = [];
-    const mobileCtx = await browser.newContext({
-      viewport: { width: 375, height: 812 },
-      hasTouch: true,
-      isMobile: true
-    });
+    const mobileCtx = await browser.newContext(touchContextOptions());
+    const tracePath = path.join(TRACES_DIR, `render-${browserName}-touch-dashboard.zip`);
+    const shotPath = path.join(SCREENSHOTS_DIR, browserName, 'touch-dashboard-375px.png');
+    if (traceEnabled) await mobileCtx.tracing.start({ screenshots: true, snapshots: true });
+
+    let savedTrace = null;
+    let savedShot = null;
     try {
       const page = await mobileCtx.newPage();
+      const errors = [];
+      const failedRequests = [];
+      attachFailureListeners(page, errors, failedRequests);
+
       await page.goto(pathToFileURL(path.join(PAGES_DIR, 'dashboard.html')).href, { waitUntil: 'load' });
       const mobileCheck = await page.evaluate(() => {
         const nav = document.querySelector('.wk-bottom-nav');
@@ -495,11 +708,27 @@ async function runTouchTests(browser, browserName, silent) {
         defects.push(`Mobile .wk-bottom-nav visibility failed (${mobileCheck.reason})`);
       }
       defects.push(...(await measureTargets(page, [], ['.wk-bottom-nav-item'])));
+      if (errors.length) defects.push(`runtime errors: ${errors.join(' | ')}`);
+      if (failedRequests.length) defects.push(`failed requests: ${failedRequests.join(' | ')}`);
+      if (defects.length > 0) {
+        fs.mkdirSync(path.dirname(shotPath), { recursive: true });
+        await page.screenshot({ path: shotPath, fullPage: false, animations: 'disabled' });
+        savedShot = path.relative(ROOT_DIR, shotPath).replace(/\\/g, '/');
+      }
     } finally {
+      if (traceEnabled) {
+        if (defects.length > 0) {
+          fs.mkdirSync(TRACES_DIR, { recursive: true });
+          await mobileCtx.tracing.stop({ path: tracePath });
+          savedTrace = path.relative(ROOT_DIR, tracePath).replace(/\\/g, '/');
+        } else {
+          await mobileCtx.tracing.stop();
+        }
+      }
       await mobileCtx.close();
     }
 
-    const desktopCtx = await browser.newContext({ viewport: { width: 1024, height: 900 } });
+    const desktopCtx = await browser.newContext({ viewport: { width: 1024, height: 900 }, reducedMotion: 'reduce' });
     try {
       const page = await desktopCtx.newPage();
       await page.goto(pathToFileURL(path.join(PAGES_DIR, 'dashboard.html')).href, { waitUntil: 'load' });
@@ -519,6 +748,8 @@ async function runTouchTests(browser, browserName, silent) {
       page: 'dashboard.html (bottom-nav touch)',
       width: 375,
       height: 812,
+      screenshot: savedShot,
+      trace: savedTrace,
       defects
     });
   }
@@ -537,81 +768,126 @@ async function runTouchTests(browser, browserName, silent) {
 }
 
 export async function runRenderQa(options = {}) {
+  const cli = parseCliArgs(process.argv.slice(2));
   const {
-    allBrowsers = process.argv.includes('--all-browsers'),
+    allBrowsers = cli.allBrowsers,
+    engines = cli.engines,
+    widths = cli.widths || VIEWPORT_WIDTHS,
+    pages = cli.pages || PAGES,
+    trace = cli.trace,
     silent = false
   } = options;
 
-  fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
+  const selectedEngines = engines
+    ? engines
+    : allBrowsers
+      ? ['chromium', 'firefox', 'webkit']
+      : ['chromium'];
 
-  const browserConfigs = [{ name: 'chromium', launcher: chromium, required: true }];
-  if (allBrowsers) {
-    browserConfigs.push(
-      { name: 'firefox', launcher: firefox, required: false },
-      { name: 'webkit', launcher: webkit, required: false }
-    );
-  }
+  fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
+  fs.mkdirSync(REPORTS_DIR, { recursive: true });
 
   const results = [];
   const defects = [];
+  const engineSummaries = [];
   let passed = 0;
   let failed = 0;
 
-  for (const cfg of browserConfigs) {
-    let browser;
-    try {
-      browser = await cfg.launcher.launch({ headless: true });
-    } catch (err) {
-      if (cfg.required) {
-        throw err;
-      }
-      if (!silent) {
-        console.warn(`  [WARN] Skipping ${cfg.name}: ${err.message}`);
-      }
-      continue;
-    }
+  for (const engineName of selectedEngines) {
+    const tEng = performance.now();
+    let engPassed = 0;
+    let engFailed = 0;
+    const engResults = [];
+
+    const launcher = ENGINE_MAP[engineName];
+    const browser = await launcher.launch({ headless: true });
 
     try {
       if (!silent) {
-        console.log(`\n[Render QA] Browser: ${cfg.name}`);
+        console.log(`\n[Render QA] Engine: ${engineName} (${pages.length} pages x ${widths.length} widths + touch suite)`);
       }
-      for (const pageFile of PAGES) {
-        for (const width of VIEWPORT_WIDTHS) {
-          const item = await auditPageAtViewport(browser, cfg.name, pageFile, width);
-          results.push(item);
 
-          if (item.defects.length === 0) {
-            passed++;
-            if (!silent) {
-              console.log(`  [PASS] ${cfg.name} ${pageFile} @ ${width}px`);
-            }
-          } else {
-            failed++;
-            const msg = `${cfg.name} ${pageFile} @ ${width}px: ${item.defects.join('; ')}`;
-            defects.push(msg);
-            if (!silent) {
-              console.error(`  [FAIL] ${msg}`);
-            }
+      const tasks = [];
+      for (const pageFile of pages) {
+        for (const width of widths) {
+          tasks.push({ pageFile, width });
+        }
+      }
+
+      let nextIdx = 0;
+      const concurrency = Math.min(4, Math.max(1, tasks.length));
+      const workers = Array.from({ length: concurrency }, async () => {
+        while (nextIdx < tasks.length) {
+          const idx = nextIdx++;
+          const { pageFile, width } = tasks[idx];
+          const item = await auditPageAtViewport(browser, engineName, pageFile, width, trace);
+          engResults.push(item);
+        }
+      });
+      await Promise.all(workers);
+
+      engResults.sort((a, b) => a.page.localeCompare(b.page) || a.width - b.width);
+
+      for (const item of engResults) {
+        results.push(item);
+        if (item.defects.length === 0) {
+          passed++;
+          engPassed++;
+          if (!silent) {
+            console.log(`  [PASS] ${engineName} ${item.page} @ ${item.width}px`);
+          }
+        } else {
+          failed++;
+          engFailed++;
+          const msg = `${engineName} ${item.page} @ ${item.width}px: ${item.defects.join('; ')}`;
+          defects.push(msg);
+          if (!silent) {
+            console.error(`  [FAIL] ${msg}`);
           }
         }
       }
 
-      const touchItems = await runTouchTests(browser, cfg.name, silent);
+      const touchItems = await runTouchTests(browser, engineName, silent, trace, cli.pages);
       for (const item of touchItems) {
         results.push(item);
+        engResults.push(item);
         if (item.defects.length === 0) {
           passed++;
+          engPassed++;
         } else {
           failed++;
-          defects.push(`${cfg.name} ${item.page} @ ${item.width}px: ${item.defects.join('; ')}`);
+          engFailed++;
+          defects.push(`${engineName} ${item.page} @ ${item.width}px: ${item.defects.join('; ')}`);
         }
       }
     } finally {
       await browser.close();
     }
+
+    const engSummary = {
+      engine: engineName,
+      passed: engPassed,
+      failed: engFailed,
+      durationMs: Math.round(performance.now() - tEng)
+    };
+    engineSummaries.push(engSummary);
+    writeHtmlReport(
+      path.join(REPORTS_DIR, `render-${engineName}.html`),
+      `Wakuframe Kit Render QA Report (${engineName})`,
+      [engSummary],
+      engResults
+    );
   }
 
+  writeHtmlReport(
+    path.join(REPORTS_DIR, 'render-report.html'),
+    'Wakuframe Kit Render QA Report (Combined)',
+    engineSummaries,
+    results
+  );
+
   if (!silent) {
+    printEngineSummaryTable(engineSummaries);
     console.log(`\nRender QA Summary: ${passed} passed, ${failed} failed (${results.length} total).`);
   }
 
@@ -620,7 +896,8 @@ export async function runRenderQa(options = {}) {
     passed,
     failed,
     defects,
-    results
+    results,
+    engineSummaries
   };
 }
 

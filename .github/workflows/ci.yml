@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fast:
+    name: fast (build & tier 0 qa)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build dist bundles
+        run: node scripts/build.mjs
+
+      - name: Run library Tier 0 QA
+        run: node scripts/qa.mjs
+
+      - name: Run public site Tier 0 QA
+        run: node scripts/qa-site.mjs --tier0
+
+  browsers:
+    name: browsers (${{ matrix.engine }})
+    if: (github.event_name == 'pull_request' && github.base_ref == 'main') || startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine:
+          - chromium
+          - firefox
+          - webkit
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Read pinned Playwright version
+        id: pw
+        run: echo "version=$(node -p "require('./package.json').devDependencies.playwright")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browser (${{ matrix.engine }})
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-${{ matrix.engine }}
+
+      - name: Install Playwright ${{ matrix.engine }} with OS deps
+        run: npx playwright install --with-deps ${{ matrix.engine }}
+
+      - name: Run kit render & touch QA (${{ matrix.engine }})
+        run: node scripts/qa-render.mjs --engines=${{ matrix.engine }} --trace
+
+      - name: Run site multi-viewport & interactive QA (${{ matrix.engine }})
+        run: node scripts/qa-site.mjs --tier1 --engines=${{ matrix.engine }} --widths=320,375,414,768,1024,1440 --trace
+
+      - name: Upload failure screenshots, traces, and HTML reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-failure-${{ matrix.engine }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            qa/screenshots
+            qa/site-screenshots
+            qa/traces
+            qa/reports
