@@ -1,7 +1,7 @@
 ---
 title: "Devlog: Membangun MVP hingga v0.2.0"
 date: "2026-12-14"
-summary: "Catatan teknis hal-hal yang dibangun di Wakuframe v0.1.0 dan v0.2.0 — token, shell 960px, 34 ikon, penguatan sentuh mobile, tema @layer, serta hal yang belum diverifikasi."
+summary: "Cerita di balik pembuatan Wakuframe v0.1.0 dan v0.2.0 — tata letak responsif, 34 ikon, kenyamanan layar sentuh, 3 tema, dan bagian yang belum sempat diuji."
 tags: [devlog, accessibility, qa]
 lang: id
 slug: devlog-building-the-mvp

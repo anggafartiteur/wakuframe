@@ -1,7 +1,7 @@
 ---
 title: "What Is Wakuframe and Why Build Another Admin UI Kit?"
 date: "2026-12-13"
-summary: "Why a clean-room, zero-runtime-dependency neo-brutalist admin UI kit in plain HTML, CSS, and a little JavaScript exists — and what pre-1.0 means today."
+summary: "Why we built a dependency-free neo-brutalist admin UI kit with plain HTML, CSS, and a little JavaScript — and what pre-1.0 means today."
 tags: [architecture, neo-brutalism, release]
 lang: en
 slug: what-is-wakuframe-and-why

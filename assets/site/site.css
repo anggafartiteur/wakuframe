@@ -1145,4 +1145,67 @@
   font-weight: var(--wk-font-bold);
   color: var(--wk-color-ink-muted);
 }
+
+/* === Technical Details Disclosure === */
+.wk-tech-details {
+  margin-top: var(--wk-space-6);
+  background-color: var(--wk-color-surface);
+  color: var(--wk-color-ink);
+  border: var(--wk-border-width-thick) solid var(--wk-color-border);
+  box-shadow: var(--wk-shadow-sm);
+}
+
+.wk-tech-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wk-space-3);
+  min-height: var(--wk-touch-target);
+  padding: var(--wk-space-3) var(--wk-space-4);
+  background-color: var(--wk-color-surface-subtle);
+  color: var(--wk-color-ink);
+  font-family: var(--wk-font-mono);
+  font-size: var(--wk-text-sm);
+  font-weight: var(--wk-font-black);
+  cursor: pointer;
+  list-style: none;
+}
+
+.wk-tech-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.wk-tech-details > summary::after {
+  content: "+";
+  font-family: var(--wk-font-mono);
+  font-size: var(--wk-text-lg);
+  font-weight: var(--wk-font-black);
+  line-height: 1;
+}
+
+.wk-tech-details[open] > summary::after {
+  content: "-";
+}
+
+.wk-tech-details > summary:hover {
+  background-color: var(--wk-color-primary-soft);
+}
+
+.wk-tech-details > summary:focus-visible {
+  outline: var(--wk-border-width-thick) solid var(--wk-color-focus);
+  outline-offset: calc(var(--wk-border-width-thick) * -1);
+}
+
+.wk-tech-details[open] > summary {
+  border-bottom: var(--wk-border-width) solid var(--wk-color-border);
+}
+
+.wk-tech-details-body {
+  padding: var(--wk-space-4) var(--wk-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--wk-space-3);
+  font-size: var(--wk-text-sm);
+  color: var(--wk-color-ink);
+}
 }

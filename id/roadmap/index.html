@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="wk-page-title" content="Peta Jalan Produk">
   <title>Peta Jalan Produk — Wakuframe</title>
-  <meta name="description" content="Peta jalan fitur produk Wakuframe untuk v0.1.0, v0.2.0, v0.3.0, dan target pra-1.0.">
+  <meta name="description" content="Peta jalan produk Wakuframe untuk rilis yang sudah berjalan hingga target menuju v1.0.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/id/roadmap/">
   <meta property="og:title" content="Peta Jalan Produk — Wakuframe">
-  <meta property="og:description" content="Peta jalan fitur produk Wakuframe untuk v0.1.0, v0.2.0, v0.3.0, dan target pra-1.0.">
+  <meta property="og:description" content="Peta jalan produk Wakuframe untuk rilis yang sudah berjalan hingga target menuju v1.0.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/id/roadmap/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Peta Jalan Produk — Wakuframe">
-  <meta name="twitter:description" content="Peta jalan fitur produk Wakuframe untuk v0.1.0, v0.2.0, v0.3.0, dan target pra-1.0.">
+  <meta name="twitter:description" content="Peta jalan produk Wakuframe untuk rilis yang sudah berjalan hingga target menuju v1.0.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/roadmap/">
   <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/roadmap/">
@@ -88,76 +88,90 @@
       <div class="wk-container">
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">Peta Jalan Produk · v0.3.0 (Pra-1.0)</span>
-          <h1>Peta Jalan Fitur Wakuframe</h1>
-          <p class="wk-site-lead">Peta jalan publik ini hanya berisi fitur produk dan kualitas teknis. Wakuframe gratis serta berlisensi MIT tanpa paket berbayar.</p>
+          <h1>Peta Jalan Produk Wakuframe</h1>
+          <p class="wk-site-lead">Peta jalan ini merangkum fitur yang sudah rilis dan rencana ke depan. Wakuframe tetap gratis dan berlisensi MIT.</p>
         </div>
 
         <div class="wk-alert wk-alert--info wk-mb-8" role="status">
           <span class="wk-alert-icon" aria-hidden="true"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg></span>
           <div class="wk-alert-body">
             <p class="wk-alert-title">Status Pra-1.0</p>
-            <p class="wk-alert-desc">Wakuframe berada pada versi v0.3.0. Kelas CSS, token --wk-*, dan API JS dapat terus disempurnakan sebelum v1.0.0.</p>
+            <p class="wk-alert-desc">Wakuframe saat ini berada di versi v0.3.0. Nama kelas dan beberapa detail masih bisa disempurnakan sebelum rilis v1.0.0.</p>
           </div>
         </div>
 
-        <div class="wk-roadmap-list wk-mb-8">
+        <div class="wk-roadmap-list wk-mb-6">
           <article class="wk-roadmap-item">
           <div class="wk-roadmap-head">
-            <h2 class="wk-card-title">Fondasi Clean-Room, Shell &amp; 6 Halaman Demo</h2>
+            <h2 class="wk-card-title">Kit Inti, Tata Letak Shell &amp; 6 Halaman Demo</h2>
             <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
               <span class="wk-badge wk-badge--outline">v0.1.0</span>
               <span class="wk-badge wk-badge--success">Selesai</span>
             </div>
           </div>
           <ul class="wk-site-list">
-            <li>Token CSS inti (--wk-*), reset dasar, tata letak shell responsif 960px, komponen formulir, tabel, dan umpan balik.</li>
-            <li>Modul JavaScript IIFE bebas dependensi (config, 34 ikon SVG inline, sidebar, dropdown, modal, tabs, toast) yang berjalan di file://.</li>
-            <li>Enam halaman demo statis (dashboard, list, form, showcase, login, 404) serta build.mjs &amp; qa.mjs.</li>
+            <li>Gaya dasar, tata letak sidebar responsif, formulir, tabel, dan komponen notifikasi serta modal.</li>
+            <li>Komponen interaktif (sidebar, dropdown, modal, tab, toast) dan 34 ikon bawaan yang bisa dibuka langsung lewat file://.</li>
+            <li>Enam halaman demo siap pakai (dashboard, daftar data, formulir, showcase komponen, login, dan 404).</li>
           </ul>
         </article>
         <article class="wk-roadmap-item">
           <div class="wk-roadmap-head">
-            <h2 class="wk-card-title">Tema @layer, Penguatan Mobile, QA Chromium &amp; Distribusi</h2>
+            <h2 class="wk-card-title">3 Tema, Poles Layar Sentuh &amp; Panduan Awal</h2>
             <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
               <span class="wk-badge wk-badge--outline">v0.2.0</span>
               <span class="wk-badge wk-badge--success">Selesai</span>
             </div>
           </div>
           <ul class="wk-site-list">
-            <li>Urutan kaskade CSS @layer, pemisahan token dua tingkat, serta 3 tema terverifikasi WCAG AA (default, dark, mint).</li>
-            <li>QA Chromium headless 320px–1440px dan emulasi sentuh 375px (target &gt;= 44px, input mobile 16px, .wk-table--stack, .wk-bottom-nav).</li>
-            <li>Registrasi plugin Wakuframe.register/init/destroy, paket dist/ modular + ESM, serta dokumentasi teknis &amp; pencarian sisi klien.</li>
+            <li>Tiga tema kontras tinggi siap pakai (Default, Dark, dan Mint) yang bisa diganti seketika.</li>
+            <li>Polesan layar sentuh di ponsel (tombol &gt;= 44px, input 16px, tabel bertumpuk, dan navigasi bawah) yang dicek di Chromium 320px–1440px.</li>
+            <li>Inisialisasi ulang komponen untuk konten dinamis, paket modular per komponen, dan dokumentasi teknis lengkap dengan pencarian lokal.</li>
           </ul>
         </article>
         <article class="wk-roadmap-item">
           <div class="wk-roadmap-head">
-            <h2 class="wk-card-title">Ekspansi Situs Publik, Blog &amp; Dokumentasi Indonesia</h2>
+            <h2 class="wk-card-title">Situs Publik, Blog Dwibahasa &amp; Penyempurnaan Teks</h2>
             <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
               <span class="wk-badge wk-badge--outline">v0.3.0</span>
               <span class="wk-badge wk-badge--primary">Sedang Berjalan</span>
             </div>
           </div>
           <ul class="wk-site-list">
-            <li>Blog dwibahasa EN/ID, halaman arsip tag, dan umpan RSS 2.0 (blog/feed.xml).</li>
-            <li>Halaman khusus Tentang Wakuteka, Peta Jalan publik, dan Dukungan transparan.</li>
-            <li>Perluasan dokumentasi berbahasa Indonesia dan penyempurnaan aksesibilitas berkelanjutan.</li>
+            <li>Blog dwibahasa EN/ID, halaman topik tag, dan umpan RSS 2.0 (blog/feed.xml).</li>
+            <li>Halaman Tentang Wakuteka, Peta Jalan publik, dan halaman Dukungan yang jujur serta tanpa pelacak.</li>
+            <li>Penyempurnaan bahasa yang lebih ramah dibaca dan peningkatan aksesibilitas keyboard maupun pembaca layar.</li>
           </ul>
         </article>
         <article class="wk-roadmap-item">
           <div class="wk-roadmap-head">
-            <h2 class="wk-card-title">Uji Lintas Mesin Browser, Publikasi Registri &amp; Stabilisasi v1.0</h2>
+            <h2 class="wk-card-title">Uji Lintas Browser, Publikasi Paket &amp; Stabilisasi v1.0</h2>
             <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
               <span class="wk-badge wk-badge--outline">Pra-1.0</span>
               <span class="wk-badge wk-badge--warning">Terencana</span>
             </div>
           </div>
           <ul class="wk-site-list">
-            <li>Menambahkan audit render otomatis Firefox (Gecko) dan WebKit/Safari di pipeline CI.</li>
+            <li>Menambahkan pengecekan tampilan otomatis untuk Firefox dan WebKit/Safari.</li>
             <li>Menerbitkan paket resmi ke npm, Packagist, dan PyPI setelah verifikasi akhir.</li>
-            <li>Menguji runtime langsung untuk starter Tier 2 (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll) dan menstabilkan API menuju v1.0.0.</li>
+            <li>Menguji langsung templat backend tambahan (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll) dan menstabilkan rilis v1.0.0.</li>
           </ul>
         </article>
         </div>
+
+        <details class="wk-tech-details wk-mb-8">
+          <summary>Detail teknis rilis &amp; target</summary>
+          <div class="wk-tech-details-body">
+            <ul class="wk-site-list">
+              <li>v0.1.0: Token --wk-* inti, skrip JS IIFE yang aman untuk file://, serta build.mjs dan qa.mjs tanpa dependensi.</li>
+              <li>v0.2.0: Kaskade CSS @layer, 3 tema terverifikasi WCAG AA, QA Playwright Chromium (320px–1440px + 375px sentuh), modul ESM, dan pencarian dokumentasi offline.</li>
+              <li>Pra-1.0 berikutnya: CI otomatis untuk Gecko (Firefox) &amp; WebKit/Safari serta uji runtime langsung untuk starter Tier 2 (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll).</li>
+            </ul>
+            <div>
+              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="../../docs/changelog-versioning/index.html">Baca dokumentasi changelog &amp; versi</a>
+            </div>
+          </div>
+        </details>
 
         <div class="wk-flex wk-flex-wrap wk-gap-3">
           <a class="wk-btn wk-btn--secondary" href="../../id/index.html">

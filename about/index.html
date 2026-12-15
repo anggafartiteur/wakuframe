@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="wk-page-title" content="About Wakuframe &amp; Wakuteka">
   <title>About Wakuframe &amp; Wakuteka — Wakuframe</title>
-  <meta name="description" content="Learn about Wakuteka, clean-room principles, MIT licensing, and how to contribute to Wakuframe.">
+  <meta name="description" content="Learn about Wakuteka, how Wakuframe is built from scratch, MIT licensing, and how to contribute.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/about/">
   <meta property="og:title" content="About Wakuframe &amp; Wakuteka — Wakuframe">
-  <meta property="og:description" content="Learn about Wakuteka, clean-room principles, MIT licensing, and how to contribute to Wakuframe.">
+  <meta property="og:description" content="Learn about Wakuteka, how Wakuframe is built from scratch, MIT licensing, and how to contribute.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/about/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About Wakuframe &amp; Wakuteka — Wakuframe">
-  <meta name="twitter:description" content="Learn about Wakuteka, clean-room principles, MIT licensing, and how to contribute to Wakuframe.">
+  <meta name="twitter:description" content="Learn about Wakuteka, how Wakuframe is built from scratch, MIT licensing, and how to contribute.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/about/">
   <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/about/">
@@ -99,7 +99,7 @@
               <span class="wk-badge wk-badge--primary">Wakuteka</span>
             </header>
             <div class="wk-card-body">
-              <p class="wk-mb-0">Wakuframe is built and maintained by anggafartiteur at Wakuteka as a clean-room neo-brutalist admin UI kit for server-rendered backends, internal tools, and static HTML projects.</p>
+              <p class="wk-mb-0">Wakuframe is built and maintained by anggafartiteur at Wakuteka as a neo-brutalist admin UI kit for server-rendered backends, internal tools, and static HTML projects.</p>
             </div>
           </article>
 
@@ -109,7 +109,7 @@
               <span class="wk-badge wk-badge--outline">GitHub</span>
             </header>
             <div class="wk-card-body wk-flex wk-flex-col wk-gap-4">
-              <p class="wk-mb-0">Open an issue for bugs or accessibility findings, or submit a clean-room pull request on GitHub that passes token discipline and automated QA checks.</p>
+              <p class="wk-mb-0">Open an issue for bugs or usability findings, or submit an original pull request on GitHub that passes automated checks.</p>
               <div class="wk-flex wk-flex-wrap wk-gap-3">
                 <a class="wk-btn wk-btn--primary" href="https://github.com/anggafartiteur/wakuframe" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
                 <a class="wk-btn wk-btn--secondary" href="../support/index.html">Support Page</a>
@@ -120,15 +120,28 @@
 
         <article class="wk-card wk-mb-6">
           <header class="wk-card-header">
-            <h2 class="wk-card-title">Clean-Room &amp; Zero-Runtime Philosophy</h2>
-            <span class="wk-badge wk-badge--success">Clean-Room</span>
+            <h2 class="wk-card-title">Built from Scratch &amp; Zero Runtime Deps</h2>
+            <span class="wk-badge wk-badge--success">Original</span>
           </header>
           <div class="wk-card-body">
             <ul class="wk-site-list">
-              <li>Authored clean-room with wk-* classes, --wk-* custom properties, and 34 geometric #wk-icon-* SVG symbols — zero code or markup copied from external UI kits.</li>
+              <li>Authored from scratch with wk-* class names, theme variables, and 34 geometric SVG icons — zero code or markup copied from external UI kits.</li>
               <li>Zero runtime dependencies — dist/wakuframe.min.css and dist/wakuframe.min.js run directly over file:// or behind any backend.</li>
-              <li>Token-only CSS discipline and WCAG AA (&gt;= 4.5:1) contrast verified programmatically in automated QA.</li>
+              <li>High-contrast color pairs and keyboard focus indicators are checked automatically before every release.</li>
             </ul>
+            <details class="wk-tech-details">
+              <summary>Technical details</summary>
+              <div class="wk-tech-details-body">
+                <ul class="wk-site-list">
+                  <li>Token-only CSS discipline: 79 semantic CSS custom properties (--wk-*) with zero hard-coded colors outside tokens-core.css.</li>
+                  <li>Programmatic WCAG AA (&gt;= 4.5:1) contrast verification across default, dark, and mint themes.</li>
+                  <li>Zero-dependency Node.js build pipeline (scripts/build.mjs) plus automated QA harness and Playwright Chromium rendering checks.</li>
+                </ul>
+                <div>
+                  <a class="wk-btn wk-btn--sm wk-btn--secondary" href="../docs/index.html">Read introduction docs</a>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
@@ -138,7 +151,7 @@
             <span class="wk-badge wk-badge--outline">MIT</span>
           </header>
           <div class="wk-card-body wk-flex wk-flex-col wk-gap-4">
-            <p class="wk-mb-0">Wakuframe is MIT-licensed. Development-only tools (such as marked for docs/blog generation and playwright for render QA) are documented alongside honest scope boundaries.</p>
+            <p class="wk-mb-0">Wakuframe is MIT-licensed. Build-time and testing tools are documented openly alongside current testing boundaries.</p>
             <div class="wk-flex wk-flex-wrap wk-gap-3">
               <a class="wk-btn wk-btn--secondary" href="../LICENSE">MIT License (LICENSE)</a>
               <a class="wk-btn wk-btn--secondary" href="../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
