@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="wk-page-title" content="Product Roadmap">
   <title>Product Roadmap — Wakuframe</title>
-  <meta name="description" content="Public product-feature roadmap for Wakuframe across v0.1.0, v0.2.0, v0.3.0, and pre-1.0 milestones.">
+  <meta name="description" content="Public product roadmap for Wakuframe across past releases and upcoming pre-1.0 milestones.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/roadmap/">
   <meta property="og:title" content="Product Roadmap — Wakuframe">
-  <meta property="og:description" content="Public product-feature roadmap for Wakuframe across v0.1.0, v0.2.0, v0.3.0, and pre-1.0 milestones.">
+  <meta property="og:description" content="Public product roadmap for Wakuframe across past releases and upcoming pre-1.0 milestones.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/roadmap/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Product Roadmap — Wakuframe">
-  <meta name="twitter:description" content="Public product-feature roadmap for Wakuframe across v0.1.0, v0.2.0, v0.3.0, and pre-1.0 milestones.">
+  <meta name="twitter:description" content="Public product roadmap for Wakuframe across past releases and upcoming pre-1.0 milestones.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/roadmap/">
   <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/roadmap/">
@@ -89,44 +89,44 @@
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">Product Roadmap · v0.3.0 (Pre-1.0)</span>
           <h1>Public Product Roadmap</h1>
-          <p class="wk-site-lead">Product features and engineering milestones only. Wakuframe is free and MIT-licensed with no paid tiers.</p>
+          <p class="wk-site-lead">What has shipped so far and what comes next. Wakuframe stays free and MIT-licensed.</p>
         </div>
 
         <div class="wk-alert wk-alert--info wk-mb-8" role="status">
           <span class="wk-alert-icon" aria-hidden="true"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg></span>
           <div class="wk-alert-body">
             <p class="wk-alert-title">Pre-1.0 Notice</p>
-            <p class="wk-alert-desc">Wakuframe is currently at v0.3.0. CSS classes, --wk-* tokens, and JavaScript hooks may evolve before v1.0.0.</p>
+            <p class="wk-alert-desc">Wakuframe is currently at v0.3.0. Class names and helper APIs may still evolve before v1.0.0.</p>
           </div>
         </div>
 
-        <div class="wk-roadmap-list wk-mb-8">
+        <div class="wk-roadmap-list wk-mb-6">
           <article class="wk-roadmap-item">
           <div class="wk-roadmap-head">
-            <h2 class="wk-card-title">Clean-Room Core, 960px Shell &amp; 6 Demo Pages</h2>
+            <h2 class="wk-card-title">Core Kit, App Shell &amp; 6 Demo Pages</h2>
             <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
               <span class="wk-badge wk-badge--outline">v0.1.0</span>
               <span class="wk-badge wk-badge--success">Done</span>
             </div>
           </div>
           <ul class="wk-site-list">
-            <li>Core --wk-* CSS tokens, base reset, 960px responsive shell, forms, data display, feedback components, and utilities.</li>
-            <li>Zero-dependency file:// IIFE JavaScript modules (config, 34 inline SVG icons, sidebar, dropdown, modal, tabs, toast).</li>
-            <li>Six standalone demo pages (dashboard, list, form, showcase, login, 404) plus zero-dependency build.mjs and qa.mjs.</li>
+            <li>Core styles, responsive 960px sidebar shell, forms, data tables, feedback banners, and utility classes.</li>
+            <li>Interactive modules (sidebar, dropdown, modal, tabs, toast) and 34 inline SVG icons that work directly from local files.</li>
+            <li>Six standalone demo pages (dashboard, list, form, showcase, login, 404).</li>
           </ul>
         </article>
         <article class="wk-roadmap-item">
           <div class="wk-roadmap-head">
-            <h2 class="wk-card-title">@layer Themes, Mobile Touch Hardening, Chromium QA &amp; Packaging</h2>
+            <h2 class="wk-card-title">3 Themes, Mobile Touch Polish &amp; Framework Starters</h2>
             <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
               <span class="wk-badge wk-badge--outline">v0.2.0</span>
               <span class="wk-badge wk-badge--success">Done</span>
             </div>
           </div>
           <ul class="wk-site-list">
-            <li>Explicit CSS @layer cascade, two-tier token split, and 3 WCAG AA verified themes (default, dark, mint).</li>
-            <li>Playwright headless Chromium 320px–1440px and 375px touch QA (&gt;= 44px touch targets, 16px inputs, .wk-table--stack, .wk-bottom-nav).</li>
-            <li>Subtree lifecycle Wakuframe.register/init/destroy, modular dist/ + ESM wrapper, and English technical docs with client-side search.</li>
+            <li>Three high-contrast themes (Default, Dark, and Mint) with instant stylesheet switching.</li>
+            <li>Mobile touch polish (comfortable touch targets, 16px mobile inputs, stacked card tables, and bottom nav) checked across 320px–1440px in Chromium.</li>
+            <li>Subtree re-initialization for dynamic page fragments, modular component files, and English documentation with offline search.</li>
           </ul>
         </article>
         <article class="wk-roadmap-item">
@@ -140,24 +140,38 @@
           <ul class="wk-site-list">
             <li>Bilingual EN/ID blog, tag archive pages, and RSS 2.0 feed (blog/feed.xml).</li>
             <li>Dedicated About Wakuteka, public Product Roadmap, and transparent Support pages.</li>
-            <li>Additional Indonesian documentation coverage and ongoing keyboard/screen-reader accessibility refinements.</li>
+            <li>Clearer product copy, additional Indonesian guides, and ongoing keyboard/screen-reader improvements.</li>
           </ul>
         </article>
         <article class="wk-roadmap-item">
           <div class="wk-roadmap-head">
-            <h2 class="wk-card-title">Cross-Engine CI, Registry Publishing &amp; v1.0 Stabilization</h2>
+            <h2 class="wk-card-title">More Browsers, Package Registries &amp; v1.0 Stability</h2>
             <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
               <span class="wk-badge wk-badge--outline">Pre-1.0</span>
               <span class="wk-badge wk-badge--warning">Planned</span>
             </div>
           </div>
           <ul class="wk-site-list">
-            <li>Automated Firefox (Gecko) and WebKit/Safari visual rendering checks in CI.</li>
+            <li>Automated layout checks in Firefox and WebKit/Safari alongside Chromium.</li>
             <li>Publishing verified packages to npm, Packagist, and PyPI.</li>
-            <li>Live runtime smoke tests for Tier 2 integration starters (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll) and v1.0.0 API stabilization.</li>
+            <li>Live runtime checks for additional backend starters (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll) and v1.0.0 API freeze.</li>
           </ul>
         </article>
         </div>
+
+        <details class="wk-tech-details wk-mb-8">
+          <summary>Technical details</summary>
+          <div class="wk-tech-details-body">
+            <ul class="wk-site-list">
+              <li>v0.1.0: Core --wk-* custom properties, zero-dependency file:// IIFE JavaScript modules, and scripts/build.mjs + scripts/qa.mjs.</li>
+              <li>v0.2.0: Explicit CSS @layer cascade, 3 WCAG AA verified themes, Playwright Chromium QA (320px–1440px + 375px touch), ESM bundle wrapper, and client-side docs search.</li>
+              <li>Pre-1.0 next: Automated Gecko (Firefox) &amp; WebKit/Safari CI checks plus live runtime verification for Tier 2 integration starters (Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll).</li>
+            </ul>
+            <div>
+              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="../docs/changelog-versioning/index.html">Read changelog &amp; versioning docs</a>
+            </div>
+          </div>
+        </details>
 
         <div class="wk-flex wk-flex-wrap wk-gap-3">
           <a class="wk-btn wk-btn--secondary" href="../index.html">

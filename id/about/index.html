@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="wk-page-title" content="Tentang Wakuframe &amp; Wakuteka">
   <title>Tentang Wakuframe &amp; Wakuteka — Wakuframe</title>
-  <meta name="description" content="Kenali Wakuteka, filosofi clean-room, lisensi MIT, dan cara berkontribusi untuk Wakuframe.">
+  <meta name="description" content="Kenali Wakuteka, cara Wakuframe dibangun dari nol, lisensi MIT, dan cara ikut berkontribusi.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/id/about/">
   <meta property="og:title" content="Tentang Wakuframe &amp; Wakuteka — Wakuframe">
-  <meta property="og:description" content="Kenali Wakuteka, filosofi clean-room, lisensi MIT, dan cara berkontribusi untuk Wakuframe.">
+  <meta property="og:description" content="Kenali Wakuteka, cara Wakuframe dibangun dari nol, lisensi MIT, dan cara ikut berkontribusi.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/id/about/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tentang Wakuframe &amp; Wakuteka — Wakuframe">
-  <meta name="twitter:description" content="Kenali Wakuteka, filosofi clean-room, lisensi MIT, dan cara berkontribusi untuk Wakuframe.">
+  <meta name="twitter:description" content="Kenali Wakuteka, cara Wakuframe dibangun dari nol, lisensi MIT, dan cara ikut berkontribusi.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/about/">
   <link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/about/">
@@ -99,7 +99,7 @@
               <span class="wk-badge wk-badge--primary">Wakuteka</span>
             </header>
             <div class="wk-card-body">
-              <p class="wk-mb-0">Wakuframe dirancang dan dipelihara oleh anggafartiteur di Wakuteka sebagai kit UI admin neo-brutalist untuk aplikasi server-rendered, alat internal, dan prototipe HTML statis.</p>
+              <p class="wk-mb-0">Wakuframe dibuat dan dipelihara oleh anggafartiteur di Wakuteka sebagai kit UI admin neo-brutalist untuk aplikasi backend, alat internal, dan halaman HTML statis.</p>
             </div>
           </article>
 
@@ -109,7 +109,7 @@
               <span class="wk-badge wk-badge--outline">GitHub</span>
             </header>
             <div class="wk-card-body wk-flex wk-flex-col wk-gap-4">
-              <p class="wk-mb-0">Laporkan bug, temuan aksesibilitas, atau kirim pull request melalui GitHub. Pastikan setiap perubahan menjaga aturan clean-room, token-only CSS, dan lolos npm run qa.</p>
+              <p class="wk-mb-0">Laporkan bug, temuan aksesibilitas, atau kirim pull request melalui GitHub. Pastikan perubahan mengikuti gaya kode dari nol dan lolos pemeriksaan otomatis.</p>
               <div class="wk-flex wk-flex-wrap wk-gap-3">
                 <a class="wk-btn wk-btn--primary" href="https://github.com/anggafartiteur/wakuframe" target="_blank" rel="noopener noreferrer">Buka Repositori GitHub</a>
                 <a class="wk-btn wk-btn--secondary" href="../../id/support/index.html">Dukungan Proyek</a>
@@ -120,25 +120,38 @@
 
         <article class="wk-card wk-mb-6">
           <header class="wk-card-header">
-            <h2 class="wk-card-title">Filosofi Clean-Room &amp; Tanpa Dependensi Runtime</h2>
-            <span class="wk-badge wk-badge--success">Clean-Room</span>
+            <h2 class="wk-card-title">Dibuat dari Nol &amp; Tanpa Beban Runtime</h2>
+            <span class="wk-badge wk-badge--success">Original</span>
           </header>
           <div class="wk-card-body">
             <ul class="wk-site-list">
-              <li>Ditulis dari nol (clean-room) dengan kelas wk-*, token --wk-*, dan 34 ikon SVG geometris #wk-icon-* tanpa menyalin markup atau kode dari UI kit lain.</li>
-              <li>Nol dependensi runtime — cukup dist/wakuframe.min.css dan dist/wakuframe.min.js yang berjalan langsung lewat file:// maupun di belakang backend apa pun.</li>
-              <li>Disiplin token ketat dan kontras WCAG AA (&gt;= 4.5:1) yang diverifikasi otomatis lewat skrip QA.</li>
+              <li>Seluruh kelas CSS (wk-*), variabel warna, dan 34 ikon bawaan ditulis sendiri dari nol tanpa menyalin kode dari kit UI lain.</li>
+              <li>Tanpa dependensi runtime — cukup pasang dist/wakuframe.min.css dan dist/wakuframe.min.js, langsung jalan dari file:// maupun di belakang backend apa pun.</li>
+              <li>Warna kontras tinggi dan navigasi keyboard yang jelas diperiksa secara otomatis sebelum setiap rilis.</li>
             </ul>
+            <details class="wk-tech-details">
+              <summary>Detail teknis</summary>
+              <div class="wk-tech-details-body">
+                <ul class="wk-site-list">
+                  <li>Disiplin CSS token-only: 79 semantic CSS custom properties (--wk-*) dengan 0 warna literal di luar tokens-core.css.</li>
+                  <li>Kontras WCAG AA (&gt;= 4.5:1) terverifikasi terprogram di tema default, dark, dan mint.</li>
+                  <li>Build pipeline Node.js tanpa dependensi eksternal (scripts/build.mjs) serta audit QA otomatis dan render Playwright Chromium (scripts/qa.mjs, scripts/qa-render.mjs).</li>
+                </ul>
+                <div>
+                  <a class="wk-btn wk-btn--sm wk-btn--secondary" href="../../docs/index.html">Baca dokumen pengenalan</a>
+                </div>
+              </div>
+            </details>
           </div>
         </article>
 
         <article class="wk-card wk-mb-8">
           <header class="wk-card-header">
-            <h2 class="wk-card-title">Lisensi, Transparansi &amp; Pemberitahuan</h2>
+            <h2 class="wk-card-title">Lisensi &amp; Keterbukaan</h2>
             <span class="wk-badge wk-badge--outline">MIT</span>
           </header>
           <div class="wk-card-body wk-flex wk-flex-col wk-gap-4">
-            <p class="wk-mb-0">Wakuframe berlisensi MIT. Dependensi pengembangan (seperti marked untuk build dokumentasi dan playwright untuk QA render) dicatat secara terbuka beserta batasan pengujiannya.</p>
+            <p class="wk-mb-0">Wakuframe berlisensi MIT. Alat bantu build dan pengujian dicatat secara terbuka beserta batasan pengujian yang berlaku saat ini.</p>
             <div class="wk-flex wk-flex-wrap wk-gap-3">
               <a class="wk-btn wk-btn--secondary" href="../../LICENSE">Lisensi MIT (LICENSE)</a>
               <a class="wk-btn wk-btn--secondary" href="../../THIRD-PARTY-NOTICES.md">Pemberitahuan Pihak Ketiga</a>

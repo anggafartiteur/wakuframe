@@ -1,7 +1,7 @@
 ---
 title: "Devlog: Building the MVP Through v0.2.0"
 date: "2026-12-14"
-summary: "An engineering log of what went into Wakuframe v0.1.0 and v0.2.0 — tokens, the 960px shell, 34 icons, mobile touch hardening, @layer themes, and what remains unverified."
+summary: "A behind-the-scenes look at what went into Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch polish, 3 themes, and what is still untested."
 tags: [devlog, accessibility, qa]
 lang: en
 slug: devlog-building-the-mvp

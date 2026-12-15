@@ -1,7 +1,7 @@
 ---
 title: "Apa Itu Wakuframe dan Mengapa Membuat Kit UI Admin Baru?"
 date: "2026-12-13"
-summary: "Mengapa kit UI admin neo-brutalist bebas dependensi runtime dalam HTML, CSS, dan sedikit JavaScript ini dibuat — serta arti status pra-1.0 saat ini."
+summary: "Mengapa kami membuat kit UI admin neo-brutalist tanpa dependensi tambahan dengan HTML, CSS, dan sedikit JavaScript — serta arti status pra-1.0 saat ini."
 tags: [architecture, neo-brutalism, release]
 lang: id
 slug: what-is-wakuframe-and-why

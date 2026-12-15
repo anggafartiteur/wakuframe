@@ -1,12 +1,94 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { performance } from 'node:perf_hooks';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { chromium } from 'playwright';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const SCREENSHOTS_DIR = path.join(ROOT_DIR, 'qa', 'site-screenshots');
+
+const TECHNICAL_PATH_ALLOWLIST = [
+  'docs/',
+  'id/docs/',
+  'blog/what-is-wakuframe-and-why/',
+  'blog/devlog-building-the-mvp/',
+  'id/blog/what-is-wakuframe-and-why/',
+  'id/blog/devlog-building-the-mvp/',
+  'blog/tags/',
+  'pages/'
+];
+
+const AVOIDED_TERM_PATTERNS = [
+  { name: 'design token(s)', regex: /design tokens?/i },
+  { name: 'clean-room', regex: /clean-room/i },
+  { name: 'custom property/properties', regex: /custom propert(?:y|ies)/i },
+  { name: 'gzip/gzipped', regex: /\bgzip(?:ped)?\b/i },
+  { name: 'byte budget(s)', regex: /byte budgets?/i },
+  { name: 'wcag', regex: /\bwcag\b/i },
+  { name: 'contrast ratio(s)', regex: /contrast ratios?/i },
+  { name: '4.5:1', regex: /4\.5:1/i },
+  { name: 'aria', regex: /\baria\b/i },
+  { name: '@layer', regex: /@layer/i },
+  { name: 'esm', regex: /\besm\b/i },
+  { name: 'iife', regex: /\biife\b/i },
+  { name: 'exports map', regex: /exports map/i },
+  { name: 'build pipeline', regex: /build pipeline/i },
+  { name: 'qa harness', regex: /qa harness/i },
+  { name: 'playwright', regex: /playwright/i },
+  { name: 'framework-agnostic', regex: /framework-agnostic/i },
+  { name: 'vanilla js', regex: /vanilla js/i },
+  { name: 'test count(s)', regex: /test counts?/i },
+  { name: 'phase <x>', regex: /\bphase\s+[a-z0-9]+\b/i },
+  { name: 'tier <1|2|3>', regex: /\btier\s+[123]\b/i }
+];
+
+function parseCliArgs(argv) {
+  let tier0 = false;
+  let tier1 = false;
+  let widths = null;
+  let pages = null;
+
+  for (const arg of argv) {
+    if (arg === '--tier0') {
+      tier0 = true;
+    } else if (arg === '--tier1') {
+      tier1 = true;
+    } else if (arg.startsWith('--widths=')) {
+      const raw = arg.slice('--widths='.length).trim();
+      const parsed = raw
+        .split(',')
+        .map((s) => Number(s.trim()))
+        .filter((n) => Number.isFinite(n) && n > 0);
+      if (parsed.length === 0) {
+        throw new Error(`Invalid --widths value: "${raw}"`);
+      }
+      widths = parsed;
+    } else if (arg.startsWith('--pages=')) {
+      const raw = arg.slice('--pages='.length).trim();
+      const list = raw
+        .split(',')
+        .map((s) => s.trim().replace(/\\/g, '/'))
+        .filter(Boolean);
+      if (list.length === 0) {
+        throw new Error(`Invalid --pages value: "${raw}"`);
+      }
+      pages = new Set(list);
+    }
+  }
+
+  const runTier0 = tier0 || (!tier0 && !tier1);
+  const runTier1 = tier1 || (!tier0 && !tier1);
+
+  return {
+    tier0Only: tier0 && !tier1,
+    isTier1: tier1,
+    runTier0,
+    runTier1,
+    widths,
+    pages
+  };
+}
 
 function discoverSitePages() {
   const pages = [
@@ -83,6 +165,7 @@ function discoverSitePages() {
 const SITE_PAGES = discoverSitePages();
 
 const VIEWPORT_WIDTHS = [320, 375, 768, 1024, 1440];
+const TIER1_WIDTHS = [375, 768, 1280];
 const REPRESENTATIVE_PAGES = new Set([
   'index.html',
   'id/index.html',
@@ -143,6 +226,18 @@ function stripHtmlComments(html) {
   return html.replace(/<!--[\s\S]*?-->/g, '');
 }
 
+function decodeBasicEntities(str) {
+  return String(str || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&middot;/g, '·')
+    .replace(/&copy;/g, '©');
+}
+
 function parseAttributes(tagSource) {
   const attrs = {};
   const attrRe = /([a-zA-Z_:][a-zA-Z0-9_.:-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
@@ -166,8 +261,66 @@ function extractValidIcons() {
   return set;
 }
 
+function stripTechDetailsAndScripts(html) {
+  return html
+    .replace(/<details\b[^>]*class\s*=\s*["'][^"']*\bwk-tech-details\b[^"']*["'][^>]*>[\s\S]*?<\/details>/gi, ' ')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ');
+}
+
+function findAvoidedTerms(text) {
+  const hits = [];
+  for (const { name, regex } of AVOIDED_TERM_PATTERNS) {
+    const m = text.match(regex);
+    if (m) {
+      hits.push(`${name} ("${m[0]}")`);
+    }
+  }
+  return hits;
+}
+
+function auditAvoidedTermsForPage(rel, html) {
+  const stripped = stripTechDetailsAndScripts(html);
+  const fields = [];
+
+  const titleMatch = stripped.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+  if (titleMatch) {
+    fields.push({ label: '<title>', text: decodeBasicEntities(titleMatch[1]) });
+  }
+
+  const metaRe = /<meta\b([^>]*)>/gi;
+  let mm;
+  while ((mm = metaRe.exec(stripped)) !== null) {
+    const attrs = parseAttributes(mm[1]);
+    const key = (attrs.name || attrs.property || '').toLowerCase();
+    if (['description', 'og:title', 'og:description', 'twitter:title', 'twitter:description'].includes(key) && attrs.content) {
+      fields.push({ label: `meta[${key}]`, text: decodeBasicEntities(attrs.content) });
+    }
+  }
+
+  const bodyMatch = stripped.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+  const bodySource = bodyMatch ? bodyMatch[1] : stripped;
+  const visibleBodyText = decodeBasicEntities(bodySource.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+  fields.push({ label: 'body', text: visibleBodyText });
+
+  const hits = [];
+  for (const field of fields) {
+    const matches = findAvoidedTerms(field.text);
+    for (const hit of matches) {
+      hits.push(`${field.label}: ${hit}`);
+    }
+  }
+
+  assert(
+    hits.length === 0,
+    'Avoided terms',
+    hits.length === 0 ? `${rel} has 0 avoided terms` : `${rel} failed avoided-terms scan -> ${hits.join('; ')}`
+  );
+}
+
 function runStaticChecks() {
-  console.log('\n[Site QA 1] Static CSS, HTML, Metadata, Accessibility & Link Audit...');
+  const t0 = performance.now();
+  console.log('\n[Site QA Tier 0] Static CSS, HTML, Metadata, Accessibility, Link & Copy Audit...');
 
   // 1. Zero hard-coded colors in site/css/site.css and assets/site/site.css
   const hexRe = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g;
@@ -234,6 +387,23 @@ function runStaticChecks() {
       `Item #${i + 1} has valid title, canonical link/guid, pubDate, and description`
     );
   }
+
+  // Scan blog/feed.xml <description> summaries for avoided terms
+  const feedDescMatches = [...feedXml.matchAll(/<description>([\s\S]*?)<\/description>/gi)];
+  const feedAvoidedHits = [];
+  feedDescMatches.forEach((m, idx) => {
+    const text = decodeBasicEntities(m[1]);
+    for (const hit of findAvoidedTerms(text)) {
+      feedAvoidedHits.push(`description #${idx + 1}: ${hit}`);
+    }
+  });
+  assert(
+    feedAvoidedHits.length === 0,
+    'Avoided terms',
+    feedAvoidedHits.length === 0
+      ? 'blog/feed.xml <description> summaries have 0 avoided terms'
+      : `blog/feed.xml failed avoided-terms scan -> ${feedAvoidedHits.join('; ')}`
+  );
 
   // Verify discovered docs & blog pages count
   const docsPages = SITE_PAGES.filter((p) => p.startsWith('docs/') || p === 'id/docs/index.html');
@@ -312,6 +482,12 @@ function runStaticChecks() {
       new RegExp(`<link\\s+rel="alternate"\\s+hreflang="${hl}"\\s+href="https://[^"]+"`, 'i').test(html)
     );
     assert(hasTitle && hasDesc && hasCanonical && hasOg && hasTwitter && hasHreflang, rel, 'Title, description, canonical, OG, Twitter, and hreflang tags present');
+
+    // Avoided-terms scan on non-technical pages
+    const isTechnicalAllowed = TECHNICAL_PATH_ALLOWLIST.some((prefix) => rel.startsWith(prefix));
+    if (!isTechnicalAllowed) {
+      auditAvoidedTermsForPage(rel, html);
+    }
 
     // Required landmarks
     const hasHeader = /<header\b/i.test(html);
@@ -409,7 +585,6 @@ function runStaticChecks() {
     }
 
     const unresolvedAnchors = anchors.filter((id) => !ids.has(id));
-    // Re-check for= after full pass
     const forMatches = [...html.matchAll(/\bfor\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]);
     const unresolvedFor = forMatches.filter((id) => !ids.has(id));
 
@@ -419,286 +594,351 @@ function runStaticChecks() {
     assert(badIcons.length === 0, rel, 'All #wk-icon-* refs valid');
     assert(missingAlt.length === 0, rel, 'All <img> elements have non-empty alt');
   }
+
+  const tier0Ms = Math.round(performance.now() - t0);
+  console.log(`\nTier 0 duration: ${tier0Ms}ms`);
 }
 
-async function runBrowserChecks() {
-  console.log('\n[Site QA 2] Playwright Chromium Multi-Viewport Render & Interactive Checks...');
+async function checkPageAtWidth(browser, rel, width) {
+  const pageUrl = pathToFileURL(path.join(ROOT_DIR, rel)).href;
+  const slug = rel.replace(/\.html$/i, '').replace(/[\\/]+/g, '-');
+  const height = width < 768 ? 812 : 900;
+
+  const context = await browser.newContext({
+    viewport: { width, height },
+    reducedMotion: 'reduce'
+  });
+  try {
+    const page = await context.newPage();
+    const consoleErrors = [];
+    const pageErrors = [];
+
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+    page.on('pageerror', (err) => {
+      pageErrors.push(err.message || String(err));
+    });
+
+    await page.goto(pageUrl, { waitUntil: 'load' });
+    await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
+
+    const audit = await page.evaluate(() => {
+      const innerWidth = window.innerWidth;
+      const scrollWidth = document.documentElement.scrollWidth;
+      const hasOverflow = scrollWidth > innerWidth;
+
+      const headerBar = document.querySelector('.wk-site-header-inner') || document.querySelector('.wk-topbar');
+      const headerOverlaps = [];
+      if (headerBar) {
+        const items = Array.from(headerBar.children).filter((el) => {
+          const s = window.getComputedStyle(el);
+          return s.display !== 'none' && s.visibility !== 'hidden' && el.getBoundingClientRect().width > 0;
+        });
+        for (let i = 0; i < items.length; i++) {
+          const a = items[i].getBoundingClientRect();
+          if (a.right > innerWidth + 1 || a.left < -1) {
+            headerOverlaps.push(`Header child ${items[i].className} out of viewport [${a.left.toFixed(1)}, ${a.right.toFixed(1)}]`);
+          }
+          for (let j = i + 1; j < items.length; j++) {
+            const b = items[j].getBoundingClientRect();
+            const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+            const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+            if (overlapX > 1 && overlapY > 1) {
+              headerOverlaps.push(`Header overlap between ${items[i].className} and ${items[j].className}`);
+            }
+          }
+        }
+      }
+
+      const brokenImgs = Array.from(document.querySelectorAll('img'))
+        .filter((img) => img.getAttribute('loading') !== 'lazy' && (!img.complete || img.naturalWidth === 0))
+        .map((img) => img.getAttribute('src'));
+
+      return { innerWidth, scrollWidth, hasOverflow, headerOverlaps, brokenImgs };
+    });
+
+    await page.screenshot({
+      path: path.join(SCREENSHOTS_DIR, `${slug}-${width}px.png`),
+      fullPage: false,
+      animations: 'disabled'
+    });
+
+    const defects = [];
+    if (consoleErrors.length) defects.push(`console errors: ${consoleErrors.join('; ')}`);
+    if (pageErrors.length) defects.push(`page errors: ${pageErrors.join('; ')}`);
+    if (audit.hasOverflow) defects.push(`horizontal overflow (${audit.scrollWidth} > ${audit.innerWidth})`);
+    if (audit.headerOverlaps.length) defects.push(audit.headerOverlaps.join('; '));
+    if (audit.brokenImgs.length) defects.push(`broken images: ${audit.brokenImgs.join(', ')}`);
+
+    assert(
+      defects.length === 0,
+      'Render',
+      defects.length === 0 ? `${rel} @ ${width}px (0 overflow, 0 errors)` : `${rel} @ ${width}px: ${defects.join(' | ')}`
+    );
+  } finally {
+    await context.close();
+  }
+}
+
+async function runBrowserChecks(opts) {
+  const t0 = performance.now();
+  console.log('\n[Site QA Tier 1] Playwright Chromium Multi-Viewport Render & Interactive Checks...');
   fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
 
+  let pagesToCheck = SITE_PAGES;
+  if (opts.pages) {
+    for (const p of opts.pages) {
+      assert(SITE_PAGES.includes(p), 'CLI --pages', `Page exists in SITE_PAGES: ${p}`);
+    }
+    pagesToCheck = SITE_PAGES.filter((p) => opts.pages.has(p));
+  }
+
+  const tasks = [];
+  for (const rel of pagesToCheck) {
+    const widthsForPage = opts.widths
+      ? opts.widths
+      : opts.isTier1
+        ? TIER1_WIDTHS
+        : REPRESENTATIVE_PAGES.has(rel)
+          ? VIEWPORT_WIDTHS
+          : [320, 1440];
+
+    for (const width of widthsForPage) {
+      tasks.push({ rel, width });
+    }
+  }
+
+  const { chromium } = await import('playwright');
   const browser = await chromium.launch({ headless: true });
   try {
-    for (const rel of SITE_PAGES) {
-      const pageUrl = pathToFileURL(path.join(ROOT_DIR, rel)).href;
-      const slug = rel.replace(/\.html$/i, '').replace(/[\\/]+/g, '-');
-      const widthsForPage = REPRESENTATIVE_PAGES.has(rel) ? VIEWPORT_WIDTHS : [320, 1440];
+    let nextIdx = 0;
+    const concurrency = Math.min(4, Math.max(1, tasks.length));
+    const workers = Array.from({ length: concurrency }, async () => {
+      while (nextIdx < tasks.length) {
+        const idx = nextIdx++;
+        const { rel, width } = tasks[idx];
+        await checkPageAtWidth(browser, rel, width);
+      }
+    });
+    await Promise.all(workers);
 
-      for (const width of widthsForPage) {
-        const height = width < 768 ? 812 : 900;
-        const context = await browser.newContext({ viewport: { width, height } });
+    const runIndexInteractive = !opts.pages || opts.pages.has('index.html');
+    if (runIndexInteractive) {
+      // Interactive behavior checks on index.html
+      {
+        const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
         try {
           const page = await context.newPage();
-          const consoleErrors = [];
-          const pageErrors = [];
+          await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
 
-          page.on('console', (msg) => {
-            if (msg.type() === 'error') consoleErrors.push(msg.text());
-          });
-          page.on('pageerror', (err) => {
-            pageErrors.push(err.message || String(err));
-          });
-
-          await page.goto(pageUrl, { waitUntil: 'load' });
-          await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
-
-          const audit = await page.evaluate(() => {
-            const innerWidth = window.innerWidth;
-            const scrollWidth = document.documentElement.scrollWidth;
-            const hasOverflow = scrollWidth > innerWidth;
-
-            // Check header or topbar items overlap
-            const headerBar = document.querySelector('.wk-site-header-inner') || document.querySelector('.wk-topbar');
-            const headerOverlaps = [];
-            if (headerBar) {
-              const items = Array.from(headerBar.children).filter((el) => {
-                const s = window.getComputedStyle(el);
-                return s.display !== 'none' && s.visibility !== 'hidden' && el.getBoundingClientRect().width > 0;
-              });
-              for (let i = 0; i < items.length; i++) {
-                const a = items[i].getBoundingClientRect();
-                if (a.right > innerWidth + 1 || a.left < -1) {
-                  headerOverlaps.push(`Header child ${items[i].className} out of viewport [${a.left.toFixed(1)}, ${a.right.toFixed(1)}]`);
-                }
-                for (let j = i + 1; j < items.length; j++) {
-                  const b = items[j].getBoundingClientRect();
-                  const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-                  const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-                  if (overlapX > 1 && overlapY > 1) {
-                    headerOverlaps.push(`Header overlap between ${items[i].className} and ${items[j].className}`);
-                  }
-                }
-              }
-            }
-
-            // Check images loaded (ignore loading="lazy" below fold unless eager; force check naturalWidth on non-lazy or eager)
-            const brokenImgs = Array.from(document.querySelectorAll('img'))
-              .filter((img) => img.getAttribute('loading') !== 'lazy' && (!img.complete || img.naturalWidth === 0))
-              .map((img) => img.getAttribute('src'));
-
-            return { innerWidth, scrollWidth, hasOverflow, headerOverlaps, brokenImgs };
-          });
-
-          await page.screenshot({
-            path: path.join(SCREENSHOTS_DIR, `${slug}-${width}px.png`),
-            fullPage: false
-          });
-
-          const defects = [];
-          if (consoleErrors.length) defects.push(`console errors: ${consoleErrors.join('; ')}`);
-          if (pageErrors.length) defects.push(`page errors: ${pageErrors.join('; ')}`);
-          if (audit.hasOverflow) defects.push(`horizontal overflow (${audit.scrollWidth} > ${audit.innerWidth})`);
-          if (audit.headerOverlaps.length) defects.push(audit.headerOverlaps.join('; '));
-          if (audit.brokenImgs.length) defects.push(`broken images: ${audit.brokenImgs.join(', ')}`);
-
+          await page.click('[data-wk-theme-pick="dark"]');
+          const darkState = await page.evaluate(() => ({
+            attr: document.documentElement.getAttribute('data-wk-theme'),
+            href: document.getElementById('wk-site-theme-css')?.getAttribute('href') || ''
+          }));
           assert(
-            defects.length === 0,
-            'Render',
-            defects.length === 0 ? `${rel} @ ${width}px (0 overflow, 0 errors)` : `${rel} @ ${width}px: ${defects.join(' | ')}`
+            darkState.attr === 'dark' && darkState.href.endsWith('dist/themes/dark.min.css'),
+            'Theme switcher',
+            'Switches to dark theme dynamically'
           );
+
+          await page.click('[data-wk-theme-pick="mint"]');
+          const mintState = await page.evaluate(() => ({
+            attr: document.documentElement.getAttribute('data-wk-theme'),
+            href: document.getElementById('wk-site-theme-css')?.getAttribute('href') || ''
+          }));
+          assert(
+            mintState.attr === 'mint' && mintState.href.endsWith('dist/themes/mint.min.css'),
+            'Theme switcher',
+            'Switches to mint theme dynamically'
+          );
+
+          await page.click('[data-wk-theme-pick="default"]');
+          const defaultAttr = await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'));
+          assert(defaultAttr === 'default', 'Theme switcher', 'Switches back to default theme');
+
+          await page.click('.wk-copy-btn');
+          const copyLabel = await page.locator('.wk-copy-btn [data-wk-copy-label]').first().textContent();
+          assert(copyLabel === 'Copied', 'Copy button', `Copy button updates label to "${copyLabel}"`);
+
+          await page.click('#tab-btn-2');
+          const tab2Active = await page.evaluate(() => {
+            const btn = document.getElementById('tab-btn-2');
+            const panel = document.getElementById('tab-panel-2');
+            return btn?.getAttribute('aria-selected') === 'true' && panel && !panel.hidden;
+          });
+          assert(tab2Active, 'Live tabs', 'Landing page .wk-tabs switches panels interactively');
+        } finally {
+          await context.close();
+        }
+      }
+
+      // Mobile drawer check @ 375px
+      {
+        const context = await browser.newContext({
+          viewport: { width: 375, height: 812 },
+          hasTouch: true,
+          isMobile: true,
+          reducedMotion: 'reduce'
+        });
+        try {
+          const page = await context.newPage();
+          await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
+
+          const toggleBox = await page.locator('[data-wk-site-menu-toggle]').boundingBox();
+          assert(
+            Boolean(toggleBox && toggleBox.width >= 44 && toggleBox.height >= 44),
+            'Mobile menu target',
+            `Menu toggle size = ${toggleBox ? `${toggleBox.width.toFixed(1)}x${toggleBox.height.toFixed(1)}` : 'missing'}`
+          );
+
+          await page.locator('[data-wk-site-menu-toggle]').tap();
+          const isOpen = await page.evaluate(() => document.getElementById('wk-site-nav')?.classList.contains('wk-site-nav--open'));
+          assert(Boolean(isOpen), 'Mobile drawer', 'Opens on tap');
+
+          await page.locator('[data-wk-site-menu-close]').tap();
+          const isClosed = await page.evaluate(() => !document.getElementById('wk-site-nav')?.classList.contains('wk-site-nav--open'));
+          assert(Boolean(isClosed), 'Mobile drawer', 'Closes on close button tap');
         } finally {
           await context.close();
         }
       }
     }
 
-    // Interactive behavior checks on index.html
-    {
-      const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-      try {
-        const page = await context.newPage();
-        await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
+    const runDocsInteractive = !opts.pages || [
+      'docs/index.html',
+      'docs/components-feedback/index.html',
+      'docs/tokens-theming/index.html'
+    ].some((p) => opts.pages.has(p));
 
-        await page.click('[data-wk-theme-pick="dark"]');
-        const darkState = await page.evaluate(() => ({
-          attr: document.documentElement.getAttribute('data-wk-theme'),
-          href: document.getElementById('wk-site-theme-css')?.getAttribute('href') || ''
-        }));
-        assert(
-          darkState.attr === 'dark' && darkState.href.endsWith('dist/themes/dark.min.css'),
-          'Theme switcher',
-          'Switches to dark theme dynamically'
-        );
+    if (runDocsInteractive) {
+      // Docs client-side search & interactive preview checks
+      {
+        const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+        try {
+          const page = await context.newPage();
+          await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/index.html')).href, { waitUntil: 'load' });
 
-        await page.click('[data-wk-theme-pick="mint"]');
-        const mintState = await page.evaluate(() => ({
-          attr: document.documentElement.getAttribute('data-wk-theme'),
-          href: document.getElementById('wk-site-theme-css')?.getAttribute('href') || ''
-        }));
-        assert(
-          mintState.attr === 'mint' && mintState.href.endsWith('dist/themes/mint.min.css'),
-          'Theme switcher',
-          'Switches to mint theme dynamically'
-        );
+          await page.fill('#wk-doc-search-input', 'modal');
+          const searchState = await page.evaluate(() => {
+            const results = document.getElementById('wk-doc-search-results');
+            const links = Array.from(document.querySelectorAll('.wk-doc-search-link')).map((a) => ({
+              text: a.textContent || '',
+              href: a.getAttribute('href') || ''
+            }));
+            return {
+              visible: Boolean(results && !results.hidden),
+              count: links.length,
+              hasFeedbackMatch: links.some((l) => l.href.includes('components-feedback/index.html'))
+            };
+          });
+          assert(
+            searchState.visible && searchState.count > 0 && searchState.hasFeedbackMatch,
+            'Docs search',
+            'Client-side search filters docs and resolves relative URLs'
+          );
 
-        await page.click('[data-wk-theme-pick="default"]');
-        const defaultAttr = await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'));
-        assert(defaultAttr === 'default', 'Theme switcher', 'Switches back to default theme');
+          await page.fill('#wk-doc-search-input', 'zzzz-no-such-doc-term');
+          const emptyText = await page.locator('.wk-doc-search-empty').textContent();
+          assert(
+            Boolean(emptyText && emptyText.includes('No documentation pages matched')),
+            'Docs search empty',
+            'Shows empty state message for unmatched query'
+          );
 
-        // Copy button state check
-        await page.click('.wk-copy-btn');
-        const copyLabel = await page.locator('.wk-copy-btn [data-wk-copy-label]').first().textContent();
-        assert(copyLabel === 'Copied', 'Copy button', `Copy button updates label to "${copyLabel}"`);
+          await page.press('#wk-doc-search-input', 'Escape');
+          const searchHidden = await page.evaluate(() => Boolean(document.getElementById('wk-doc-search-results')?.hidden));
+          assert(searchHidden, 'Docs search Escape', 'Closes results panel on Escape');
 
-        // Tabs check
-        await page.click('#tab-btn-2');
-        const tab2Active = await page.evaluate(() => {
-          const btn = document.getElementById('tab-btn-2');
-          const panel = document.getElementById('tab-panel-2');
-          return btn?.getAttribute('aria-selected') === 'true' && panel && !panel.hidden;
-        });
-        assert(tab2Active, 'Live tabs', 'Landing page .wk-tabs switches panels interactively');
-      } finally {
-        await context.close();
+          await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/components-feedback/index.html')).href, { waitUntil: 'load' });
+
+          await page.click('.wk-preview-canvas [data-wk-dropdown-toggle]');
+          const dropdownOpen = await page.evaluate(() => {
+            const dd = document.querySelector('.wk-preview-canvas [data-wk-dropdown]');
+            const toggle = document.querySelector('.wk-preview-canvas [data-wk-dropdown-toggle]');
+            return Boolean(dd && dd.classList.contains('wk-dropdown--open') && toggle?.getAttribute('aria-expanded') === 'true');
+          });
+          assert(dropdownOpen, 'Docs preview dropdown', 'Live dropdown preview opens interactively');
+
+          await page.click('#doc-tab-btn-2');
+          const docTab2Open = await page.evaluate(() => {
+            const btn = document.getElementById('doc-tab-btn-2');
+            const panel = document.getElementById('doc-tab-panel-2');
+            return btn?.getAttribute('aria-selected') === 'true' && Boolean(panel && !panel.hidden);
+          });
+          assert(docTab2Open, 'Docs preview tabs', 'Live tabs preview switches panels interactively');
+
+          await page.click('[data-wk-modal-open="doc-modal-sample"]');
+          const modalOpen = await page.evaluate(() => Boolean(document.getElementById('doc-modal-sample')?.classList.contains('wk-modal--open')));
+          assert(modalOpen, 'Docs preview modal', 'Live modal preview opens interactively');
+          await page.keyboard.press('Escape');
+          const modalClosed = await page.evaluate(() => !document.getElementById('doc-modal-sample')?.classList.contains('wk-modal--open'));
+          assert(modalClosed, 'Docs preview modal', 'Closes on Escape');
+
+          await page.click('.wk-copy-btn');
+          const copyLabel = await page.locator('.wk-copy-btn [data-wk-copy-label]').first().textContent();
+          assert(copyLabel === 'Copied', 'Docs preview copy', `Copy button updates label to "${copyLabel}"`);
+
+          await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/tokens-theming/index.html')).href, { waitUntil: 'load' });
+          await page.click('[data-wk-theme-pick="dark"]');
+          const docThemeAttr = await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'));
+          assert(docThemeAttr === 'dark', 'Docs theme preview', 'Live theme switcher switches docs page to dark theme');
+        } finally {
+          await context.close();
+        }
       }
-    }
 
-    // Mobile drawer check @ 375px
-    {
-      const context = await browser.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
-      try {
-        const page = await context.newPage();
-        await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
-
-        const toggleBox = await page.locator('[data-wk-site-menu-toggle]').boundingBox();
-        assert(
-          Boolean(toggleBox && toggleBox.width >= 44 && toggleBox.height >= 44),
-          'Mobile menu target',
-          `Menu toggle size = ${toggleBox ? `${toggleBox.width.toFixed(1)}x${toggleBox.height.toFixed(1)}` : 'missing'}`
-        );
-
-        await page.locator('[data-wk-site-menu-toggle]').tap();
-        const isOpen = await page.evaluate(() => document.getElementById('wk-site-nav')?.classList.contains('wk-site-nav--open'));
-        assert(Boolean(isOpen), 'Mobile drawer', 'Opens on tap');
-
-        await page.locator('[data-wk-site-menu-close]').tap();
-        const isClosed = await page.evaluate(() => !document.getElementById('wk-site-nav')?.classList.contains('wk-site-nav--open'));
-        assert(Boolean(isClosed), 'Mobile drawer', 'Closes on close button tap');
-      } finally {
-        await context.close();
-      }
-    }
-
-    // Docs client-side search & interactive preview checks
-    {
-      const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-      try {
-        const page = await context.newPage();
-        await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/index.html')).href, { waitUntil: 'load' });
-
-        await page.fill('#wk-doc-search-input', 'modal');
-        const searchState = await page.evaluate(() => {
-          const results = document.getElementById('wk-doc-search-results');
-          const links = Array.from(document.querySelectorAll('.wk-doc-search-link')).map((a) => ({
-            text: a.textContent || '',
-            href: a.getAttribute('href') || ''
-          }));
-          return {
-            visible: Boolean(results && !results.hidden),
-            count: links.length,
-            hasFeedbackMatch: links.some((l) => l.href.includes('components-feedback/index.html'))
-          };
+      // Mobile docs sidebar drawer check @ 375px
+      {
+        const context = await browser.newContext({
+          viewport: { width: 375, height: 812 },
+          hasTouch: true,
+          isMobile: true,
+          reducedMotion: 'reduce'
         });
-        assert(
-          searchState.visible && searchState.count > 0 && searchState.hasFeedbackMatch,
-          'Docs search',
-          'Client-side search filters docs and resolves relative URLs'
-        );
+        try {
+          const page = await context.newPage();
+          await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/index.html')).href, { waitUntil: 'load' });
 
-        await page.fill('#wk-doc-search-input', 'zzzz-no-such-doc-term');
-        const emptyText = await page.locator('.wk-doc-search-empty').textContent();
-        assert(
-          Boolean(emptyText && emptyText.includes('No documentation pages matched')),
-          'Docs search empty',
-          'Shows empty state message for unmatched query'
-        );
+          const docToggleBox = await page.locator('[data-wk-sidebar-toggle]').boundingBox();
+          assert(
+            Boolean(docToggleBox && docToggleBox.width >= 44 && docToggleBox.height >= 44),
+            'Docs mobile toggle target',
+            `Docs drawer toggle size = ${docToggleBox ? `${docToggleBox.width.toFixed(1)}x${docToggleBox.height.toFixed(1)}` : 'missing'}`
+          );
 
-        await page.press('#wk-doc-search-input', 'Escape');
-        const searchHidden = await page.evaluate(() => Boolean(document.getElementById('wk-doc-search-results')?.hidden));
-        assert(searchHidden, 'Docs search Escape', 'Closes results panel on Escape');
+          await page.locator('[data-wk-sidebar-toggle]').tap();
+          const sidebarOpen = await page.evaluate(() => document.getElementById('wk-sidebar')?.classList.contains('wk-sidebar--open'));
+          assert(Boolean(sidebarOpen), 'Docs mobile drawer', 'Opens on tap');
 
-        // Live component preview interactions on docs/components-feedback/index.html
-        await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/components-feedback/index.html')).href, { waitUntil: 'load' });
-
-        await page.click('.wk-preview-canvas [data-wk-dropdown-toggle]');
-        const dropdownOpen = await page.evaluate(() => {
-          const dd = document.querySelector('.wk-preview-canvas [data-wk-dropdown]');
-          const toggle = document.querySelector('.wk-preview-canvas [data-wk-dropdown-toggle]');
-          return Boolean(dd && dd.classList.contains('wk-dropdown--open') && toggle?.getAttribute('aria-expanded') === 'true');
-        });
-        assert(dropdownOpen, 'Docs preview dropdown', 'Live dropdown preview opens interactively');
-
-        await page.click('#doc-tab-btn-2');
-        const docTab2Open = await page.evaluate(() => {
-          const btn = document.getElementById('doc-tab-btn-2');
-          const panel = document.getElementById('doc-tab-panel-2');
-          return btn?.getAttribute('aria-selected') === 'true' && Boolean(panel && !panel.hidden);
-        });
-        assert(docTab2Open, 'Docs preview tabs', 'Live tabs preview switches panels interactively');
-
-        await page.click('[data-wk-modal-open="doc-modal-sample"]');
-        const modalOpen = await page.evaluate(() => Boolean(document.getElementById('doc-modal-sample')?.classList.contains('wk-modal--open')));
-        assert(modalOpen, 'Docs preview modal', 'Live modal preview opens interactively');
-        await page.keyboard.press('Escape');
-        const modalClosed = await page.evaluate(() => !document.getElementById('doc-modal-sample')?.classList.contains('wk-modal--open'));
-        assert(modalClosed, 'Docs preview modal', 'Closes on Escape');
-
-        await page.click('.wk-copy-btn');
-        const copyLabel = await page.locator('.wk-copy-btn [data-wk-copy-label]').first().textContent();
-        assert(copyLabel === 'Copied', 'Docs preview copy', `Copy button updates label to "${copyLabel}"`);
-
-        // Live theme switcher preview on docs/tokens-theming/index.html
-        await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/tokens-theming/index.html')).href, { waitUntil: 'load' });
-        await page.click('[data-wk-theme-pick="dark"]');
-        const docThemeAttr = await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'));
-        assert(docThemeAttr === 'dark', 'Docs theme preview', 'Live theme switcher switches docs page to dark theme');
-      } finally {
-        await context.close();
-      }
-    }
-
-    // Mobile docs sidebar drawer check @ 375px
-    {
-      const context = await browser.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
-      try {
-        const page = await context.newPage();
-        await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/index.html')).href, { waitUntil: 'load' });
-
-        const docToggleBox = await page.locator('[data-wk-sidebar-toggle]').boundingBox();
-        assert(
-          Boolean(docToggleBox && docToggleBox.width >= 44 && docToggleBox.height >= 44),
-          'Docs mobile toggle target',
-          `Docs drawer toggle size = ${docToggleBox ? `${docToggleBox.width.toFixed(1)}x${docToggleBox.height.toFixed(1)}` : 'missing'}`
-        );
-
-        await page.locator('[data-wk-sidebar-toggle]').tap();
-        const sidebarOpen = await page.evaluate(() => document.getElementById('wk-sidebar')?.classList.contains('wk-sidebar--open'));
-        assert(Boolean(sidebarOpen), 'Docs mobile drawer', 'Opens on tap');
-
-        await page.locator('[data-wk-sidebar-close]').tap();
-        const sidebarClosed = await page.evaluate(() => !document.getElementById('wk-sidebar')?.classList.contains('wk-sidebar--open'));
-        assert(Boolean(sidebarClosed), 'Docs mobile drawer', 'Closes on close button tap');
-      } finally {
-        await context.close();
+          await page.locator('[data-wk-sidebar-close]').tap();
+          const sidebarClosed = await page.evaluate(() => !document.getElementById('wk-sidebar')?.classList.contains('wk-sidebar--open'));
+          assert(Boolean(sidebarClosed), 'Docs mobile drawer', 'Closes on close button tap');
+        } finally {
+          await context.close();
+        }
       }
     }
   } finally {
     await browser.close();
   }
+
+  const tier1Ms = Math.round(performance.now() - t0);
+  console.log(`\nTier 1 duration: ${tier1Ms}ms`);
 }
 
 async function main() {
+  const opts = parseCliArgs(process.argv.slice(2));
   console.log('Running Wakuframe Site QA...');
-  runStaticChecks();
-  await runBrowserChecks();
+
+  if (opts.runTier0) {
+    runStaticChecks();
+  }
+
+  if (opts.runTier1) {
+    await runBrowserChecks(opts);
+  }
 
   console.log(`\nSite QA Summary: ${passedCount} passed, ${failedCount} failed.`);
   if (failedCount > 0) {

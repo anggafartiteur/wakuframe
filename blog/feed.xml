@@ -11,7 +11,7 @@
       <link>https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/</link>
       <guid isPermaLink="true">https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-      <description>An engineering log of what went into Wakuframe v0.1.0 and v0.2.0 — tokens, the 960px shell, 34 icons, mobile touch hardening, @layer themes, and what remains unverified.</description>
+      <description>A behind-the-scenes look at what went into Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch polish, 3 themes, and what is still untested.</description>
       <category>devlog</category>
       <category>accessibility</category>
       <category>qa</category>
@@ -21,7 +21,7 @@
       <link>https://anggafartiteur.github.io/wakuframe/id/blog/devlog-building-the-mvp/</link>
       <guid isPermaLink="true">https://anggafartiteur.github.io/wakuframe/id/blog/devlog-building-the-mvp/</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Catatan teknis hal-hal yang dibangun di Wakuframe v0.1.0 dan v0.2.0 — token, shell 960px, 34 ikon, penguatan sentuh mobile, tema @layer, serta hal yang belum diverifikasi.</description>
+      <description>Cerita di balik pembuatan Wakuframe v0.1.0 dan v0.2.0 — tata letak responsif, 34 ikon, kenyamanan layar sentuh, 3 tema, dan bagian yang belum sempat diuji.</description>
       <category>devlog</category>
       <category>accessibility</category>
       <category>qa</category>
@@ -31,7 +31,7 @@
       <link>https://anggafartiteur.github.io/wakuframe/blog/what-is-wakuframe-and-why/</link>
       <guid isPermaLink="true">https://anggafartiteur.github.io/wakuframe/blog/what-is-wakuframe-and-why/</guid>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Why a clean-room, zero-runtime-dependency neo-brutalist admin UI kit in plain HTML, CSS, and a little JavaScript exists — and what pre-1.0 means today.</description>
+      <description>Why we built a dependency-free neo-brutalist admin UI kit with plain HTML, CSS, and a little JavaScript — and what pre-1.0 means today.</description>
       <category>architecture</category>
       <category>neo-brutalism</category>
       <category>release</category>
@@ -41,7 +41,7 @@
       <link>https://anggafartiteur.github.io/wakuframe/id/blog/what-is-wakuframe-and-why/</link>
       <guid isPermaLink="true">https://anggafartiteur.github.io/wakuframe/id/blog/what-is-wakuframe-and-why/</guid>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Mengapa kit UI admin neo-brutalist bebas dependensi runtime dalam HTML, CSS, dan sedikit JavaScript ini dibuat — serta arti status pra-1.0 saat ini.</description>
+      <description>Mengapa kami membuat kit UI admin neo-brutalist tanpa dependensi tambahan dengan HTML, CSS, dan sedikit JavaScript — serta arti status pra-1.0 saat ini.</description>
       <category>architecture</category>
       <category>neo-brutalism</category>
       <category>release</category>
