@@ -175,3 +175,10 @@
   - Measured `.wk-demo-gallery` height at `375x812`: `275.3px` (`demo/index.html` and `id/demo/index.html`)
   - `node scripts/qa-site.mjs --tier0`: `Tier 0 duration: 3230ms` (`563 passed, 0 failed`)
   - `node scripts/qa-site.mjs --tier1 --widths=320,375,768,1280 --pages=demo/index.html,id/demo/index.html,index.html,id/index.html`: `Tier 1 duration: 22178ms` (`38 passed, 0 failed`)
+
+### 33. Conversational Blog Voice (`"aku"` / `I`) & `v0.3.1` Site Version Alignment (`site-fix-blog-voice`)
+- Rewrote all 4 seed blog posts (`site/content/blog/{en,id}/{what-is-wakuframe-and-why,devlog-building-the-mvp}.md`) in a relaxed, honest first-person devlog voice (`I` in English; consistent `"aku"` in Indonesian — never mixing `saya`, `kami`, or `Anda`), with zero emoji, zero fabricated metrics/users, and light technical prose linking to `docs/`.
+- Bumped site metadata to `0.3.1` across `wakuframe.config.json`, `package.json`, and `CHANGELOG.md` without modifying `src/` or `dist/` (and without tagging `v0.3.1`).
+- Replaced `data-wk-version` with `data-wk-site-version` across `scripts/site.mjs` templates so `dist/wakuframe.min.js` (`0.3.0`) does not overwrite `0.3.1` in live DOM footers/headers on page load, and added `0.3.1` assertions across all `SITE_PAGES`, `blog/feed.xml`, and Tier 1 hydrated DOM checks in `scripts/qa-site.mjs`. Observed:
+  - `node scripts/qa-site.mjs --tier0`: `Tier 0 duration: 1588ms` (`603 passed, 0 failed`)
+  - `node scripts/qa-site.mjs --tier1 --pages=index.html,404.html,blog/index.html,id/blog/index.html,blog/what-is-wakuframe-and-why/index.html,id/blog/what-is-wakuframe-and-why/index.html,blog/devlog-building-the-mvp/index.html,id/blog/devlog-building-the-mvp/index.html`: `Tier 1 duration: 15338ms` (`48 passed, 0 failed`)

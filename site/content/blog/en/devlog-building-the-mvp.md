@@ -1,53 +1,52 @@
 ---
 title: "Devlog: Building the MVP Through v0.2.0"
 date: "2026-12-14"
-summary: "A behind-the-scenes look at what went into Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch polish, 3 themes, and what is still untested."
+summary: "Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch fixes, 3 themes, and what still needs testing."
 tags: [devlog, accessibility, qa]
 lang: en
 slug: devlog-building-the-mvp
 ---
 
-This devlog summarizes the concrete engineering work completed across `v0.1.0` and `v0.2.0`, grounded directly in [DECISIONS.md]({{root}}DECISIONS.md) and [KNOWN-ISSUES.md]({{root}}KNOWN-ISSUES.md).
+This is the less polished behind-the-scenes story of getting Wakuframe through `v0.1.0` and `v0.2.0` — what worked, what broke in funny ways, and what I still have not tested yet. Everything here tracks back to [DECISIONS.md]({{root}}DECISIONS.md) and [KNOWN-ISSUES.md]({{root}}KNOWN-ISSUES.md).
 
-## What was built
+## Putting the core pieces together
 
-### 1. Two-tier tokens, CSS `@layer` cascade, and 3 themes
+In `v0.1.0`, the goal was simple: get a real, usable admin shell working without external dependencies or a build step for users.
 
-All styling values are centralized in two token tiers:
+I started with a shared token system (79 CSS variables total across raw palette values and semantic roles) so downstream stylesheets never hard-code random hex colors. From there I built the responsive sidebar layout — a sticky rail on desktop (`>= 960px`) that collapses down to icons, and an off-canvas drawer with scroll lock on smaller screens.
 
-- `src/css/tokens-core.css` defines raw palette and scale literals (`--wk-raw-*`).
-- `src/css/tokens-semantic.css` maps semantic roles (`--wk-*`, 79 tokens total including `--wk-touch-target: 2.75rem`) with zero hard-coded color literals in downstream CSS.
+Because `localStorage` can throw a `SecurityError` in strict privacy modes or over `file://`, even saving the sidebar collapse state is wrapped in `try/catch` so it fails quietly instead of crashing the rest of the page. On the icon side, injecting all 34 geometric icons once into an inline `<svg>` sprite solved local `file://` SVG restrictions without extra requests.
 
-Every stylesheet wraps its rules in an explicit cascade order: `@layer tokens, base, layout, components, utilities, overrides;`. Three themes (`themes/default.css`, `themes/dark.css`, and `themes/mint.css`) live in `@layer overrides` and are programmatically checked in `scripts/qa.mjs` against WCAG AA (`>= 4.5:1`), with observed minimums of `5.01:1` (`default` and `mint`) and `5.73:1` (`dark`).
+By `v0.2.0`, I added `default`, `dark`, and `mint` themes, explicit CSS cascade layers, modular per-component outputs, and subtree `Wakuframe.init(root)` / `destroy(root)` helpers so tools like htmx or Turbo can swap fragments and re-bind cleanly. If you want the exact API surface and extension rules, they are all in the [JavaScript API]({{root}}docs/javascript-api/index.html) and [Extending Wakuframe]({{root}}docs/extending/index.html) docs.
 
-### 2. Responsive shell, 34 geometric icons, and subtree JS lifecycle
+## Two things that genuinely surprised me
 
-- **960px shell breakpoint:** Viewports `< 960px` render `.wk-sidebar` as an off-canvas drawer with backdrop and scroll lock; viewports `>= 960px` render a sticky rail (`260px` expanded, `72px` collapsed) with `try/catch` `localStorage` persistence for `file://` safety.
-- **34 geometric SVG icons:** `Wakuframe.initIcons()` injects `#wk-icon-sprite` once into the DOM with 34 24×24 geometric `<symbol>` icons so pages never hit external SVG CORS errors over `file://`.
-- **Lifecycle & custom events:** `Wakuframe.register(name, { init, destroy })`, subtree-scoped `Wakuframe.init(root)` / `destroy(root)`, and bubbling `wk:*` custom events (`wk:sidebar:*`, `wk:dropdown:*`, `wk:modal:*`, `wk:tab:change`, `wk:toast:show`) allow dynamic fragments such as htmx, Turbo, or SPA mounts to re-bind cleanly.
-- **Zero-core-edit extension gate:** `extensions/callout/` demonstrates extending CSS (`@layer components`) and JS (`Wakuframe.register`) on `pages/showcase.html` without touching core `src/` files.
+### 1. The invisible tooltip that stretched mobile pages
 
-### 3. Mobile-first hardening and Playwright Chromium QA
+Static checks can give you a false sense of security. My static HTML and CSS checks said everything was fine, and then I ran headless Chromium across `320px` to `1440px` viewports.
 
-Running headless Chromium via `scripts/qa-render.mjs` across `320`, `375`, `414`, `768`, `1024`, and `1440` px widths surfaced five mobile layout issues that static checks missed: inactive `.wk-tooltip::after` off-screen overflow, long `code` URL wrapping, `.wk-grid > *` missing `min-width: 0`, narrow `< 480px` wrapping in buttons/input groups/chart axes, and `pre` `max-width: 100%`.
+Turns out inactive `.wk-tooltip::after` elements were sitting off-screen and silently causing horizontal overflow on mobile (`320px` and `375px`), alongside long inline `code` URLs, missing `min-width: 0` on grid children, and narrow controls that refused to wrap below `480px`. Switching inactive tooltips to `display: none` and tightening mobile wrapping fixed it, and led directly to `v0.2.0` touch hardening: `44px` minimum tap targets, `16px` mobile inputs to avoid iOS focus auto-zoom, stacked mobile tables, and a mobile bottom bar.
 
-Mobile hardening in `v0.2.0` added:
+### 2. GitHub Pages breaking on Python template tags in a README
 
-- `--wk-touch-target: 2.75rem` (`44px`) on interactive controls, plus `16px` input font sizes under `@media (max-width: 767px), (pointer: coarse)` to avoid iOS focus auto-zoom.
-- `viewport-fit=cover`, `env(safe-area-inset-*)` offsets, and `@media (prefers-reduced-motion: reduce)`.
-- Tap-toggled tooltips (`Wakuframe.initTooltips()`), stacked mobile tables (`.wk-table--stack`), and `.wk-bottom-nav`.
-- Strict gzip payload budgets in `scripts/qa.mjs` (`dist/wakuframe.min.css <= 12 KB` and `dist/wakuframe.min.js <= 8 KB`).
+Another fun surprise happened when publishing the static site from the `main` branch root. GitHub Pages runs Jekyll by default, and Jekyll choked on Liquid-style `{{ ... }}` template tags sitting inside the Python integration examples in `integrations/`.
+
+Adding an empty `.nojekyll` file at the repository root told GitHub Pages to serve the prebuilt static HTML as-is instead of trying to parse template snippets inside documentation files. Simple fix once you spot it, mildly confusing for five minutes before that.
 
 ## What is verified today
 
-- **Static & mocked-DOM QA (`scripts/qa.mjs`):** Token discipline, 100% token usage across all 79 tokens, WCAG AA contrast across all 3 themes, HTML ID/link/icon integrity across `pages/*.html`, `vm.Script` syntax checks, mocked-DOM behavior with zero dangling timers, and gzip payload budgets.
-- **Playwright Chromium rendering (`scripts/qa-render.mjs`):** All 6 `pages/*.html` demo pages and `integrations/plain-html/index.html` pass at `320`, `375`, `414`, `768`, `1024`, and `1440` px with `0` console/page errors and `0` horizontal overflow, plus `375x812` touch-emulation tests.
-- **Packaging & Tier 1 smoke checks:** `npm pack` tarball installed into an isolated Vite 8 build (`vite build` succeeded), alongside `composer validate --strict`, `php -l`, `wakuframe-publish`, and `Wakuframe\Assets` + CodeIgniter layout PHP CLI smoke renders.
+- **Automated static & mocked-DOM checks:** Color token discipline, high-contrast checks across all 3 themes, HTML ID and link integrity across the 6 demo pages, and strict compressed size budgets (`<= 12 KB` CSS and `<= 8 KB` JS).
+- **Headless Chromium rendering:** All 6 demo pages (`pages/*.html`) and `integrations/plain-html/index.html` pass from `320px` to `1440px` with zero console errors and zero horizontal overflow, plus `375x812` touch checks.
+- **Packaging smoke checks:** Installing a packed tarball into a clean Vite project builds fine, and PHP CLI/`composer validate`/`php -l` checks pass.
 
-## What is NOT yet verified
+More detail on browser and accessibility numbers lives in [Accessibility & Browsers]({{root}}docs/accessibility-browsers/index.html).
 
-To stay transparent about current testing limits (`KNOWN-ISSUES.md`):
+## What is still rough or untested
 
-- **Firefox and WebKit/Safari:** Browser binaries for Gecko and WebKit are not installed in the current build environment, so visual rendering in Firefox and Safari/iOS has not been executed yet.
-- **Tier 2 & full-stack server runtimes:** Python, Ruby on Rails, Go, Java, .NET, Elixir/Phoenix, and Hugo/Jekyll starters in `integrations/` were not executed (runtimes unavailable in this environment), and Next.js, Nuxt, SvelteKit, Astro, Express, full Laravel/CodeIgniter apps, and live CDN fetches prior to registry publishing were not booted end-to-end.
-- **Known UI scope boundaries:** CSS-only tooltips do not run viewport edge collision detection, `.wk-table-sort` leaves actual row sorting to the backend/app, and demo forms show UI states without backend persistence.
+I would rather be blunt about the gaps than pretend everything is production-tested:
+
+- **Firefox and Safari/WebKit:** Those browser engines are not installed in the current build environment, so only Chromium has actually rendered these pages so far.
+- **Other backend runtimes:** Python, Rails, Go, Java, .NET, Elixir/Phoenix, and Hugo/Jekyll starters in `integrations/` have not been executed live here, and full Next.js, Nuxt, SvelteKit, Astro, Express, or Laravel/CodeIgniter servers were not booted end-to-end. Public npm, Packagist, and PyPI packages are also not published yet.
+- **Known UI edges:** Pure-CSS tooltips do not auto-flip at viewport edges, `.wk-table-sort` gives you accessible sort buttons while leaving actual row sorting to your app or backend, and demo forms only simulate UI feedback without saving data.
+
+All of those boundaries stay tracked in [KNOWN-ISSUES.md]({{root}}KNOWN-ISSUES.md) as work continues toward `1.0`.

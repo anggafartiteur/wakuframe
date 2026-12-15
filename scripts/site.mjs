@@ -364,7 +364,7 @@ function renderLayout(opts) {
         <span class="wk-brand-mark" data-wk-brand-short>${escapeHtml(cfg.brandShort)}</span>
         <span class="wk-site-brand-meta">
           <span class="wk-site-brand-name" data-wk-brand>${escapeHtml(cfg.brandName)}</span>
-          <span class="wk-site-brand-ver">v<span data-wk-version>${escapeHtml(cfg.version)}</span></span>
+          <span class="wk-site-brand-ver">v<span data-wk-site-version>${escapeHtml(cfg.version)}</span></span>
         </span>
       </a>
 
@@ -417,7 +417,7 @@ function renderLayout(opts) {
             <span class="wk-brand-mark" data-wk-brand-short>${escapeHtml(cfg.brandShort)}</span>
             <div>
               <strong class="wk-text-lg" data-wk-brand>${escapeHtml(cfg.brandName)}</strong>
-              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-version>${escapeHtml(cfg.version)}</span></div>
+              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>${escapeHtml(cfg.version)}</span></div>
             </div>
           </div>
           <p class="wk-text-sm wk-text-muted">${escapeHtml(labels.footerSummary)}</p>
@@ -459,7 +459,7 @@ function renderLayout(opts) {
 
       <div class="wk-site-footer-bottom">
         <p class="wk-mb-0">&copy; <span data-wk-year>${escapeHtml(cfg.copyrightYear)}</span> <strong data-wk-brand>${escapeHtml(cfg.brandName)}</strong> &middot; ${escapeHtml(labels.footerBy)} &middot; MIT License</p>
-        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-version>${escapeHtml(cfg.version)}</span> (pre-1.0)</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>${escapeHtml(cfg.version)}</span> (pre-1.0)</p>
       </div>
     </div>
   </footer>
@@ -1398,7 +1398,7 @@ function render404Page(cfg, relRoot) {
             </div>
           </div>
           <footer class="wk-card-footer">
-            <span class="wk-font-mono wk-text-xs wk-text-muted">${escapeHtml(cfg.brandName)} v<span data-wk-version>${escapeHtml(cfg.version)}</span></span>
+            <span class="wk-font-mono wk-text-xs wk-text-muted">${escapeHtml(cfg.brandName)} v<span data-wk-site-version>${escapeHtml(cfg.version)}</span></span>
           </footer>
         </article>
       </div>
@@ -1777,7 +1777,7 @@ ${itemsHtml}
           <span class="wk-brand-mark" data-wk-brand-short>${escapeHtml(cfg.brandShort)}</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>${escapeHtml(cfg.brandName)}</strong>
-            <span class="wk-brand-version">v<span data-wk-version>${escapeHtml(cfg.version)}</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>${escapeHtml(cfg.version)}</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="${escapeHtml(labels.sidebarClose)}">
@@ -1891,7 +1891,7 @@ ${mainHtml}
             <a class="wk-site-footer-link" href="${relRoot}CHANGELOG.md">${escapeHtml(labels.footerChangelog)}</a>
             <a class="wk-site-footer-link" href="${relRoot}LICENSE">${escapeHtml(labels.footerLicense)}</a>
             <a class="wk-site-footer-link" href="${relRoot}THIRD-PARTY-NOTICES.md">${escapeHtml(labels.footerNotices)}</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-version>${escapeHtml(cfg.version)}</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>${escapeHtml(cfg.version)}</span> (pre-1.0)</span>
           </div>
         </div>
       </footer>

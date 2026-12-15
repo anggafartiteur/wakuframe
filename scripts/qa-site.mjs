@@ -322,6 +322,21 @@ function runStaticChecks() {
   const t0 = performance.now();
   console.log('\n[Site QA Tier 0] Static CSS, HTML, Metadata, Accessibility, Link & Copy Audit...');
 
+  // 0. Site version alignment (0.3.1)
+  const expectedSiteVersion = '0.3.1';
+  const wkConfig = JSON.parse(readUtf8('wakuframe.config.json'));
+  const pkgJson = JSON.parse(readUtf8('package.json'));
+  assert(
+    wkConfig.version === expectedSiteVersion && pkgJson.version === expectedSiteVersion,
+    'Site version',
+    `wakuframe.config.json (${wkConfig.version}) and package.json (${pkgJson.version}) match ${expectedSiteVersion}`
+  );
+  assert(
+    SITE_PAGES.includes('index.html') && SITE_PAGES.includes('404.html'),
+    'Site discovery',
+    'SITE_PAGES includes index.html and 404.html'
+  );
+
   // 1. Zero hard-coded colors in site/css/site.css and assets/site/site.css
   const hexRe = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g;
   const funcRe = /\b(?:rgba?|hsla?)\s*\(/gi;
@@ -367,6 +382,11 @@ function runStaticChecks() {
     && /<\/channel>\s*<\/rss>\s*$/i.test(feedXml);
   assert(hasRssHeader, 'RSS feed', 'blog/feed.xml has valid XML declaration and <rss version="2.0"><channel>');
   assert(!/\bundefined\b/i.test(feedXml) && !/Invalid Date/i.test(feedXml), 'RSS feed', 'blog/feed.xml contains no undefined or Invalid Date');
+  assert(
+    feedXml.includes(`v${expectedSiteVersion}`) && !feedXml.includes('v0.3.0'),
+    'RSS version',
+    `blog/feed.xml displays v${expectedSiteVersion} and not v0.3.0`
+  );
 
   const rssItems = [...feedXml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
   assert(rssItems.length >= 4, 'RSS feed', `blog/feed.xml contains ${rssItems.length} <item> entries`);
@@ -603,6 +623,31 @@ function runStaticChecks() {
         ? 'All <img> elements have explicit numeric width and height'
         : `<img> missing numeric width/height: ${missingImgDims.join(', ')}`
     );
+
+    const hasLegacyDataWkVersion = /<[^>]*\bdata-wk-version\b[^>]*>/i.test(html);
+    const siteVerSpans = [...html.matchAll(/<span\b[^>]*\bdata-wk-site-version\b[^>]*>([\s\S]*?)<\/span>/gi)]
+      .map((m) => decodeBasicEntities(m[1]).trim());
+    const footerMatches = [...html.matchAll(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi)].map((m) => m[0]);
+    const siteFooterHtml = footerMatches.find((f) => /\bwk-(?:site-)?footer\b/i.test(f)) || '';
+    const siteFooterText = decodeBasicEntities(siteFooterHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+    const cardFooterHtml = rel === '404.html' ? (footerMatches.find((f) => /\bwk-card-footer\b/i.test(f)) || '') : '';
+    const cardFooterText = decodeBasicEntities(cardFooterHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+    const cardFooterOk = rel !== '404.html' || (Boolean(cardFooterHtml) && cardFooterText.includes(expectedSiteVersion) && !cardFooterText.includes('0.3.0'));
+    const brandVerMatch = html.match(/<span\b[^>]*class="[^"]*\bwk-(?:site-)?brand-ver(?:sion)?\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i);
+    const brandVerText = brandVerMatch ? decodeBasicEntities(brandVerMatch[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()) : '';
+    const brandVerOk = brandVerText.includes(expectedSiteVersion) && !brandVerText.includes('v0.3.0');
+
+    assert(
+      !hasLegacyDataWkVersion
+        && siteVerSpans.length > 0
+        && siteVerSpans.every((v) => v === expectedSiteVersion)
+        && siteFooterText.includes(expectedSiteVersion)
+        && !siteFooterText.includes('0.3.0')
+        && cardFooterOk
+        && brandVerOk,
+      rel,
+      `Footer/version displays ${expectedSiteVersion} cleanly without v0.3.0 or data-wk-version`
+    );
   }
 
   const tier0Ms = Math.round(performance.now() - t0);
@@ -633,7 +678,7 @@ async function checkPageAtWidth(browser, rel, width) {
     await page.goto(pageUrl, { waitUntil: 'load' });
     await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
 
-    const audit = await page.evaluate(() => {
+    const audit = await page.evaluate((relPath) => {
       const innerWidth = window.innerWidth;
       const scrollWidth = document.documentElement.scrollWidth;
       const hasOverflow = scrollWidth > innerWidth;
@@ -677,8 +722,25 @@ async function checkPageAtWidth(browser, rel, width) {
         };
       }
 
-      return { innerWidth, scrollWidth, hasOverflow, headerOverlaps, brokenImgs, gallery };
-    });
+      const siteFooter = document.querySelector('footer.wk-site-footer, footer.wk-footer');
+      const footerText = siteFooter ? (siteFooter.textContent || '') : '';
+      const cardFooter = relPath === '404.html' ? document.querySelector('footer.wk-card-footer') : null;
+      const cardFooterText = cardFooter ? (cardFooter.textContent || '') : '';
+      const siteVersionValues = Array.from(document.querySelectorAll('[data-wk-site-version]'))
+        .map((el) => (el.textContent || '').trim());
+
+      return {
+        innerWidth,
+        scrollWidth,
+        hasOverflow,
+        headerOverlaps,
+        brokenImgs,
+        gallery,
+        footerHas031: footerText.includes('0.3.1') && !footerText.includes('0.3.0'),
+        cardFooterOk: relPath !== '404.html' || (Boolean(cardFooter) && cardFooterText.includes('0.3.1') && !cardFooterText.includes('0.3.0')),
+        siteVersionOk: siteVersionValues.length > 0 && siteVersionValues.every((v) => v === '0.3.1')
+      };
+    }, rel);
 
     await page.screenshot({
       path: path.join(SCREENSHOTS_DIR, `${slug}-${width}px.png`),
@@ -761,6 +823,9 @@ async function checkPageAtWidth(browser, rel, width) {
     if (audit.hasOverflow) defects.push(`horizontal overflow (${audit.scrollWidth} > ${audit.innerWidth})`);
     if (audit.headerOverlaps.length) defects.push(audit.headerOverlaps.join('; '));
     if (audit.brokenImgs.length) defects.push(`broken images: ${audit.brokenImgs.join(', ')}`);
+    if (!audit.footerHas031) defects.push('site footer missing 0.3.1 or still shows 0.3.0 after hydration');
+    if (!audit.cardFooterOk) defects.push('card footer missing 0.3.1 or still shows 0.3.0 after hydration');
+    if (!audit.siteVersionOk) defects.push('[data-wk-site-version] did not preserve 0.3.1 after hydration');
 
     assert(
       defects.length === 0,
