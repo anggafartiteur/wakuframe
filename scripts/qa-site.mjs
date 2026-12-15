@@ -678,8 +678,8 @@ function runStaticChecks() {
         : `<img> missing numeric width/height: ${missingImgDims.join(', ')}`
     );
 
-    const hasUntaggedInstallRef = /(?:cdn\.jsdelivr\.net\/gh\/anggafartiteur\/wakuframe@v0\.(?:3\.[12]|4\.0)|releases\/tag\/v0\.(?:3\.[12]|4\.0))/.test(html);
-    assert(!hasUntaggedInstallRef, rel, 'Install URLs reference only published release tags (no @v0.3.1/@v0.3.2/@v0.4.0)');
+    const hasUntaggedInstallRef = /(?:cdn\.jsdelivr\.net\/gh\/anggafartiteur\/wakuframe@v0\.(?:2\.0|3\.[12])|releases\/tag\/v0\.(?:2\.0|3\.[12]))/.test(html);
+    assert(!hasUntaggedInstallRef, rel, 'Install URLs reference only published v0.4.0 release tag (no stale @v0.2.0/@v0.3.1/@v0.3.2)');
 
     const hasLegacyDataWkVersion = /<[^>]*\bdata-wk-version\b[^>]*>/i.test(html);
     const siteVerSpans = [...html.matchAll(/<span\b[^>]*\bdata-wk-site-version\b[^>]*>([\s\S]*?)<\/span>/gi)]

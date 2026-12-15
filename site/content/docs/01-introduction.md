@@ -34,7 +34,7 @@ Before deploying to production, review the verified testing scope and known boun
 
 - **Verified browser engines (CI automated):** GitHub Actions CI verifies Chromium, Firefox, and WebKit across `320px`, `375px`, `414px`, `768px`, `1024px`, and `1440px` viewports plus `375x812` touch emulation (`39` kit checks and `278` site checks per engine).
 - **Real mobile devices (still unverified):** Wakuframe has not yet been tested on a physical iPhone (real Safari) or physical Android phone. See [docs/REAL-DEVICE-CHECKLIST.md]({{root}}docs/REAL-DEVICE-CHECKLIST.md).
-- **Package registries:** Public `npm`, `Packagist`, and `PyPI` registry releases are **coming soon (not yet published)**. Today, install via GitHub Releases (`v0.2.0`), the pinned jsDelivr GitHub path (`@v0.2.0`), or copying `dist/`.
+- **Package registries:** Public `npm`, `Packagist`, and `PyPI` registry releases are **coming soon (not yet published)**. Today, install via GitHub Releases (`v0.4.0`), the pinned jsDelivr GitHub path (`@v0.4.0`), or copying `dist/`.
 
 ## Clean-Room Promise
 

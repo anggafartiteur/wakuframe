@@ -1,17 +1,17 @@
 # Wakuframe — CDN Usage
 
-Load Wakuframe directly from **jsDelivr** via the GitHub release tag without a build step. Always pin an exact version tag (`@v0.2.0`) and verify Subresource Integrity (SRI) hashes in production.
+Load Wakuframe directly from **jsDelivr** via the GitHub release tag without a build step. Always pin an exact version tag (`@v0.4.0`) and verify Subresource Integrity (SRI) hashes in production.
 
-## Pinned CDN URLs (`@v0.2.0` via GitHub)
+## Pinned CDN URLs (`@v0.4.0` via GitHub)
 
 ### jsDelivr (Live for GitHub Releases)
 
-- Full CSS: `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.css`
-- Core CSS: `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe-core.min.css`
-- Browser JS (IIFE): `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.js`
-- ES Module JS: `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.esm.js`
-- Mint Theme: `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/themes/mint.min.css`
-- Dark Theme: `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/themes/dark.min.css`
+- Full CSS: `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/wakuframe.min.css`
+- Core CSS: `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/wakuframe-core.min.css`
+- Browser JS (IIFE): `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/wakuframe.min.js`
+- ES Module JS: `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/wakuframe.esm.js`
+- Mint Theme: `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/themes/mint.min.css`
+- Dark Theme: `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/themes/dark.min.css`
 
 > **npm / unpkg CDN (`cdn.jsdelivr.net/npm/...`, `unpkg.com/...`):** Coming soon — available once `wakuframe` is published to npm.
 
@@ -20,8 +20,8 @@ Load Wakuframe directly from **jsDelivr** via the GitHub release tag without a b
 Compute exact `sha384` integrity hashes from the published CDN artifact (or local `dist/` build) before deploying:
 
 ```bash
-curl -fsSL https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.css | openssl dgst -sha384 -binary | openssl base64 -A
-curl -fsSL https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.js  | openssl dgst -sha384 -binary | openssl base64 -A
+curl -fsSL https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/wakuframe.min.css | openssl dgst -sha384 -binary | openssl base64 -A
+curl -fsSL https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/wakuframe.min.js  | openssl dgst -sha384 -binary | openssl base64 -A
 ```
 
 Or on Windows PowerShell:
@@ -36,12 +36,12 @@ Then attach `integrity="sha384-..."` and `crossorigin="anonymous"`:
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.css"
+  href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/wakuframe.min.css"
   integrity="sha384-REPLACE_WITH_COMPUTED_SHA384"
   crossorigin="anonymous"
 >
 <script
-  src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.js"
+  src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/wakuframe.min.js"
   integrity="sha384-REPLACE_WITH_COMPUTED_SHA384"
   crossorigin="anonymous"
   defer
@@ -55,8 +55,8 @@ Load the theme stylesheet **after** `wakuframe.min.css` and set `data-wk-theme` 
 ```html
 <html lang="en" data-wk-theme="dark">
 <head>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/wakuframe.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/themes/dark.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/wakuframe.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.4.0/dist/themes/dark.min.css">
 </head>
 ```
 
