@@ -43,6 +43,13 @@ const AVOIDED_TERM_PATTERNS = [
   { name: 'tier <1|2|3>', regex: /\btier\s+[123]\b/i }
 ];
 
+const RETIRED_BLOG_TAGS = {
+  architecture: 'story',
+  accessibility: 'mobile',
+  qa: 'devlog',
+  'neo-brutalism': 'looks'
+};
+
 function parseCliArgs(argv) {
   let tier0 = false;
   let tier1 = false;
@@ -148,7 +155,7 @@ function discoverSitePages() {
   const tagsDir = path.join(ROOT_DIR, 'blog/tags');
   if (fs.existsSync(tagsDir)) {
     const tagDirs = fs.readdirSync(tagsDir, { withFileTypes: true })
-      .filter((d) => d.isDirectory())
+      .filter((d) => d.isDirectory() && !Object.prototype.hasOwnProperty.call(RETIRED_BLOG_TAGS, d.name))
       .map((d) => d.name)
       .sort();
     for (const tag of tagDirs) {
@@ -176,7 +183,7 @@ const REPRESENTATIVE_PAGES = new Set([
   'blog/what-is-wakuframe-and-why/index.html',
   'blog/devlog-building-the-mvp/index.html',
   'id/blog/devlog-building-the-mvp/index.html',
-  'blog/tags/qa/index.html',
+  'blog/tags/story/index.html',
   'support/index.html',
   'id/support/index.html',
   'roadmap/index.html',
@@ -370,57 +377,67 @@ function runStaticChecks() {
     'assets/site/screenshots/list-crop.jpg',
     'assets/site/screenshots/form-crop.jpg',
     'blog/feed.xml',
+    'id/blog/feed.xml',
     'robots.txt',
     'sitemap.xml'
   ]) {
     assert(fs.existsSync(path.join(ROOT_DIR, assetRel)), 'Assets', `${assetRel} exists`);
   }
 
-  // Verify RSS 2.0 feed (/blog/feed.xml)
-  const feedXml = readUtf8('blog/feed.xml');
-  const hasRssHeader = /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<rss version="2\.0"[^>]*>\s*<channel>/i.test(feedXml)
-    && /<\/channel>\s*<\/rss>\s*$/i.test(feedXml);
-  assert(hasRssHeader, 'RSS feed', 'blog/feed.xml has valid XML declaration and <rss version="2.0"><channel>');
-  assert(!/\bundefined\b/i.test(feedXml) && !/Invalid Date/i.test(feedXml), 'RSS feed', 'blog/feed.xml contains no undefined or Invalid Date');
-  assert(
-    feedXml.includes(`v${expectedSiteVersion}`) && !feedXml.includes('v0.3.0'),
-    'RSS version',
-    `blog/feed.xml displays v${expectedSiteVersion} and not v0.3.0`
-  );
-
-  const rssItems = [...feedXml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
-  assert(rssItems.length >= 4, 'RSS feed', `blog/feed.xml contains ${rssItems.length} <item> entries`);
-  for (let i = 0; i < rssItems.length; i++) {
-    const itemXml = rssItems[i];
-    const titleOk = /<title>[^<]+<\/title>/.test(itemXml);
-    const linkMatch = itemXml.match(/<link>(https:\/\/anggafartiteur\.github\.io\/wakuframe\/[^<]+)<\/link>/);
-    const guidMatch = itemXml.match(/<guid isPermaLink="true">(https:\/\/anggafartiteur\.github\.io\/wakuframe\/[^<]+)<\/guid>/);
-    const pubDateMatch = itemXml.match(/<pubDate>([^<]+)<\/pubDate>/);
-    const descOk = /<description>[^<]+<\/description>/.test(itemXml);
-    const dateValid = pubDateMatch ? !Number.isNaN(Date.parse(pubDateMatch[1])) : false;
+  // Verify split RSS 2.0 feeds (/blog/feed.xml for EN, /id/blog/feed.xml for ID)
+  for (const feedSpec of [
+    { rel: 'blog/feed.xml', lang: 'en', linkSuffix: '/blog/', disallowed: '/id/blog/' },
+    { rel: 'id/blog/feed.xml', lang: 'id', linkSuffix: '/id/blog/', disallowed: null }
+  ]) {
+    const feedXml = readUtf8(feedSpec.rel);
+    const hasRssHeader = /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<rss version="2\.0"[^>]*>\s*<channel>/i.test(feedXml)
+      && /<\/channel>\s*<\/rss>\s*$/i.test(feedXml);
+    assert(hasRssHeader, 'RSS feed', `${feedSpec.rel} has valid XML declaration and <rss version="2.0"><channel>`);
+    assert(feedXml.includes(`<language>${feedSpec.lang}</language>`), 'RSS feed', `${feedSpec.rel} declares <language>${feedSpec.lang}</language>`);
+    assert(!/official engineering notes/i.test(feedXml), 'RSS feed', `${feedSpec.rel} avoids formal "official engineering notes" copy`);
+    assert(!/\bundefined\b/i.test(feedXml) && !/Invalid Date/i.test(feedXml), 'RSS feed', `${feedSpec.rel} contains no undefined or Invalid Date`);
     assert(
-      titleOk && Boolean(linkMatch) && Boolean(guidMatch) && dateValid && descOk,
-      'RSS item',
-      `Item #${i + 1} has valid title, canonical link/guid, pubDate, and description`
+      feedXml.includes(`v${expectedSiteVersion}`) && !feedXml.includes('v0.3.0'),
+      'RSS version',
+      `${feedSpec.rel} displays v${expectedSiteVersion} and not v0.3.0`
+    );
+
+    const rssItems = [...feedXml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
+    assert(rssItems.length === 2, 'RSS feed', `${feedSpec.rel} contains ${rssItems.length} <item> entries for lang=${feedSpec.lang}`);
+    for (let i = 0; i < rssItems.length; i++) {
+      const itemXml = rssItems[i];
+      const titleOk = /<title>[^<]+<\/title>/.test(itemXml);
+      const linkMatch = itemXml.match(/<link>(https:\/\/anggafartiteur\.github\.io\/wakuframe\/[^<]+)<\/link>/);
+      const guidMatch = itemXml.match(/<guid isPermaLink="true">(https:\/\/anggafartiteur\.github\.io\/wakuframe\/[^<]+)<\/guid>/);
+      const pubDateMatch = itemXml.match(/<pubDate>([^<]+)<\/pubDate>/);
+      const descOk = /<description>[^<]+<\/description>/.test(itemXml);
+      const dateValid = pubDateMatch ? !Number.isNaN(Date.parse(pubDateMatch[1])) : false;
+      const langScopeOk = linkMatch
+        ? (feedSpec.lang === 'id' ? linkMatch[1].includes('/id/blog/') : !linkMatch[1].includes('/id/blog/'))
+        : false;
+      assert(
+        titleOk && Boolean(linkMatch) && Boolean(guidMatch) && dateValid && descOk && langScopeOk,
+        'RSS item',
+        `${feedSpec.rel} Item #${i + 1} has valid title, canonical ${feedSpec.lang} link/guid, pubDate, and description`
+      );
+    }
+
+    const feedDescMatches = [...feedXml.matchAll(/<description>([\s\S]*?)<\/description>/gi)];
+    const feedAvoidedHits = [];
+    feedDescMatches.forEach((m, idx) => {
+      const text = decodeBasicEntities(m[1]);
+      for (const hit of findAvoidedTerms(text)) {
+        feedAvoidedHits.push(`description #${idx + 1}: ${hit}`);
+      }
+    });
+    assert(
+      feedAvoidedHits.length === 0,
+      'Avoided terms',
+      feedAvoidedHits.length === 0
+        ? `${feedSpec.rel} <description> summaries have 0 avoided terms`
+        : `${feedSpec.rel} failed avoided-terms scan -> ${feedAvoidedHits.join('; ')}`
     );
   }
-
-  // Scan blog/feed.xml <description> summaries for avoided terms
-  const feedDescMatches = [...feedXml.matchAll(/<description>([\s\S]*?)<\/description>/gi)];
-  const feedAvoidedHits = [];
-  feedDescMatches.forEach((m, idx) => {
-    const text = decodeBasicEntities(m[1]);
-    for (const hit of findAvoidedTerms(text)) {
-      feedAvoidedHits.push(`description #${idx + 1}: ${hit}`);
-    }
-  });
-  assert(
-    feedAvoidedHits.length === 0,
-    'Avoided terms',
-    feedAvoidedHits.length === 0
-      ? 'blog/feed.xml <description> summaries have 0 avoided terms'
-      : `blog/feed.xml failed avoided-terms scan -> ${feedAvoidedHits.join('; ')}`
-  );
 
   // Verify discovered docs & blog pages count
   const docsPages = SITE_PAGES.filter((p) => p.startsWith('docs/') || p === 'id/docs/index.html');
@@ -470,6 +487,17 @@ function runStaticChecks() {
   for (const subPage of [...docsPages, ...blogPages]) {
     const loc = `https://anggafartiteur.github.io/wakuframe/${subPage}`.replace(/\/index\.html$/, '/');
     assert(sitemapXml.includes(`<loc>${loc}</loc>`), 'sitemap.xml', `Contains ${loc}`);
+  }
+  for (const [oldTag, newTag] of Object.entries(RETIRED_BLOG_TAGS)) {
+    const oldLoc = `https://anggafartiteur.github.io/wakuframe/blog/tags/${oldTag}/`;
+    const stubRel = `blog/tags/${oldTag}/index.html`;
+    const targetRel = `blog/tags/${newTag}/index.html`;
+    assert(!sitemapXml.includes(`<loc>${oldLoc}</loc>`), 'sitemap.xml', `Excludes retired tag redirect ${oldLoc}`);
+    const stubExists = fs.existsSync(path.join(ROOT_DIR, stubRel));
+    const stubHtml = stubExists ? readUtf8(stubRel) : '';
+    const refreshOk = stubHtml.includes(`url=../${newTag}/index.html`) && fs.existsSync(path.join(ROOT_DIR, targetRel));
+    const noindexOk = stubHtml.includes('noindex');
+    assert(stubExists && refreshOk && noindexOk, 'Tag redirect', `${stubRel} -> ../${newTag}/index.html`);
   }
 
   const validIcons = extractValidIcons();

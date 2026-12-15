@@ -2,7 +2,7 @@
 title: "Devlog: Building the MVP Through v0.2.0"
 date: "2026-12-14"
 summary: "Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch fixes, 3 themes, and what still needs testing."
-tags: [devlog, accessibility, qa]
+tags: [devlog, mobile, story]
 lang: en
 slug: devlog-building-the-mvp
 ---

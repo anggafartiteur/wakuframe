@@ -2,7 +2,7 @@
 title: "What Is Wakuframe and Why Build Another Admin UI Kit?"
 date: "2026-12-13"
 summary: "Why I built a lightweight neo-brutalist admin UI kit with plain HTML, CSS, and a little JavaScript — and what pre-1.0 means right now."
-tags: [architecture, neo-brutalism, release]
+tags: [story, looks, release]
 lang: en
 slug: what-is-wakuframe-and-why
 ---
