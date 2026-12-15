@@ -8,7 +8,7 @@ slug: quick-start
 
 ## Active Distribution Channels Today
 
-Wakuframe `v0.5.0` distributes prebuilt CSS and JavaScript bundles in `dist/` with zero runtime dependencies. **Rule of thumb:** use the full bundle (`wakuframe.min.css` + `wakuframe.min.js`) to get started; use `wakuframe-core` plus only the components you need (`dist/components/*` and `dist/themes/*`) for production.
+Wakuframe `v0.6.0` distributes prebuilt CSS and JavaScript bundles in `dist/` with zero runtime dependencies. **Rule of thumb:** use the full bundle (`wakuframe.min.css` + `wakuframe.min.js`) to get started; use `wakuframe-core` plus only the components you need (`dist/components/*` and `dist/themes/*`) for production.
 
 ```html
 <!-- Production modular load example (core + forms CSS + dropdown & modal JS + dark theme) -->
@@ -22,7 +22,7 @@ Wakuframe `v0.5.0` distributes prebuilt CSS and JavaScript bundles in `dist/` wi
 
 ## Option 1: Plain HTML (`file://` or Static Server)
 
-Download the latest published `v0.5.0` release archive from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.5.0), copy `dist/` into your project, and include `wakuframe.min.css` and `wakuframe.min.js` with relative paths:
+Download the latest published `v0.6.0` release archive from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.6.0), copy `dist/` into your project, and include `wakuframe.min.css` and `wakuframe.min.js` with relative paths:
 
 ```html
 <!DOCTYPE html>
