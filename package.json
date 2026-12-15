@@ -22,7 +22,8 @@
     "README.md",
     "THIRD-PARTY-NOTICES.md",
     "CHANGELOG.md",
-    "wakuframe.config.json"
+    "wakuframe.config.json",
+    "budgets.json"
   ],
   "exports": {
     ".": {
@@ -34,6 +35,8 @@
     "./css/min": "./dist/wakuframe.min.css",
     "./core.css": "./dist/wakuframe-core.css",
     "./core.css/min": "./dist/wakuframe-core.min.css",
+    "./core.js": "./dist/wakuframe-core.js",
+    "./core.js/min": "./dist/wakuframe-core.min.js",
     "./components/*": "./dist/components/*",
     "./themes/*": "./dist/themes/*",
     "./js": "./dist/wakuframe.js",

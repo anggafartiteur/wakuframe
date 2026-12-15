@@ -4,7 +4,7 @@
 
 - **Crisp Neo-Brutalist Visuals:** `2px`/`3px` ink borders, `0px` corners, hard-offset shadows, `>= 4.5:1` WCAG AA contrast across `default`, `dark`, and `mint` themes.
 - **Cross-Browser & Mobile Hardened:** Automated CI verification across Chromium, Firefox, and WebKit (`320px`–`1440px` + `375px` touch), `>= 44x44px` touch targets, `16px` mobile inputs, `safe-area-inset` padding, `.wk-table--stack`, `.wk-bottom-nav`, and `prefers-reduced-motion`. (Physical iPhone/Android checks still tracked in [docs/REAL-DEVICE-CHECKLIST.md](docs/REAL-DEVICE-CHECKLIST.md).)
-- **Tiny Payload:** `dist/wakuframe.min.css` is `10170 B` (`9.93 KB`) gzipped and `dist/wakuframe.min.js` is `7974 B` (`7.79 KB`) gzipped, with modular core-only and per-component builds.
+- **Tiny Payload & Modular Production Path:** Full bundle `dist/wakuframe.min.css` (`9.93 KB` gzip) and `dist/wakuframe.min.js` (`~7.8 KB` gzip) work immediately to get started, while production apps can load `wakuframe-core.min.{css,js}` (`5.30 KB` CSS / `2.78 KB` JS gzip) plus only the needed files from `dist/components/*` and `dist/themes/*` (enforced per file in [budgets.json](budgets.json)).
 - **Expandable Without Core Edits:** `@layer` cascade, two-tier `--wk-raw-*` / `--wk-*` tokens, `Wakuframe.register()` plugin API, subtree `init(root)`/`destroy(root)` for htmx/Turbo/Livewire/SPAs, and `wk:*` custom events.
 
 ---

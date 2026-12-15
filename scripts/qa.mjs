@@ -1580,32 +1580,150 @@ function checkSingleSourceConfigAndTokens() {
 }
 
 /* ==========================================================================
-   9. Mobile performance budget (min+gzip) & viewport-fit=cover check
+   9. Mobile performance budget (gzip from budgets.json), dependency & meta check
    ========================================================================== */
+function checkComponentDependencies(budgets) {
+  console.log('\n[9a] Checking CSS & JS component dependency isolation...');
+  const depsMap = budgets.componentDependencies || {};
+
+  // 1. CSS components may only depend on core tokens (no @import, no tokens defined solely in sibling component CSS)
+  const coreCss = readUtf8('src/css/tokens-core.css') + '\n' + readUtf8('src/css/tokens-semantic.css');
+  const coreTokenSet = new Set([...coreCss.matchAll(/(--wk-[a-z0-9-]+)\s*:/gi)].map((m) => m[1]));
+
+  const cssCompDir = path.join(ROOT_DIR, 'src/css/components');
+  const cssCompFiles = fs.readdirSync(cssCompDir).filter((f) => f.endsWith('.css')).sort();
+  for (const fileName of cssCompFiles) {
+    const rel = `src/css/components/${fileName}`;
+    const raw = stripCssComments(readUtf8(rel));
+    const hasImport = /@import\b/i.test(raw);
+    const localDefs = new Set([...raw.matchAll(/(--wk-[a-z0-9-]+)\s*:/gi)].map((m) => m[1]));
+    const refs = [...raw.matchAll(/var\(\s*(--wk-[a-z0-9-]+)/gi)].map((m) => m[1]);
+    const undeclaredRefs = [...new Set(refs.filter((t) => !coreTokenSet.has(t) && !localDefs.has(t)))];
+    assert(
+      !hasImport && undeclaredRefs.length === 0 && Object.prototype.hasOwnProperty.call(depsMap, fileName),
+      'CSS component isolation',
+      undeclaredRefs.length === 0 && !hasImport
+        ? `${rel} depends only on core tokens (declared: [${(depsMap[fileName] || []).join(', ')}])`
+        : `${rel} failed isolation (import=${hasImport}, foreign tokens=[${undeclaredRefs.join(', ')}])`
+    );
+  }
+
+  // 2. JS component modules must execute cleanly with ONLY dist/wakuframe-core.min.js loaded
+  const jsModules = [
+    { name: 'sidebar.js', api: 'initSidebar', siblings: ['initDropdowns', 'openModal', 'initTabs', 'toast'] },
+    { name: 'dropdown.js', api: 'initDropdowns', siblings: ['initSidebar', 'openModal', 'initTabs', 'toast'] },
+    { name: 'modal.js', api: 'openModal', siblings: ['initSidebar', 'initDropdowns', 'initTabs', 'toast'] },
+    { name: 'tabs.js', api: 'initTabs', siblings: ['initSidebar', 'initDropdowns', 'openModal', 'toast'] },
+    { name: 'toast.js', api: 'toast', siblings: ['initSidebar', 'initDropdowns', 'openModal', 'initTabs'] }
+  ];
+  const coreJsCode = readUtf8('dist/wakuframe-core.min.js');
+
+  for (const mod of jsModules) {
+    const srcCode = readUtf8(`src/js/${mod.name}`);
+    const siblingCalls = mod.siblings.filter((fn) => new RegExp(`\\b${fn}\\b`).test(srcCode));
+    const declared = depsMap[mod.name] || [];
+    const undeclaredCalls = siblingCalls.filter((fn) => !declared.includes(fn));
+
+    const env = createMockEnvironment();
+    const { doc, MockEvent } = env;
+
+    // Minimal markup covering any standalone component behavior
+    const sidebar = el(doc, 'aside', { class: 'wk-sidebar', id: 'solo-sb' });
+    const sbToggle = el(doc, 'button', { type: 'button', 'data-wk-sidebar-toggle': '', 'aria-expanded': 'false' });
+    const ddToggle = el(doc, 'button', { type: 'button', 'data-wk-dropdown-toggle': '' });
+    const ddMenu = el(doc, 'div', { class: 'wk-dropdown-menu', 'data-wk-dropdown-menu': '' }, [
+      el(doc, 'button', { type: 'button', class: 'wk-dropdown-item', text: 'Solo' })
+    ]);
+    const dd = el(doc, 'div', { class: 'wk-dropdown', 'data-wk-dropdown': '' }, [ddToggle, ddMenu]);
+    const modalBtn = el(doc, 'button', { type: 'button', 'data-wk-modal-open': 'solo-modal' });
+    const modalClose = el(doc, 'button', { type: 'button', 'data-wk-modal-close': '' });
+    const modal = el(doc, 'div', { class: 'wk-modal', id: 'solo-modal' }, [modalClose]);
+    const tab1 = el(doc, 'button', { type: 'button', role: 'tab', 'data-wk-tab': 'solo-p1', 'aria-selected': 'true' });
+    const tab2 = el(doc, 'button', { type: 'button', role: 'tab', 'data-wk-tab': 'solo-p2', 'aria-selected': 'false' });
+    const p1 = el(doc, 'div', { id: 'solo-p1', role: 'tabpanel' });
+    const p2 = el(doc, 'div', { id: 'solo-p2', role: 'tabpanel', hidden: '' });
+    const tabs = el(doc, 'div', { 'data-wk-tabs': '' }, [tab1, tab2, p1, p2]);
+    const toastBtn = el(doc, 'button', { type: 'button', 'data-wk-toast-trigger': '', 'data-wk-toast-title': 'Solo', 'data-wk-toast-message': 'OK', 'data-wk-toast-duration': '0' });
+    doc.body.appendChild(sidebar);
+    doc.body.appendChild(sbToggle);
+    doc.body.appendChild(dd);
+    doc.body.appendChild(modalBtn);
+    doc.body.appendChild(modal);
+    doc.body.appendChild(tabs);
+    doc.body.appendChild(toastBtn);
+
+    const ctx = vm.createContext(env.win);
+    let runtimeErr = null;
+    try {
+      vm.runInContext(coreJsCode, ctx, { filename: 'dist/wakuframe-core.min.js' });
+      vm.runInContext(readUtf8(`dist/components/${mod.name.replace(/\.js$/, '.min.js')}`), ctx, { filename: mod.name });
+      env.win.Wakuframe.init(doc);
+      if (mod.name === 'sidebar.js') sbToggle.dispatchEvent(new MockEvent('click'));
+      if (mod.name === 'dropdown.js') ddToggle.dispatchEvent(new MockEvent('click'));
+      if (mod.name === 'modal.js') { modalBtn.dispatchEvent(new MockEvent('click')); modalClose.dispatchEvent(new MockEvent('click')); }
+      if (mod.name === 'tabs.js') tab2.dispatchEvent(new MockEvent('click'));
+      if (mod.name === 'toast.js') toastBtn.dispatchEvent(new MockEvent('click'));
+      env.win.Wakuframe.destroy(doc);
+    } catch (e) {
+      runtimeErr = e;
+    }
+
+    const ok = !runtimeErr && undeclaredCalls.length === 0 && typeof env.win.Wakuframe?.[mod.api] === 'function' && env.activeTimers.size === 0;
+    assert(
+      ok,
+      'JS component isolation',
+      ok
+        ? `dist/components/${mod.name.replace(/\.js$/, '.min.js')} works standalone with core only (0 sibling calls, 0 timers)`
+        : `${mod.name} standalone check failed: err=${runtimeErr ? runtimeErr.message : 'none'}, siblingCalls=[${undeclaredCalls.join(',')}]`
+    );
+  }
+}
+
 function checkMobileBudgetsAndMeta() {
-  console.log('\n[9] Checking mobile performance budgets (gzip) & viewport-fit=cover...');
-  const CSS_GZIP_BUDGET = 12 * 1024; // 12 KB = 12288 bytes
-  const JS_GZIP_BUDGET = 8 * 1024;   // 8 KB = 8192 bytes
+  console.log('\n[9] Checking mobile performance budgets (budgets.json) & viewport-fit=cover...');
+  const budgets = JSON.parse(readUtf8('budgets.json'));
 
-  const cssMinBuf = fs.readFileSync(path.join(ROOT_DIR, 'dist/wakuframe.min.css'));
-  const jsMinBuf = fs.readFileSync(path.join(ROOT_DIR, 'dist/wakuframe.min.js'));
-  const cssGzipBytes = zlib.gzipSync(cssMinBuf).length;
-  const jsGzipBytes = zlib.gzipSync(jsMinBuf).length;
+  const checkFileBudget = (rel, budget, labelPrefix, mode) => {
+    const buf = fs.readFileSync(path.join(ROOT_DIR, rel));
+    const gz = zlib.gzipSync(buf).length;
+    if (mode === 'informational') {
+      assert(
+        typeof budget === 'number' && budget > 0,
+        `${labelPrefix} ceiling`,
+        `${rel} gzip = ${gz} B (${(gz / 1024).toFixed(2)} KB), informational ceiling = ${budget} B`
+      );
+      return;
+    }
+    assert(
+      gz <= budget,
+      `${labelPrefix} budget`,
+      `${rel} gzip = ${gz} B (${(gz / 1024).toFixed(2)} KB) <= ${budget} B`
+    );
+  };
 
-  assert(
-    cssGzipBytes <= CSS_GZIP_BUDGET,
-    'CSS gzip budget',
-    `dist/wakuframe.min.css gzip = ${cssGzipBytes} B (${(cssGzipBytes / 1024).toFixed(2)} KB) <= ${CSS_GZIP_BUDGET} B (12.00 KB)`
-  );
-  assert(
-    jsGzipBytes <= JS_GZIP_BUDGET,
-    'JS gzip budget',
-    `dist/wakuframe.min.js gzip = ${jsGzipBytes} B (${(jsGzipBytes / 1024).toFixed(2)} KB) <= ${JS_GZIP_BUDGET} B (8.00 KB)`
-  );
+  for (const [rel, limit] of Object.entries(budgets.core?.files || {})) {
+    checkFileBudget(rel, limit, 'Core gzip', budgets.core.mode || 'enforced');
+  }
+  for (const [rel, limit] of Object.entries(budgets.componentsCss?.files || {})) {
+    checkFileBudget(rel, limit, 'Component CSS gzip', budgets.componentsCss.mode || 'enforced');
+  }
+  for (const [rel, limit] of Object.entries(budgets.componentsJs?.files || {})) {
+    checkFileBudget(rel, limit, 'Component JS gzip', budgets.componentsJs.mode || 'enforced');
+  }
+  for (const [rel, limit] of Object.entries(budgets.themesCss?.files || {})) {
+    checkFileBudget(rel, limit, 'Theme CSS gzip', budgets.themesCss.mode || 'enforced');
+  }
+  for (const [rel, limit] of Object.entries(budgets.fullBundle?.files || {})) {
+    checkFileBudget(rel, limit, 'Full bundle', budgets.fullBundle.mode || 'informational');
+  }
+
+  checkComponentDependencies(budgets);
 
   const expectedArtifacts = [
     'dist/wakuframe-core.css',
     'dist/wakuframe-core.min.css',
+    'dist/wakuframe-core.js',
+    'dist/wakuframe-core.min.js',
     'dist/wakuframe.esm.js',
     'dist/wakuframe.d.ts',
     'dist/components/forms.css',

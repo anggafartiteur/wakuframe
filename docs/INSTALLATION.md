@@ -26,6 +26,8 @@ Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runti
 
 ## Tier 1 Installation Guides
 
+> **Full Bundle vs. Production Imports:** Use the full bundle (`wakuframe.min.css` + `wakuframe.min.js`) to get started quickly; use `wakuframe-core.min.{css,js}` plus only the `dist/components/*` and `dist/themes/*` files you need for production (strictly budgeted in [`budgets.json`](../budgets.json)).
+
 ### Plain HTML / `file://`
 
 Wakuframe works directly over `file://` or any static web server with zero build tools:

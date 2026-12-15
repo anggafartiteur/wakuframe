@@ -8,6 +8,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 const CONFIG_PATH = path.join(ROOT_DIR, 'wakuframe.config.json');
+const BUDGETS_PATH = path.join(ROOT_DIR, 'budgets.json');
 const GENERATED_CONFIG_JS = path.join(ROOT_DIR, 'src/js/config.js');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const THEMES_DIR = path.join(ROOT_DIR, 'themes');
@@ -20,6 +21,12 @@ const CORE_CSS_FILES = [
   'src/css/base.css',
   'src/css/layout.css',
   'src/css/utilities.css'
+];
+
+const CORE_JS_FILES = [
+  'src/js/config.js',
+  'src/js/icons.js',
+  'src/js/index.js'
 ];
 
 const COMPONENT_CSS_FILES = [
@@ -595,12 +602,103 @@ function writeJsPair(outPath, rawContent) {
   fs.writeFileSync(minPath, minifyJs(rawContent), 'utf8');
 }
 
+function measureOutputRow(relMinPath, rawContent, budgets) {
+  const absMin = path.join(ROOT_DIR, relMinPath);
+  const minBuf = fs.readFileSync(absMin);
+  const rawBytes = Buffer.byteLength(rawContent, 'utf8');
+  const minBytes = minBuf.length;
+  const gzipBytes = zlib.gzipSync(minBuf).length;
+
+  let group = null;
+  let mode = 'enforced';
+  let budgetBytes = null;
+
+  if (budgets.core?.files && Object.prototype.hasOwnProperty.call(budgets.core.files, relMinPath)) {
+    group = 'core';
+    mode = budgets.core.mode || 'enforced';
+    budgetBytes = budgets.core.files[relMinPath];
+  } else if (relMinPath.startsWith('dist/components/') && relMinPath.endsWith('.min.css')) {
+    group = 'componentsCss';
+    mode = budgets.componentsCss?.mode || 'enforced';
+    budgetBytes = budgets.componentsCss?.files?.[relMinPath] ?? budgets.componentsCss?.default ?? null;
+  } else if (relMinPath.startsWith('dist/components/') && relMinPath.endsWith('.min.js')) {
+    group = 'componentsJs';
+    mode = budgets.componentsJs?.mode || 'enforced';
+    budgetBytes = budgets.componentsJs?.files?.[relMinPath] ?? budgets.componentsJs?.default ?? null;
+  } else if (relMinPath.startsWith('dist/themes/') && relMinPath.endsWith('.min.css')) {
+    group = 'themesCss';
+    mode = budgets.themesCss?.mode || 'enforced';
+    budgetBytes = budgets.themesCss?.files?.[relMinPath] ?? budgets.themesCss?.default ?? null;
+  } else if (budgets.fullBundle?.files && Object.prototype.hasOwnProperty.call(budgets.fullBundle.files, relMinPath)) {
+    group = 'fullBundle';
+    mode = budgets.fullBundle.mode || 'informational';
+    budgetBytes = budgets.fullBundle.files[relMinPath];
+  }
+
+  const headroomBytes = typeof budgetBytes === 'number' ? budgetBytes - gzipBytes : null;
+  const exceeded = typeof budgetBytes === 'number' && gzipBytes > budgetBytes;
+  const failed = mode === 'enforced' && exceeded;
+  let status = 'OK';
+  if (mode === 'informational') {
+    status = exceeded ? 'WARN' : 'INFO';
+  } else if (failed) {
+    status = 'FAIL';
+  }
+
+  return {
+    file: relMinPath,
+    rawBytes,
+    minBytes,
+    gzipBytes,
+    budgetBytes,
+    headroomBytes,
+    mode,
+    status,
+    failed
+  };
+}
+
+function formatSizeTable(rows) {
+  const header = [
+    'Output'.padEnd(36),
+    'Raw'.padStart(8),
+    'Min'.padStart(8),
+    'Min+Gz'.padStart(8),
+    'Budget'.padStart(8),
+    'Headroom'.padStart(10),
+    'Status'.padStart(7)
+  ].join(' | ');
+  const sep = '-'.repeat(header.length);
+  const lines = [header, sep];
+  for (const r of rows) {
+    const budgetStr = r.budgetBytes === null ? 'n/a' : `${r.budgetBytes}B`;
+    const headroomStr = r.headroomBytes === null
+      ? 'n/a'
+      : `${r.headroomBytes >= 0 ? '+' : ''}${r.headroomBytes}B`;
+    lines.push([
+      r.file.padEnd(36),
+      `${r.rawBytes}B`.padStart(8),
+      `${r.minBytes}B`.padStart(8),
+      `${r.gzipBytes}B`.padStart(8),
+      budgetStr.padStart(8),
+      headroomStr.padStart(10),
+      r.status.padStart(7)
+    ].join(' | '));
+  }
+  return lines.join('\n');
+}
+
 function main() {
   if (!fs.existsSync(CONFIG_PATH)) {
     throw new Error(`Missing config file: ${CONFIG_PATH}`);
   }
+  if (!fs.existsSync(BUDGETS_PATH)) {
+    throw new Error(`Missing budgets file: ${BUDGETS_PATH}`);
+  }
 
   const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
+  const budgets = JSON.parse(fs.readFileSync(BUDGETS_PATH, 'utf8'));
+  const measuredEntries = [];
 
   // 1. Generate src/js/config.js
   fs.mkdirSync(path.dirname(GENERATED_CONFIG_JS), { recursive: true });
@@ -617,9 +715,11 @@ function main() {
   const cssMinified = minifyCss(cssResult.content) + '\n';
   fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.css'), cssResult.content, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.min.css'), cssMinified, 'utf8');
+  measuredEntries.push(['dist/wakuframe.min.css', cssResult.content]);
 
   const coreCssResult = concatFiles(CORE_CSS_FILES);
   writeCssPair(path.join(DIST_DIR, 'wakuframe-core.css'), coreCssResult.content);
+  measuredEntries.push(['dist/wakuframe-core.min.css', coreCssResult.content]);
 
   // 4. Build per-component CSS files (with @layer order header)
   for (const relPath of COMPONENT_CSS_FILES) {
@@ -627,7 +727,9 @@ function main() {
     if (!fs.existsSync(absPath)) continue;
     const raw = fs.readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');
     const content = LAYER_HEADER + raw.trimEnd() + '\n';
-    writeCssPair(path.join(distComponentsDir, path.basename(relPath)), content);
+    const baseName = path.basename(relPath);
+    writeCssPair(path.join(distComponentsDir, baseName), content);
+    measuredEntries.push([`dist/components/${baseName.replace(/\.css$/, '.min.css')}`, content]);
   }
 
   // 5. Build themes
@@ -635,34 +737,38 @@ function main() {
     const themeFiles = fs.readdirSync(THEMES_DIR).filter((f) => f.endsWith('.css')).sort();
     for (const fileName of themeFiles) {
       const raw = fs.readFileSync(path.join(THEMES_DIR, fileName), 'utf8').replace(/\r\n/g, '\n');
-      writeCssPair(path.join(distThemesDir, fileName), raw.trimEnd() + '\n');
+      const content = raw.trimEnd() + '\n';
+      writeCssPair(path.join(distThemesDir, fileName), content);
+      measuredEntries.push([`dist/themes/${fileName.replace(/\.css$/, '.min.css')}`, content]);
     }
   }
 
-  // 6. Build full JS IIFE bundle, per-component JS, ESM wrapper, and TypeScript types
+  // 6. Build full JS IIFE bundle, core-only JS bundle, per-component JS, ESM wrapper, and TypeScript types
   const jsResult = concatFiles(JS_FILES);
   const jsMinified = minifyJs(jsResult.content);
   fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.js'), jsResult.content, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.min.js'), jsMinified, 'utf8');
+  measuredEntries.push(['dist/wakuframe.min.js', jsResult.content]);
+
+  const coreJsResult = concatFiles(CORE_JS_FILES);
+  writeJsPair(path.join(DIST_DIR, 'wakuframe-core.js'), coreJsResult.content);
+  measuredEntries.push(['dist/wakuframe-core.min.js', coreJsResult.content]);
 
   for (const relPath of JS_FILES) {
     const absPath = path.join(ROOT_DIR, relPath);
     if (!fs.existsSync(absPath)) continue;
     const raw = fs.readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');
-    writeJsPair(path.join(distComponentsDir, path.basename(relPath)), raw.trimEnd() + '\n');
+    const content = raw.trimEnd() + '\n';
+    const baseName = path.basename(relPath);
+    writeJsPair(path.join(distComponentsDir, baseName), content);
+    measuredEntries.push([`dist/components/${baseName.replace(/\.js$/, '.min.js')}`, content]);
   }
 
   fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.esm.js'), buildEsmWrapper(jsResult.content), 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.d.ts'), buildTypeDefinitions(), 'utf8');
 
-  const cssRawBytes = Buffer.byteLength(cssResult.content, 'utf8');
-  const cssMinBytes = Buffer.byteLength(cssMinified, 'utf8');
-  const cssGzipBytes = zlib.gzipSync(Buffer.from(cssMinified, 'utf8')).length;
-  const jsRawBytes = Buffer.byteLength(jsResult.content, 'utf8');
-  const jsMinBytes = Buffer.byteLength(jsMinified, 'utf8');
-  const jsGzipBytes = zlib.gzipSync(Buffer.from(jsMinified, 'utf8')).length;
-
-  const fmtKb = (bytes) => `${(bytes / 1024).toFixed(2)} KB`;
+  const rows = measuredEntries.map(([relMinPath, rawContent]) => measureOutputRow(relMinPath, rawContent, budgets));
+  const failedRows = rows.filter((r) => r.failed);
 
   console.log('Wakuframe build complete:');
   console.log(`  Generated: src/js/config.js`);
@@ -674,9 +780,17 @@ function main() {
   if (jsResult.skipped.length) {
     console.log(`  JS skipped (${jsResult.skipped.length}): ${jsResult.skipped.join(', ')}`);
   }
-  console.log(`  Outputs: dist/wakuframe.{css,min.css,js,min.js,esm.js,d.ts}, dist/wakuframe-core.{css,min.css}, dist/components/*, dist/themes/*`);
-  console.log(`  dist/wakuframe.min.css: raw=${cssRawBytes} B (${fmtKb(cssRawBytes)}), min=${cssMinBytes} B (${fmtKb(cssMinBytes)}), min+gzip=${cssGzipBytes} B (${fmtKb(cssGzipBytes)})`);
-  console.log(`  dist/wakuframe.min.js:  raw=${jsRawBytes} B (${fmtKb(jsRawBytes)}), min=${jsMinBytes} B (${fmtKb(jsMinBytes)}), min+gzip=${jsGzipBytes} B (${fmtKb(jsGzipBytes)})`);
+  console.log(`  Outputs: dist/wakuframe.{css,min.css,js,min.js,esm.js,d.ts}, dist/wakuframe-core.{css,min.css,js,min.js}, dist/components/*, dist/themes/*`);
+  console.log('\nSize Budget Report (gzip bytes from budgets.json):');
+  console.log(formatSizeTable(rows));
+
+  if (failedRows.length > 0) {
+    console.error(`\nBuild failed: ${failedRows.length} output(s) exceeded enforced budgets:`);
+    for (const r of failedRows) {
+      console.error(`  - ${r.file}: ${r.gzipBytes} B > ${r.budgetBytes} B`);
+    }
+    process.exit(1);
+  }
 }
 
 main();

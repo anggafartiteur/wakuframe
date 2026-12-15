@@ -573,7 +573,7 @@ function renderLandingPage(cfg, lang, relRoot) {
 
         sec4Kicker: '03 · Mulai memakai',
         sec4Title: 'Cara memasang Wakuframe hari ini',
-        sec4Lead: 'Gunakan salah satu jalur aktif di bawah ini (tag rilis terbit terakhir saat ini ' + PUBLISHED_TAG + ' sebelum v' + cfg.version + ' di-tag). Paket npm, Packagist, dan PyPI belum dipublikasikan.',
+        sec4Lead: 'Pakai satu berkas lengkap untuk langsung mencoba, atau pasang bagian inti plus komponen yang dipakai saja saat produksi. Gunakan salah satu jalur aktif di bawah ini (rilis ' + PUBLISHED_TAG + ').',
         installGhTitle: '1. Unduh Rilis GitHub',
         installGhDesc: 'Ambil arsip rilis terbit terakhir (' + PUBLISHED_TAG + ') langsung dari GitHub Releases dan salin folder dist/ ke proyekmu.',
         installGhBtn: 'Unduh Rilis ' + PUBLISHED_TAG,
@@ -717,7 +717,7 @@ function renderLandingPage(cfg, lang, relRoot) {
 
         sec4Kicker: '03 · Get started',
         sec4Title: 'Ways to add Wakuframe today',
-        sec4Lead: 'Use any of the working options below (latest published Release and CDN tag is ' + PUBLISHED_TAG + ' while v' + cfg.version + ' awaits tagging). Public registry packages are not published yet.',
+        sec4Lead: 'Use the full download to get started quickly, or load core plus only the pieces you need in production. Pick a working option below (' + PUBLISHED_TAG + ' release).',
         installGhTitle: '1. GitHub Release Download',
         installGhDesc: 'Download the latest published ' + PUBLISHED_TAG + ' release archive from GitHub Releases and copy dist/ into your project.',
         installGhBtn: 'Download ' + PUBLISHED_TAG + ' Release',

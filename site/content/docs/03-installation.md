@@ -8,7 +8,7 @@ slug: installation
 
 ## Ecosystem Decision Matrix
 
-Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runtime dependencies. Every starter under `integrations/` consumes the exact same compiled `dist/` assets with zero CSS or JS forks.
+Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runtime dependencies. Every starter under `integrations/` consumes the exact same compiled `dist/` assets with zero CSS or JS forks. Use the full bundle (`wakuframe.min.{css,js}`) to get started quickly, and switch to `wakuframe-core.min.{css,js}` + needed `dist/components/*` files for leaner production builds.
 
 | Ecosystem | Tier | Install Method Today | Verification Status |
 | --- | --- | --- | --- |

@@ -182,3 +182,13 @@
 - Replaced `data-wk-version` with `data-wk-site-version` across `scripts/site.mjs` templates so `dist/wakuframe.min.js` (`0.3.0`) does not overwrite `0.3.1` in live DOM footers/headers on page load, and added `0.3.1` assertions across all `SITE_PAGES`, `blog/feed.xml`, and Tier 1 hydrated DOM checks in `scripts/qa-site.mjs`. Observed:
   - `node scripts/qa-site.mjs --tier0`: `Tier 0 duration: 1588ms` (`603 passed, 0 failed`)
   - `node scripts/qa-site.mjs --tier1 --pages=index.html,404.html,blog/index.html,id/blog/index.html,blog/what-is-wakuframe-and-why/index.html,id/blog/what-is-wakuframe-and-why/index.html,blog/devlog-building-the-mvp/index.html,id/blog/devlog-building-the-mvp/index.html`: `Tier 1 duration: 15338ms` (`48 passed, 0 failed`)
+
+## Version 0.5.0: Modular Size Budgets & Component Isolation (`size-budget`)
+
+### 34. Machine-Readable `budgets.json`, Core JS Bundle & Enforced Per-Component Caps
+- Monolithic `dist/wakuframe.min.js` reached `7,974 B` (`~218 B` under `8,192 B`), leaving no safe room for upcoming `0.9+` components in a single monolithic JS budget.
+- Rather than silently raising the single-file budget, Wakuframe splits budget governance in `budgets.json`:
+  - **Strictly enforced modular budgets (~20–25% headroom over current measured gzip bytes):** `dist/wakuframe-core.min.css` (`<= 6656 B`), `dist/wakuframe-core.min.js` (`<= 3584 B`, newly built from `config.js` + `icons.js` + `index.js`), every `dist/components/*.min.{css,js}`, and every `dist/themes/*.min.css` (`<= 512 B`). Exceeding any enforced budget fails `node scripts/build.mjs` and `node scripts/qa.mjs` in CI (`fast` job).
+  - **Informational full-bundle ceiling:** `dist/wakuframe.min.css` (`12288 B`) and `dist/wakuframe.min.js` (`8192 B`) remain documented informational ceilings for backward-compatible monolithic installs. Raising an informational ceiling requires a new `DECISIONS.md` entry explaining why.
+- **Component Dependency Rule:** Each component file in `src/css/components/` and `dist/components/` may depend only on `wakuframe-core` (tokens/layers/`config`/`icons`/`index`) and declared entries in `budgets.json`, verified automatically via token scanning and isolated `vm.Script` sandbox checks in `scripts/qa.mjs`.
+- **Production vs. Quick-Start Guidance:** Existing `dist/wakuframe.min.{css,js}`, `wk-*` classes, `--wk-*` tokens, and `window.Wakuframe` APIs remain completely unchanged; quick starts still use the full bundle while production docs recommend `wakuframe-core` + needed `dist/components/*` + `dist/themes/*`.

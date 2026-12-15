@@ -1,0 +1,61 @@
+{
+  "$schemaComment": "Wakuframe gzip byte budgets (measured from minified outputs). Core, per-component, and theme budgets are strictly enforced in build.mjs and qa.mjs. Full monolithic bundle ceilings are informational and require a DECISIONS.md entry before raising.",
+  "core": {
+    "mode": "enforced",
+    "files": {
+      "dist/wakuframe-core.min.css": 6656,
+      "dist/wakuframe-core.min.js": 3584
+    }
+  },
+  "componentsCss": {
+    "mode": "enforced",
+    "default": 3072,
+    "files": {
+      "dist/components/forms.min.css": 2752,
+      "dist/components/data-display.min.css": 3200,
+      "dist/components/feedback.min.css": 2368,
+      "dist/components/bottom-nav.min.css": 896
+    }
+  },
+  "componentsJs": {
+    "mode": "enforced",
+    "default": 2560,
+    "files": {
+      "dist/components/config.min.js": 896,
+      "dist/components/icons.min.js": 1920,
+      "dist/components/sidebar.min.js": 2176,
+      "dist/components/dropdown.min.js": 2112,
+      "dist/components/modal.min.js": 2368,
+      "dist/components/tabs.min.js": 1984,
+      "dist/components/toast.min.js": 2304,
+      "dist/components/index.min.js": 1408
+    }
+  },
+  "themesCss": {
+    "mode": "enforced",
+    "default": 512,
+    "files": {
+      "dist/themes/default.min.css": 512,
+      "dist/themes/dark.min.css": 512,
+      "dist/themes/mint.min.css": 512
+    }
+  },
+  "fullBundle": {
+    "mode": "informational",
+    "files": {
+      "dist/wakuframe.min.css": 12288,
+      "dist/wakuframe.min.js": 8192
+    }
+  },
+  "componentDependencies": {
+    "forms.css": [],
+    "data-display.css": [],
+    "feedback.css": [],
+    "bottom-nav.css": [],
+    "sidebar.js": [],
+    "dropdown.js": [],
+    "modal.js": [],
+    "tabs.js": [],
+    "toast.js": []
+  }
+}
