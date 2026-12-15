@@ -3,6 +3,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { buildColorMatrix } from './lib/color-matrix.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -361,6 +362,16 @@ function checkWcagContrast() {
       failedPair || `All ${pairs.length} pairs >= 4.5:1 (min ${minRatio.toFixed(2)}:1)`
     );
   }
+
+  // [4b] Full Palette x Mode x Hue matrix (3 palettes x 2 modes x 12 hues + roles + dark shadows)
+  const matrix = buildColorMatrix();
+  assert(
+    matrix.ok,
+    'Contrast matrix (3x2x12)',
+    matrix.ok
+      ? `All ${matrix.rows.length} hue states + ${matrix.roleRows.length} role states >= 4.5:1 & ${matrix.surfaceChecks.length} border/shadow sets >= 3.0:1`
+      : matrix.failures.slice(0, 5).join('; ')
+  );
 }
 
 /* ==========================================================================
@@ -1586,6 +1597,65 @@ function checkBehavioralDom() {
     'Minified bundle runtime',
     'dist/wakuframe.min.js hydrates config, injects 34 SVG icons, exposes API, and leaves 0 dangling timers'
   );
+
+  // 7.9 Optional theme-init + Wakuframe.theme API + blocked localStorage fallback
+  const themeEnv = createMockEnvironment();
+  themeEnv.win.localStorage.setItem('wk-theme-prefs', JSON.stringify({ palette: 'candy', mode: 'dark', primary: 'orange', secondary: 'teal' }));
+  const themeCtx = vm.createContext(themeEnv.win);
+  vm.runInContext(readUtf8('dist/components/theme-init.min.js'), themeCtx, { filename: 'theme-init.min.js' });
+  assert(
+    themeEnv.doc.documentElement.getAttribute('data-wk-palette') === 'candy' &&
+      themeEnv.doc.documentElement.getAttribute('data-wk-mode') === 'dark' &&
+      themeEnv.doc.documentElement.getAttribute('data-wk-primary') === 'orange' &&
+      themeEnv.doc.documentElement.getAttribute('data-wk-secondary') === 'teal',
+    'Theme early boot',
+    'theme-init.min.js applies saved palette/mode/primary/secondary before first paint'
+  );
+
+  vm.runInContext(readUtf8('dist/wakuframe-core.min.js'), themeCtx, { filename: 'wakuframe-core.min.js' });
+  vm.runInContext(readUtf8('dist/components/theme.min.js'), themeCtx, { filename: 'theme.min.js' });
+  const themeChanges = [];
+  themeEnv.doc.addEventListener('wk:theme-change', (e) => themeChanges.push(e.detail));
+  const afterSet = themeEnv.win.Wakuframe.theme.set({ palette: 'acid', mode: 'light', primary: 'lime', secondary: 'pink' });
+  assert(
+    afterSet.palette === 'acid' &&
+      themeEnv.doc.documentElement.getAttribute('data-wk-palette') === 'acid' &&
+      themeEnv.doc.documentElement.getAttribute('data-wk-mode') === 'light' &&
+      themeChanges.length === 1,
+    'Wakuframe.theme.set',
+    'theme.set() updates attributes, saves prefs, and dispatches wk:theme-change'
+  );
+  const afterReset = themeEnv.win.Wakuframe.theme.reset();
+  assert(
+    afterReset.palette === 'pop' &&
+      afterReset.mode === 'system' &&
+      themeEnv.doc.documentElement.getAttribute('data-wk-palette') === 'pop' &&
+      !themeEnv.doc.documentElement.hasAttribute('data-wk-primary'),
+    'Wakuframe.theme.reset',
+    'theme.reset() restores pop/system defaults and clears primary/secondary overrides'
+  );
+
+  const blockedEnv = createMockEnvironment();
+  blockedEnv.win.localStorage = {
+    getItem() { throw new Error('SecurityError'); },
+    setItem() { throw new Error('SecurityError'); },
+    removeItem() { throw new Error('SecurityError'); }
+  };
+  const blockedCtx = vm.createContext(blockedEnv.win);
+  let blockedErr = null;
+  try {
+    vm.runInContext(readUtf8('dist/components/theme-init.min.js'), blockedCtx, { filename: 'theme-init.min.js' });
+    vm.runInContext(readUtf8('dist/wakuframe-core.min.js'), blockedCtx, { filename: 'wakuframe-core.min.js' });
+    vm.runInContext(readUtf8('dist/components/theme.min.js'), blockedCtx, { filename: 'theme.min.js' });
+    blockedEnv.win.Wakuframe.theme.set({ palette: 'candy' });
+  } catch (e) {
+    blockedErr = e;
+  }
+  assert(
+    !blockedErr && blockedEnv.doc.documentElement.getAttribute('data-wk-palette') === 'candy',
+    'Blocked storage fallback',
+    'theme-init.min.js and theme.min.js fall back safely when localStorage throws'
+  );
 }
 
 /* ==========================================================================
@@ -1791,12 +1861,24 @@ function checkMobileBudgetsAndMeta() {
     'dist/components/tabs.js',
     'dist/components/toast.js',
     'dist/components/index.js',
+    'dist/components/theme-init.js',
+    'dist/components/theme-init.min.js',
+    'dist/components/theme.js',
+    'dist/components/theme.min.js',
     'dist/themes/default.css',
     'dist/themes/default.min.css',
     'dist/themes/dark.css',
     'dist/themes/dark.min.css',
     'dist/themes/mint.css',
-    'dist/themes/mint.min.css'
+    'dist/themes/mint.min.css',
+    'dist/themes/pop.css',
+    'dist/themes/pop.min.css',
+    'dist/themes/candy.css',
+    'dist/themes/candy.min.css',
+    'dist/themes/acid.css',
+    'dist/themes/acid.min.css',
+    'dist/themes/palettes.css',
+    'dist/themes/palettes.min.css'
   ];
   const missingArtifacts = expectedArtifacts.filter((rel) => !fs.existsSync(path.join(ROOT_DIR, rel)));
   assert(

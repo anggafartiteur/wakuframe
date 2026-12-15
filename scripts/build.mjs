@@ -45,6 +45,11 @@ const CSS_FILES = [
   'src/css/utilities.css'
 ];
 
+const COMPONENT_JS_FILES = [
+  'src/js/theme-init.js',
+  'src/js/theme.js'
+];
+
 const JS_FILES = [
   'src/js/config.js',
   'src/js/icons.js',
@@ -516,7 +521,48 @@ export type WakuframeEventName =
   | 'wk:modal:open'
   | 'wk:modal:close'
   | 'wk:tab:change'
-  | 'wk:toast:show';
+  | 'wk:toast:show'
+  | 'wk:theme-change';
+
+export type ThemePalette = 'pop' | 'candy' | 'acid';
+export type ThemeMode = 'light' | 'dark' | 'system';
+export type ThemeHue =
+  | 'blue'
+  | 'azure'
+  | 'indigo'
+  | 'purple'
+  | 'pink'
+  | 'red'
+  | 'orange'
+  | 'yellow'
+  | 'lime'
+  | 'green'
+  | 'teal'
+  | 'cyan';
+
+export interface ThemeOptions {
+  palette?: ThemePalette;
+  mode?: ThemeMode;
+  primary?: ThemeHue | null;
+  secondary?: ThemeHue | null;
+}
+
+export interface ThemeState {
+  palette: ThemePalette;
+  mode: ThemeMode;
+  resolvedMode: 'light' | 'dark';
+  primary: ThemeHue | null;
+  secondary: ThemeHue | null;
+}
+
+export interface WakuframeThemeApi {
+  readonly PALETTES: ThemePalette[];
+  readonly MODES: ThemeMode[];
+  readonly HUES: ThemeHue[];
+  get: () => ThemeState;
+  set: (options: ThemeOptions) => ThemeState;
+  reset: () => ThemeState;
+}
 
 export interface WakuframeEventMap {
   'wk:sidebar:open': CustomEvent<{ sidebar: HTMLElement; trigger: HTMLElement | null }>;
@@ -533,6 +579,7 @@ export interface WakuframeEventMap {
     variant: ToastVariant;
     duration: number;
   }>;
+  'wk:theme-change': CustomEvent<ThemeState>;
 }
 
 export interface WakuframeApi {
@@ -558,6 +605,7 @@ export interface WakuframeApi {
   register: (name: string, plugin: WakuframePlugin) => void;
   init: (root?: WakuframeRoot) => void;
   destroy: (root?: WakuframeRoot) => void;
+  theme?: WakuframeThemeApi;
 }
 
 export declare const config: WakuframeConfig;
@@ -741,6 +789,11 @@ function main() {
       writeCssPair(path.join(distThemesDir, fileName), content);
       measuredEntries.push([`dist/themes/${fileName.replace(/\.css$/, '.min.css')}`, content]);
     }
+    const paletteSet = concatFiles(['themes/pop.css', 'themes/candy.css', 'themes/acid.css']);
+    if (paletteSet.included.length === 3) {
+      writeCssPair(path.join(distThemesDir, 'palettes.css'), paletteSet.content);
+      measuredEntries.push(['dist/themes/palettes.min.css', paletteSet.content]);
+    }
   }
 
   // 6. Build full JS IIFE bundle, core-only JS bundle, per-component JS, ESM wrapper, and TypeScript types
@@ -754,7 +807,7 @@ function main() {
   writeJsPair(path.join(DIST_DIR, 'wakuframe-core.js'), coreJsResult.content);
   measuredEntries.push(['dist/wakuframe-core.min.js', coreJsResult.content]);
 
-  for (const relPath of JS_FILES) {
+  for (const relPath of [...JS_FILES, ...COMPONENT_JS_FILES]) {
     const absPath = path.join(ROOT_DIR, relPath);
     if (!fs.existsSync(absPath)) continue;
     const raw = fs.readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');

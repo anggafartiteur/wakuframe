@@ -28,7 +28,9 @@
       "dist/components/modal.min.js": 2368,
       "dist/components/tabs.min.js": 1984,
       "dist/components/toast.min.js": 2304,
-      "dist/components/index.min.js": 1408
+      "dist/components/index.min.js": 1408,
+      "dist/components/theme-init.min.js": 640,
+      "dist/components/theme.min.js": 1856
     }
   },
   "themesCss": {
@@ -37,7 +39,11 @@
     "files": {
       "dist/themes/default.min.css": 512,
       "dist/themes/dark.min.css": 512,
-      "dist/themes/mint.min.css": 512
+      "dist/themes/mint.min.css": 512,
+      "dist/themes/pop.min.css": 1216,
+      "dist/themes/candy.min.css": 1024,
+      "dist/themes/acid.min.css": 1024,
+      "dist/themes/palettes.min.css": 2368
     }
   },
   "fullBundle": {
@@ -56,6 +62,8 @@
     "dropdown.js": [],
     "modal.js": [],
     "tabs.js": [],
-    "toast.js": []
+    "toast.js": [],
+    "theme-init.js": [],
+    "theme.js": []
   }
 }
