@@ -31,7 +31,48 @@ export type WakuframeEventName =
   | 'wk:modal:open'
   | 'wk:modal:close'
   | 'wk:tab:change'
-  | 'wk:toast:show';
+  | 'wk:toast:show'
+  | 'wk:theme-change';
+
+export type ThemePalette = 'pop' | 'candy' | 'acid';
+export type ThemeMode = 'light' | 'dark' | 'system';
+export type ThemeHue =
+  | 'blue'
+  | 'azure'
+  | 'indigo'
+  | 'purple'
+  | 'pink'
+  | 'red'
+  | 'orange'
+  | 'yellow'
+  | 'lime'
+  | 'green'
+  | 'teal'
+  | 'cyan';
+
+export interface ThemeOptions {
+  palette?: ThemePalette;
+  mode?: ThemeMode;
+  primary?: ThemeHue | null;
+  secondary?: ThemeHue | null;
+}
+
+export interface ThemeState {
+  palette: ThemePalette;
+  mode: ThemeMode;
+  resolvedMode: 'light' | 'dark';
+  primary: ThemeHue | null;
+  secondary: ThemeHue | null;
+}
+
+export interface WakuframeThemeApi {
+  readonly PALETTES: ThemePalette[];
+  readonly MODES: ThemeMode[];
+  readonly HUES: ThemeHue[];
+  get: () => ThemeState;
+  set: (options: ThemeOptions) => ThemeState;
+  reset: () => ThemeState;
+}
 
 export interface WakuframeEventMap {
   'wk:sidebar:open': CustomEvent<{ sidebar: HTMLElement; trigger: HTMLElement | null }>;
@@ -48,6 +89,7 @@ export interface WakuframeEventMap {
     variant: ToastVariant;
     duration: number;
   }>;
+  'wk:theme-change': CustomEvent<ThemeState>;
 }
 
 export interface WakuframeApi {
@@ -73,6 +115,7 @@ export interface WakuframeApi {
   register: (name: string, plugin: WakuframePlugin) => void;
   init: (root?: WakuframeRoot) => void;
   destroy: (root?: WakuframeRoot) => void;
+  theme?: WakuframeThemeApi;
 }
 
 export declare const config: WakuframeConfig;

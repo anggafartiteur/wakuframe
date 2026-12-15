@@ -1,0 +1,152 @@
+/*
+ * Wakuframe Palette: Candy Pastel
+ * Soft pastel fills with crisp dark borders on peach-cream paper (Light & Dark).
+ * Usage: <html data-wk-palette="candy" data-wk-mode="light|dark|system">
+ */
+
+@layer overrides {
+  [data-wk-palette="candy"] {
+    --wk-neutral-paper: #FFF7EE;
+    --wk-color-bg: var(--wk-role-paper);
+    --wk-color-surface: var(--wk-neutral-white);
+    --wk-color-ink: var(--wk-neutral-black);
+    --wk-color-ink-inverse: var(--wk-neutral-white);
+    --wk-color-border: var(--wk-neutral-black);
+    --wk-color-shadow: var(--wk-neutral-black);
+
+    /* Candy Pastel Hue Scales (Light) */
+    --wk-hue-blue-fill: #9DC2FF;
+    --wk-hue-blue-ink: #3B5FA6;
+    --wk-hue-azure-fill: #9AD9FF;
+    --wk-hue-azure-ink: #2C6A94;
+    --wk-hue-indigo-fill: #B8A1FF;
+    --wk-hue-indigo-ink: #5D48A8;
+    --wk-hue-purple-fill: #D6ACFF;
+    --wk-hue-purple-ink: #754A9E;
+    --wk-hue-pink-fill: #FFB5C8;
+    --wk-hue-pink-ink: #9E435D;
+    --wk-hue-red-fill: #FF9AA2;
+    --wk-hue-red-ink: #A83E49;
+    --wk-hue-orange-fill: #FFC48C;
+    --wk-hue-orange-ink: #96541C;
+    --wk-hue-yellow-fill: #FFE08A;
+    --wk-hue-yellow-ink: #785F12;
+    --wk-hue-lime-fill: #CCF58C;
+    --wk-hue-lime-ink: #4C6E15;
+    --wk-hue-green-fill: #A7F0C5;
+    --wk-hue-green-ink: #1F7347;
+    --wk-hue-teal-fill: #99EFE0;
+    --wk-hue-teal-ink: #186E62;
+    --wk-hue-cyan-fill: #A3ECFA;
+    --wk-hue-cyan-ink: #1F6B7A;
+
+    /* Palette Role Defaults */
+    --wk-role-success-fill: #A7F0C5;
+    --wk-role-success-on-fill: var(--wk-neutral-black);
+    --wk-role-success-ink: #1F7347;
+
+    --wk-role-warning-fill: #FFE08A;
+    --wk-role-warning-on-fill: var(--wk-neutral-black);
+    --wk-role-warning-ink: #785F12;
+
+    --wk-role-danger-fill: #FF9AA2;
+    --wk-role-danger-on-fill: var(--wk-neutral-black);
+    --wk-role-danger-ink: #A83E49;
+
+    --wk-role-info-fill: #9AD9FF;
+    --wk-role-info-on-fill: var(--wk-neutral-black);
+    --wk-role-info-ink: #2C6A94;
+  }
+
+  :where([data-wk-palette="candy"]):not([data-wk-primary]) {
+    --wk-role-primary-fill: #B8A1FF;
+    --wk-role-primary-on-fill: var(--wk-neutral-black);
+    --wk-role-primary-ink: #5D48A8;
+  }
+
+  :where([data-wk-palette="candy"]):not([data-wk-secondary]) {
+    --wk-role-secondary-fill: #FFB5C8;
+    --wk-role-secondary-on-fill: var(--wk-neutral-black);
+    --wk-role-secondary-ink: #9E435D;
+  }
+
+  [data-wk-palette="candy"][data-wk-mode="dark"] {
+    --wk-neutral-paper: #17131D;
+    --wk-color-surface: #221C2A;
+    --wk-color-surface-subtle: #2F2838;
+    --wk-color-surface-muted: #3E354A;
+    --wk-color-ink: #FAF5F0;
+    --wk-color-ink-muted: #CCC0D4;
+    --wk-color-ink-inverse: #111111;
+    --wk-color-border: #F2EBF8;
+    --wk-color-shadow: #85759E;
+    --wk-color-backdrop: rgba(12, 8, 16, 0.74);
+
+    --wk-hue-blue-ink: #A8C9FF;
+    --wk-hue-azure-ink: #A6DEFF;
+    --wk-hue-indigo-ink: #C3B0FF;
+    --wk-hue-purple-ink: #DFBDFF;
+    --wk-hue-pink-ink: #FFC2D2;
+    --wk-hue-red-ink: #FFA6AD;
+    --wk-hue-orange-ink: #FFCCA0;
+    --wk-hue-yellow-ink: #FFE499;
+    --wk-hue-lime-ink: #D4F79C;
+    --wk-hue-green-ink: #B3F2CE;
+    --wk-hue-teal-ink: #A6F2E5;
+    --wk-hue-cyan-ink: #B0EFFB;
+
+    --wk-role-success-ink: #B3F2CE;
+    --wk-role-warning-ink: #FFE499;
+    --wk-role-danger-ink: #FFA6AD;
+    --wk-role-info-ink: #A6DEFF;
+  }
+
+  :where([data-wk-palette="candy"][data-wk-mode="dark"]):not([data-wk-primary]) {
+    --wk-role-primary-ink: #C3B0FF;
+  }
+
+  :where([data-wk-palette="candy"][data-wk-mode="dark"]):not([data-wk-secondary]) {
+    --wk-role-secondary-ink: #FFC2D2;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    [data-wk-palette="candy"]:not([data-wk-mode="light"]):not([data-wk-mode="dark"]) {
+      --wk-neutral-paper: #17131D;
+      --wk-color-surface: #221C2A;
+      --wk-color-surface-subtle: #2F2838;
+      --wk-color-surface-muted: #3E354A;
+      --wk-color-ink: #FAF5F0;
+      --wk-color-ink-muted: #CCC0D4;
+      --wk-color-ink-inverse: #111111;
+      --wk-color-border: #F2EBF8;
+      --wk-color-shadow: #85759E;
+      --wk-color-backdrop: rgba(12, 8, 16, 0.74);
+
+      --wk-hue-blue-ink: #A8C9FF;
+      --wk-hue-azure-ink: #A6DEFF;
+      --wk-hue-indigo-ink: #C3B0FF;
+      --wk-hue-purple-ink: #DFBDFF;
+      --wk-hue-pink-ink: #FFC2D2;
+      --wk-hue-red-ink: #FFA6AD;
+      --wk-hue-orange-ink: #FFCCA0;
+      --wk-hue-yellow-ink: #FFE499;
+      --wk-hue-lime-ink: #D4F79C;
+      --wk-hue-green-ink: #B3F2CE;
+      --wk-hue-teal-ink: #A6F2E5;
+      --wk-hue-cyan-ink: #B0EFFB;
+
+      --wk-role-success-ink: #B3F2CE;
+      --wk-role-warning-ink: #FFE499;
+      --wk-role-danger-ink: #FFA6AD;
+      --wk-role-info-ink: #A6DEFF;
+    }
+
+    :where([data-wk-palette="candy"]):not([data-wk-mode="light"]):not([data-wk-mode="dark"]):not([data-wk-primary]) {
+      --wk-role-primary-ink: #C3B0FF;
+    }
+
+    :where([data-wk-palette="candy"]):not([data-wk-mode="light"]):not([data-wk-mode="dark"]):not([data-wk-secondary]) {
+      --wk-role-secondary-ink: #FFC2D2;
+    }
+  }
+}
