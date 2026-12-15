@@ -12,8 +12,8 @@ Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runti
 
 | Ecosystem | Tier | Install Method Today | Verification Status |
 | --- | --- | --- | --- |
-| Plain HTML / Static (`file://`) | Tier 1 | Copy `dist/` from GitHub Release `v0.2.0` | Verified (`qa.mjs`, `qa-render.mjs`, `integrations/plain-html/index.html` in Chromium) |
-| CDN (jsDelivr via GitHub) | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/...` | Verified starter HTML & docs (`cdn.jsdelivr.net/npm` coming soon) |
+| Plain HTML / Static (`file://`) | Tier 1 | Copy `dist/` from latest published GitHub Release (`v0.2.0`) | Verified (`qa.mjs`, `qa-render.mjs`, `integrations/plain-html/index.html` in Chromium) |
+| CDN (jsDelivr via GitHub) | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/...` (latest published tag) | Verified starter HTML & docs (`cdn.jsdelivr.net/npm` coming soon) |
 | npm (Package Manager) | Tier 1 | Coming soon — not yet published (local `npm pack` tarball tested) | Verified via local `npm pack` + Vite 8 build; registry publish coming soon |
 | Node Frameworks (Vite, Next.js, Nuxt, SvelteKit, Astro, Express) | Tier 1 | Local tarball or copied `dist/` (npm package coming soon) | Vite build verified via local tarball; Next.js, Nuxt, SvelteKit, Astro, Express starters not verified |
 | PHP / Laravel / CodeIgniter | Tier 1 | Copy `dist/` or Composer path repo (Packagist coming soon) | Verified (`composer validate --strict`, `php -l`, `wakuframe-publish`, PHP CLI render); full Laravel/CI apps not verified |
@@ -46,7 +46,7 @@ Until `wakuframe` is published to npm, generate a local tarball from a cloned re
 git clone https://github.com/anggafartiteur/wakuframe.git
 cd wakuframe
 npm pack
-# Produces wakuframe-0.2.0.tgz
+# Produces wakuframe-0.3.2.tgz
 ```
 
 In a Vite or TypeScript project consuming that tarball:

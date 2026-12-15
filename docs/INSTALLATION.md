@@ -1,4 +1,4 @@
-# Installing Wakuframe (`v0.2.0`)
+# Installing Wakuframe (`v0.3.2`)
 
 Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runtime dependencies. Choose the tier that matches your stack.
 
@@ -8,8 +8,8 @@ Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runti
 
 | Ecosystem | Tier | Recommended Install Method | Starter / Guide Link | Verification Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Plain HTML / Static (`file://`)** | Tier 1 | Download from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.2.0) and copy `dist/wakuframe.min.css` + `dist/wakuframe.min.js` | [`integrations/plain-html/README.md`](../integrations/plain-html/README.md) | Verified (`qa.mjs`, `qa-render.mjs`, and `integrations/plain-html/index.html` Playwright Chromium smoke test) |
-| **CDN (jsDelivr via GitHub)** | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/...` with `sha384` SRI integrity | [`integrations/cdn/README.md`](../integrations/cdn/README.md) | Verified starter HTML & docs (`cdn.jsdelivr.net/npm` coming soon) |
+| **Plain HTML / Static (`file://`)** | Tier 1 | Download from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.2.0) (latest published tag `v0.2.0`) and copy `dist/wakuframe.min.css` + `dist/wakuframe.min.js` | [`integrations/plain-html/README.md`](../integrations/plain-html/README.md) | Verified (`qa.mjs`, `qa-render.mjs`, and `integrations/plain-html/index.html` Playwright Chromium smoke test) |
+| **CDN (jsDelivr via GitHub)** | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.2.0/dist/...` (latest published tag) with `sha384` SRI integrity | [`integrations/cdn/README.md`](../integrations/cdn/README.md) | Verified starter HTML & docs (`cdn.jsdelivr.net/npm` coming soon) |
 | **npm (Package Manager)** | Tier 1 | **Coming soon** (not yet published to npm; local tarball tested with `npm pack`) | [`integrations/npm/README.md`](../integrations/npm/README.md) | Verified via local `npm pack` + Vite 8 build; registry publish coming soon |
 | **Node Frameworks** (Vite, Next.js, Nuxt, SvelteKit, Astro, Express) | Tier 1 | Local tarball / copied `dist/` (npm package coming soon) | [`integrations/node-frameworks/README.md`](../integrations/node-frameworks/README.md) | Vite build verified via local tarball; Next.js, Nuxt, SvelteKit, Astro, Express starters not verified |
 | **PHP / Laravel / CodeIgniter** | Tier 1 | Copy `dist/` or Composer path repo (`integrations/php/`; Packagist coming soon) | [`integrations/php/README.md`](../integrations/php/README.md) | Verified (`composer validate --strict`, `php -l`, `wakuframe-publish`, `Assets` + CI layout PHP CLI render); Laravel/CI full apps not verified |
@@ -58,7 +58,7 @@ Available theme overrides (`dist/themes/`):
 ```sh
 # Inside a local clone of https://github.com/anggafartiteur/wakuframe
 npm pack
-# Then install the generated wakuframe-0.2.0.tgz in your project
+# Then install the generated wakuframe-0.3.2.tgz in your project
 ```
 
 Import the compiled CSS and either the IIFE global bundle or the typed ESM module (`dist/wakuframe.esm.js` + `dist/wakuframe.d.ts`):

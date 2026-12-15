@@ -1,6 +1,6 @@
 ---
 title: Changelog & Versioning
-description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 and v0.2.0 releases.
+description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.3.2 releases.
 group: Reference
 order: 12
 slug: changelog-versioning
@@ -10,11 +10,21 @@ slug: changelog-versioning
 
 Wakuframe follows Semantic Versioning (`0.MINOR.PATCH` while pre-1.0) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) formatting in [CHANGELOG.md]({{root}}CHANGELOG.md).
 
-- **Pre-1.0 status (`v0.2.0`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
+- **Pre-1.0 status (`v0.3.2`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
 - **API stability surface:** Within a `0.x` minor series (and across `1.x+` major releases), public `.wk-*` class names, semantic `--wk-*` tokens, `data-wk-*` attribute hooks, `window.Wakuframe` methods, and `wk:*` custom event names are treated as public API and will not be changed without a deprecation notice in `CHANGELOG.md`.
-- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.2.0`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
+- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.3.2`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
 
 ## Release Summary
+
+### `v0.3.2` (2026-12-15)
+
+- **Version & Install Link Alignment:** Updated `package.json`, `wakuframe.config.json`, `dist/`, footers, `README.md`, and docs to `0.3.2`, while keeping public CDN and Release links pinned to the latest existing tag (`v0.2.0`) until `v0.3.2` is tagged.
+- **Per-Language Feeds & Friendly Blog Tags:** Split RSS feeds into `/blog/feed.xml` (EN) and `/id/blog/feed.xml` (ID) with build-time `lastBuildDate`, renamed tags to `story`, `looks`, `mobile`, `devlog`, `release` with redirect stubs on old tag URLs, and shortened Indonesian post titles.
+- **Plain Landing Copy:** Reordered Get Started (`1`, `2`, `3`), updated hero/stat tiles/Section 04/Roadmap wording in EN and ID, enforced first-person voice (`I`/`aku`), and expanded the non-technical avoided-terms check.
+
+### `v0.3.1` (2026-12-15)
+
+- **Site Copy, Compact Gallery & Blog Voice:** Rewrote public copy for plain readability, replaced tall mobile screenshots with `1024x768` `4:3` crops in a single-row swipeable gallery, and rewrote the 4 seed devlogs in first-person voice.
 
 ### `v0.2.0` (2026-12-14)
 

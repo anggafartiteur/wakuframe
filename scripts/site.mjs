@@ -10,6 +10,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const SITE_BASE_URL = 'https://anggafartiteur.github.io/wakuframe';
 const REPO_URL = 'https://github.com/anggafartiteur/wakuframe';
 const TRAKTEER_URL = 'https://trakteer.id/anggafartiteur';
+const PUBLISHED_TAG = 'v0.2.0';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(ROOT_DIR, relPath), 'utf8'));
@@ -476,9 +477,9 @@ function renderLandingPage(cfg, lang, relRoot) {
   const isId = lang === 'id';
   const idPrefix = isId ? 'id-' : '';
   const demoUrl = isId ? 'demo/index.html' : 'demo/index.html';
-  const releaseUrl = `${REPO_URL}/releases/tag/v${cfg.version}`;
-  const cdnCssUrl = `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v${cfg.version}/dist/wakuframe.min.css`;
-  const cdnJsUrl = `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v${cfg.version}/dist/wakuframe.min.js`;
+  const releaseUrl = `${REPO_URL}/releases/tag/${PUBLISHED_TAG}`;
+  const cdnCssUrl = `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@${PUBLISHED_TAG}/dist/wakuframe.min.css`;
+  const cdnJsUrl = `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@${PUBLISHED_TAG}/dist/wakuframe.min.js`;
 
   const cdnSnippet = `&lt;link rel="stylesheet" href="${escapeHtml(cdnCssUrl)}"&gt;
 &lt;script src="${escapeHtml(cdnJsUrl)}" defer&gt;&lt;/script&gt;`;
@@ -571,12 +572,12 @@ function renderLandingPage(cfg, lang, relRoot) {
 
         sec4Kicker: '03 · Mulai memakai',
         sec4Title: 'Cara memasang Wakuframe hari ini',
-        sec4Lead: 'Gunakan jalur yang sudah aktif di bawah ini. Paket registri publik (npm, Packagist, PyPI) belum dipublikasikan.',
+        sec4Lead: 'Gunakan jalur yang sudah aktif di bawah ini (tag Rilis/CDN terbit terakhir adalah ' + PUBLISHED_TAG + ' sebelum v' + cfg.version + ' di-tag). Paket registri publik (npm, Packagist, PyPI) belum dipublikasikan.',
         installGhTitle: '1. Unduh Rilis GitHub',
-        installGhDesc: 'Ambil arsip rilis v' + cfg.version + ' langsung dari GitHub Releases dan salin folder dist/ ke proyek Anda.',
-        installGhBtn: 'Unduh Rilis v' + cfg.version,
+        installGhDesc: 'Ambil arsip rilis terbit terakhir (' + PUBLISHED_TAG + ') langsung dari GitHub Releases dan salin folder dist/ ke proyek Anda.',
+        installGhBtn: 'Unduh Rilis ' + PUBLISHED_TAG,
         installCdnTitle: '2. CDN jsDelivr (Jalur GitHub)',
-        installCdnCodeTitle: 'HTML · CDN jsDelivr v' + cfg.version,
+        installCdnCodeTitle: 'HTML · CDN jsDelivr ' + PUBLISHED_TAG,
         installHtmlTitle: '3. Salin HTML Polos (dist/)',
         installHtmlCodeTitle: 'HTML · Templat Minimal file://',
         copyBtn: 'Salin',
@@ -714,12 +715,12 @@ function renderLandingPage(cfg, lang, relRoot) {
 
         sec4Kicker: '03 · Get started',
         sec4Title: 'Ways to add Wakuframe today',
-        sec4Lead: 'Use any of the working options below. Public package registry releases (npm, Packagist, PyPI) are not published yet.',
+        sec4Lead: 'Use any of the working options below (latest published Release/CDN tag is ' + PUBLISHED_TAG + ' while v' + cfg.version + ' awaits tagging). Public package registry releases (npm, Packagist, PyPI) are not published yet.',
         installGhTitle: '1. GitHub Release Download',
-        installGhDesc: 'Download the v' + cfg.version + ' release archive from GitHub Releases and copy dist/ into your project.',
-        installGhBtn: 'Download v' + cfg.version + ' Release',
+        installGhDesc: 'Download the latest published ' + PUBLISHED_TAG + ' release archive from GitHub Releases and copy dist/ into your project.',
+        installGhBtn: 'Download ' + PUBLISHED_TAG + ' Release',
         installCdnTitle: '2. jsDelivr CDN (GitHub Path)',
-        installCdnCodeTitle: 'HTML · jsDelivr GitHub CDN v' + cfg.version,
+        installCdnCodeTitle: 'HTML · jsDelivr GitHub CDN ' + PUBLISHED_TAG,
         installHtmlTitle: '3. Plain HTML Copy (dist/)',
         installHtmlCodeTitle: 'HTML · Minimal file:// Template',
         copyBtn: 'Copy',
@@ -979,7 +980,7 @@ function renderLandingPage(cfg, lang, relRoot) {
           <div class="wk-card">
             <header class="wk-card-header">
               <h3 class="wk-card-title">${escapeHtml(copyText.installCdnTitle)}</h3>
-              <span class="wk-badge wk-badge--primary">v${escapeHtml(cfg.version)}</span>
+              <span class="wk-badge wk-badge--primary">${escapeHtml(PUBLISHED_TAG)}</span>
             </header>
             <div class="wk-card-body">
               <div class="wk-code-block">

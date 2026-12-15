@@ -3,9 +3,9 @@
   <channel>
     <title>Wakuframe Blog</title>
     <link>https://anggafartiteur.github.io/wakuframe/blog/</link>
-    <description>Notes and devlogs I write while building Wakuframe — a free, open-source admin UI kit (still pre-1.0, v0.3.1).</description>
+    <description>Notes and devlogs I write while building Wakuframe — a free, open-source admin UI kit (still pre-1.0, v0.3.2).</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 03:20:19 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 03:38:24 GMT</lastBuildDate>
     <atom:link href="https://anggafartiteur.github.io/wakuframe/blog/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Devlog: Building the MVP Through v0.2.0</title>

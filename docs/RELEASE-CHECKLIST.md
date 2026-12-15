@@ -1,6 +1,8 @@
-# Wakuframe Pre-Release Checklist (`v0.2.0`)
+# Wakuframe Pre-Release Checklist (`v0.3.2`)
 
 Complete every section below in order before publishing a Wakuframe release to package registries, CDNs, or GitHub Releases.
+
+> **Current live install pointer policy:** Before `v0.3.2` is tagged and pushed on GitHub, all public download and CDN URLs (`releases/tag/v0.2.0` and `@v0.2.0`) point to the latest existing remote tag (`v0.2.0`). Only flip them to `@v0.3.2` after the tag exists on `origin`.
 
 ---
 
@@ -30,9 +32,9 @@ Verify availability and clear conflicts before registering or announcing package
 
 ## 3. Version Consistency, Package Contents & License Checks
 
-- [ ] **Single-Source Version Alignment:** Verify all manifests match the target release version (`0.2.0`):
-  - `package.json` (`"version": "0.2.0"`)
-  - `wakuframe.config.json` (`"version"` — ensure updated to `"0.2.0"` before running `node scripts/build.mjs` so `src/js/config.js` and `dist/` reflect `0.2.0`)
+- [ ] **Single-Source Version Alignment:** Verify all manifests match the target release version (`0.3.2`):
+  - `package.json` (`"version": "0.3.2"`)
+  - `wakuframe.config.json` (`"version"` — updated to `"0.3.2"` before running `node scripts/build.mjs` so `src/js/config.js` and `dist/` reflect `0.3.2`)
   - `composer.json` (if publishing to Packagist)
   - `integrations/python/pyproject.toml` (`version = "0.2.0"`) and `integrations/python/wakuframe_static/__init__.py` (`__version__ = "0.2.0"`)
   - `integrations/java-spring/pom.xml` (`<version>0.2.0</version>`)
@@ -85,12 +87,45 @@ Run the full build and headless Chromium QA suite after all version/documentatio
 
 ## 5. Tagging & Release Notes
 
-- [ ] **Update `CHANGELOG.md`:** Confirm `## [0.2.0]` (date, `Added`, `Changed`, `Fixed`, `Security` sections) accurately reflects all shipped changes and link comparisons at bottom.
+- [ ] **Update `CHANGELOG.md`:** Confirm `## [0.3.2]` accurately reflects all shipped changes.
 - [ ] **Clean Working Tree Commit:** Commit release prep changes (`git status` clean, no untracked `debug.log` or temporary files).
-- [ ] **Signed Git Tag:** Create and push annotated/signed tag:
-  ```sh
-  git tag -s v0.2.0 -m "Release v0.2.0"
-  git push origin main v0.2.0
-  ```
-- [ ] **Publish Packages:** Publish npm (`npm publish --provenance --access public`) and any enabled Tier 2 registry artifacts, then verify CDN availability (`jsdelivr` / `unpkg`) and `sha384` hashes.
-- [ ] **GitHub Release:** Create GitHub Release for `v0.2.0` attaching release tarball + `SHA256SUMS` / `sha384` SRI snippets + changelog summary.
+- [ ] **Tag & Push (only after explicit owner approval):** Run the commands below once `main` passes all checks.
+
+## Post-Approval Commands for `v0.3.2`
+
+Run these commands from a clean `main` checkout once the `v0.3.2` release changes are approved:
+
+```powershell
+# 1. Confirm you are on latest main
+git checkout main
+git pull --ff-only origin main
+
+# 2. Create and push the annotated release tag
+git tag -a v0.3.2 -m "Release v0.3.2"
+git push origin v0.3.2
+
+# 3. Package dist/ and generate SHA384 SRI hashes for release notes
+Compress-Archive -Path dist\*, LICENSE, README.md, THIRD-PARTY-NOTICES.md, CHANGELOG.md -DestinationPath wakuframe-v0.3.2-dist.zip -Force
+Get-ChildItem dist\wakuframe.min.css, dist\wakuframe.min.js, dist\themes\*.min.css | ForEach-Object {
+  $bytes = [System.IO.File]::ReadAllBytes($_.FullName)
+  $sha = [System.Security.Cryptography.SHA384]::Create()
+  $hash = [Convert]::ToBase64String($sha.ComputeHash($bytes))
+  "$($_.Name)  sha384-$hash"
+}
+
+# 4. Create the GitHub Release with dist archive attached
+gh release create v0.3.2 wakuframe-v0.3.2-dist.zip `
+  --title "Wakuframe v0.3.2" `
+  --notes-file CHANGELOG.md
+```
+
+### Install Snippets to Flip from `@v0.2.0` to `@v0.3.2` Once the Tag Exists
+
+After `v0.3.2` is tagged and the GitHub Release is published, update these files from `v0.2.0` -> `v0.3.2` and rebuild the static site (`node scripts/site.mjs`):
+
+1. `scripts/site.mjs`: update `const PUBLISHED_TAG = 'v0.2.0';` -> `'v0.3.2'` (automatically updates `index.html` and `id/index.html` GitHub Release links and jsDelivr CSS/JS snippets).
+2. `README.md`: jsDelivr CSS/JS `@v0.2.0` URLs and GitHub Releases `@v0.2.0` links.
+3. `site/content/docs/02-quick-start.md`: GitHub Releases `releases/tag/v0.2.0` links and jsDelivr `@v0.2.0` CSS/JS/theme URLs.
+4. `site/content/docs/03-installation.md` & `docs/INSTALLATION.md`: Plain HTML Release link and jsDelivr `@v0.2.0` table/example URLs.
+5. `integrations/cdn/README.md` & `integrations/plain-html/README.md`: pinned `@v0.2.0` CDN and Release download URLs.
+6. Verify CDN URLs return HTTP `200`, run `node scripts/site.mjs` + `node scripts/qa-site.mjs --tier0`, commit, and merge via PR.

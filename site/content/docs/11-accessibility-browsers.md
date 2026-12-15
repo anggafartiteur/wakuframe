@@ -52,7 +52,7 @@ For current scope limits, see [KNOWN-ISSUES.md]({{root}}KNOWN-ISSUES.md).
 
 `scripts/qa.mjs` enforces strict compressed payload budgets on every build (`node scripts/build.mjs`):
 
-| Bundle | QA Budget | Observed (`v0.2.0`) |
+| Bundle | QA Budget | Observed (`v0.3.2`) |
 | --- | --- | --- |
 | `dist/wakuframe.min.css` (gzip) | `<= 12.00 KB` (`12288 B`) | `10154 B` (`9.92 KB`) |
 | `dist/wakuframe.min.js` (gzip) | `<= 8.00 KB` (`8192 B`) | `7921 B` (`7.74 KB`) |
