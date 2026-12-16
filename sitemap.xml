@@ -164,6 +164,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/docs/colors/" />
   </url>
   <url>
+    <loc>https://anggafartiteur.github.io/wakuframe/docs/make-your-own-palette/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/docs/make-your-own-palette/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/docs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anggafartiteur.github.io/wakuframe/docs/make-your-own-palette/" />
+  </url>
+  <url>
     <loc>https://anggafartiteur.github.io/wakuframe/docs/components-forms/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://anggafartiteur.github.io/wakuframe/docs/components-forms/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://anggafartiteur.github.io/wakuframe/id/docs/" />

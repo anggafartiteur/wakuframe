@@ -29,6 +29,17 @@ All tables below are generated directly from the CSS token and theme files durin
 
 <!-- GENERATED:COLOR_MATRIX_TABLES -->
 
+## 11-Step OKLCH Hue Scales
+
+Every hue family exposes an 11-step ramp (`50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `900`, `950`) generated at build time in OKLCH from the palette JSON files (`palettes/{pop,candy,acid}.json`) and shipped in both the full CSS bundle and the optional `dist/colors/scales.min.css` file:
+
+- **Anchors stay exact:** Step `400` equals the shipped `fill`, step `700` equals the shipped light `ink`, and step `300` equals the shipped dark `ink`.
+- **Component rule:** Library components still read only semantic roles (`--wk-role-*`) and neutrals, never numbered scale steps. Use `--wk-hue-<name>-<step>` when authoring your own custom components or overrides.
+
+<!-- GENERATED:COLOR_SCALE_TABLES -->
+
+> **Browser support note for `color-mix()`:** Semantic hover and soft tint tokens (`--wk-color-*-hover`, `--wk-color-*-soft`) use CSS `color-mix(in srgb, ...)` cleanly without duplicate static fallbacks, requiring **Chrome 111+**, **Firefox 113+**, or **Safari 16.2+**.
+
 ## Theme and Customization
 
 You can control the active palette, light/dark preference, and main/secondary hue either declaratively via `<html>` attributes or programmatically with `Wakuframe.theme`.

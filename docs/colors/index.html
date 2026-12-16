@@ -90,6 +90,12 @@
                 <span class="wk-nav-text">Colors</span>
               </a>
             </li>
+            <li>
+              <a href="../../docs/make-your-own-palette/index.html" class="wk-nav-link">
+                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
+                <span class="wk-nav-text">Make Your Own Palette</span>
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -428,6 +434,75 @@
     </tbody>
   </table>
 </div>
+<h2 id="11-step-oklch-hue-scales">11-Step OKLCH Hue Scales <a class="wk-doc-anchor" href="#11-step-oklch-hue-scales" aria-label="Link to section: 11-Step OKLCH Hue Scales">#</a></h2>
+<p>Every hue family exposes an 11-step ramp (<code>50</code>, <code>100</code>, <code>200</code>, <code>300</code>, <code>400</code>, <code>500</code>, <code>600</code>, <code>700</code>, <code>800</code>, <code>900</code>, <code>950</code>) generated at build time in OKLCH from the palette JSON files (<code>palettes/{pop,candy,acid}.json</code>) and shipped in both the full CSS bundle and the optional <code>dist/colors/scales.min.css</code> file:</p>
+<ul>
+<li><strong>Anchors stay exact:</strong> Step <code>400</code> equals the shipped <code>fill</code>, step <code>700</code> equals the shipped light <code>ink</code>, and step <code>300</code> equals the shipped dark <code>ink</code>.</li>
+<li><strong>Component rule:</strong> Library components still read only semantic roles (<code>--wk-role-*</code>) and neutrals, never numbered scale steps. Use <code>--wk-hue-&lt;name&gt;-&lt;step&gt;</code> when authoring your own custom components or overrides.</li>
+</ul>
+<h3 id="pop-classic-data-wk-palette-pop-11-step-hue-scales">Pop Classic (<code>data-wk-palette=&quot;pop&quot;</code>) — 11-Step Hue Scales <a class="wk-doc-anchor" href="#pop-classic-data-wk-palette-pop-11-step-hue-scales" aria-label="Link to section: Pop Classic (data-wk-palette=&quot;pop&quot;) — 11-Step Hue Scales">#</a></h3>
+<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr><th scope="col">Hue</th><th scope="col">50</th><th scope="col">100</th><th scope="col">200</th><th scope="col">300 (Dark Ink)</th><th scope="col">400 (Fill)</th><th scope="col">500</th><th scope="col">600</th><th scope="col">700 (Light Ink)</th><th scope="col">800</th><th scope="col">900</th><th scope="col">950</th></tr></thead>
+    <tbody>
+<tr><td><code>blue</code></td><td><code>#E9F0FF</code></td><td><code>#C8DAFF</code></td><td><code>#A5C2FF</code></td><td><code>#82A9FF</code></td><td><code>#5B8DFF</code></td><td><code>#5380E9</code></td><td><code>#4B74D3</code></td><td><code>#4368BD</code></td><td><code>#2F4D92</code></td><td><code>#1C3368</code></td><td><code>#0B1B42</code></td></tr>
+<tr><td><code>azure</code></td><td><code>#E3F3FF</code></td><td><code>#C0E4FF</code></td><td><code>#99D4FF</code></td><td><code>#6EC3FF</code></td><td><code>#55B8FF</code></td><td><code>#4AA0DE</code></td><td><code>#3F89BD</code></td><td><code>#35729E</code></td><td><code>#235579</code></td><td><code>#113955</code></td><td><code>#032034</code></td></tr>
+<tr><td><code>indigo</code></td><td><code>#F0EEFF</code></td><td><code>#D7D0FF</code></td><td><code>#BEB1FF</code></td><td><code>#A78FFF</code></td><td><code>#8B6CFF</code></td><td><code>#8265EE</code></td><td><code>#785DDD</code></td><td><code>#6F56CC</code></td><td><code>#533E9E</code></td><td><code>#382771</code></td><td><code>#201148</code></td></tr>
+<tr><td><code>purple</code></td><td><code>#F5EBFF</code></td><td><code>#E9D2FF</code></td><td><code>#DDB6FF</code></td><td><code>#D199FF</code></td><td><code>#C27CFF</code></td><td><code>#AE6FE5</code></td><td><code>#9B63CB</code></td><td><code>#8857B2</code></td><td><code>#673F89</code></td><td><code>#472861</code></td><td><code>#2A123C</code></td></tr>
+<tr><td><code>pink</code></td><td><code>#FFEAF1</code></td><td><code>#FFD0E2</code></td><td><code>#FFB3D2</code></td><td><code>#FF94C2</code></td><td><code>#FF7EB6</code></td><td><code>#E06F9F</code></td><td><code>#C16089</code></td><td><code>#A35174</code></td><td><code>#7D3A57</code></td><td><code>#57243A</code></td><td><code>#351021</code></td></tr>
+<tr><td><code>red</code></td><td><code>#FFEBEA</code></td><td><code>#FFCAC8</code></td><td><code>#FFA5A4</code></td><td><code>#FF7A7E</code></td><td><code>#FF5A5F</code></td><td><code>#E95257</code></td><td><code>#D34B4E</code></td><td><code>#BD4346</code></td><td><code>#912E31</code></td><td><code>#67191D</code></td><td><code>#40070B</code></td></tr>
+<tr><td><code>orange</code></td><td><code>#FFECDD</code></td><td><code>#FFD8B7</code></td><td><code>#FFC28B</code></td><td><code>#FFAA57</code></td><td><code>#FF9F43</code></td><td><code>#DC893A</code></td><td><code>#BA7431</code></td><td><code>#995F28</code></td><td><code>#754618</code></td><td><code>#512D08</code></td><td><code>#311700</code></td></tr>
+<tr><td><code>yellow</code></td><td><code>#FFF8DD</code></td><td><code>#FFEFB3</code></td><td><code>#FFE482</code></td><td><code>#FFD93D</code></td><td><code>#FFD93D</code></td><td><code>#D1B232</code></td><td><code>#A48C27</code></td><td><code>#7A681D</code></td><td><code>#5C4D0E</code></td><td><code>#3F3301</code></td><td><code>#241C00</code></td></tr>
+<tr><td><code>lime</code></td><td><code>#EEFED9</code></td><td><code>#DDFBB0</code></td><td><code>#CAF780</code></td><td><code>#B8F23A</code></td><td><code>#B8F23A</code></td><td><code>#97C630</code></td><td><code>#779C26</code></td><td><code>#58741C</code></td><td><code>#40570D</code></td><td><code>#2A3B00</code></td><td><code>#152100</code></td></tr>
+<tr><td><code>green</code></td><td><code>#DBF9E4</code></td><td><code>#B5F3C9</code></td><td><code>#88EBAD</code></td><td><code>#4CE390</code></td><td><code>#3DDC84</code></td><td><code>#34BB70</code></td><td><code>#2B9A5D</code></td><td><code>#227B4A</code></td><td><code>#125D35</code></td><td><code>#023F21</code></td><td><code>#00240F</code></td></tr>
+<tr><td><code>teal</code></td><td><code>#DAF8F0</code></td><td><code>#B4F3E5</code></td><td><code>#86EED8</code></td><td><code>#45E8CC</code></td><td><code>#2EDFC0</code></td><td><code>#27BBA2</code></td><td><code>#209984</code></td><td><code>#197868</code></td><td><code>#085A4D</code></td><td><code>#003D34</code></td><td><code>#00231C</code></td></tr>
+<tr><td><code>cyan</code></td><td><code>#DCF6FB</code></td><td><code>#B9EFF9</code></td><td><code>#90E8F7</code></td><td><code>#5CE0F5</code></td><td><code>#4CD9F0</code></td><td><code>#40B6CA</code></td><td><code>#3495A5</code></td><td><code>#297582</code></td><td><code>#185862</code></td><td><code>#073B44</code></td><td><code>#002228</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="candy-pastel-data-wk-palette-candy-11-step-hue-scales">Candy Pastel (<code>data-wk-palette=&quot;candy&quot;</code>) — 11-Step Hue Scales <a class="wk-doc-anchor" href="#candy-pastel-data-wk-palette-candy-11-step-hue-scales" aria-label="Link to section: Candy Pastel (data-wk-palette=&quot;candy&quot;) — 11-Step Hue Scales">#</a></h3>
+<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr><th scope="col">Hue</th><th scope="col">50</th><th scope="col">100</th><th scope="col">200</th><th scope="col">300 (Dark Ink)</th><th scope="col">400 (Fill)</th><th scope="col">500</th><th scope="col">600</th><th scope="col">700 (Light Ink)</th><th scope="col">800</th><th scope="col">900</th><th scope="col">950</th></tr></thead>
+    <tbody>
+<tr><td><code>blue</code></td><td><code>#E8F1FE</code></td><td><code>#D4E4FF</code></td><td><code>#BED7FF</code></td><td><code>#A8C9FF</code></td><td><code>#9DC2FF</code></td><td><code>#7BA0E1</code></td><td><code>#5A7FC3</code></td><td><code>#3B5FA6</code></td><td><code>#294680</code></td><td><code>#182E5A</code></td><td><code>#081838</code></td></tr>
+<tr><td><code>azure</code></td><td><code>#E6F4FC</code></td><td><code>#D2EDFD</code></td><td><code>#BDE5FE</code></td><td><code>#A6DEFF</code></td><td><code>#9AD9FF</code></td><td><code>#75B3DA</code></td><td><code>#508EB7</code></td><td><code>#2C6A94</code></td><td><code>#1C4F71</code></td><td><code>#0C354F</code></td><td><code>#011D30</code></td></tr>
+<tr><td><code>indigo</code></td><td><code>#F1EDFF</code></td><td><code>#E2DAFF</code></td><td><code>#D2C5FF</code></td><td><code>#C3B0FF</code></td><td><code>#B8A1FF</code></td><td><code>#9883E2</code></td><td><code>#7A65C5</code></td><td><code>#5D48A8</code></td><td><code>#453381</code></td><td><code>#2E1F5C</code></td><td><code>#190D3A</code></td></tr>
+<tr><td><code>purple</code></td><td><code>#F4ECFD</code></td><td><code>#EDDDFE</code></td><td><code>#E6CDFF</code></td><td><code>#DFBDFF</code></td><td><code>#D6ACFF</code></td><td><code>#B58ADE</code></td><td><code>#946ABE</code></td><td><code>#754A9E</code></td><td><code>#583579</code></td><td><code>#3C2055</code></td><td><code>#230E35</code></td></tr>
+<tr><td><code>pink</code></td><td><code>#FCEDF0</code></td><td><code>#FEDFE7</code></td><td><code>#FFD1DC</code></td><td><code>#FFC2D2</code></td><td><code>#FFB5C8</code></td><td><code>#DF8EA3</code></td><td><code>#BE687F</code></td><td><code>#9E435D</code></td><td><code>#792F45</code></td><td><code>#551C2D</code></td><td><code>#340A18</code></td></tr>
+<tr><td><code>red</code></td><td><code>#FFEAEB</code></td><td><code>#FFD5D8</code></td><td><code>#FFBEC2</code></td><td><code>#FFA6AD</code></td><td><code>#FF9AA2</code></td><td><code>#E27B83</code></td><td><code>#C55D66</code></td><td><code>#A83E49</code></td><td><code>#812B34</code></td><td><code>#5B1820</code></td><td><code>#38070E</code></td></tr>
+<tr><td><code>orange</code></td><td><code>#FDF1E6</code></td><td><code>#FEE5D0</code></td><td><code>#FFD9B8</code></td><td><code>#FFCCA0</code></td><td><code>#FFC48C</code></td><td><code>#DB9D67</code></td><td><code>#B87842</code></td><td><code>#96541C</code></td><td><code>#723D0D</code></td><td><code>#502701</code></td><td><code>#301300</code></td></tr>
+<tr><td><code>yellow</code></td><td><code>#FFFAEC</code></td><td><code>#FFF3D2</code></td><td><code>#FFECB6</code></td><td><code>#FFE499</code></td><td><code>#FFE08A</code></td><td><code>#D0B363</code></td><td><code>#A3883C</code></td><td><code>#785F12</code></td><td><code>#5B4604</code></td><td><code>#3E2E00</code></td><td><code>#231900</code></td></tr>
+<tr><td><code>lime</code></td><td><code>#F5FEE9</code></td><td><code>#EAFCD1</code></td><td><code>#DFFAB7</code></td><td><code>#D4F79C</code></td><td><code>#CCF58C</code></td><td><code>#9FC665</code></td><td><code>#74993E</code></td><td><code>#4C6E15</code></td><td><code>#375207</code></td><td><code>#223700</code></td><td><code>#111F00</code></td></tr>
+<tr><td><code>green</code></td><td><code>#F0FEF5</code></td><td><code>#DDFBE9</code></td><td><code>#C8F6DB</code></td><td><code>#B3F2CE</code></td><td><code>#A7F0C5</code></td><td><code>#7AC599</code></td><td><code>#4F9B6F</code></td><td><code>#1F7347</code></td><td><code>#0F5633</code></td><td><code>#013B1F</code></td><td><code>#00210E</code></td></tr>
+<tr><td><code>teal</code></td><td><code>#EDFFFB</code></td><td><code>#D8FBF4</code></td><td><code>#C0F6EC</code></td><td><code>#A6F2E5</code></td><td><code>#99EFE0</code></td><td><code>#6FC2B4</code></td><td><code>#46978A</code></td><td><code>#186E62</code></td><td><code>#085249</code></td><td><code>#003830</code></td><td><code>#001F1A</code></td></tr>
+<tr><td><code>cyan</code></td><td><code>#F1FDFF</code></td><td><code>#DBF9FF</code></td><td><code>#C6F4FD</code></td><td><code>#B0EFFB</code></td><td><code>#A3ECFA</code></td><td><code>#77BFCE</code></td><td><code>#4C94A3</code></td><td><code>#1F6B7A</code></td><td><code>#10505C</code></td><td><code>#02363F</code></td><td><code>#001E25</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="acid-mono-data-wk-palette-acid-11-step-hue-scales">Acid Mono (<code>data-wk-palette=&quot;acid&quot;</code>) — 11-Step Hue Scales <a class="wk-doc-anchor" href="#acid-mono-data-wk-palette-acid-11-step-hue-scales" aria-label="Link to section: Acid Mono (data-wk-palette=&quot;acid&quot;) — 11-Step Hue Scales">#</a></h3>
+<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr><th scope="col">Hue</th><th scope="col">50</th><th scope="col">100</th><th scope="col">200</th><th scope="col">300 (Dark Ink)</th><th scope="col">400 (Fill)</th><th scope="col">500</th><th scope="col">600</th><th scope="col">700 (Light Ink)</th><th scope="col">800</th><th scope="col">900</th><th scope="col">950</th></tr></thead>
+    <tbody>
+<tr><td><code>blue</code></td><td><code>#E7F1FF</code></td><td><code>#C4DDFF</code></td><td><code>#9FC7FF</code></td><td><code>#78B0FF</code></td><td><code>#4D96FF</code></td><td><code>#4282E0</code></td><td><code>#386FC1</code></td><td><code>#2E5DA3</code></td><td><code>#1E457D</code></td><td><code>#0F2D59</code></td><td><code>#031737</code></td></tr>
+<tr><td><code>azure</code></td><td><code>#DEF4FF</code></td><td><code>#BEEBFF</code></td><td><code>#99E0FF</code></td><td><code>#6ED5FF</code></td><td><code>#3DC7FF</code></td><td><code>#33A6D8</code></td><td><code>#2987B1</code></td><td><code>#1E698C</code></td><td><code>#0F4E6B</code></td><td><code>#02344A</code></td><td><code>#001D2C</code></td></tr>
+<tr><td><code>indigo</code></td><td><code>#F0EEFF</code></td><td><code>#D7D2FF</code></td><td><code>#BFB4FF</code></td><td><code>#A894FF</code></td><td><code>#8C73FF</code></td><td><code>#7B63E8</code></td><td><code>#6A53D1</code></td><td><code>#5A43BA</code></td><td><code>#432F90</code></td><td><code>#2C1B67</code></td><td><code>#180942</code></td></tr>
+<tr><td><code>purple</code></td><td><code>#F8EAFF</code></td><td><code>#F0CEFF</code></td><td><code>#E6B0FF</code></td><td><code>#DD8FFF</code></td><td><code>#D26BFF</code></td><td><code>#B55BDE</code></td><td><code>#984BBE</code></td><td><code>#7D3B9E</code></td><td><code>#5F2979</code></td><td><code>#411656</code></td><td><code>#260635</code></td></tr>
+<tr><td><code>pink</code></td><td><code>#FFE9F7</code></td><td><code>#FFC7EC</code></td><td><code>#FF9FE2</code></td><td><code>#FF70D9</code></td><td><code>#FF3DCB</code></td><td><code>#DF34B1</code></td><td><code>#BF2B97</code></td><td><code>#A1227E</code></td><td><code>#7B125F</code></td><td><code>#570242</code></td><td><code>#340026</code></td></tr>
+<tr><td><code>red</code></td><td><code>#FFEBE8</code></td><td><code>#FFC7C1</code></td><td><code>#FF9E95</code></td><td><code>#FF6E66</code></td><td><code>#FF3B30</code></td><td><code>#E83329</code></td><td><code>#D12C23</code></td><td><code>#BA241C</code></td><td><code>#8F120E</code></td><td><code>#660102</code></td><td><code>#3E0000</code></td></tr>
+<tr><td><code>orange</code></td><td><code>#FFECDE</code></td><td><code>#FFD5B4</code></td><td><code>#FFBA84</code></td><td><code>#FF9E47</code></td><td><code>#FF851B</code></td><td><code>#DA7015</code></td><td><code>#B65C0E</code></td><td><code>#944908</code></td><td><code>#713400</code></td><td><code>#4D2100</code></td><td><code>#2E1000</code></td></tr>
+<tr><td><code>yellow</code></td><td><code>#FFFCDF</code></td><td><code>#FFF6B3</code></td><td><code>#FFEF81</code></td><td><code>#FFE838</code></td><td><code>#FFE600</code></td><td><code>#CCB800</code></td><td><code>#9C8C00</code></td><td><code>#6E6300</code></td><td><code>#524A00</code></td><td><code>#373100</code></td><td><code>#1F1A00</code></td></tr>
+<tr><td><code>lime</code></td><td><code>#F4FFE4</code></td><td><code>#E8FFC2</code></td><td><code>#DBFF95</code></td><td><code>#CCFF52</code></td><td><code>#C6FF3D</code></td><td><code>#99C929</code></td><td><code>#6E9615</code></td><td><code>#476600</code></td><td><code>#344C00</code></td><td><code>#213300</code></td><td><code>#101C00</code></td></tr>
+<tr><td><code>green</code></td><td><code>#DCF8E5</code></td><td><code>#B9F2CC</code></td><td><code>#8FEBB2</code></td><td><code>#5AE397</code></td><td><code>#3DDC84</code></td><td><code>#31B66C</code></td><td><code>#259155</code></td><td><code>#196E3F</code></td><td><code>#0A532C</code></td><td><code>#00381A</code></td><td><code>#001F0B</code></td></tr>
+<tr><td><code>teal</code></td><td><code>#DBFBF3</code></td><td><code>#B8F9EA</code></td><td><code>#8CF7E0</code></td><td><code>#4CF5D7</code></td><td><code>#26F2CE</code></td><td><code>#1FC3A6</code></td><td><code>#199680</code></td><td><code>#126B5B</code></td><td><code>#035043</code></td><td><code>#00362C</code></td><td><code>#001E18</code></td></tr>
+<tr><td><code>cyan</code></td><td><code>#DCF5FD</code></td><td><code>#BBEFFE</code></td><td><code>#95E7FF</code></td><td><code>#66DFFF</code></td><td><code>#3DD6FF</code></td><td><code>#2FAFD1</code></td><td><code>#2289A4</code></td><td><code>#16657A</code></td><td><code>#074B5C</code></td><td><code>#00323F</code></td><td><code>#001C24</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<blockquote>
+<p><strong>Browser support note for <code>color-mix()</code>:</strong> Semantic hover and soft tint tokens (<code>--wk-color-*-hover</code>, <code>--wk-color-*-soft</code>) use CSS <code>color-mix(in srgb, ...)</code> cleanly without duplicate static fallbacks, requiring <strong>Chrome 111+</strong>, <strong>Firefox 113+</strong>, or <strong>Safari 16.2+</strong>.</p>
+</blockquote>
 <h2 id="theme-and-customization">Theme and Customization <a class="wk-doc-anchor" href="#theme-and-customization" aria-label="Link to section: Theme and Customization">#</a></h2>
 <p>You can control the active palette, light/dark preference, and main/secondary hue either declaratively via <code>&lt;html&gt;</code> attributes or programmatically with <code>Wakuframe.theme</code>.</p>
 <h3 id="data-attributes-on">Data Attributes on <code>&lt;html&gt;</code> <a class="wk-doc-anchor" href="#data-attributes-on" aria-label="Link to section: Data Attributes on &lt;html&gt;">#</a></h3>
@@ -511,9 +586,9 @@ window.Wakuframe.theme.reset();</code></pre>
         <span class="wk-doc-pager-dir"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg> Previous</span>
         <span class="wk-doc-pager-title">Tokens &amp; Theming</span>
       </a>
-          <a class="wk-doc-pager-card wk-doc-pager-card--next" href="../../docs/components-forms/index.html">
+          <a class="wk-doc-pager-card wk-doc-pager-card--next" href="../../docs/make-your-own-palette/index.html">
         <span class="wk-doc-pager-dir">Next <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg></span>
-        <span class="wk-doc-pager-title">Forms &amp; Buttons</span>
+        <span class="wk-doc-pager-title">Make Your Own Palette</span>
       </a>
         </nav>
       </main>

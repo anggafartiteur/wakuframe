@@ -1,0 +1,75 @@
+{
+  "id": "sunset",
+  "name": "Warm Sunset (Example)",
+  "description": "Example custom palette with warm sand surfaces and an intentional danger contrast warning.",
+  "neutrals": {
+    "black": "#111111",
+    "white": "#FFFFFF"
+  },
+  "modes": {
+    "light": {
+      "paper": "#FFF6EC",
+      "surface": "#FFFFFF",
+      "ink": "#111111",
+      "inkInverse": "#FFFFFF",
+      "border": "#111111",
+      "shadow": "#111111",
+      "hues": {
+        "blue": { "fill": "#6CA6FF", "onFill": "#111111", "ink": "#2E5BA3" },
+        "azure": { "fill": "#63C7FF", "onFill": "#111111", "ink": "#1D6994" },
+        "indigo": { "fill": "#9A82FF", "onFill": "#111111", "ink": "#5641B2" },
+        "purple": { "fill": "#D18CFF", "onFill": "#111111", "ink": "#7A3D9E" },
+        "pink": { "fill": "#FF8AB8", "onFill": "#111111", "ink": "#A13662" },
+        "red": { "fill": "#FF5E5B", "onFill": "#111111", "ink": "#AD2826" },
+        "orange": { "fill": "#FF9E44", "onFill": "#111111", "ink": "#944F11" },
+        "yellow": { "fill": "#FFDD4A", "onFill": "#111111", "ink": "#755F0C" },
+        "lime": { "fill": "#C2F254", "onFill": "#111111", "ink": "#4C6E0C" },
+        "green": { "fill": "#5AE08E", "onFill": "#111111", "ink": "#1D7341" },
+        "teal": { "fill": "#4CE0C5", "onFill": "#111111", "ink": "#166E60" },
+        "cyan": { "fill": "#5EDBFF", "onFill": "#111111", "ink": "#1E6980" }
+      },
+      "roles": {
+        "primary": { "fill": "#FF9E44", "onFill": "#111111", "ink": "#944F11" },
+        "secondary": { "fill": "#FF8AB8", "onFill": "#111111", "ink": "#A13662" },
+        "success": { "fill": "#5AE08E", "onFill": "#111111", "ink": "#1D7341" },
+        "warning": { "fill": "#FFDD4A", "onFill": "#111111", "ink": "#755F0C" },
+        "danger": { "fill": "#D92626", "onFill": "#111111", "ink": "#A61B1B" },
+        "info": { "fill": "#5EDBFF", "onFill": "#111111", "ink": "#1E6980" }
+      }
+    },
+    "dark": {
+      "paper": "#181312",
+      "surface": "#241D1B",
+      "surfaceSubtle": "#302724",
+      "surfaceMuted": "#3E332F",
+      "ink": "#FAF4EE",
+      "inkMuted": "#CFC3BA",
+      "inkInverse": "#111111",
+      "border": "#F2EAE2",
+      "shadow": "#8A766E",
+      "backdrop": "rgba(12, 8, 6, 0.74)",
+      "hues": {
+        "blue": { "fill": "#6CA6FF", "onFill": "#111111", "ink": "#8EB8FF" },
+        "azure": { "fill": "#63C7FF", "onFill": "#111111", "ink": "#7DD1FF" },
+        "indigo": { "fill": "#9A82FF", "onFill": "#111111", "ink": "#B2A0FF" },
+        "purple": { "fill": "#D18CFF", "onFill": "#111111", "ink": "#DCA3FF" },
+        "pink": { "fill": "#FF8AB8", "onFill": "#111111", "ink": "#FFA3C8" },
+        "red": { "fill": "#FF5E5B", "onFill": "#111111", "ink": "#FF8684" },
+        "orange": { "fill": "#FF9E44", "onFill": "#111111", "ink": "#FFB166" },
+        "yellow": { "fill": "#FFDD4A", "onFill": "#111111", "ink": "#FFE46E" },
+        "lime": { "fill": "#C2F254", "onFill": "#111111", "ink": "#CEFA6B" },
+        "green": { "fill": "#5AE08E", "onFill": "#111111", "ink": "#76E8A2" },
+        "teal": { "fill": "#4CE0C5", "onFill": "#111111", "ink": "#6DE8D1" },
+        "cyan": { "fill": "#5EDBFF", "onFill": "#111111", "ink": "#7EE3FF" }
+      },
+      "roles": {
+        "primary": { "fill": "#FFB166", "onFill": "#111111", "ink": "#FFB166" },
+        "secondary": { "fill": "#FFA3C8", "onFill": "#111111", "ink": "#FFA3C8" },
+        "success": { "fill": "#76E8A2", "onFill": "#111111", "ink": "#76E8A2" },
+        "warning": { "fill": "#FFE46E", "onFill": "#111111", "ink": "#FFE46E" },
+        "danger": { "fill": "#FF8684", "onFill": "#111111", "ink": "#FF8684" },
+        "info": { "fill": "#7EE3FF", "onFill": "#111111", "ink": "#7EE3FF" }
+      }
+    }
+  }
+}

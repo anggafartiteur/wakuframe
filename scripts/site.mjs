@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { marked, Marked } from 'marked';
-import { buildColorMatrix } from './lib/color-matrix.mjs';
+import { buildColorMatrix, HUES as COLOR_HUES } from './lib/color-matrix.mjs';
+import { SCALE_STEPS, evaluatePaletteContrast, loadShippedPalettes } from './lib/palette-gen.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1688,8 +1689,28 @@ function renderGeneratedColorMatrixMarkdown() {
   return lines.join('\n');
 }
 
+function renderGeneratedColorScaleMarkdown() {
+  const palettes = loadShippedPalettes();
+  const lines = [];
+  for (const pal of palettes) {
+    const { scales } = evaluatePaletteContrast(pal);
+    lines.push(`### ${pal.name} (\`data-wk-palette="${pal.id}"\`) — 11-Step Hue Scales`, '');
+    lines.push('| Hue | 50 | 100 | 200 | 300 (Dark Ink) | 400 (Fill) | 500 | 600 | 700 (Light Ink) | 800 | 900 | 950 |');
+    lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+    for (const hue of COLOR_HUES) {
+      const ramp = scales[hue];
+      const cells = SCALE_STEPS.map((s) => `\`${ramp[s]}\``);
+      lines.push(`| \`${hue}\` | ${cells.join(' | ')} |`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n');
+}
+
 function preprocessPreviewComments(markdown) {
-  const withColors = markdown.replace('<!-- GENERATED:COLOR_MATRIX_TABLES -->', renderGeneratedColorMatrixMarkdown());
+  const withColors = markdown
+    .replace('<!-- GENERATED:COLOR_MATRIX_TABLES -->', renderGeneratedColorMatrixMarkdown())
+    .replace('<!-- GENERATED:COLOR_SCALE_TABLES -->', renderGeneratedColorScaleMarkdown());
   return withColors.replace(
     /<!--\s*preview:start\s*-->\n([\s\S]*?)\n<!--\s*preview:end\s*-->/g,
     (_, html) => `\`\`\`html preview\n${html}\n\`\`\``
