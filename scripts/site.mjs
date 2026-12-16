@@ -357,6 +357,7 @@ function renderLayout(opts) {
   <link rel="icon" type="image/svg+xml" href="${relRoot}assets/site/favicon.svg">
   <link rel="stylesheet" href="${relRoot}dist/wakuframe.min.css">
   <link rel="stylesheet" href="${relRoot}dist/themes/palettes.min.css">
+  <link rel="stylesheet" href="${relRoot}dist/components/theme-panel.min.css">
   <link rel="stylesheet" href="${relRoot}assets/site/site.css">
 </head>
 <body data-wk-site-root="${relRoot}">
@@ -471,6 +472,7 @@ function renderLayout(opts) {
 
   <script src="${relRoot}dist/wakuframe.min.js" defer></script>
   <script src="${relRoot}dist/components/theme.min.js" defer></script>
+  <script src="${relRoot}dist/components/theme-panel.min.js" defer></script>
   <script src="${relRoot}assets/site/site.js" defer></script>
 </body>
 </html>
@@ -510,23 +512,23 @@ function renderLandingPage(cfg, lang, relRoot) {
         heroCtaDemo: 'Lihat demo langsung',
         heroCtaStart: 'Mulai sekarang',
         heroCtaSupport: 'Dukung di Trakteer',
-        heroBadges: ['Tinggal Pasang', 'Jalan Lokal & Online', '3 Tema Bawaan'],
+        heroBadges: ['Tinggal Pasang', 'Jalan Lokal & Online', '3 Palet (Terang & Gelap)'],
         shotLabel: 'pages/dashboard.html · 1024×768',
         shotAlt: 'Pratinjau halaman dashboard Wakuframe menampilkan navigasi sidebar, kartu statistik, dan tata letak.',
         shotCaption: 'Pratinjau langsung pages/dashboard.html (tangkapan layar 1024×768).',
 
         sec2Kicker: '01 · Isi paket',
         sec2Title: 'Komponen admin siap pakai yang langsung jalan di halamanmu',
-        sec2Lead: 'Tata letak aplikasi, formulir, tabel responsif, notifikasi, modal, 6 halaman contoh, dan 3 tema kontras tinggi. Semua contoh di bawah ini memakai komponen Wakuframe asli.',
+        sec2Lead: 'Tata letak aplikasi, formulir, tabel responsif, notifikasi, modal, 6 halaman contoh, serta 3 palet warna mode terang & gelap. Semua contoh di bawah ini memakai komponen Wakuframe asli.',
         stat1Label: 'Halaman Contoh',
         stat1Val: '6',
         stat1Delta: 'Dashboard, daftar, formulir, login, 404, showcase',
         stat2Label: 'Komponen UI',
         stat2Val: '18',
         stat2Delta: 'Tombol, formulir, tabel, modal, tab & lainnya',
-        stat3Label: 'Tema Bawaan',
-        stat3Val: '3',
-        stat3Delta: 'Default, Dark, dan Mint siap langsung dipilih',
+        stat3Label: 'Palet Warna',
+        stat3Val: '3 × 2',
+        stat3Delta: 'Pop, Candy, dan Acid di mode terang & gelap',
         tab1Label: 'Shell & Umpan Balik',
         tab2Label: 'Formulir & Progres',
         tab3Label: 'Tema & Halaman Demo',
@@ -621,15 +623,13 @@ function renderLandingPage(cfg, lang, relRoot) {
         ],
         sec5TechDocLinkLabel: 'Baca catatan aksesibilitas & browser',
 
-        sec6Kicker: '05 · Ganti tema',
-        sec6Title: 'Coba penggantian tema langsung di halaman ini',
-        sec6Lead: 'Wakuframe menyediakan 3 tema kontras tinggi: Default, Dark, dan Mint. Klik tombol di bawah untuk langsung melihat perubahannya di halaman ini.',
-        themeLabel: 'Tema aktif:',
-        themeBtns: { default: 'Default', dark: 'Dark', mint: 'Mint' },
-        themePreviewTitle: 'Pratinjau Komponen Langsung',
-        themePreviewDesc: 'Kartu, badge, kotak peringatan, dan tombol ini langsung mengikuti tema yang kamu pilih.',
-        themePreviewAlertTitle: 'Tetap jelas dibaca di semua tema',
-        themePreviewAlertDesc: 'Warna teks, garis tepi, dan latar pada tema Default, Dark, dan Mint tetap tajam dan nyaman dilihat.',
+        sec6Kicker: '05 · Sesuaikan tampilan',
+        sec6Title: 'Sesuaikan warna dengan proyekmu',
+        sec6Lead: 'Pilih dari 3 palet warna dalam mode terang atau gelap, atur warna utama dan kedua, lalu lihat hasilnya langsung di setiap halaman situs ini.',
+        themePreviewTitle: 'Pratinjau Warna Langsung',
+        themePreviewDesc: 'Kartu, badge, kotak peringatan, dan tombol ini langsung ikut berubah begitu kamu mengganti palet atau warna di panel warna.',
+        themePreviewAlertTitle: 'Tetap jelas dibaca di setiap palet',
+        themePreviewAlertDesc: 'Teks, garis tepi, dan permukaan kartu tetap tajam pada palet Pop, Candy, maupun Acid di mode terang dan gelap.',
 
         sec7Kicker: '06 · Status & peta jalan',
         sec7Title: 'Status pra-1.0 dan langkah berikutnya',
@@ -647,45 +647,7 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec8Note: 'Tanpa skrip pelacak atau widget pihak ketiga — hanya tautan langsung ke Trakteer. Gratis dan open source di bawah Lisensi MIT.',
         sec8Btn: 'Dukung di Trakteer',
 
-        customizerTrigger: 'Coba warnanya',
-        customizerTitle: 'Coba warnanya',
-        customizerCloseLabel: 'Tutup panel warna',
-        customizerPaletteLabel: 'Palet',
-        customizerModeLabel: 'Mode',
-        customizerMainLabel: 'Warna utama',
-        customizerSecondaryLabel: 'Warna kedua',
-        customizerPreviewLabel: 'Pratinjau langsung',
-        customizerPreviewBtn1: 'Aksi Utama',
-        customizerPreviewBtn2: 'Kedua',
-        customizerPreviewBadge1: 'Aktif',
-        customizerPreviewBadge2: 'Siap',
-        customizerPreviewAlert: 'Semua tombol, lencana, dan kotak info langsung ikut berubah.',
-        customizerResetBtn: 'Atur ulang',
-        customizerNote: 'Pilihanmu hanya disimpan di browser ini. Tanpa cookie atau pelacakan.',
-        palettes: [
-          { id: 'pop', name: 'Pop Classic' },
-          { id: 'candy', name: 'Candy Pastel' },
-          { id: 'acid', name: 'Acid Mono' }
-        ],
-        modes: [
-          { id: 'light', name: 'Terang' },
-          { id: 'dark', name: 'Gelap' },
-          { id: 'system', name: 'Sistem' }
-        ],
-        hueNames: {
-          blue: 'Biru',
-          azure: 'Biru Langit',
-          indigo: 'Nila',
-          purple: 'Ungu',
-          pink: 'Merah Muda',
-          red: 'Merah',
-          orange: 'Oranye',
-          yellow: 'Kuning',
-          lime: 'Limau',
-          green: 'Hijau',
-          teal: 'Toska',
-          cyan: 'Sian'
-        }
+        customizerTrigger: 'Coba warnanya'
       }
     : {
         heroKicker: `Pre-1.0 (v${cfg.version}) · Free & Open Source`,
@@ -694,23 +656,23 @@ function renderLandingPage(cfg, lang, relRoot) {
         heroCtaDemo: 'View live demo',
         heroCtaStart: 'Get started',
         heroCtaSupport: 'Support on Trakteer',
-        heroBadges: ['Ready to Drop In', 'Works Offline & Online', '3 Built-in Themes'],
+        heroBadges: ['Ready to Drop In', 'Works Offline & Online', '3 Palettes (Light & Dark)'],
         shotLabel: 'pages/dashboard.html · 1024×768',
         shotAlt: 'Above-the-fold preview of the Wakuframe dashboard demo page showing sidebar navigation, stat cards, and layout.',
         shotCaption: 'Live preview of pages/dashboard.html (1024×768 capture).',
 
         sec2Kicker: '01 · What you get',
         sec2Title: 'Ready-to-use admin blocks you can drop straight into your pages',
-        sec2Lead: 'Responsive app shell, forms, mobile-friendly tables, alerts, modals, 6 starter pages, and 3 high-contrast themes. Everything below is live Wakuframe HTML.',
+        sec2Lead: 'Responsive app shell, forms, mobile-friendly tables, alerts, modals, 6 starter pages, and 3 color palettes in light & dark mode. Everything below is live Wakuframe HTML.',
         stat1Label: 'Starter Pages',
         stat1Val: '6',
         stat1Delta: 'Dashboard, list, form, login, 404, showcase',
         stat2Label: 'UI Components',
         stat2Val: '18',
         stat2Delta: 'Buttons, forms, tables, modals, tabs & more',
-        stat3Label: 'Built-in Themes',
-        stat3Val: '3',
-        stat3Delta: 'Default, Dark, and Mint included out of the box',
+        stat3Label: 'Color Palettes',
+        stat3Val: '3 × 2',
+        stat3Delta: 'Pop, Candy, and Acid in light & dark',
         tab1Label: 'Shell & Feedback',
         tab2Label: 'Forms & Progress',
         tab3Label: 'Themes & Demo Pages',
@@ -805,15 +767,13 @@ function renderLandingPage(cfg, lang, relRoot) {
         ],
         sec5TechDocLinkLabel: 'Read accessibility & browser docs',
 
-        sec6Kicker: '05 · Themeable',
-        sec6Title: 'Test the live theme switcher on this page',
-        sec6Lead: 'Wakuframe comes with 3 high-contrast themes: Default, Dark, and Mint. Click a button below to preview the switch right on this page.',
-        themeLabel: 'Active theme:',
-        themeBtns: { default: 'Default', dark: 'Dark', mint: 'Mint' },
-        themePreviewTitle: 'Live Theme Preview',
-        themePreviewDesc: 'This card, its badges, alert box, and buttons update immediately when you pick another theme.',
-        themePreviewAlertTitle: 'Readable contrast in every theme',
-        themePreviewAlertDesc: 'Text, borders, and surfaces stay crisp and legible across Default, Dark, and Mint.',
+        sec6Kicker: '05 · Make it yours',
+        sec6Title: 'Match the colors to your project',
+        sec6Lead: 'Pick from 3 palettes in light or dark mode, choose main and secondary colors, and see every change right across the site and demo pages.',
+        themePreviewTitle: 'Live Color Preview',
+        themePreviewDesc: 'This card, its badges, alert box, and buttons update immediately whenever you switch colors in the color panel.',
+        themePreviewAlertTitle: 'Readable contrast in every palette',
+        themePreviewAlertDesc: 'Text, borders, and surfaces stay crisp across Pop Classic, Candy Pastel, and Acid Mono in both light and dark modes.',
 
         sec7Kicker: '06 · Status & roadmap',
         sec7Title: 'Pre-1.0 status and upcoming milestones',
@@ -831,82 +791,8 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec8Note: 'No tracking widgets or third-party scripts — just a plain link to Trakteer. Free and open source under the MIT License.',
         sec8Btn: 'Support on Trakteer',
 
-        customizerTrigger: 'Try the colors',
-        customizerTitle: 'Try the colors',
-        customizerCloseLabel: 'Close color panel',
-        customizerPaletteLabel: 'Palette',
-        customizerModeLabel: 'Mode',
-        customizerMainLabel: 'Main color',
-        customizerSecondaryLabel: 'Secondary color',
-        customizerPreviewLabel: 'Live preview',
-        customizerPreviewBtn1: 'Primary Button',
-        customizerPreviewBtn2: 'Secondary',
-        customizerPreviewBadge1: 'Active',
-        customizerPreviewBadge2: 'Ready',
-        customizerPreviewAlert: 'Every button, badge, and alert box updates right away.',
-        customizerResetBtn: 'Reset',
-        customizerNote: 'Saved only in this browser. No cookies or tracking.',
-        palettes: [
-          { id: 'pop', name: 'Pop Classic' },
-          { id: 'candy', name: 'Candy Pastel' },
-          { id: 'acid', name: 'Acid Mono' }
-        ],
-        modes: [
-          { id: 'light', name: 'Light' },
-          { id: 'dark', name: 'Dark' },
-          { id: 'system', name: 'System' }
-        ],
-        hueNames: {
-          blue: 'Blue',
-          azure: 'Azure',
-          indigo: 'Indigo',
-          purple: 'Purple',
-          pink: 'Pink',
-          red: 'Red',
-          orange: 'Orange',
-          yellow: 'Yellow',
-          lime: 'Lime',
-          green: 'Green',
-          teal: 'Teal',
-          cyan: 'Cyan'
-        }
+        customizerTrigger: 'Try the colors'
       };
-
-  const HUE_ORDER = ['blue', 'azure', 'indigo', 'purple', 'pink', 'red', 'orange', 'yellow', 'lime', 'green', 'teal', 'cyan'];
-  const paletteChoicesHtml = copyText.palettes
-    .map(
-      (p) => `<button type="button" class="wk-customizer-palette" role="radio" aria-checked="${p.id === 'pop' ? 'true' : 'false'}" data-wk-palette-choice="${p.id}">
-              <span>${escapeHtml(p.name)}</span>
-              <span class="wk-customizer-chips" data-wk-palette="${p.id}" aria-hidden="true">
-                <span class="wk-customizer-chip wk-customizer-chip--paper"></span>
-                <span class="wk-customizer-chip wk-customizer-chip--primary"></span>
-                <span class="wk-customizer-chip wk-customizer-chip--secondary"></span>
-              </span>
-            </button>`
-    )
-    .join('\n          ');
-
-  const modeChoicesHtml = copyText.modes
-    .map(
-      (m) => `<button type="button" class="wk-customizer-mode" role="radio" aria-checked="${m.id === 'system' ? 'true' : 'false'}" data-wk-mode-choice="${m.id}">${escapeHtml(m.name)}</button>`
-    )
-    .join('\n          ');
-
-  const mainSwatchesHtml = HUE_ORDER
-    .map(
-      (hue) => `<button type="button" class="wk-customizer-swatch wk-customizer-swatch--${hue}" role="radio" aria-checked="false" aria-label="${escapeHtml(copyText.hueNames[hue])}" title="${escapeHtml(copyText.hueNames[hue])}" data-wk-primary-choice="${hue}">
-              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
-            </button>`
-    )
-    .join('\n          ');
-
-  const secondarySwatchesHtml = HUE_ORDER
-    .map(
-      (hue) => `<button type="button" class="wk-customizer-swatch wk-customizer-swatch--${hue}" role="radio" aria-checked="false" aria-label="${escapeHtml(copyText.hueNames[hue])}" title="${escapeHtml(copyText.hueNames[hue])}" data-wk-secondary-choice="${hue}">
-              <span class="wk-customizer-swatch-mark" aria-hidden="true"></span>
-            </button>`
-    )
-    .join('\n          ');
 
   return `
     <section class="wk-hero">
@@ -925,7 +811,7 @@ function renderLandingPage(cfg, lang, relRoot) {
                 ${icon('download')}
                 <span>${escapeHtml(copyText.heroCtaStart)}</span>
               </a>
-              <button type="button" class="wk-btn wk-btn--lg wk-btn--outline" data-wk-customizer-open aria-haspopup="dialog" aria-controls="wk-customizer-panel" aria-expanded="false">
+              <button type="button" class="wk-btn wk-btn--lg wk-btn--outline" data-wk-theme-panel-open aria-haspopup="dialog" aria-controls="wk-theme-panel" aria-expanded="false">
                 ${icon('settings')}
                 <span>${escapeHtml(copyText.customizerTrigger)}</span>
               </button>
@@ -1239,20 +1125,11 @@ function renderLandingPage(cfg, lang, relRoot) {
           <p class="wk-site-lead">${escapeHtml(copyText.sec6Lead)}</p>
         </div>
 
-        <div class="wk-theme-bar wk-mb-6">
-          <div class="wk-flex wk-items-center wk-gap-2">
-            <span class="wk-font-mono wk-text-sm wk-font-bold">${escapeHtml(copyText.themeLabel)}</span>
-            <span class="wk-badge wk-badge--primary" data-wk-theme-status>default</span>
-          </div>
-          <div class="wk-theme-bar-actions" role="group" aria-label="${escapeHtml(copyText.sec6Title)}">
-            <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="default" aria-pressed="true">${escapeHtml(copyText.themeBtns.default)}</button>
-            <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="dark" aria-pressed="false">${escapeHtml(copyText.themeBtns.dark)}</button>
-            <button type="button" class="wk-btn wk-theme-btn" data-wk-theme-pick="mint" aria-pressed="false">${escapeHtml(copyText.themeBtns.mint)}</button>
-            <button type="button" class="wk-btn wk-btn--primary" data-wk-customizer-open aria-haspopup="dialog" aria-controls="wk-customizer-panel" aria-expanded="false">
-              ${icon('settings')}
-              <span>${escapeHtml(copyText.customizerTrigger)}</span>
-            </button>
-          </div>
+        <div class="wk-mb-6">
+          <button type="button" class="wk-btn wk-btn--lg wk-btn--primary" data-wk-theme-panel-open aria-haspopup="dialog" aria-controls="wk-theme-panel" aria-expanded="false">
+            ${icon('settings')}
+            <span>${escapeHtml(copyText.customizerTrigger)}</span>
+          </button>
         </div>
 
         <article class="wk-card">
@@ -1331,65 +1208,6 @@ function renderLandingPage(cfg, lang, relRoot) {
         </div>
       </div>
     </section>
-
-    <div class="wk-customizer-backdrop" data-wk-customizer-backdrop hidden></div>
-    <div id="wk-customizer-panel" class="wk-customizer" role="dialog" aria-modal="true" aria-labelledby="wk-customizer-title" hidden>
-      <div class="wk-customizer-head">
-        <h2 id="wk-customizer-title" class="wk-text-xl wk-mb-0">${escapeHtml(copyText.customizerTitle)}</h2>
-        <button type="button" class="wk-customizer-close" data-wk-customizer-close aria-label="${escapeHtml(copyText.customizerCloseLabel)}">
-          ${icon('x')}
-        </button>
-      </div>
-
-      <div class="wk-customizer-group">
-        <span class="wk-customizer-label" id="${idPrefix}customizer-palette-lbl">${escapeHtml(copyText.customizerPaletteLabel)}</span>
-        <div class="wk-customizer-palettes" role="radiogroup" aria-labelledby="${idPrefix}customizer-palette-lbl">
-          ${paletteChoicesHtml}
-        </div>
-      </div>
-
-      <div class="wk-customizer-group">
-        <span class="wk-customizer-label" id="${idPrefix}customizer-mode-lbl">${escapeHtml(copyText.customizerModeLabel)}</span>
-        <div class="wk-customizer-modes" role="radiogroup" aria-labelledby="${idPrefix}customizer-mode-lbl">
-          ${modeChoicesHtml}
-        </div>
-      </div>
-
-      <div class="wk-customizer-group">
-        <span class="wk-customizer-label" id="${idPrefix}customizer-main-lbl">${escapeHtml(copyText.customizerMainLabel)}</span>
-        <div class="wk-customizer-swatches" role="radiogroup" aria-labelledby="${idPrefix}customizer-main-lbl">
-          ${mainSwatchesHtml}
-        </div>
-      </div>
-
-      <div class="wk-customizer-group">
-        <span class="wk-customizer-label" id="${idPrefix}customizer-sec-lbl">${escapeHtml(copyText.customizerSecondaryLabel)}</span>
-        <div class="wk-customizer-swatches" role="radiogroup" aria-labelledby="${idPrefix}customizer-sec-lbl">
-          ${secondarySwatchesHtml}
-        </div>
-      </div>
-
-      <div class="wk-customizer-preview">
-        <span class="wk-customizer-label">${escapeHtml(copyText.customizerPreviewLabel)}</span>
-        <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
-          <button type="button" class="wk-btn wk-btn--sm wk-btn--primary">${escapeHtml(copyText.customizerPreviewBtn1)}</button>
-          <button type="button" class="wk-btn wk-btn--sm wk-btn--accent">${escapeHtml(copyText.customizerPreviewBtn2)}</button>
-          <span class="wk-badge wk-badge--success">${escapeHtml(copyText.customizerPreviewBadge1)}</span>
-          <span class="wk-badge wk-badge--info">${escapeHtml(copyText.customizerPreviewBadge2)}</span>
-        </div>
-        <div class="wk-alert wk-alert--info">
-          <span class="wk-alert-icon">${icon('info')}</span>
-          <div class="wk-alert-body">
-            <p class="wk-alert-desc wk-mb-0">${escapeHtml(copyText.customizerPreviewAlert)}</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="wk-customizer-foot">
-        <p class="wk-text-xs wk-text-muted wk-mb-0">${escapeHtml(copyText.customizerNote)}</p>
-        <button type="button" class="wk-btn wk-btn--sm wk-btn--secondary" data-wk-customizer-reset>${escapeHtml(copyText.customizerResetBtn)}</button>
-      </div>
-    </div>
   `;
 }
 
@@ -2016,6 +1834,7 @@ ${itemsHtml}
   <link rel="icon" type="image/svg+xml" href="${relRoot}assets/site/favicon.svg">
   <link rel="stylesheet" href="${relRoot}dist/wakuframe.min.css">
   <link rel="stylesheet" href="${relRoot}dist/themes/palettes.min.css">
+  <link rel="stylesheet" href="${relRoot}dist/components/theme-panel.min.css">
   <link rel="stylesheet" href="${relRoot}assets/site/site.css">
 </head>
 <body data-wk-site-root="${relRoot}">
@@ -2151,6 +1970,7 @@ ${mainHtml}
 
   <script src="${relRoot}dist/wakuframe.min.js" defer></script>
   <script src="${relRoot}dist/components/theme.min.js" defer></script>
+  <script src="${relRoot}dist/components/theme-panel.min.js" defer></script>
   <script src="${relRoot}assets/site/search-index.js" defer></script>
   <script src="${relRoot}assets/site/site.js" defer></script>
 </body>

@@ -24,6 +24,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
   <link rel="stylesheet" href="../../dist/wakuframe.min.css">
   <link rel="stylesheet" href="../../dist/themes/palettes.min.css">
+  <link rel="stylesheet" href="../../dist/components/theme-panel.min.css">
   <link rel="stylesheet" href="../../assets/site/site.css">
 </head>
 <body data-wk-site-root="../../">
@@ -328,13 +329,20 @@
 <li><strong>A <code>fill</code> on paper always needs the thick black border:</strong> Solid colored elements sitting on <code>--wk-role-paper</code> rely on the thick border (<code>var(--wk-border-width-thick)</code>) for crisp visual separation rather than background luminance contrast alone.</li>
 <li><strong>Never use <code>fill</code> as text color on paper — use <code>ink</code>:</strong> Links, colored labels, and inline icons over paper/surface backgrounds always read <code>--wk-role-&lt;name&gt;-ink</code>.</li>
 </ol>
-<h2 id="built-in-themes-default-dark-mint">Built-In Themes (<code>default</code>, <code>dark</code>, <code>mint</code>) <a class="wk-doc-anchor" href="#built-in-themes-default-dark-mint" aria-label="Link to section: Built-In Themes (default, dark, mint)">#</a></h2>
-<p>Wakuframe includes three WCAG AA verified (<code>&gt;= 4.5:1</code>) themes in <code>dist/themes/</code>:</p>
-<ul>
-<li><strong><code>default</code>:</strong> Warm cream canvas (<code>#F4F1EA</code>), stark white cards, primary yellow (<code>#FFE500</code>), indigo accent (<code>#5B3DF5</code>). Minimum verified contrast <code>5.01:1</code>.</li>
-<li><strong><code>dark</code>:</strong> Charcoal canvas (<code>#121212</code>), dark slate surfaces (<code>#1D1D1D</code>), cream ink (<code>#F4F1EA</code>), high-contrast yellow (<code>#FFE500</code>) and lavender (<code>#9D8AFF</code>). Minimum verified contrast <code>5.73:1</code>.</li>
-<li><strong><code>mint</code>:</strong> Mint canvas (<code>#EFFAF5</code>), crisp white surfaces, mint green primary (<code>#2EE59D</code>), cobalt accent (<code>#0F4C81</code>). Minimum verified contrast <code>5.01:1</code>.</li>
-</ul>
+<h2 id="classic-themes-legacy-default-dark-mint">Classic Themes (Legacy): <code>default</code>, <code>dark</code>, <code>mint</code> <a class="wk-doc-anchor" href="#classic-themes-legacy-default-dark-mint" aria-label="Link to section: Classic Themes (Legacy): default, dark, mint">#</a></h2>
+<p>For backward compatibility, Wakuframe still ships the original three static theme stylesheets in <code>dist/themes/</code>. For new projects, prefer the dual-mode palette system (<code>dist/themes/palettes.min.css</code> + <code>data-wk-palette=&quot;pop|candy|acid&quot;</code>) covered on the <a href="../../docs/colors/index.html">Colors</a> page — removal of the legacy <code>default</code>, <code>dark</code>, and <code>mint</code> files will be decided before <code>v1.0.0</code>.</p>
+<p>Approximate mappings to the current palette system:</p>
+<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr><th scope="col">Classic Theme (Legacy)</th><th scope="col">Closest New Palette Equivalent</th></tr></thead>
+    <tbody>
+<tr><td><code>default</code> (<code>dist/themes/default.min.css</code>)</td><td><code>data-wk-palette=&quot;pop&quot; data-wk-mode=&quot;light&quot;</code> with <code>data-wk-primary=&quot;yellow&quot;</code> (<code>indigo</code> accent)</td></tr>
+<tr><td><code>dark</code> (<code>dist/themes/dark.min.css</code>)</td><td><code>data-wk-palette=&quot;pop&quot; data-wk-mode=&quot;dark&quot;</code> with <code>data-wk-primary=&quot;yellow&quot;</code></td></tr>
+<tr><td><code>mint</code> (<code>dist/themes/mint.min.css</code>)</td><td><code>data-wk-palette=&quot;candy&quot; data-wk-mode=&quot;light&quot;</code> with <code>data-wk-primary=&quot;green&quot;</code> (<code>azure</code> accent)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>All three legacy stylesheets continue to pass WCAG AA (<code>&gt;= 4.5:1</code>) contrast checks (<code>5.01:1</code> minimum on <code>default</code> and <code>mint</code>, <code>5.73:1</code> minimum on <code>dark</code>) and remain safe to use across existing setups.</p>
 <h3 id="switching-themes-in-html">Switching Themes in HTML <a class="wk-doc-anchor" href="#switching-themes-in-html" aria-label="Link to section: Switching Themes in HTML">#</a></h3>
 <p>Load the theme stylesheet <strong>after</strong> <code>dist/wakuframe.min.css</code> and set <code>data-wk-theme</code> on <code>&lt;html&gt;</code>:</p>
 <div class="wk-code-block">
@@ -464,6 +472,7 @@
 
   <script src="../../dist/wakuframe.min.js" defer></script>
   <script src="../../dist/components/theme.min.js" defer></script>
+  <script src="../../dist/components/theme-panel.min.js" defer></script>
   <script src="../../assets/site/search-index.js" defer></script>
   <script src="../../assets/site/site.js" defer></script>
 </body>

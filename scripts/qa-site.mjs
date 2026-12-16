@@ -840,6 +840,32 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
       const siteVersionValues = Array.from(document.querySelectorAll('[data-wk-site-version]'))
         .map((el) => (el.textContent || '').trim());
 
+      const fab = document.querySelector('[data-wk-theme-panel-fab]');
+      let fabOk = false;
+      let fabIssue = 'missing .wk-theme-panel-fab';
+      if (fab) {
+        const fr = fab.getBoundingClientRect();
+        const fs = window.getComputedStyle(fab);
+        fabOk = fs.display !== 'none' && fr.width >= 44 && fr.height >= 44 && fr.left >= -1 && fr.right <= innerWidth + 1;
+        fabIssue = fabOk ? '' : `fab rect ${Math.round(fr.width)}x${Math.round(fr.height)} left=${Math.round(fr.left)} right=${Math.round(fr.right)}`;
+        if (fabOk) {
+          for (const sel of ['[data-wk-site-menu-toggle]', '[data-wk-sidebar-toggle]', '.wk-bottom-nav']) {
+            const blocker = document.querySelector(sel);
+            if (!blocker) continue;
+            const bs = window.getComputedStyle(blocker);
+            if (bs.display === 'none' || bs.visibility === 'hidden') continue;
+            const br = blocker.getBoundingClientRect();
+            if (br.width === 0 || br.height === 0) continue;
+            const overlaps = !(fr.right <= br.left + 1 || br.right <= fr.left + 1 || fr.bottom <= br.top + 1 || br.bottom <= fr.top + 1);
+            if (overlaps) {
+              fabOk = false;
+              fabIssue = `fab overlaps ${sel}`;
+              break;
+            }
+          }
+        }
+      }
+
       const expectedVer = '0.6.0';
       return {
         innerWidth,
@@ -848,6 +874,8 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
         headerOverlaps,
         brokenImgs,
         gallery,
+        fabOk,
+        fabIssue,
         footerHasExpectedVer: footerText.includes(expectedVer) && !/0\.3\.[012]/.test(footerText),
         cardFooterOk: relPath !== '404.html' || (Boolean(cardFooter) && cardFooterText.includes(expectedVer) && !/0\.3\.[012]/.test(cardFooterText)),
         siteVersionOk: siteVersionValues.length > 0 && siteVersionValues.every((v) => v === expectedVer)
@@ -942,6 +970,7 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
     if (audit.hasOverflow) defects.push(`horizontal overflow (${audit.scrollWidth} > ${audit.innerWidth})`);
     if (audit.headerOverlaps.length) defects.push(audit.headerOverlaps.join('; '));
     if (audit.brokenImgs.length) defects.push(`broken images: ${audit.brokenImgs.join(', ')}`);
+    if (!audit.fabOk) defects.push(`theme panel button check failed (${audit.fabIssue})`);
     if (!audit.footerHasExpectedVer) defects.push('site footer missing 0.6.0 or still shows 0.3.x after hydration');
     if (!audit.cardFooterOk) defects.push('card footer missing 0.6.0 or still shows 0.3.x after hydration');
     if (!audit.siteVersionOk) defects.push('[data-wk-site-version] did not preserve 0.6.0 after hydration');
@@ -1036,30 +1065,6 @@ async function runBrowserChecks(opts) {
             const page = await context.newPage();
             await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
 
-            await page.click('[data-wk-theme-pick="dark"]');
-            const darkState = await page.evaluate(() => ({
-              attr: document.documentElement.getAttribute('data-wk-theme'),
-              href: document.getElementById('wk-site-theme-css')?.getAttribute('href') || ''
-            }));
-            const darkOk = darkState.attr === 'dark' && darkState.href.endsWith('dist/themes/dark.min.css');
-            if (!darkOk) localFail = true;
-            track(darkOk, 'Theme switcher', 'Switches to dark theme dynamically');
-
-            await page.click('[data-wk-theme-pick="mint"]');
-            const mintState = await page.evaluate(() => ({
-              attr: document.documentElement.getAttribute('data-wk-theme'),
-              href: document.getElementById('wk-site-theme-css')?.getAttribute('href') || ''
-            }));
-            const mintOk = mintState.attr === 'mint' && mintState.href.endsWith('dist/themes/mint.min.css');
-            if (!mintOk) localFail = true;
-            track(mintOk, 'Theme switcher', 'Switches to mint theme dynamically');
-
-            await page.click('[data-wk-theme-pick="default"]');
-            const defaultAttr = await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'));
-            const defOk = defaultAttr === 'default';
-            if (!defOk) localFail = true;
-            track(defOk, 'Theme switcher', 'Switches back to default theme');
-
             await page.click('.wk-copy-btn');
             const copyLabel = await page.locator('.wk-copy-btn [data-wk-copy-label]').first().textContent();
             const copyOk = copyLabel === 'Copied';
@@ -1075,8 +1080,8 @@ async function runBrowserChecks(opts) {
             if (!tab2Active) localFail = true;
             track(tab2Active, 'Live tabs', 'Landing page .wk-tabs switches panels interactively');
 
-            // Customizer: open, switch palette/mode/main/secondary, persist across reload & docs/colors
-            await page.click('[data-wk-customizer-open]');
+            // Theme panel: open from FAB, switch palette/mode/main/secondary, persist across reload & docs/colors
+            await page.click('[data-wk-theme-panel-fab]');
             await page.click('[data-wk-palette-choice="candy"]');
             await page.click('[data-wk-mode-choice="dark"]');
             await page.click('[data-wk-primary-choice="orange"]');
@@ -1094,19 +1099,39 @@ async function runBrowserChecks(opts) {
               persistedLanding.primary === 'orange' &&
               persistedLanding.secondary === 'teal';
             if (!persistOk) localFail = true;
-            track(persistOk, 'Customizer persistence', 'Palette, mode, main, and secondary persist across reload');
+            track(persistOk, 'Theme panel persistence', 'Palette, mode, main, and secondary persist across reload');
 
             await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/colors/index.html')).href, { waitUntil: 'load' });
             const docsPersisted = await page.evaluate(() => ({
               palette: document.documentElement.getAttribute('data-wk-palette'),
               mode: document.documentElement.getAttribute('data-wk-mode'),
-              bg: getComputedStyle(document.body).backgroundColor
+              bg: getComputedStyle(document.body).backgroundColor,
+              hasFab: Boolean(document.querySelector('[data-wk-theme-panel-fab]'))
             }));
             const docsBgNums = (docsPersisted.bg.match(/\d+/g) || []).map(Number);
             const docsDarkLum = docsBgNums.length >= 3 ? (0.2126 * docsBgNums[0] + 0.7152 * docsBgNums[1] + 0.0722 * docsBgNums[2]) / 255 : 1;
-            const docsPersistOk = docsPersisted.palette === 'candy' && docsPersisted.mode === 'dark' && docsDarkLum < 0.15;
+            const docsPersistOk = docsPersisted.hasFab && docsPersisted.palette === 'candy' && docsPersisted.mode === 'dark' && docsDarkLum < 0.15;
             if (!docsPersistOk) localFail = true;
-            track(docsPersistOk, 'Cross-page theme persistence', 'Saved theme persists to docs/colors with dark background');
+            track(docsPersistOk, 'Cross-page theme persistence', 'Saved theme and floating button apply on docs/colors');
+
+            // Verify Indonesian localization on id/index.html ("Coba warnanya") & opt-out data-wk-theme-panel="off"
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'id/index.html')).href, { waitUntil: 'load' });
+            const idFabText = await page.locator('[data-wk-theme-panel-fab]').textContent();
+            const idPanelOk = Boolean(idFabText && idFabText.includes('Coba warnanya'));
+            if (!idPanelOk) localFail = true;
+            track(idPanelOk, 'Theme panel ID locale', `Indonesian floating button shows "${(idFabText || '').trim()}"`);
+
+            const optOutOk = await page.evaluate(() => {
+              document.documentElement.setAttribute('data-wk-theme-panel', 'off');
+              window.Wakuframe.initThemePanel();
+              const removed = !document.querySelector('[data-wk-theme-panel-fab]') && !document.getElementById('wk-theme-panel');
+              document.documentElement.removeAttribute('data-wk-theme-panel');
+              window.Wakuframe.initThemePanel();
+              const restored = Boolean(document.querySelector('[data-wk-theme-panel-fab]') && document.getElementById('wk-theme-panel'));
+              return removed && restored;
+            });
+            if (!optOutOk) localFail = true;
+            track(optOutOk, 'Theme panel opt-out', 'data-wk-theme-panel="off" suppresses injection cleanly');
 
             // System mode follows prefers-color-scheme (emulated)
             await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
@@ -1131,21 +1156,21 @@ async function runBrowserChecks(opts) {
             if (!sysOk) localFail = true;
             track(sysOk, 'System color mode', `mode=system follows prefers-color-scheme (dark=${sysDarkBg}, light=${sysLightBg})`);
 
-            // Keyboard-only customizer operation (Enter opens, ArrowRight switches palette, Escape restores focus)
+            // Keyboard-only panel operation (Enter opens, ArrowRight switches palette, Escape restores focus)
             await page.evaluate(() => window.Wakuframe.theme.reset());
-            await page.locator('[data-wk-customizer-open]').first().focus();
+            await page.locator('[data-wk-theme-panel-open]').first().focus();
             await page.keyboard.press('Enter');
             await page.locator('[data-wk-palette-choice="pop"]').focus();
             await page.keyboard.press('ArrowRight');
             const kbSelectedPalette = await page.evaluate(() => document.documentElement.getAttribute('data-wk-palette'));
             await page.keyboard.press('Escape');
             const kbAfterEsc = await page.evaluate(() => ({
-              hidden: Boolean(document.getElementById('wk-customizer-panel')?.hidden),
-              focusReturned: Boolean(document.activeElement?.hasAttribute('data-wk-customizer-open'))
+              hidden: Boolean(document.getElementById('wk-theme-panel')?.hidden),
+              focusReturned: Boolean(document.activeElement?.hasAttribute('data-wk-theme-panel-open'))
             }));
             const kbOk = kbSelectedPalette === 'candy' && kbAfterEsc.hidden && kbAfterEsc.focusReturned;
             if (!kbOk) localFail = true;
-            track(kbOk, 'Customizer keyboard', 'Enter opens, ArrowRight switches palette, Escape closes and restores focus');
+            track(kbOk, 'Theme panel keyboard', 'Enter opens, ArrowRight switches palette, Escape closes and restores focus');
           } catch (err) {
             localFail = true;
             track(false, 'Landing interactive', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
@@ -1224,7 +1249,7 @@ async function runBrowserChecks(opts) {
               palette: document.documentElement.getAttribute('data-wk-palette'),
               mode: document.documentElement.getAttribute('data-wk-mode')
             }));
-            await page.click('[data-wk-customizer-open]');
+            await page.click('[data-wk-theme-panel-fab]');
             await page.click('[data-wk-palette-choice="candy"]');
             const switched = await page.evaluate(() => document.documentElement.getAttribute('data-wk-palette'));
             const storageOk = consoleErrors.length === 0 && initAttr.palette === 'pop' && initAttr.mode === 'system' && switched === 'candy';
@@ -1366,10 +1391,14 @@ async function runBrowserChecks(opts) {
 
             await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/tokens-theming/index.html')).href, { waitUntil: 'load' });
             await page.click('[data-wk-theme-pick="dark"]');
-            const docThemeAttr = await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'));
-            const docThemeOk = docThemeAttr === 'dark';
+            const docDarkOk = (await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'))) === 'dark';
+            await page.click('[data-wk-theme-pick="mint"]');
+            const docMintOk = (await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'))) === 'mint';
+            await page.click('[data-wk-theme-pick="default"]');
+            const docDefOk = (await page.evaluate(() => document.documentElement.getAttribute('data-wk-theme'))) === 'default';
+            const docThemeOk = docDarkOk && docMintOk && docDefOk;
             if (!docThemeOk) localFail = true;
-            track(docThemeOk, 'Docs theme preview', 'Live theme switcher switches docs page to dark theme');
+            track(docThemeOk, 'Legacy theme switcher preview', 'Live legacy theme switcher toggles default, dark, and mint on docs/tokens-theming');
           } catch (err) {
             localFail = true;
             track(false, 'Docs interactive', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);

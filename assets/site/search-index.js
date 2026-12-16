@@ -146,8 +146,8 @@ window.WAKUFRAME_SEARCH_INDEX = [
         "text": "Color Usage Rules (fill, on-fill, ink)"
       },
       {
-        "id": "built-in-themes-default-dark-mint",
-        "text": "Built-In Themes (default, dark, mint)"
+        "id": "classic-themes-legacy-default-dark-mint",
+        "text": "Classic Themes (Legacy): default, dark, mint"
       },
       {
         "id": "switching-themes-in-html",

@@ -37,6 +37,10 @@ const COMPONENT_CSS_FILES = [
   'src/css/components/bottom-nav.css'
 ];
 
+const OPTIONAL_CSS_FILES = [
+  'src/css/components/theme-panel.css'
+];
+
 const COLOR_MODULE_CSS_FILES = [
   'src/css/colors/scales.css'
 ];
@@ -53,7 +57,8 @@ const CSS_FILES = [
 
 const COMPONENT_JS_FILES = [
   'src/js/theme-init.js',
-  'src/js/theme.js'
+  'src/js/theme.js',
+  'src/js/theme-panel.js'
 ];
 
 const JS_FILES = [
@@ -792,7 +797,7 @@ function main() {
   }
 
   // 4. Build per-component CSS files (with @layer order header)
-  for (const relPath of COMPONENT_CSS_FILES) {
+  for (const relPath of [...COMPONENT_CSS_FILES, ...OPTIONAL_CSS_FILES]) {
     const absPath = path.join(ROOT_DIR, relPath);
     if (!fs.existsSync(absPath)) continue;
     const raw = fs.readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');

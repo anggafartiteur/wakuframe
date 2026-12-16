@@ -14,7 +14,8 @@
       "dist/components/forms.min.css": 2752,
       "dist/components/data-display.min.css": 3200,
       "dist/components/feedback.min.css": 2368,
-      "dist/components/bottom-nav.min.css": 896
+      "dist/components/bottom-nav.min.css": 896,
+      "dist/components/theme-panel.min.css": 3072
     }
   },
   "componentsJs": {
@@ -30,7 +31,8 @@
       "dist/components/toast.min.js": 2304,
       "dist/components/index.min.js": 1408,
       "dist/components/theme-init.min.js": 640,
-      "dist/components/theme.min.js": 1856
+      "dist/components/theme.min.js": 1856,
+      "dist/components/theme-panel.min.js": 4096
     }
   },
   "themesCss": {
@@ -58,12 +60,14 @@
     "data-display.css": [],
     "feedback.css": [],
     "bottom-nav.css": [],
+    "theme-panel.css": [],
     "sidebar.js": [],
     "dropdown.js": [],
     "modal.js": [],
     "tabs.js": [],
     "toast.js": [],
     "theme-init.js": [],
-    "theme.js": []
+    "theme.js": [],
+    "theme-panel.js": ["theme.js", "theme-init.js"]
   }
 }
