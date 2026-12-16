@@ -11,6 +11,8 @@ export const HUE_NAMES = [
   'orange', 'yellow', 'lime', 'green', 'teal', 'cyan'
 ];
 
+export const CORE_ROLE_HUES = ['indigo', 'pink', 'green', 'yellow', 'red', 'cyan'];
+
 export const ROLE_NAMES = ['primary', 'secondary', 'success', 'warning', 'danger', 'info'];
 
 export const SCALE_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
@@ -353,10 +355,10 @@ export function generateCoreTokensCss(popPalette) {
     `    --wk-neutral-white: ${white};`,
     `    --wk-neutral-paper: ${paper};`,
     '',
-    '    /* === Hue Families (12): fill / on-fill / ink referencing scale anchors (400 / 700 / 300) === */'
+    '    /* === Core Role Hue Families (6: indigo/pink/green/yellow/red/cyan); full 12 hues live in colors/hues.css === */'
   ];
 
-  for (const hue of HUE_NAMES) {
+  for (const hue of CORE_ROLE_HUES) {
     const lh = light.hues[hue];
     const hex400 = normalizeHex(lh.fill);
     const hex700 = normalizeHex(lh.ink);
@@ -626,6 +628,45 @@ export function generateThemeCss(palette) {
     ''
   ];
   return header.join('\n');
+}
+
+/**
+ * Generates src/css/colors/hues.css defining all 12 Pop Classic hue families
+ * plus data-wk-primary / data-wk-secondary role selectors.
+ */
+export function generateHuesCss(popPalette) {
+  const light = popPalette.modes.light;
+  const lines = [
+    '@layer tokens {',
+    '  /* Full 12-hue families generated from palettes/pop.json (optional for core-only builds). */',
+    '  :root {'
+  ];
+
+  for (const hue of HUE_NAMES) {
+    const lh = light.hues[hue];
+    const hex400 = normalizeHex(lh.fill);
+    const hex700 = normalizeHex(lh.ink);
+    lines.push(`    --wk-hue-${hue}-400: ${hex400};`);
+    lines.push(`    --wk-hue-${hue}-700: ${hex700};`);
+    lines.push(`    --wk-hue-${hue}-fill: var(--wk-hue-${hue}-400);`);
+    lines.push(`    --wk-hue-${hue}-on-fill: var(--wk-neutral-black);`);
+    lines.push(`    --wk-hue-${hue}-ink: var(--wk-hue-${hue}-700);`);
+  }
+
+  lines.push('  }');
+  lines.push('}');
+  lines.push('');
+  lines.push('@layer overrides {');
+  for (const hue of HUE_NAMES) {
+    lines.push(`  [data-wk-primary="${hue}"] { --wk-role-primary-fill: var(--wk-hue-${hue}-fill); --wk-role-primary-on-fill: var(--wk-hue-${hue}-on-fill); --wk-role-primary-ink: var(--wk-hue-${hue}-ink); }`);
+  }
+  lines.push('');
+  for (const hue of HUE_NAMES) {
+    lines.push(`  [data-wk-secondary="${hue}"] { --wk-role-secondary-fill: var(--wk-hue-${hue}-fill); --wk-role-secondary-on-fill: var(--wk-hue-${hue}-on-fill); --wk-role-secondary-ink: var(--wk-hue-${hue}-ink); }`);
+  }
+  lines.push('}');
+  lines.push('');
+  return lines.join('\n');
 }
 
 /**

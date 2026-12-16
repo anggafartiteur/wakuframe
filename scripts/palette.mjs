@@ -5,6 +5,7 @@ import {
   evaluatePaletteContrast,
   generateCoreTokensCss,
   generateCustomThemeCss,
+  generateHuesCss,
   generateScalesCss,
   generateThemeCss,
   loadPaletteJson,
@@ -80,6 +81,7 @@ export function syncShippedPaletteFiles() {
 
   fs.writeFileSync(path.join(ROOT_DIR, 'src/css/tokens-core.css'), generateCoreTokensCss(pop), 'utf8');
   fs.mkdirSync(path.join(ROOT_DIR, 'src/css/colors'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT_DIR, 'src/css/colors/hues.css'), generateHuesCss(pop), 'utf8');
   fs.writeFileSync(path.join(ROOT_DIR, 'src/css/colors/scales.css'), generateScalesCss(palettes), 'utf8');
 
   for (const palette of palettes) {

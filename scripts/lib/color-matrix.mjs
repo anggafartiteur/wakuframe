@@ -114,9 +114,13 @@ function resolveVar(name, decls, depth = 0) {
 
 export function buildColorMatrix() {
   const coreCss = readCss('src/css/tokens-core.css');
+  const huesCss = fs.existsSync(path.join(ROOT_DIR, 'src/css/colors/hues.css'))
+    ? readCss('src/css/colors/hues.css')
+    : '';
   const semanticCss = readCss('src/css/tokens-semantic.css');
   const baseDecls = new Map([
     ...extractDecls(coreCss),
+    ...extractDecls(huesCss),
     ...extractDecls(semanticCss)
   ]);
 
