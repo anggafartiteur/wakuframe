@@ -56,13 +56,19 @@ Every hue (`blue`, `azure`, `indigo`, `purple`, `pink`, `red`, `orange`, `yellow
 2. **A `fill` on paper always needs the thick black border:** Solid colored elements sitting on `--wk-role-paper` rely on the thick border (`var(--wk-border-width-thick)`) for crisp visual separation rather than background luminance contrast alone.
 3. **Never use `fill` as text color on paper — use `ink`:** Links, colored labels, and inline icons over paper/surface backgrounds always read `--wk-role-<name>-ink`.
 
-## Built-In Themes (`default`, `dark`, `mint`)
+## Classic Themes (Legacy): `default`, `dark`, `mint`
 
-Wakuframe includes three WCAG AA verified (`>= 4.5:1`) themes in `dist/themes/`:
+For backward compatibility, Wakuframe still ships the original three static theme stylesheets in `dist/themes/`. For new projects, prefer the dual-mode palette system (`dist/themes/palettes.min.css` + `data-wk-palette="pop|candy|acid"`) covered on the [Colors]({{root}}docs/colors/index.html) page — removal of the legacy `default`, `dark`, and `mint` files will be decided before `v1.0.0`.
 
-- **`default`:** Warm cream canvas (`#F4F1EA`), stark white cards, primary yellow (`#FFE500`), indigo accent (`#5B3DF5`). Minimum verified contrast `5.01:1`.
-- **`dark`:** Charcoal canvas (`#121212`), dark slate surfaces (`#1D1D1D`), cream ink (`#F4F1EA`), high-contrast yellow (`#FFE500`) and lavender (`#9D8AFF`). Minimum verified contrast `5.73:1`.
-- **`mint`:** Mint canvas (`#EFFAF5`), crisp white surfaces, mint green primary (`#2EE59D`), cobalt accent (`#0F4C81`). Minimum verified contrast `5.01:1`.
+Approximate mappings to the current palette system:
+
+| Classic Theme (Legacy) | Closest New Palette Equivalent |
+| --- | --- |
+| `default` (`dist/themes/default.min.css`) | `data-wk-palette="pop" data-wk-mode="light"` with `data-wk-primary="yellow"` (`indigo` accent) |
+| `dark` (`dist/themes/dark.min.css`) | `data-wk-palette="pop" data-wk-mode="dark"` with `data-wk-primary="yellow"` |
+| `mint` (`dist/themes/mint.min.css`) | `data-wk-palette="candy" data-wk-mode="light"` with `data-wk-primary="green"` (`azure` accent) |
+
+All three legacy stylesheets continue to pass WCAG AA (`>= 4.5:1`) contrast checks (`5.01:1` minimum on `default` and `mint`, `5.73:1` minimum on `dark`) and remain safe to use across existing setups.
 
 ### Switching Themes in HTML
 

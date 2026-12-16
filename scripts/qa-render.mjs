@@ -267,13 +267,42 @@ async function auditPageAtViewport(browser, browserName, pageFile, width, traceE
         }
       }
 
+      let themePanelIssue = null;
+      const fab = document.querySelector('[data-wk-theme-panel-fab]');
+      if (!fab) {
+        themePanelIssue = 'missing [data-wk-theme-panel-fab]';
+      } else {
+        const fr = fab.getBoundingClientRect();
+        const fs = window.getComputedStyle(fab);
+        if (fs.display === 'none' || fr.width < 44 || fr.height < 44) {
+          themePanelIssue = `theme panel FAB size invalid (${Math.round(fr.width)}x${Math.round(fr.height)})`;
+        } else if (fr.left < -1 || fr.right > innerWidth + 1) {
+          themePanelIssue = `theme panel FAB overflows viewport (${Math.round(fr.left)}..${Math.round(fr.right)} vs ${innerWidth})`;
+        } else {
+          for (const sel of ['.wk-bottom-nav', '[data-wk-sidebar-toggle]']) {
+            const el = document.querySelector(sel);
+            if (!el) continue;
+            const es = window.getComputedStyle(el);
+            if (es.display === 'none' || es.visibility === 'hidden') continue;
+            const er = el.getBoundingClientRect();
+            if (er.width === 0 || er.height === 0) continue;
+            const overlaps = !(fr.right <= er.left + 1 || er.right <= fr.left + 1 || fr.bottom <= er.top + 1 || er.bottom <= fr.top + 1);
+            if (overlaps) {
+              themePanelIssue = `theme panel FAB (${Math.round(fr.top)}..${Math.round(fr.bottom)}) overlaps ${sel} (${Math.round(er.top)}..${Math.round(er.bottom)})`;
+              break;
+            }
+          }
+        }
+      }
+
       return {
         innerWidth,
         scrollWidth,
         docOverflow,
         overflowElements: overflowElements.slice(0, 8),
         overflowCount: overflowElements.length,
-        topbarOverlap
+        topbarOverlap,
+        themePanelIssue
       };
     });
 
@@ -301,6 +330,9 @@ async function auditPageAtViewport(browser, browserName, pageFile, width, traceE
       defects.push(
         `topbar overlap: .wk-topbar-left right (${domChecks.topbarOverlap.leftRight}) > .wk-topbar-actions left (${domChecks.topbarOverlap.actionsLeft})`
       );
+    }
+    if (domChecks.themePanelIssue) {
+      defects.push(domChecks.themePanelIssue);
     }
   } finally {
     if (traceEnabled) {
@@ -734,6 +766,23 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
         defects.push(`Mobile .wk-bottom-nav visibility failed (${mobileCheck.reason})`);
       }
       defects.push(...(await measureTargets(page, [], ['.wk-bottom-nav-item'])));
+
+      // Theme panel at 375px: open from FAB, pick acid/dark/orange, verify cross-page persistence on login.html
+      await page.locator('[data-wk-theme-panel-fab]').tap();
+      await page.locator('[data-wk-palette-choice="acid"]').tap();
+      await page.locator('[data-wk-mode-choice="dark"]').tap();
+      await page.locator('[data-wk-primary-choice="orange"]').tap();
+      await page.goto(pathToFileURL(path.join(PAGES_DIR, 'login.html')).href, { waitUntil: 'load' });
+      const loginPersist = await page.evaluate(() => ({
+        hasFab: Boolean(document.querySelector('[data-wk-theme-panel-fab]')),
+        palette: document.documentElement.getAttribute('data-wk-palette'),
+        mode: document.documentElement.getAttribute('data-wk-mode'),
+        primary: document.documentElement.getAttribute('data-wk-primary')
+      }));
+      if (!loginPersist.hasFab || loginPersist.palette !== 'acid' || loginPersist.mode !== 'dark' || loginPersist.primary !== 'orange') {
+        defects.push(`Kit theme-panel cross-page persistence failed (${JSON.stringify(loginPersist)})`);
+      }
+
       if (errors.length) defects.push(`runtime errors: ${errors.join(' | ')}`);
       if (failedRequests.length) defects.push(`failed requests: ${failedRequests.join(' | ')}`);
       if (defects.length > 0) {
