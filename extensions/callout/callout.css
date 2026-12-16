@@ -12,7 +12,7 @@
     background-color: var(--wk-color-surface);
     color: var(--wk-color-ink);
     border: var(--wk-border-width-thick) solid var(--wk-color-border);
-    border-left-width: calc(var(--wk-border-width-thick) * 2);
+    border-inline-start-width: calc(var(--wk-border-width-thick) * 2);
     border-radius: var(--wk-radius);
     box-shadow: var(--wk-shadow-md);
   }

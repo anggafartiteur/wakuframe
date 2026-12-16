@@ -225,7 +225,7 @@
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-menu"></use></svg>
           </button>
           <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
-            <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
+            <svg class="wk-icon wk-rtl-flip" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg>
           </button>
           <div class="wk-topbar-search wk-doc-search" role="search" data-wk-doc-search>
             <label for="wk-doc-search-input" class="wk-sr-only">Search documentation</label>
@@ -522,6 +522,22 @@
 &lt;/main&gt;</code></pre>
 </div>
 <p>See live full-page examples in <a href="../../pages/dashboard.html">pages/dashboard.html</a>, <a href="../../pages/login.html">pages/login.html</a>, and <a href="../../pages/404.html">pages/404.html</a>.</p>
+<h2 id="right-to-left-rtl-support">Right-to-Left (RTL) Support <a class="wk-doc-anchor" href="#right-to-left-rtl-support" aria-label="Link to section: Right-to-Left (RTL) Support">#</a></h2>
+<p>All core Wakuframe stylesheets (<code>src/css/</code>, <code>src/css/components/</code>, <code>extensions/</code>, and <code>site/css/</code>) use CSS logical properties (<code>margin-inline-start/end</code>, <code>padding-inline</code>, <code>inset-inline</code>, <code>border-inline</code>, <code>text-align: start/end</code>) instead of physical <code>left</code>/<code>right</code> declarations.</p>
+<ul>
+<li><strong>Enable RTL layout:</strong> Add <code>dir=&quot;rtl&quot;</code> to <code>&lt;html&gt;</code>:<div class="wk-code-block">
+  <div class="wk-code-header">
+    <span class="wk-code-title">HTML</span>
+    <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+      <span data-wk-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class="wk-code-pre"><code>&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;</code></pre>
+</div>
+The sidebar rail, mobile off-canvas drawer, floating theme panel button, stacked mobile tables, dropdown alignment, switches, tabs keyboard arrows, and scroll-snap strips automatically mirror.</li>
+<li><strong>Mirror directional icons:</strong> Add the <code>.wk-rtl-flip</code> utility class to horizontal navigation arrows or chevrons (<code>&lt;svg class=&quot;wk-icon wk-rtl-flip&quot;&gt;...&lt;/svg&gt;</code>) so they flip cleanly when <code>[dir=&quot;rtl&quot;]</code> is set.</li>
+<li><strong>Known limits:</strong> Right-to-left readiness covers layout geometry and navigation mirroring; documentation prose and component labels remain English/Indonesian until translated kit strings arrive in <code>0.19.0</code>, and any third-party plugin library must be configured with its own RTL option if used.</li>
+</ul>
 
         </article>
 
@@ -535,11 +551,11 @@
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
           <a class="wk-doc-pager-card" href="../../docs/installation/index.html">
-        <span class="wk-doc-pager-dir"><svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg> Previous</span>
+        <span class="wk-doc-pager-dir"><svg class="wk-icon wk-rtl-flip" aria-hidden="true"><use href="#wk-icon-chevron-left"></use></svg> Previous</span>
         <span class="wk-doc-pager-title">Installation</span>
       </a>
           <a class="wk-doc-pager-card wk-doc-pager-card--next" href="../../docs/tokens-theming/index.html">
-        <span class="wk-doc-pager-dir">Next <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg></span>
+        <span class="wk-doc-pager-dir">Next <svg class="wk-icon wk-rtl-flip" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg></span>
         <span class="wk-doc-pager-title">Tokens &amp; Theming</span>
       </a>
         </nav>

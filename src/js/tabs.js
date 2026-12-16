@@ -143,9 +143,15 @@
           if (index < 0) {
             return;
           }
+          var dirRtl = root.document && root.document.documentElement && (root.document.documentElement.getAttribute('dir') || '').toLowerCase() === 'rtl';
+          if (typeof root.getComputedStyle === 'function' && container && container.nodeType === 1) {
+            dirRtl = root.getComputedStyle(container).direction === 'rtl' || dirRtl;
+          }
+          var forwardKey = dirRtl ? 'ArrowLeft' : 'ArrowRight';
+          var backwardKey = dirRtl ? 'ArrowRight' : 'ArrowLeft';
           var nextTab = null;
-          if (event.key === 'ArrowRight') nextTab = findNextEnabledTab(currentTabs, index, 1);
-          else if (event.key === 'ArrowLeft') nextTab = findNextEnabledTab(currentTabs, index, -1);
+          if (event.key === forwardKey) nextTab = findNextEnabledTab(currentTabs, index, 1);
+          else if (event.key === backwardKey) nextTab = findNextEnabledTab(currentTabs, index, -1);
           else if (event.key === 'Home') nextTab = findNextEnabledTab(currentTabs, currentTabs.length - 1, 1);
           else if (event.key === 'End') nextTab = findNextEnabledTab(currentTabs, 0, -1);
 

@@ -422,6 +422,9 @@
     }
     var parts = getParts(dropdown);
     dropdown.classList.remove('wk-dropdown--open');
+    if (parts.menu) {
+      parts.menu.classList.remove('wk-dropdown-menu--flipped');
+    }
     if (parts.toggle) {
       parts.toggle.setAttribute('aria-expanded', 'false');
       if (restoreFocus && typeof parts.toggle.focus === 'function') {
@@ -448,6 +451,15 @@
     closeAllDropdowns(dropdown, false);
     var parts = getParts(dropdown);
     dropdown.classList.add('wk-dropdown--open');
+    if (parts.menu) {
+      parts.menu.classList.remove('wk-dropdown-menu--flipped');
+      if (typeof parts.menu.getBoundingClientRect === 'function' && typeof root.innerWidth === 'number') {
+        var r = parts.menu.getBoundingClientRect();
+        if (r.left < 4 || r.right > root.innerWidth - 4) {
+          parts.menu.classList.add('wk-dropdown-menu--flipped');
+        }
+      }
+    }
     if (parts.toggle) {
       parts.toggle.setAttribute('aria-expanded', 'true');
     }
@@ -1013,9 +1025,15 @@
           if (index < 0) {
             return;
           }
+          var dirRtl = root.document && root.document.documentElement && (root.document.documentElement.getAttribute('dir') || '').toLowerCase() === 'rtl';
+          if (typeof root.getComputedStyle === 'function' && container && container.nodeType === 1) {
+            dirRtl = root.getComputedStyle(container).direction === 'rtl' || dirRtl;
+          }
+          var forwardKey = dirRtl ? 'ArrowLeft' : 'ArrowRight';
+          var backwardKey = dirRtl ? 'ArrowRight' : 'ArrowLeft';
           var nextTab = null;
-          if (event.key === 'ArrowRight') nextTab = findNextEnabledTab(currentTabs, index, 1);
-          else if (event.key === 'ArrowLeft') nextTab = findNextEnabledTab(currentTabs, index, -1);
+          if (event.key === forwardKey) nextTab = findNextEnabledTab(currentTabs, index, 1);
+          else if (event.key === backwardKey) nextTab = findNextEnabledTab(currentTabs, index, -1);
           else if (event.key === 'Home') nextTab = findNextEnabledTab(currentTabs, currentTabs.length - 1, 1);
           else if (event.key === 'End') nextTab = findNextEnabledTab(currentTabs, 0, -1);
 

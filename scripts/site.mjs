@@ -48,7 +48,8 @@ function getRelRoot(relPath) {
 }
 
 function icon(name) {
-  return `<svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-${escapeHtml(name)}"></use></svg>`;
+  const rtlCls = name === 'chevron-left' || name === 'chevron-right' ? ' wk-rtl-flip' : '';
+  return `<svg class="wk-icon${rtlCls}" aria-hidden="true"><use href="#wk-icon-${escapeHtml(name)}"></use></svg>`;
 }
 
 function copySiteAssets() {

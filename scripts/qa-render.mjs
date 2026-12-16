@@ -854,6 +854,124 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
   return touchResults;
 }
 
+async function runRtlTests(browser, browserName, silent, targetPages) {
+  const rtlResults = [];
+  const pagesToCheck = targetPages || PAGES;
+  const widths = [375, 1280];
+
+  for (const pageFile of pagesToCheck) {
+    for (const width of widths) {
+      const defects = [];
+      const context = await browser.newContext({ viewport: { width, height: width === 375 ? 812 : 900 }, reducedMotion: 'reduce' });
+      try {
+        const page = await context.newPage();
+        await page.goto(pathToFileURL(path.join(PAGES_DIR, pageFile)).href, { waitUntil: 'load' });
+        await page.evaluate(() => {
+          document.documentElement.setAttribute('dir', 'rtl');
+        });
+        await page.waitForTimeout(30);
+
+        const rtlAudit = await page.evaluate(() => {
+          const iw = window.innerWidth;
+          const sw = document.documentElement.scrollWidth;
+          const overflow = sw > iw + 1;
+
+          const fab = document.querySelector('[data-wk-theme-panel-fab]');
+          let fabOk = false;
+          let fabMsg = 'missing fab';
+          if (fab) {
+            const fr = fab.getBoundingClientRect();
+            fabOk = fr.width >= 44 && fr.height >= 44 && fr.left >= -1 && fr.right <= iw / 2 + 10;
+            fabMsg = `left=${Math.round(fr.left)}, right=${Math.round(fr.right)}, vw=${iw}`;
+          }
+
+          let overlap = null;
+          if (fab) {
+            const fr = fab.getBoundingClientRect();
+            for (const sel of ['.wk-bottom-nav', '[data-wk-sidebar-toggle]']) {
+              const b = document.querySelector(sel);
+              if (!b) continue;
+              const bs = window.getComputedStyle(b);
+              if (bs.display === 'none' || bs.visibility === 'hidden') continue;
+              const br = b.getBoundingClientRect();
+              if (br.width === 0 || br.height === 0) continue;
+              if (!(fr.right <= br.left + 1 || br.right <= fr.left + 1 || fr.bottom <= br.top + 1 || br.bottom <= fr.top + 1)) {
+                overlap = `fab overlaps ${sel}`;
+                break;
+              }
+            }
+          }
+
+          return { overflow, iw, sw, fabOk, fabMsg, overlap };
+        });
+
+        if (rtlAudit.overflow) defects.push(`RTL horizontal overflow (${rtlAudit.sw} > ${rtlAudit.iw})`);
+        if (!rtlAudit.fabOk) defects.push(`RTL FAB placement unexpected (${rtlAudit.fabMsg})`);
+        if (rtlAudit.overlap) defects.push(rtlAudit.overlap);
+
+        if (pageFile === 'dashboard.html' && width === 375) {
+          await page.click('[data-wk-sidebar-toggle]');
+          await page.waitForTimeout(50);
+          const drawerRight = await page.evaluate(() => {
+            const sb = document.querySelector('.wk-sidebar.wk-sidebar--open');
+            if (!sb) return null;
+            const r = sb.getBoundingClientRect();
+            return { left: Math.round(r.left), right: Math.round(r.right), vw: window.innerWidth };
+          });
+          if (!drawerRight || Math.abs(drawerRight.right - drawerRight.vw) > 2) {
+            defects.push(`RTL mobile drawer did not open from right edge (${JSON.stringify(drawerRight)})`);
+          }
+          await page.keyboard.press('Escape');
+        }
+
+        if (pageFile === 'dashboard.html' && width === 1280) {
+          const ddBtn = page.locator('[data-wk-dropdown-toggle]').first();
+          if (await ddBtn.count()) {
+            await ddBtn.click();
+            const menuClip = await page.evaluate(() => {
+              const menu = document.querySelector('.wk-dropdown--open [data-wk-dropdown-menu]');
+              if (!menu) return 'dropdown did not open';
+              const r = menu.getBoundingClientRect();
+              if (r.left < -1 || r.right > window.innerWidth + 1) {
+                return `menu clipped (${Math.round(r.left)}..${Math.round(r.right)} vs ${window.innerWidth})`;
+              }
+              return null;
+            });
+            if (menuClip) defects.push(menuClip);
+            await page.keyboard.press('Escape');
+          }
+        }
+      } catch (err) {
+        defects.push(`RTL error: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
+      } finally {
+        await context.close();
+      }
+
+      rtlResults.push({
+        browser: browserName,
+        page: `${pageFile} (RTL)`,
+        width,
+        height: width === 375 ? 812 : 900,
+        screenshot: null,
+        trace: null,
+        defects
+      });
+    }
+  }
+
+  if (!silent) {
+    for (const item of rtlResults) {
+      if (item.defects.length === 0) {
+        console.log(`  [PASS] ${item.browser} ${item.page} @ ${item.width}px`);
+      } else {
+        console.error(`  [FAIL] ${item.browser} ${item.page} @ ${item.width}px: ${item.defects.join('; ')}`);
+      }
+    }
+  }
+
+  return rtlResults;
+}
+
 export async function runRenderQa(options = {}) {
   const cli = parseCliArgs(process.argv.slice(2));
   const {
@@ -891,7 +1009,7 @@ export async function runRenderQa(options = {}) {
 
     try {
       if (!silent) {
-        console.log(`\n[Render QA] Engine: ${engineName} (${pages.length} pages x ${widths.length} widths + touch suite)`);
+        console.log(`\n[Render QA] Engine: ${engineName} (${pages.length} pages x ${widths.length} widths + touch + RTL suites)`);
       }
 
       const tasks = [];
@@ -935,7 +1053,8 @@ export async function runRenderQa(options = {}) {
       }
 
       const touchItems = await runTouchTests(browser, engineName, silent, trace, cli.pages);
-      for (const item of touchItems) {
+      const rtlItems = await runRtlTests(browser, engineName, silent, cli.pages);
+      for (const item of [...touchItems, ...rtlItems]) {
         results.push(item);
         engResults.push(item);
         if (item.defects.length === 0) {

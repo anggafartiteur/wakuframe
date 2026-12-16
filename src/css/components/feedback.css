@@ -240,9 +240,10 @@
 .wk-dropdown-menu {
   display: none;
   position: absolute;
-  top: calc(100% + var(--wk-space-1));
-  left: var(--wk-space-0);
+  inset-block-start: calc(100% + var(--wk-space-1));
+  inset-inline-start: var(--wk-space-0);
   min-width: 210px;
+  max-inline-size: calc(100vw - var(--wk-space-6));
   z-index: var(--wk-z-dropdown);
   padding: var(--wk-space-1);
   background-color: var(--wk-color-surface);
@@ -257,8 +258,18 @@
 }
 
 .wk-dropdown-menu--right {
-  left: auto;
-  right: var(--wk-space-0);
+  inset-inline-start: auto;
+  inset-inline-end: var(--wk-space-0);
+}
+
+.wk-dropdown-menu--flipped {
+  inset-inline-start: auto;
+  inset-inline-end: var(--wk-space-0);
+}
+
+.wk-dropdown-menu--right.wk-dropdown-menu--flipped {
+  inset-inline-end: auto;
+  inset-inline-start: var(--wk-space-0);
 }
 
 .wk-dropdown-item {
@@ -275,7 +286,7 @@
   font-size: var(--wk-text-sm);
   font-weight: var(--wk-font-bold);
   line-height: var(--wk-leading-normal);
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
 }
@@ -387,8 +398,8 @@
 /* === Toasts === */
 .wk-toast-stack {
   position: fixed;
-  right: calc(var(--wk-space-5) + env(safe-area-inset-right));
-  bottom: calc(var(--wk-space-5) + env(safe-area-inset-bottom));
+  inset-inline-end: calc(var(--wk-space-5) + env(safe-area-inset-right));
+  inset-block-end: calc(var(--wk-space-5) + env(safe-area-inset-bottom));
   z-index: var(--wk-z-toast);
   display: flex;
   flex-direction: column;
@@ -491,9 +502,8 @@
 
 @media (max-width: 639px) {
   .wk-toast-stack {
-    left: calc(var(--wk-space-4) + env(safe-area-inset-left));
-    right: calc(var(--wk-space-4) + env(safe-area-inset-right));
-    bottom: calc(var(--wk-space-4) + env(safe-area-inset-bottom));
+    inset-inline: calc(var(--wk-space-4) + env(safe-area-inset-left)) calc(var(--wk-space-4) + env(safe-area-inset-right));
+    inset-block-end: calc(var(--wk-space-4) + env(safe-area-inset-bottom));
     max-width: none;
   }
 
@@ -512,8 +522,8 @@
   content: attr(data-wk-tooltip);
   display: none;
   position: absolute;
-  bottom: calc(100% + var(--wk-space-2));
-  left: 50%;
+  inset-block-end: calc(100% + var(--wk-space-2));
+  inset-inline-start: 50%;
   transform: translateX(-50%);
   z-index: var(--wk-z-tooltip);
   padding: var(--wk-space-1) var(--wk-space-2);
@@ -538,45 +548,56 @@
 }
 
 .wk-tooltip--top[data-wk-tooltip]::after {
-  bottom: calc(100% + var(--wk-space-2));
-  top: auto;
-  left: 50%;
-  right: auto;
+  inset-block-end: calc(100% + var(--wk-space-2));
+  inset-block-start: auto;
+  inset-inline-start: 50%;
+  inset-inline-end: auto;
   transform: translateX(-50%);
 }
 
 .wk-tooltip--bottom[data-wk-tooltip]::after {
-  top: calc(100% + var(--wk-space-2));
-  bottom: auto;
-  left: 50%;
-  right: auto;
+  inset-block-start: calc(100% + var(--wk-space-2));
+  inset-block-end: auto;
+  inset-inline-start: 50%;
+  inset-inline-end: auto;
   transform: translateX(-50%);
 }
 
+[dir="rtl"] .wk-tooltip[data-wk-tooltip]::after,
+[dir="rtl"] .wk-tooltip--top[data-wk-tooltip]::after,
+[dir="rtl"] .wk-tooltip--bottom[data-wk-tooltip]::after {
+  transform: translateX(50%);
+}
+
 .wk-tooltip--left[data-wk-tooltip]::after {
-  right: calc(100% + var(--wk-space-2));
-  left: auto;
-  top: 50%;
-  bottom: auto;
+  inset-inline-end: calc(100% + var(--wk-space-2));
+  inset-inline-start: auto;
+  inset-block-start: 50%;
+  inset-block-end: auto;
   transform: translateY(-50%);
 }
 
 .wk-tooltip--right[data-wk-tooltip]::after {
-  left: calc(100% + var(--wk-space-2));
-  right: auto;
-  top: 50%;
-  bottom: auto;
+  inset-inline-start: calc(100% + var(--wk-space-2));
+  inset-inline-end: auto;
+  inset-block-start: 50%;
+  inset-block-end: auto;
   transform: translateY(-50%);
 }
 
 @media (max-width: 639px) {
   .wk-tooltip--left[data-wk-tooltip]::after,
   .wk-tooltip--right[data-wk-tooltip]::after {
-    bottom: calc(100% + var(--wk-space-2));
-    top: auto;
-    left: 50%;
-    right: auto;
+    inset-block-end: calc(100% + var(--wk-space-2));
+    inset-block-start: auto;
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
     transform: translateX(-50%);
+  }
+
+  [dir="rtl"] .wk-tooltip--left[data-wk-tooltip]::after,
+  [dir="rtl"] .wk-tooltip--right[data-wk-tooltip]::after {
+    transform: translateX(50%);
   }
 }
 }

@@ -63,6 +63,9 @@
     }
     var parts = getParts(dropdown);
     dropdown.classList.remove('wk-dropdown--open');
+    if (parts.menu) {
+      parts.menu.classList.remove('wk-dropdown-menu--flipped');
+    }
     if (parts.toggle) {
       parts.toggle.setAttribute('aria-expanded', 'false');
       if (restoreFocus && typeof parts.toggle.focus === 'function') {
@@ -89,6 +92,15 @@
     closeAllDropdowns(dropdown, false);
     var parts = getParts(dropdown);
     dropdown.classList.add('wk-dropdown--open');
+    if (parts.menu) {
+      parts.menu.classList.remove('wk-dropdown-menu--flipped');
+      if (typeof parts.menu.getBoundingClientRect === 'function' && typeof root.innerWidth === 'number') {
+        var r = parts.menu.getBoundingClientRect();
+        if (r.left < 4 || r.right > root.innerWidth - 4) {
+          parts.menu.classList.add('wk-dropdown-menu--flipped');
+        }
+      }
+    }
     if (parts.toggle) {
       parts.toggle.setAttribute('aria-expanded', 'true');
     }
