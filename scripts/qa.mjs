@@ -110,6 +110,74 @@ function checkNoHardcodedColors() {
 }
 
 /* ==========================================================================
+   1b. Logical CSS properties scan (zero physical left/right unless allowlisted)
+   ========================================================================== */
+function checkNoPhysicalCssProperties() {
+  console.log('\n[1b] Checking logical CSS properties (zero physical left/right outside allowlist)...');
+  const targets = [
+    ...walkFiles(path.join(ROOT_DIR, 'src/css'))
+      .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
+      .filter((rel) => rel.endsWith('.css')),
+    ...walkFiles(path.join(ROOT_DIR, 'extensions'))
+      .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
+      .filter((rel) => rel.endsWith('.css')),
+    ...(fs.existsSync(path.join(ROOT_DIR, 'site/css'))
+      ? walkFiles(path.join(ROOT_DIR, 'site/css'))
+          .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
+          .filter((rel) => rel.endsWith('.css'))
+      : [])
+  ].sort();
+
+  const physicalRe = /(?:^|[;{\s])(margin-left|margin-right|padding-left|padding-right|border-left(?:-width|-style|-color)?|border-right(?:-width|-style|-color)?|left|right)\s*:|text-align\s*:\s*(left|right)\b|(?:float|clear)\s*:\s*(left|right)\b/i;
+
+  for (const rel of targets) {
+    const rawLines = readUtf8(rel).split('\n');
+    const badLines = [];
+    let inComment = false;
+    for (let idx = 0; idx < rawLines.length; idx++) {
+      let line = rawLines[idx];
+      if (/\/\*\s*wk-rtl-allow:/i.test(line)) {
+        continue;
+      }
+      // Strip block comments cleanly while tracking multi-line comments
+      let cleaned = '';
+      let cursor = 0;
+      while (cursor < line.length) {
+        if (inComment) {
+          const endIdx = line.indexOf('*/', cursor);
+          if (endIdx === -1) {
+            cursor = line.length;
+          } else {
+            inComment = false;
+            cursor = endIdx + 2;
+          }
+        } else {
+          const startIdx = line.indexOf('/*', cursor);
+          if (startIdx === -1) {
+            cleaned += line.slice(cursor);
+            cursor = line.length;
+          } else {
+            cleaned += line.slice(cursor, startIdx);
+            inComment = true;
+            cursor = startIdx + 2;
+          }
+        }
+      }
+      if (physicalRe.test(cleaned)) {
+        badLines.push(`L${idx + 1}: ${cleaned.trim()}`);
+      }
+    }
+    assert(
+      badLines.length === 0,
+      'RTL logical CSS',
+      badLines.length === 0
+        ? `${rel}: 0 unallowlisted physical properties`
+        : `${rel}: physical properties found -> ${badLines.slice(0, 4).join(' | ')}`
+    );
+  }
+}
+
+/* ==========================================================================
    2. Zero unused tokens
    ========================================================================== */
 function checkNoUnusedTokens() {
@@ -2036,6 +2104,7 @@ async function checkRenderQa() {
 async function main() {
   console.log('Running Wakuframe QA Audit...');
   checkNoHardcodedColors();
+  checkNoPhysicalCssProperties();
   checkNoUnusedTokens();
   checkNoInlineOrExtraCss();
   checkWcagContrast();

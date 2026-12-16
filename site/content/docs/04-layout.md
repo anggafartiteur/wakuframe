@@ -174,3 +174,15 @@ Login, password reset, and standalone error screens omit the sidebar and topbar 
 ```
 
 See live full-page examples in [pages/dashboard.html]({{root}}pages/dashboard.html), [pages/login.html]({{root}}pages/login.html), and [pages/404.html]({{root}}pages/404.html).
+
+## Right-to-Left (RTL) Support
+
+All core Wakuframe stylesheets (`src/css/`, `src/css/components/`, `extensions/`, and `site/css/`) use CSS logical properties (`margin-inline-start/end`, `padding-inline`, `inset-inline`, `border-inline`, `text-align: start/end`) instead of physical `left`/`right` declarations.
+
+- **Enable RTL layout:** Add `dir="rtl"` to `<html>`:
+  ```html
+  <html lang="ar" dir="rtl">
+  ```
+  The sidebar rail, mobile off-canvas drawer, floating theme panel button, stacked mobile tables, dropdown alignment, switches, tabs keyboard arrows, and scroll-snap strips automatically mirror.
+- **Mirror directional icons:** Add the `.wk-rtl-flip` utility class to horizontal navigation arrows or chevrons (`<svg class="wk-icon wk-rtl-flip">...</svg>`) so they flip cleanly when `[dir="rtl"]` is set.
+- **Known limits:** Right-to-left readiness covers layout geometry and navigation mirroring; documentation prose and component labels remain English/Indonesian until translated kit strings arrive in `0.19.0`, and any third-party plugin library must be configured with its own RTL option if used.

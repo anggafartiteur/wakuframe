@@ -116,6 +116,10 @@ window.WAKUFRAME_SEARCH_INDEX = [
       {
         "id": "standalone-auth-error-shell-wk-auth-shell",
         "text": "Standalone Auth & Error Shell (.wk-auth-shell)"
+      },
+      {
+        "id": "right-to-left-rtl-support",
+        "text": "Right-to-Left (RTL) Support"
       }
     ]
   },

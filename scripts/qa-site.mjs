@@ -1462,6 +1462,55 @@ async function runBrowserChecks(opts) {
           }
         }
       }
+
+      // RTL layout verification across key site pages at 375 and 1280
+      const rtlPages = ['index.html', 'id/index.html', 'demo/index.html', 'docs/colors/index.html']
+        .filter((p) => !opts.pages || opts.pages.has(p));
+      if (rtlPages.length > 0) {
+        const rtlContext = await browser.newContext({ viewport: { width: 375, height: 812 }, reducedMotion: 'reduce' });
+        try {
+          const page = await rtlContext.newPage();
+          for (const rel of rtlPages) {
+            for (const w of [375, 1280]) {
+              await page.setViewportSize({ width: w, height: w === 375 ? 812 : 900 });
+              await page.goto(pathToFileURL(path.join(ROOT_DIR, rel)).href, { waitUntil: 'load' });
+              await page.evaluate(() => document.documentElement.setAttribute('dir', 'rtl'));
+              await page.waitForTimeout(30);
+
+              const rtlCheck = await page.evaluate(() => {
+                const iw = window.innerWidth;
+                const sw = document.documentElement.scrollWidth;
+                const fab = document.querySelector('[data-wk-theme-panel-fab]');
+                const fr = fab ? fab.getBoundingClientRect() : null;
+                const fabOk = Boolean(fr && fr.width >= 44 && fr.height >= 44 && fr.right <= iw / 2 + 12 && fr.left >= -1);
+                return { overflow: sw > iw + 1, iw, sw, fabOk };
+              });
+
+              let extraOk = true;
+              if (rel === 'docs/colors/index.html' && w === 375) {
+                await page.click('[data-wk-sidebar-toggle]');
+                extraOk = await page.evaluate(() => {
+                  const sb = document.querySelector('.wk-sidebar.wk-sidebar--open');
+                  if (!sb) return false;
+                  const r = sb.getBoundingClientRect();
+                  return Math.abs(r.right - window.innerWidth) <= 2;
+                });
+                await page.keyboard.press('Escape');
+              } else if (rel === 'demo/index.html' && w === 375) {
+                extraOk = await page.evaluate(() => {
+                  const g = document.querySelector('.wk-demo-gallery');
+                  return Boolean(g && g.scrollWidth > g.clientWidth);
+                });
+              }
+
+              const ok = !rtlCheck.overflow && rtlCheck.fabOk && extraOk;
+              track(ok, 'Site RTL', `${rel} @ ${w}px RTL (overflow=${rtlCheck.overflow}, fabLeft=${rtlCheck.fabOk}, extra=${extraOk})`);
+            }
+          }
+        } finally {
+          await rtlContext.close();
+        }
+      }
     } finally {
       await browser.close();
     }
