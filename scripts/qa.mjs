@@ -1865,9 +1865,13 @@ function checkComponentDependencies(budgets) {
   console.log('\n[9a] Checking CSS & JS component dependency isolation...');
   const depsMap = budgets.componentDependencies || {};
 
-  // 1. CSS components may only depend on core tokens (no @import, no tokens defined solely in sibling component CSS)
+  // 1. CSS components may only depend on core tokens (or explicitly declared color modules)
   const coreCss = readUtf8('src/css/tokens-core.css') + '\n' + readUtf8('src/css/tokens-semantic.css');
   const coreTokenSet = new Set([...coreCss.matchAll(/(--wk-[a-z0-9-]+)\s*:/gi)].map((m) => m[1]));
+  const huesCssPath = path.join(ROOT_DIR, 'src/css/colors/hues.css');
+  const huesTokenSet = fs.existsSync(huesCssPath)
+    ? new Set([...fs.readFileSync(huesCssPath, 'utf8').matchAll(/(--wk-[a-z0-9-]+)\s*:/gi)].map((m) => m[1]))
+    : new Set();
 
   const cssCompDir = path.join(ROOT_DIR, 'src/css/components');
   const cssCompFiles = fs.readdirSync(cssCompDir).filter((f) => f.endsWith('.css')).sort();
@@ -1876,8 +1880,13 @@ function checkComponentDependencies(budgets) {
     const raw = stripCssComments(readUtf8(rel));
     const hasImport = /@import\b/i.test(raw);
     const localDefs = new Set([...raw.matchAll(/(--wk-[a-z0-9-]+)\s*:/gi)].map((m) => m[1]));
+    const declaredDeps = depsMap[fileName] || [];
+    const allowedExtras = new Set();
+    if (declaredDeps.includes('hues.css')) {
+      for (const t of huesTokenSet) allowedExtras.add(t);
+    }
     const refs = [...raw.matchAll(/var\(\s*(--wk-[a-z0-9-]+)/gi)].map((m) => m[1]);
-    const undeclaredRefs = [...new Set(refs.filter((t) => !coreTokenSet.has(t) && !localDefs.has(t)))];
+    const undeclaredRefs = [...new Set(refs.filter((t) => !coreTokenSet.has(t) && !localDefs.has(t) && !allowedExtras.has(t)))];
     assert(
       !hasImport && undeclaredRefs.length === 0 && Object.prototype.hasOwnProperty.call(depsMap, fileName),
       'CSS component isolation',
@@ -1983,6 +1992,9 @@ function checkMobileBudgetsAndMeta() {
   for (const [rel, limit] of Object.entries(budgets.core?.files || {})) {
     checkFileBudget(rel, limit, 'Core gzip', budgets.core.mode || 'enforced');
   }
+  for (const [rel, limit] of Object.entries(budgets.colorsCss?.files || {})) {
+    checkFileBudget(rel, limit, 'Color module CSS gzip', budgets.colorsCss.mode || 'enforced');
+  }
   for (const [rel, limit] of Object.entries(budgets.componentsCss?.files || {})) {
     checkFileBudget(rel, limit, 'Component CSS gzip', budgets.componentsCss.mode || 'enforced');
   }
@@ -2001,6 +2013,8 @@ function checkMobileBudgetsAndMeta() {
   const expectedArtifacts = [
     'dist/wakuframe-core.css',
     'dist/wakuframe-core.min.css',
+    'dist/colors/hues.css',
+    'dist/colors/hues.min.css',
     'dist/colors/scales.css',
     'dist/colors/scales.min.css',
     'dist/wakuframe-core.js',

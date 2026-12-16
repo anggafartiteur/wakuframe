@@ -42,11 +42,13 @@ const OPTIONAL_CSS_FILES = [
 ];
 
 const COLOR_MODULE_CSS_FILES = [
+  'src/css/colors/hues.css',
   'src/css/colors/scales.css'
 ];
 
 const CSS_FILES = [
   'src/css/tokens-core.css',
+  'src/css/colors/hues.css',
   'src/css/colors/scales.css',
   'src/css/tokens-semantic.css',
   'src/css/base.css',
@@ -676,6 +678,10 @@ function measureOutputRow(relMinPath, rawContent, budgets) {
     group = 'core';
     mode = budgets.core.mode || 'enforced';
     budgetBytes = budgets.core.files[relMinPath];
+  } else if (relMinPath.startsWith('dist/colors/') && relMinPath.endsWith('.min.css')) {
+    group = 'colorsCss';
+    mode = budgets.colorsCss?.mode || 'enforced';
+    budgetBytes = budgets.colorsCss?.files?.[relMinPath] ?? budgets.colorsCss?.default ?? null;
   } else if (relMinPath.startsWith('dist/components/') && relMinPath.endsWith('.min.css')) {
     group = 'componentsCss';
     mode = budgets.componentsCss?.mode || 'enforced';
@@ -797,11 +803,14 @@ function main() {
   }
 
   // 4. Build per-component CSS files (with @layer order header)
+  const huesRawPath = path.join(ROOT_DIR, 'src/css/colors/hues.css');
+  const huesRaw = fs.existsSync(huesRawPath) ? fs.readFileSync(huesRawPath, 'utf8').replace(/\r\n/g, '\n').trimEnd() + '\n\n' : '';
   for (const relPath of [...COMPONENT_CSS_FILES, ...OPTIONAL_CSS_FILES]) {
     const absPath = path.join(ROOT_DIR, relPath);
     if (!fs.existsSync(absPath)) continue;
     const raw = fs.readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');
-    const content = LAYER_HEADER + raw.trimEnd() + '\n';
+    const prefix = relPath === 'src/css/components/theme-panel.css' ? huesRaw : '';
+    const content = LAYER_HEADER + prefix + raw.trimEnd() + '\n';
     const baseName = path.basename(relPath);
     writeCssPair(path.join(distComponentsDir, baseName), content);
     measuredEntries.push([`dist/components/${baseName.replace(/\.css$/, '.min.css')}`, content]);
@@ -860,9 +869,54 @@ function main() {
   if (jsResult.skipped.length) {
     console.log(`  JS skipped (${jsResult.skipped.length}): ${jsResult.skipped.join(', ')}`);
   }
-  console.log(`  Outputs: dist/wakuframe.{css,min.css,js,min.js,esm.js,d.ts}, dist/wakuframe-core.{css,min.css,js,min.js}, dist/components/*, dist/themes/*`);
+  console.log(`  Outputs: dist/wakuframe.{css,min.css,js,min.js,esm.js,d.ts}, dist/wakuframe-core.{css,min.css,js,min.js}, dist/colors/*, dist/components/*, dist/themes/*`);
   console.log('\nSize Budget Report (gzip bytes from budgets.json):');
   console.log(formatSizeTable(rows));
+
+  const pageWeightSamples = [
+    { label: 'Landing page (index.html)', htmlPath: 'index.html' },
+    { label: 'Docs page (docs/colors/index.html)', htmlPath: 'docs/colors/index.html' },
+    { label: 'Kit demo (pages/dashboard.html)', htmlPath: 'pages/dashboard.html' }
+  ];
+  const pageSoftCeiling = budgets.pageWeight?.softCeilingBytes ?? 32768;
+  const pageWeightLines = [];
+  for (const sample of pageWeightSamples) {
+    const absHtml = path.join(ROOT_DIR, sample.htmlPath);
+    if (!fs.existsSync(absHtml)) continue;
+    const html = fs.readFileSync(absHtml, 'utf8');
+    const assetMatches = [
+      ...[...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/gi)].map((m) => m[1]),
+      ...[...html.matchAll(/<script[^>]+src="([^"]+)"/gi)].map((m) => m[1])
+    ];
+    const seen = new Set();
+    let cssGz = 0;
+    let jsGz = 0;
+    let count = 0;
+    for (const ref of assetMatches) {
+      if (!ref || /^(https?:|data:|\/\/|#)/i.test(ref)) continue;
+      const cleanRef = ref.split(/[?#]/)[0];
+      const absAsset = path.resolve(path.dirname(absHtml), cleanRef);
+      if (seen.has(absAsset) || !fs.existsSync(absAsset)) continue;
+      seen.add(absAsset);
+      const gz = zlib.gzipSync(fs.readFileSync(absAsset)).length;
+      if (absAsset.endsWith('.css')) cssGz += gz;
+      else if (absAsset.endsWith('.js')) jsGz += gz;
+      count++;
+    }
+    const totalGz = cssGz + jsGz;
+    const headroom = pageSoftCeiling - totalGz;
+    const status = totalGz <= pageSoftCeiling ? 'INFO' : 'WARN';
+    pageWeightLines.push(
+      `${sample.label.padEnd(36)} | ${String(cssGz + 'B').padStart(8)} | ${String(jsGz + 'B').padStart(8)} | ${String(totalGz + 'B').padStart(8)} | ${String(pageSoftCeiling + 'B').padStart(8)} | ${((headroom >= 0 ? '+' : '') + headroom + 'B').padStart(10)} | ${status.padStart(7)} (${count} files)`
+    );
+  }
+  if (pageWeightLines.length > 0) {
+    console.log('\nTypical Page Weight (CSS + JS min+gz, soft ceiling informational):');
+    const pwHeader = `${'Page'.padEnd(36)} | ${'CSS Gz'.padStart(8)} | ${'JS Gz'.padStart(8)} | ${'Total Gz'.padStart(8)} | ${'Ceiling'.padStart(8)} | ${'Headroom'.padStart(10)} | ${'Status'.padStart(7)}`;
+    console.log(pwHeader);
+    console.log('-'.repeat(pwHeader.length));
+    console.log(pageWeightLines.join('\n'));
+  }
 
   if (failedRows.length > 0) {
     console.error(`\nBuild failed: ${failedRows.length} output(s) exceeded enforced budgets:`);

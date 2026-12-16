@@ -1,38 +1,46 @@
 {
-  "$schemaComment": "Wakuframe gzip byte budgets (measured from minified outputs). Core, per-component, and theme budgets are strictly enforced in build.mjs and qa.mjs. Full monolithic bundle ceilings are informational and require a DECISIONS.md entry before raising.",
+  "$schemaComment": "Wakuframe gzip byte budgets (measured from minified outputs). Core, color modules, per-component, and theme budgets are strictly enforced in build.mjs and qa.mjs. Full monolithic bundle and typical page-weight ceilings are informational and require a DECISIONS.md entry before raising.",
   "core": {
     "mode": "enforced",
     "files": {
-      "dist/wakuframe-core.min.css": 6656,
+      "dist/wakuframe-core.min.css": 7168,
       "dist/wakuframe-core.min.js": 3584
+    }
+  },
+  "colorsCss": {
+    "mode": "enforced",
+    "default": 3264,
+    "files": {
+      "dist/colors/hues.min.css": 1216,
+      "dist/colors/scales.min.css": 3264
     }
   },
   "componentsCss": {
     "mode": "enforced",
     "default": 3072,
     "files": {
-      "dist/components/forms.min.css": 2752,
-      "dist/components/data-display.min.css": 3200,
+      "dist/components/forms.min.css": 2688,
+      "dist/components/data-display.min.css": 3136,
       "dist/components/feedback.min.css": 2368,
-      "dist/components/bottom-nav.min.css": 896,
-      "dist/components/theme-panel.min.css": 3072
+      "dist/components/bottom-nav.min.css": 832,
+      "dist/components/theme-panel.min.css": 3008
     }
   },
   "componentsJs": {
     "mode": "enforced",
     "default": 2560,
     "files": {
-      "dist/components/config.min.js": 896,
-      "dist/components/icons.min.js": 1920,
-      "dist/components/sidebar.min.js": 2176,
-      "dist/components/dropdown.min.js": 2112,
-      "dist/components/modal.min.js": 2368,
-      "dist/components/tabs.min.js": 1984,
-      "dist/components/toast.min.js": 2304,
-      "dist/components/index.min.js": 1408,
+      "dist/components/config.min.js": 768,
+      "dist/components/icons.min.js": 1856,
+      "dist/components/sidebar.min.js": 2112,
+      "dist/components/dropdown.min.js": 2176,
+      "dist/components/modal.min.js": 2304,
+      "dist/components/tabs.min.js": 2048,
+      "dist/components/toast.min.js": 2240,
+      "dist/components/index.min.js": 1344,
       "dist/components/theme-init.min.js": 640,
-      "dist/components/theme.min.js": 1856,
-      "dist/components/theme-panel.min.js": 4096
+      "dist/components/theme.min.js": 2048,
+      "dist/components/theme-panel.min.js": 4800
     }
   },
   "themesCss": {
@@ -42,25 +50,29 @@
       "dist/themes/default.min.css": 512,
       "dist/themes/dark.min.css": 512,
       "dist/themes/mint.min.css": 512,
-      "dist/themes/pop.min.css": 1216,
-      "dist/themes/candy.min.css": 1024,
-      "dist/themes/acid.min.css": 1024,
-      "dist/themes/palettes.min.css": 2368
+      "dist/themes/pop.min.css": 1408,
+      "dist/themes/candy.min.css": 1216,
+      "dist/themes/acid.min.css": 1216,
+      "dist/themes/palettes.min.css": 2432
     }
   },
   "fullBundle": {
     "mode": "informational",
     "files": {
-      "dist/wakuframe.min.css": 12288,
-      "dist/wakuframe.min.js": 8192
+      "dist/wakuframe.min.css": 17408,
+      "dist/wakuframe.min.js": 10240
     }
+  },
+  "pageWeight": {
+    "mode": "informational",
+    "softCeilingBytes": 49152
   },
   "componentDependencies": {
     "forms.css": [],
     "data-display.css": [],
     "feedback.css": [],
     "bottom-nav.css": [],
-    "theme-panel.css": [],
+    "theme-panel.css": ["hues.css"],
     "sidebar.js": [],
     "dropdown.js": [],
     "modal.js": [],

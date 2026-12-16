@@ -8,12 +8,15 @@ slug: quick-start
 
 ## Active Distribution Channels Today
 
-Wakuframe `v0.6.0` distributes prebuilt CSS and JavaScript bundles in `dist/` with zero runtime dependencies. **Rule of thumb:** use the full bundle (`wakuframe.min.css` + `wakuframe.min.js`) to get started; use `wakuframe-core` plus only the components you need (`dist/components/*` and `dist/themes/*`) for production.
+Wakuframe distributes prebuilt CSS and JavaScript bundles in `dist/` with zero runtime dependencies. **Rule of thumb:** use the full download (`wakuframe.min.css` + `wakuframe.min.js`) to get started quickly; for production pages, load `wakuframe-core` plus only the pieces you actually use (`dist/components/*`, `dist/colors/*`, and `dist/themes/*`) so extra palettes or unused widgets do not weigh down every screen.
 
 ```html
 <!-- Production modular load example (core + forms CSS + dropdown & modal JS + dark theme) -->
 <link rel="stylesheet" href="dist/wakuframe-core.min.css">
 <link rel="stylesheet" href="dist/components/forms.min.css">
+<!-- Optional: add hues.min.css for all 12 accent colors, scales.min.css for 11-step ramps -->
+<!-- <link rel="stylesheet" href="dist/colors/hues.min.css"> -->
+<!-- <link rel="stylesheet" href="dist/colors/scales.min.css"> -->
 <link rel="stylesheet" href="dist/themes/dark.min.css">
 <script src="dist/wakuframe-core.min.js" defer></script>
 <script src="dist/components/dropdown.min.js" defer></script>
