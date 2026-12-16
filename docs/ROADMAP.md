@@ -7,7 +7,7 @@ Wakuframe is an original, pre-1.0 neo-brutalist admin UI kit built with plain HT
 - **Released (`v0.4.0`):** `v0.4.0` is tagged and published on GitHub (`v0.3.1` and `v0.3.2` were never tagged; `v0.4.0` was the next release tag after `v0.2.0`). Automated cross-browser CI (`chromium`, `firefox`, `webkit`) passes all 6 kit demo pages (`39/0` checks per engine) and all public website pages (`278/0` checks per engine) across `320px` to `1440px` plus `375px` touch emulation.
 - **Released (`v0.5.0`):** Tagged `v0.5.0` and published on GitHub (`47f9cf6`, release `wakuframe-v0.5.0-dist.zip`). Fixed size headroom structurally via `wakuframe-core.min.js` + `budgets.json` + component dependency isolation checks, and proved real **Laravel**, **Vite**, **Django**, and **Static** (`v0.4.0` release zip) apps in Chromium CI. (`CodeIgniter 4`, `Next.js`, and remaining Tier 2 starters remain unverified.)
 - **Real-device checks:** Checked on real phones (**Samsung Galaxy Flip 5** and **iPhone 17 Pro**) and worked; broader coverage across other phones and OS versions remains unverified (see [REAL-DEVICE-CHECKLIST.md](REAL-DEVICE-CHECKLIST.md) and [KNOWN-ISSUES.md](../KNOWN-ISSUES.md)).
-- **0.6.0 Color Architecture, Palettes & Customizer (`release-0.6.0` on `main` prep):** Added 12 color hues (`fill`, `on-fill`, `ink`), 3 neutrals, 9 roles, dual-mode `Pop Classic` / `Candy Pastel` / `Acid Mono` themes, zero-flash `<head>` boot script, `Wakuframe.theme` API, automated `3x2x12` WCAG AA contrast enforcement, build-time `Colors` docs, and EN/ID landing-page customizer synced across site & demo pages.
+- **0.6.0 Color Architecture, Palettes & Customizer (`v0.6.0` released):** Added 12 color hues (`fill`, `on-fill`, `ink`), 3 neutrals, 9 roles, dual-mode `Pop Classic` / `Candy Pastel` / `Acid Mono` themes, zero-flash `<head>` boot script, `Wakuframe.theme` API, automated `3x2x12` WCAG AA contrast enforcement, build-time `Colors` docs, and EN/ID landing-page customizer synced across site & demo pages.
 
 ---
 
@@ -16,7 +16,7 @@ Wakuframe is an original, pre-1.0 neo-brutalist admin UI kit built with plain HT
 1. **Clean-Room Rule (Strict):** Every component, layout, page, `wk-` class name, markup pattern, copy block, and SVG/illustration in Wakuframe must be our own original implementation. Do not copy, paste, or adapt source code, markup structure, class names, copy, or assets from Tabler, Brutopia, Bootstrap, or any other UI kit.
 2. **Third-Party Plugins Are Never Bundled:** Wakuframe ships token-based override CSS, integration guides, and live demo examples only. Third-party plugin JS/CSS is installed or loaded separately by the user.
 3. **Tokens First, Zero Hard-Coded Colors:** Every component and page reads from CSS custom properties (`--wk-*`) only.
-4. **Logical CSS for RTL Readiness:** From `0.5.0` onward, all new CSS must use CSS logical properties (`margin-inline-start`, `padding-inline`, `inset-inline`, `text-align: start`, etc.) instead of physical `left`/`right`. A one-time audit of existing CSS is scheduled in `0.6.1`.
+4. **Logical CSS for RTL Readiness:** From `0.5.0` onward, all new CSS must use CSS logical properties (`margin-inline-start`, `padding-inline`, `inset-inline`, `text-align: start`, etc.) instead of physical `left`/`right`. A complete audit across existing CSS is included in `0.6.1`.
 5. **Honest Status Labeling:** Never mark an ecosystem, browser, or device as verified unless the actual test ran and passed. Use `planned` and release order rather than calendar dates.
 6. **Public Product Scope:** This roadmap covers product features, quality gates, and release ordering only.
 
@@ -59,8 +59,9 @@ Every `0.x` release is done only when all of the following pass:
 
 | Version | Goal | Status |
 | :--- | :--- | :--- |
-| **0.6.0** | Core color architecture (`12 hues` x `fill`/`on-fill`/`ink`, `3 neutrals`, `9 roles`), 3 palettes (`Pop Classic`, `Candy Pastel`, `Acid Mono`), light/dark/system modes, zero-flash early boot script, and landing-page customizer | Done (release prep; tag pending approval) |
-| **0.6.1** | Full 11-step hue scales, custom-palette contrast warnings, hand-tuned ink values, and one-time RTL logical-property audit of existing CSS | Planned |
+| **0.6.0** | Core color architecture (`12 hues` x `fill`/`on-fill`/`ink`, `3 neutrals`, `9 roles`), 3 palettes (`Pop Classic`, `Candy Pastel`, `Acid Mono`), light/dark/system modes, zero-flash early boot script, and landing-page customizer | Released |
+| **0.6.1** | JSON color source of truth, OKLCH 11-step hue scales, custom-palette CLI (`check`/`build` warnings), optional `theme-panel` component loaded on every page (folding legacy themes; removal decided before `1.0`), full RTL logical-property audit, and modular color bundles + size budget reset | Planned |
+| **0.6.2** | Live demo restructure: one page per component group with a grouped left menu (mobile drawer), generated from `components.json` manifest (warns on undocumented classes), standalone color menu entry, and `pages/showcase.html` kept as a compatibility index | Planned |
 | **0.7.0** | Font family selection, corner radius presets, and applying typography/radius/color choices across the whole kit | Planned |
 | **0.8.0** | First public package releases on npm, Packagist, and PyPI with verified publish workflows | Planned |
 
@@ -134,5 +135,5 @@ Every `0.x` release is done only when all of the following pass:
 
 ## Recorded Owner Decisions & Remaining Open Input
 
-1. **Recorded:** Tags `v0.3.1`/`v0.3.2` skipped (`v0.4.0` was the first tag after `v0.2.0`); `v0.5.0` released; `marketing`/`music`/`signatures`/`text features` deferred to After `1.0.0`; 8 missing items (`confirm dialog`, `popover`, `divider/kbd`, `OTP input`, `timeline`, `print stylesheet`, `command palette`, `RTL support`) scheduled; `0.19.0` targets kit strings & plugin locales (`EN` + `ID` first) with English-only docs until after `1.0.0`; **`datatables`, `charts`, and `rich text editor`** pulled forward to `0.12.0`; `0.6.0` scoped to 12-hue/9-role colors, 3 palettes, light/dark modes, and landing-page customizer with `0.6.1` holding 11-step scales, contrast warnings, ink tuning, and the RTL audit.
-2. **Next Color Inputs For `0.6.1`:** Full 11-step shade scale targets, hand-tuned ink overrides, and custom-palette contrast warning thresholds.
+1. **Recorded:** Tags `v0.3.1`/`v0.3.2` skipped (`v0.4.0` was the first tag after `v0.2.0`); `v0.5.0` and `v0.6.0` released; `marketing`/`music`/`signatures`/`text features` deferred to After `1.0.0`; 8 missing items (`confirm dialog`, `popover`, `divider/kbd`, `OTP input`, `timeline`, `print stylesheet`, `command palette`, `RTL support`) scheduled; `0.19.0` targets kit strings & plugin locales (`EN` + `ID` first) with English-only docs until after `1.0.0`; **`datatables`, `charts`, and `rich text editor`** pulled forward to `0.12.0`; `0.6.1` holds JSON palette source + OKLCH 11-step scales + custom-palette CLI + universal `theme-panel` component + full RTL audit + budget reset (legacy `default`/`dark`/`mint` removal decided before `1.0`); `0.6.2` holds the manifest-driven multi-page component demo restructure.
+2. **Next Color Inputs:** Hand-tuned ink overrides live directly inside `palettes/*.json` whenever adjusted after `0.6.1`.

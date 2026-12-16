@@ -27,29 +27,42 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 
 ## Foundation & Distribution Phase
 
-### 0.6.0 — Colors, Palettes, Light/Dark & Landing Customizer *(Done; Tag Pending Approval)*
+### 0.6.0 — Colors, Palettes, Light/Dark & Landing Customizer *(Released)*
 - **Goal:** Ship Wakuframe's 12-hue semantic role architecture, three dual-mode palettes, zero-flash theme engine, and interactive landing-page color customizer.
 - **Scope:**
   - `12` hue families (`blue`, `azure`, `indigo`, `purple`, `pink`, `red`, `orange`, `yellow`, `lime`, `green`, `teal`, `cyan`) exposing `fill`, `on-fill`, and `ink` tokens, `3` neutrals (`black`, `white`, `paper`), and `9` semantic roles (`primary`, `secondary`, `success`, `warning`, `danger`, `info`, `black`, `white`, `paper`)
   - Three palettes (`Pop Classic`, `Candy Pastel`, `Acid Mono`) with Light, Dark, and System modes, maintaining AA contrast across every palette x mode x hue combination
   - External synchronous `<head>` boot script (no flash), optional `Wakuframe.theme` JS module (`get`, `set`, `reset`, `wk:theme-change`), interactive landing-page customizer (`Try the colors` / `Coba warnanya`), auto-generated Colors docs page, and updated `showcase.html`
 - **Dependencies:** `0.5.0` modular budgets.
-- **Done when:** Automated contrast matrix (`3` palettes x `2` modes x `12` hues + dark border/shadow visibility) passes, customizer persists safely with blocked-storage fallback, all three browser engines pass, and new CSS uses logical properties.
+- **Done when:** Tagged `v0.6.0`, automated contrast matrix (`3` palettes x `2` modes x `12` hues + dark border/shadow visibility) passes, customizer persists safely with blocked-storage fallback, all three browser engines pass, and pinned live install URLs return HTTP `200`.
 - **Risks:** Neo-brutalist hard shadows disappearing against dark paper; enforce non-black border/shadow tokens in dark variants and check automatically in CI.
 
-### 0.6.1 — Full 11-Step Color Scales, Contrast Warnings & RTL CSS Audit *(Planned)*
-- **Goal:** Expand the 12 color hues into full 11-step scales, add custom-palette contrast warnings and hand-tuned ink refinements, and finish the one-time RTL logical-property audit of existing CSS.
+### 0.6.1 — Color Scales, Custom Palettes, Universal Theme Panel, RTL Audit & Budget Reset *(Planned)*
+- **Goal:** Generate palettes and 11-step OKLCH hue scales from a single JSON source, expose the customizer as an opt-in kit component on every page, complete the RTL logical-property audit, and split optional color bundles cleanly.
 - **Scope:**
-  - Full `11`-step hue scales derived from `0.6.0` anchors, owner hand-tuned ink refinements, and runtime/helper contrast warnings for user-defined palettes
-  - One-time audit of remaining physical `left`/`right` declarations in pre-`0.5.0` `src/css/` & `themes/` files converted to CSS logical properties (`margin-inline-start`, `padding-inline`, `inset-inline`, `text-align: start`)
+  - Palette JSON source files (`palettes/pop.json`, `candy.json`, `acid.json`) preserving exact `0.6.0` shipped fill/ink values + OKLCH 11-step scales (`50..950`, anchors `300`/`400`/`700`), strict AA enforcement for shipped palettes, and `scripts/palette.mjs` (`check` contrast warnings, `build` CSS output) + `palettes/example-custom.json` + "Make your own palette" docs
+  - `theme-panel` optional kit component (`dist/components/theme-panel.{css,js}`) loaded on every site page and kit demo page, folding legacy `default`/`dark`/`mint` out of the customizer (kept working in `dist/themes/`, marked legacy; removal decided before `1.0`)
+  - Full RTL audit converting existing CSS and JS positioning (`src/css`, `site/css`, `extensions`, `theme-panel`) to logical properties, `.wk-rtl-flip` icon mirroring, physical-property QA check, and 3-engine `dir="rtl"` Playwright tests
+  - Modular optional color bundles (`dist/colors/hues.min.css`, `dist/colors/scales.min.css`), keeping `wakuframe-core` limited to default role hues, resetting per-file budgets (`budgets.json`), and printing typical page weights in `scripts/build.mjs`
 - **Dependencies:** `0.6.0` color roles and palettes.
-- **Done when:** All 11-step scales generate cleanly without unused tokens, custom-palette warnings flag AA failures clearly, and existing core CSS uses logical properties cleanly.
-- **Risks:** Breaking `--wk-color-*` names before `0.8.0` publish; keep `0.6.0` role names stable.
+- **Done when:** Color snapshot matches `0.6.0`, custom-palette warnings never exit non-zero, `theme-panel` works across pages and `375px` touch without overlap, physical CSS scan + RTL Playwright pass across all 3 engines, and size budgets pass CI.
+- **Risks:** Breaking `--wk-color-*` names before `0.8.0` publish or breaking existing users of `default`/`dark`/`mint`; preserve token aliases and legacy theme files cleanly.
+
+### 0.6.2 — Manifest-Driven Multi-Page Component Demo Restructure *(Planned)*
+- **Goal:** Split the growing component demo into one page per component group driven from a single machine-readable component manifest.
+- **Scope:**
+  - Single `components.json` manifest listing every component's `name`, `group`, `description`, `variants`, and copyable HTML `code` snippet
+  - Generated grouped demo pages with a grouped left navigation menu (off-canvas drawer on mobile) and a dedicated top menu entry for Colors
+  - Build-time check warning whenever any `.wk-*` component class in CSS lacks a manifest entry
+  - `pages/showcase.html` kept as an index page linking to the new group pages so existing URLs continue working cleanly
+- **Dependencies:** `0.6.1` modular colors, universal `theme-panel`, and logical RTL shell.
+- **Done when:** All manifest-generated group pages render cleanly across `320px–1440px` and both `ltr`/`rtl`, build warns on uncataloged classes, and `pages/showcase.html` resolves cleanly without broken links.
+- **Risks:** Drifting component markup between docs examples and live demo pages; keep `components.json` as the single source of truth.
 
 ### 0.7.0 — Typography, Corner Radius & Kit-Wide Preferences *(Planned)*
 - **Goal:** Add font family and corner radius customization on top of the `0.6.x` color system and apply all user choices cleanly across the whole kit.
 - **Scope:** Font family presets, corner radius scale choices (`0` sharp default through subtle rounded options), unified preference persistence across pages and demo templates, and expanded customizer controls.
-- **Dependencies:** `0.6.0` theme engine and `0.6.1` color scales.
+- **Dependencies:** `0.6.0` theme engine, `0.6.1` color scales & `theme-panel`, and `0.6.2` manifest demo structure.
 - **Done when:** All components and demo pages pass contrast and `320–1440px` layout checks across palette, light/dark, font, and corner-radius combinations.
 - **Risks:** Radius or font metric shifts causing wrapping/overflow at `320px`; re-run full three-browser CI across presets.
 
