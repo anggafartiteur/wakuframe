@@ -17,6 +17,7 @@
   "files": [
     "dist",
     "src",
+    "palettes",
     "themes",
     "LICENSE",
     "README.md",
@@ -38,6 +39,7 @@
     "./core.js": "./dist/wakuframe-core.js",
     "./core.js/min": "./dist/wakuframe-core.min.js",
     "./components/*": "./dist/components/*",
+    "./colors/*": "./dist/colors/*",
     "./themes/*": "./dist/themes/*",
     "./js": "./dist/wakuframe.js",
     "./js/min": "./dist/wakuframe.min.js",

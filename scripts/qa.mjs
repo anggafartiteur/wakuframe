@@ -1,9 +1,12 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildColorMatrix } from './lib/color-matrix.mjs';
+import { SCALE_STEPS, HUE_NAMES, evaluatePaletteContrast, loadShippedPalettes } from './lib/palette-gen.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -79,7 +82,7 @@ function checkNoHardcodedColors() {
   const cssFiles = [
     ...walkFiles(path.join(ROOT_DIR, 'src/css'))
       .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
-      .filter((rel) => rel.endsWith('.css') && rel !== 'src/css/tokens-core.css'),
+      .filter((rel) => rel.endsWith('.css') && rel !== 'src/css/tokens-core.css' && !rel.startsWith('src/css/colors/')),
     ...walkFiles(path.join(ROOT_DIR, 'extensions'))
       .map((abs) => path.relative(ROOT_DIR, abs).replace(/\\/g, '/'))
       .filter((rel) => rel.endsWith('.css')),
@@ -372,6 +375,95 @@ function checkWcagContrast() {
       ? `All ${matrix.rows.length} hue states + ${matrix.roleRows.length} role states >= 4.5:1 & ${matrix.surfaceChecks.length} border/shadow sets >= 3.0:1`
       : matrix.failures.slice(0, 5).join('; ')
   );
+
+  // [4c] Snapshot parity vs v0.6.0 + 11-step scales + custom palette CLI tests
+  const snapshot = JSON.parse(readUtf8('tests/snapshots/v0.6.0-colors.json'));
+  const snapDiffs = [];
+  for (const s of snapshot.surfaces) {
+    const cur = matrix.surfaceChecks.find((x) => x.palette === s.palette && x.mode === s.mode);
+    for (const k of ['paper', 'surface', 'textInk', 'border', 'shadow']) {
+      if (!cur || cur[k] !== s[k]) snapDiffs.push(`${s.palette}/${s.mode}.${k}:${s[k]}!=${cur?.[k]}`);
+    }
+  }
+  for (const h of snapshot.hues) {
+    const cur = matrix.rows.find((x) => x.palette === h.palette && x.mode === h.mode && x.hue === h.hue);
+    for (const k of ['fill', 'onFill', 'ink']) {
+      if (!cur || cur[k] !== h[k]) snapDiffs.push(`${h.palette}/${h.mode}/${h.hue}.${k}:${h[k]}!=${cur?.[k]}`);
+    }
+  }
+  for (const r of snapshot.roles) {
+    const cur = matrix.roleRows.find((x) => x.palette === r.palette && x.mode === r.mode && x.role === r.role);
+    for (const k of ['fill', 'onFill', 'ink']) {
+      if (!cur || cur[k] !== r[k]) snapDiffs.push(`${r.palette}/${r.mode}/role:${r.role}.${k}:${r[k]}!=${cur?.[k]}`);
+    }
+  }
+  assert(
+    snapDiffs.length === 0,
+    'Color snapshot v0.6.0',
+    snapDiffs.length === 0
+      ? 'All shipped surfaces, 72 hue states, and 36 role states match tests/snapshots/v0.6.0-colors.json 100%'
+      : `Snapshot mismatch: ${snapDiffs.slice(0, 5).join('; ')}`
+  );
+
+  const scalesCss = readUtf8('src/css/colors/scales.css');
+  const shipped = loadShippedPalettes();
+  const scaleIssues = [];
+  for (const pal of shipped) {
+    const { scales } = evaluatePaletteContrast(pal);
+    for (const hue of HUE_NAMES) {
+      const ramp = scales[hue];
+      if (!ramp) { scaleIssues.push(`${pal.id}/${hue} missing ramp`); continue; }
+      if (ramp[400] !== pal.modes.light.hues[hue].fill.toUpperCase()) scaleIssues.push(`${pal.id}/${hue}.400 anchor mismatch`);
+      if (ramp[700] !== pal.modes.light.hues[hue].ink.toUpperCase()) scaleIssues.push(`${pal.id}/${hue}.700 anchor mismatch`);
+      if (ramp[300] !== pal.modes.dark.hues[hue].ink.toUpperCase()) scaleIssues.push(`${pal.id}/${hue}.300 anchor mismatch`);
+      for (const step of SCALE_STEPS) {
+        if (!scalesCss.includes(`--wk-hue-${hue}-${step}: ${ramp[step]};`)) {
+          scaleIssues.push(`${pal.id}/${hue}-${step} missing in scales.css`);
+          break;
+        }
+      }
+    }
+  }
+  assert(
+    scaleIssues.length === 0,
+    '11-step OKLCH scales',
+    scaleIssues.length === 0
+      ? `All 3 palettes x 12 hues x 11 steps (${3 * 12 * 11} tokens) generated with exact 300/400/700 anchors`
+      : `Scale issues: ${scaleIssues.slice(0, 5).join('; ')}`
+  );
+
+  // CLI: check + build on palettes/example-custom.json
+  try {
+    const checkOut = execFileSync(process.execPath, ['scripts/palette.mjs', 'check', 'palettes/example-custom.json'], {
+      cwd: ROOT_DIR,
+      encoding: 'utf8'
+    });
+    assert(
+      /WARNING danger \/ light:/i.test(checkOut),
+      'Palette CLI check',
+      'palettes/example-custom.json exited 0 and reported warning for danger / light'
+    );
+  } catch (err) {
+    fail('Palette CLI check', err.message || String(err));
+  }
+
+  const tmpCustomCss = path.join(os.tmpdir(), `wakuframe-sunset-${process.pid}.css`);
+  try {
+    execFileSync(process.execPath, ['scripts/palette.mjs', 'build', 'palettes/example-custom.json', '--out', tmpCustomCss], {
+      cwd: ROOT_DIR,
+      encoding: 'utf8'
+    });
+    const customCss = fs.readFileSync(tmpCustomCss, 'utf8');
+    const hasSelector = customCss.includes('[data-wk-palette="sunset"]');
+    const hasSteps = customCss.includes('--wk-hue-blue-50:') && customCss.includes('--wk-hue-blue-950:');
+    assert(hasSelector && hasSteps, 'Palette CLI build', 'Generated custom sunset theme CSS with 11-step OKLCH scales');
+  } catch (err) {
+    fail('Palette CLI build', err.message || String(err));
+  } finally {
+    if (fs.existsSync(tmpCustomCss)) {
+      fs.unlinkSync(tmpCustomCss);
+    }
+  }
 }
 
 /* ==========================================================================
@@ -1841,6 +1933,8 @@ function checkMobileBudgetsAndMeta() {
   const expectedArtifacts = [
     'dist/wakuframe-core.css',
     'dist/wakuframe-core.min.css',
+    'dist/colors/scales.css',
+    'dist/colors/scales.min.css',
     'dist/wakuframe-core.js',
     'dist/wakuframe-core.min.js',
     'dist/wakuframe.esm.js',

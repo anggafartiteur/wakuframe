@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
+import { syncShippedPaletteFiles } from './palette.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -36,8 +37,13 @@ const COMPONENT_CSS_FILES = [
   'src/css/components/bottom-nav.css'
 ];
 
+const COLOR_MODULE_CSS_FILES = [
+  'src/css/colors/scales.css'
+];
+
 const CSS_FILES = [
   'src/css/tokens-core.css',
+  'src/css/colors/scales.css',
   'src/css/tokens-semantic.css',
   'src/css/base.css',
   'src/css/layout.css',
@@ -744,6 +750,9 @@ function main() {
     throw new Error(`Missing budgets file: ${BUDGETS_PATH}`);
   }
 
+  // Regenerate tokens-core.css, colors/scales.css, and themes/*.css from palettes/*.json
+  syncShippedPaletteFiles();
+
   const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
   const budgets = JSON.parse(fs.readFileSync(BUDGETS_PATH, 'utf8'));
   const measuredEntries = [];
@@ -755,8 +764,10 @@ function main() {
   // 2. Ensure dist directories exist
   const distComponentsDir = path.join(DIST_DIR, 'components');
   const distThemesDir = path.join(DIST_DIR, 'themes');
+  const distColorsDir = path.join(DIST_DIR, 'colors');
   fs.mkdirSync(distComponentsDir, { recursive: true });
   fs.mkdirSync(distThemesDir, { recursive: true });
+  fs.mkdirSync(distColorsDir, { recursive: true });
 
   // 3. Build full CSS & core-only CSS bundles
   const cssResult = concatFiles(CSS_FILES);
@@ -768,6 +779,17 @@ function main() {
   const coreCssResult = concatFiles(CORE_CSS_FILES);
   writeCssPair(path.join(DIST_DIR, 'wakuframe-core.css'), coreCssResult.content);
   measuredEntries.push(['dist/wakuframe-core.min.css', coreCssResult.content]);
+
+  // 3b. Build optional color modules (scales, etc.)
+  for (const relPath of COLOR_MODULE_CSS_FILES) {
+    const absPath = path.join(ROOT_DIR, relPath);
+    if (!fs.existsSync(absPath)) continue;
+    const raw = fs.readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');
+    const content = LAYER_HEADER + raw.trimEnd() + '\n';
+    const baseName = path.basename(relPath);
+    writeCssPair(path.join(distColorsDir, baseName), content);
+    measuredEntries.push([`dist/colors/${baseName.replace(/\.css$/, '.min.css')}`, content]);
+  }
 
   // 4. Build per-component CSS files (with @layer order header)
   for (const relPath of COMPONENT_CSS_FILES) {

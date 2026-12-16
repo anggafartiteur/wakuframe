@@ -1,0 +1,927 @@
+{
+  "version": "0.6.0",
+  "surfaces": [
+    {
+      "palette": "pop",
+      "mode": "light",
+      "paper": "#FFFBF0",
+      "surface": "#FFFFFF",
+      "textInk": "#111111",
+      "border": "#111111",
+      "shadow": "#111111"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "paper": "#14141A",
+      "surface": "#1E1E28",
+      "textInk": "#F4F4F0",
+      "border": "#EAEAF2",
+      "shadow": "#787892"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "paper": "#FFF7EE",
+      "surface": "#FFFFFF",
+      "textInk": "#111111",
+      "border": "#111111",
+      "shadow": "#111111"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "paper": "#17131D",
+      "surface": "#221C2A",
+      "textInk": "#FAF5F0",
+      "border": "#F2EBF8",
+      "shadow": "#85759E"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "paper": "#F4F4F0",
+      "surface": "#FFFFFF",
+      "textInk": "#111111",
+      "border": "#111111",
+      "shadow": "#111111"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "paper": "#121216",
+      "surface": "#1B1B22",
+      "textInk": "#F4F4F0",
+      "border": "#F0F0EC",
+      "shadow": "#787886"
+    }
+  ],
+  "hues": [
+    {
+      "palette": "pop",
+      "mode": "light",
+      "hue": "blue",
+      "fill": "#5B8DFF",
+      "onFill": "#111111",
+      "ink": "#4368BD"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "hue": "azure",
+      "fill": "#55B8FF",
+      "onFill": "#111111",
+      "ink": "#35729E"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "hue": "indigo",
+      "fill": "#8B6CFF",
+      "onFill": "#111111",
+      "ink": "#6F56CC"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "hue": "purple",
+      "fill": "#C27CFF",
+      "onFill": "#111111",
+      "ink": "#8857B2"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "hue": "pink",
+      "fill": "#FF7EB6",
+      "onFill": "#111111",
+      "ink": "#A35174"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "hue": "red",
+      "fill": "#FF5A5F",
+      "onFill": "#111111",
+      "ink": "#BD4346"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "hue": "orange",
+      "fill": "#FF9F43",
+      "onFill": "#111111",
+      "ink": "#995F28"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "hue": "yellow",
+      "fill": "#FFD93D",
+      "onFill": "#111111",
+      "ink": "#7A681D"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "hue": "lime",
+      "fill": "#B8F23A",
+      "onFill": "#111111",
+      "ink": "#58741C"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "hue": "green",
+      "fill": "#3DDC84",
+      "onFill": "#111111",
+      "ink": "#227B4A"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "hue": "teal",
+      "fill": "#2EDFC0",
+      "onFill": "#111111",
+      "ink": "#197868"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "hue": "cyan",
+      "fill": "#4CD9F0",
+      "onFill": "#111111",
+      "ink": "#297582"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "hue": "blue",
+      "fill": "#5B8DFF",
+      "onFill": "#111111",
+      "ink": "#82A9FF"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "hue": "azure",
+      "fill": "#55B8FF",
+      "onFill": "#111111",
+      "ink": "#6EC3FF"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "hue": "indigo",
+      "fill": "#8B6CFF",
+      "onFill": "#111111",
+      "ink": "#A78FFF"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "hue": "purple",
+      "fill": "#C27CFF",
+      "onFill": "#111111",
+      "ink": "#D199FF"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "hue": "pink",
+      "fill": "#FF7EB6",
+      "onFill": "#111111",
+      "ink": "#FF94C2"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "hue": "red",
+      "fill": "#FF5A5F",
+      "onFill": "#111111",
+      "ink": "#FF7A7E"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "hue": "orange",
+      "fill": "#FF9F43",
+      "onFill": "#111111",
+      "ink": "#FFAA57"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "hue": "yellow",
+      "fill": "#FFD93D",
+      "onFill": "#111111",
+      "ink": "#FFD93D"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "hue": "lime",
+      "fill": "#B8F23A",
+      "onFill": "#111111",
+      "ink": "#B8F23A"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "hue": "green",
+      "fill": "#3DDC84",
+      "onFill": "#111111",
+      "ink": "#4CE390"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "hue": "teal",
+      "fill": "#2EDFC0",
+      "onFill": "#111111",
+      "ink": "#45E8CC"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "hue": "cyan",
+      "fill": "#4CD9F0",
+      "onFill": "#111111",
+      "ink": "#5CE0F5"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "hue": "blue",
+      "fill": "#9DC2FF",
+      "onFill": "#111111",
+      "ink": "#3B5FA6"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "hue": "azure",
+      "fill": "#9AD9FF",
+      "onFill": "#111111",
+      "ink": "#2C6A94"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "hue": "indigo",
+      "fill": "#B8A1FF",
+      "onFill": "#111111",
+      "ink": "#5D48A8"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "hue": "purple",
+      "fill": "#D6ACFF",
+      "onFill": "#111111",
+      "ink": "#754A9E"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "hue": "pink",
+      "fill": "#FFB5C8",
+      "onFill": "#111111",
+      "ink": "#9E435D"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "hue": "red",
+      "fill": "#FF9AA2",
+      "onFill": "#111111",
+      "ink": "#A83E49"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "hue": "orange",
+      "fill": "#FFC48C",
+      "onFill": "#111111",
+      "ink": "#96541C"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "hue": "yellow",
+      "fill": "#FFE08A",
+      "onFill": "#111111",
+      "ink": "#785F12"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "hue": "lime",
+      "fill": "#CCF58C",
+      "onFill": "#111111",
+      "ink": "#4C6E15"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "hue": "green",
+      "fill": "#A7F0C5",
+      "onFill": "#111111",
+      "ink": "#1F7347"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "hue": "teal",
+      "fill": "#99EFE0",
+      "onFill": "#111111",
+      "ink": "#186E62"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "hue": "cyan",
+      "fill": "#A3ECFA",
+      "onFill": "#111111",
+      "ink": "#1F6B7A"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "hue": "blue",
+      "fill": "#9DC2FF",
+      "onFill": "#111111",
+      "ink": "#A8C9FF"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "hue": "azure",
+      "fill": "#9AD9FF",
+      "onFill": "#111111",
+      "ink": "#A6DEFF"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "hue": "indigo",
+      "fill": "#B8A1FF",
+      "onFill": "#111111",
+      "ink": "#C3B0FF"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "hue": "purple",
+      "fill": "#D6ACFF",
+      "onFill": "#111111",
+      "ink": "#DFBDFF"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "hue": "pink",
+      "fill": "#FFB5C8",
+      "onFill": "#111111",
+      "ink": "#FFC2D2"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "hue": "red",
+      "fill": "#FF9AA2",
+      "onFill": "#111111",
+      "ink": "#FFA6AD"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "hue": "orange",
+      "fill": "#FFC48C",
+      "onFill": "#111111",
+      "ink": "#FFCCA0"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "hue": "yellow",
+      "fill": "#FFE08A",
+      "onFill": "#111111",
+      "ink": "#FFE499"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "hue": "lime",
+      "fill": "#CCF58C",
+      "onFill": "#111111",
+      "ink": "#D4F79C"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "hue": "green",
+      "fill": "#A7F0C5",
+      "onFill": "#111111",
+      "ink": "#B3F2CE"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "hue": "teal",
+      "fill": "#99EFE0",
+      "onFill": "#111111",
+      "ink": "#A6F2E5"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "hue": "cyan",
+      "fill": "#A3ECFA",
+      "onFill": "#111111",
+      "ink": "#B0EFFB"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "hue": "blue",
+      "fill": "#4D96FF",
+      "onFill": "#111111",
+      "ink": "#2E5DA3"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "hue": "azure",
+      "fill": "#3DC7FF",
+      "onFill": "#111111",
+      "ink": "#1E698C"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "hue": "indigo",
+      "fill": "#8C73FF",
+      "onFill": "#111111",
+      "ink": "#5A43BA"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "hue": "purple",
+      "fill": "#D26BFF",
+      "onFill": "#111111",
+      "ink": "#7D3B9E"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "hue": "pink",
+      "fill": "#FF3DCB",
+      "onFill": "#111111",
+      "ink": "#A1227E"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "hue": "red",
+      "fill": "#FF3B30",
+      "onFill": "#111111",
+      "ink": "#BA241C"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "hue": "orange",
+      "fill": "#FF851B",
+      "onFill": "#111111",
+      "ink": "#944908"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "hue": "yellow",
+      "fill": "#FFE600",
+      "onFill": "#111111",
+      "ink": "#6E6300"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "hue": "lime",
+      "fill": "#C6FF3D",
+      "onFill": "#111111",
+      "ink": "#476600"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "hue": "green",
+      "fill": "#3DDC84",
+      "onFill": "#111111",
+      "ink": "#196E3F"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "hue": "teal",
+      "fill": "#26F2CE",
+      "onFill": "#111111",
+      "ink": "#126B5B"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "hue": "cyan",
+      "fill": "#3DD6FF",
+      "onFill": "#111111",
+      "ink": "#16657A"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "hue": "blue",
+      "fill": "#4D96FF",
+      "onFill": "#111111",
+      "ink": "#78B0FF"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "hue": "azure",
+      "fill": "#3DC7FF",
+      "onFill": "#111111",
+      "ink": "#6ED5FF"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "hue": "indigo",
+      "fill": "#8C73FF",
+      "onFill": "#111111",
+      "ink": "#A894FF"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "hue": "purple",
+      "fill": "#D26BFF",
+      "onFill": "#111111",
+      "ink": "#DD8FFF"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "hue": "pink",
+      "fill": "#FF3DCB",
+      "onFill": "#111111",
+      "ink": "#FF70D9"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "hue": "red",
+      "fill": "#FF3B30",
+      "onFill": "#111111",
+      "ink": "#FF6E66"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "hue": "orange",
+      "fill": "#FF851B",
+      "onFill": "#111111",
+      "ink": "#FF9E47"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "hue": "yellow",
+      "fill": "#FFE600",
+      "onFill": "#111111",
+      "ink": "#FFE838"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "hue": "lime",
+      "fill": "#C6FF3D",
+      "onFill": "#111111",
+      "ink": "#CCFF52"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "hue": "green",
+      "fill": "#3DDC84",
+      "onFill": "#111111",
+      "ink": "#5AE397"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "hue": "teal",
+      "fill": "#26F2CE",
+      "onFill": "#111111",
+      "ink": "#4CF5D7"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "hue": "cyan",
+      "fill": "#3DD6FF",
+      "onFill": "#111111",
+      "ink": "#66DFFF"
+    }
+  ],
+  "roles": [
+    {
+      "palette": "pop",
+      "mode": "light",
+      "role": "primary",
+      "fill": "#5B8DFF",
+      "onFill": "#111111",
+      "ink": "#4368BD"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "role": "secondary",
+      "fill": "#FF6FB1",
+      "onFill": "#111111",
+      "ink": "#A34272"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "role": "success",
+      "fill": "#2FD67B",
+      "onFill": "#111111",
+      "ink": "#1E7545"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "role": "warning",
+      "fill": "#FFD23F",
+      "onFill": "#111111",
+      "ink": "#7A6314"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "role": "danger",
+      "fill": "#FF4D4D",
+      "onFill": "#111111",
+      "ink": "#BA3232"
+    },
+    {
+      "palette": "pop",
+      "mode": "light",
+      "role": "info",
+      "fill": "#4CC9F0",
+      "onFill": "#111111",
+      "ink": "#1F728C"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "role": "primary",
+      "fill": "#5B8DFF",
+      "onFill": "#111111",
+      "ink": "#82A9FF"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "role": "secondary",
+      "fill": "#FF6FB1",
+      "onFill": "#111111",
+      "ink": "#FF8EC2"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "role": "success",
+      "fill": "#2FD67B",
+      "onFill": "#111111",
+      "ink": "#4CE390"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "role": "warning",
+      "fill": "#FFD23F",
+      "onFill": "#111111",
+      "ink": "#FFD93D"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "role": "danger",
+      "fill": "#FF4D4D",
+      "onFill": "#111111",
+      "ink": "#FF8585"
+    },
+    {
+      "palette": "pop",
+      "mode": "dark",
+      "role": "info",
+      "fill": "#4CC9F0",
+      "onFill": "#111111",
+      "ink": "#5CE0F5"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "role": "primary",
+      "fill": "#B8A1FF",
+      "onFill": "#111111",
+      "ink": "#5D48A8"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "role": "secondary",
+      "fill": "#FFB5C8",
+      "onFill": "#111111",
+      "ink": "#9E435D"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "role": "success",
+      "fill": "#A7F0C5",
+      "onFill": "#111111",
+      "ink": "#1F7347"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "role": "warning",
+      "fill": "#FFE08A",
+      "onFill": "#111111",
+      "ink": "#785F12"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "role": "danger",
+      "fill": "#FF9AA2",
+      "onFill": "#111111",
+      "ink": "#A83E49"
+    },
+    {
+      "palette": "candy",
+      "mode": "light",
+      "role": "info",
+      "fill": "#9AD9FF",
+      "onFill": "#111111",
+      "ink": "#2C6A94"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "role": "primary",
+      "fill": "#B8A1FF",
+      "onFill": "#111111",
+      "ink": "#C3B0FF"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "role": "secondary",
+      "fill": "#FFB5C8",
+      "onFill": "#111111",
+      "ink": "#FFC2D2"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "role": "success",
+      "fill": "#A7F0C5",
+      "onFill": "#111111",
+      "ink": "#B3F2CE"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "role": "warning",
+      "fill": "#FFE08A",
+      "onFill": "#111111",
+      "ink": "#FFE499"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "role": "danger",
+      "fill": "#FF9AA2",
+      "onFill": "#111111",
+      "ink": "#FFA6AD"
+    },
+    {
+      "palette": "candy",
+      "mode": "dark",
+      "role": "info",
+      "fill": "#9AD9FF",
+      "onFill": "#111111",
+      "ink": "#A6DEFF"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "role": "primary",
+      "fill": "#C6FF3D",
+      "onFill": "#111111",
+      "ink": "#476600"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "role": "secondary",
+      "fill": "#FF3DCB",
+      "onFill": "#111111",
+      "ink": "#A1227E"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "role": "success",
+      "fill": "#3DDC84",
+      "onFill": "#111111",
+      "ink": "#196E3F"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "role": "warning",
+      "fill": "#FFE600",
+      "onFill": "#111111",
+      "ink": "#6E6300"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "role": "danger",
+      "fill": "#FF3B30",
+      "onFill": "#111111",
+      "ink": "#BA241C"
+    },
+    {
+      "palette": "acid",
+      "mode": "light",
+      "role": "info",
+      "fill": "#3DD6FF",
+      "onFill": "#111111",
+      "ink": "#16657A"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "role": "primary",
+      "fill": "#C6FF3D",
+      "onFill": "#111111",
+      "ink": "#CCFF52"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "role": "secondary",
+      "fill": "#FF3DCB",
+      "onFill": "#111111",
+      "ink": "#FF70D9"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "role": "success",
+      "fill": "#3DDC84",
+      "onFill": "#111111",
+      "ink": "#5AE397"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "role": "warning",
+      "fill": "#FFE600",
+      "onFill": "#111111",
+      "ink": "#FFE838"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "role": "danger",
+      "fill": "#FF3B30",
+      "onFill": "#111111",
+      "ink": "#FF6E66"
+    },
+    {
+      "palette": "acid",
+      "mode": "dark",
+      "role": "info",
+      "fill": "#3DD6FF",
+      "onFill": "#111111",
+      "ink": "#66DFFF"
+    }
+  ]
+}

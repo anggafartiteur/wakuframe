@@ -1,0 +1,224 @@
+{
+  "id": "acid",
+  "name": "Acid Mono",
+  "description": "High-saturation neon fills on neutral stone paper (Light & Dark).",
+  "isDefault": false,
+  "neutrals": {
+    "black": "#111111",
+    "white": "#FFFFFF"
+  },
+  "modes": {
+    "light": {
+      "paper": "#F4F4F0",
+      "surface": "#FFFFFF",
+      "surfaceSubtle": null,
+      "surfaceMuted": null,
+      "ink": "#111111",
+      "inkMuted": null,
+      "inkInverse": "#FFFFFF",
+      "border": "#111111",
+      "shadow": "#111111",
+      "backdrop": null,
+      "hues": {
+        "blue": {
+          "fill": "#4D96FF",
+          "onFill": "#111111",
+          "ink": "#2E5DA3"
+        },
+        "azure": {
+          "fill": "#3DC7FF",
+          "onFill": "#111111",
+          "ink": "#1E698C"
+        },
+        "indigo": {
+          "fill": "#8C73FF",
+          "onFill": "#111111",
+          "ink": "#5A43BA"
+        },
+        "purple": {
+          "fill": "#D26BFF",
+          "onFill": "#111111",
+          "ink": "#7D3B9E"
+        },
+        "pink": {
+          "fill": "#FF3DCB",
+          "onFill": "#111111",
+          "ink": "#A1227E"
+        },
+        "red": {
+          "fill": "#FF3B30",
+          "onFill": "#111111",
+          "ink": "#BA241C"
+        },
+        "orange": {
+          "fill": "#FF851B",
+          "onFill": "#111111",
+          "ink": "#944908"
+        },
+        "yellow": {
+          "fill": "#FFE600",
+          "onFill": "#111111",
+          "ink": "#6E6300"
+        },
+        "lime": {
+          "fill": "#C6FF3D",
+          "onFill": "#111111",
+          "ink": "#476600"
+        },
+        "green": {
+          "fill": "#3DDC84",
+          "onFill": "#111111",
+          "ink": "#196E3F"
+        },
+        "teal": {
+          "fill": "#26F2CE",
+          "onFill": "#111111",
+          "ink": "#126B5B"
+        },
+        "cyan": {
+          "fill": "#3DD6FF",
+          "onFill": "#111111",
+          "ink": "#16657A"
+        }
+      },
+      "roles": {
+        "primary": {
+          "fill": "#C6FF3D",
+          "onFill": "#111111",
+          "ink": "#476600"
+        },
+        "secondary": {
+          "fill": "#FF3DCB",
+          "onFill": "#111111",
+          "ink": "#A1227E"
+        },
+        "success": {
+          "fill": "#3DDC84",
+          "onFill": "#111111",
+          "ink": "#196E3F"
+        },
+        "warning": {
+          "fill": "#FFE600",
+          "onFill": "#111111",
+          "ink": "#6E6300"
+        },
+        "danger": {
+          "fill": "#FF3B30",
+          "onFill": "#111111",
+          "ink": "#BA241C"
+        },
+        "info": {
+          "fill": "#3DD6FF",
+          "onFill": "#111111",
+          "ink": "#16657A"
+        }
+      }
+    },
+    "dark": {
+      "paper": "#121216",
+      "surface": "#1B1B22",
+      "surfaceSubtle": "#262630",
+      "surfaceMuted": "#343442",
+      "ink": "#F4F4F0",
+      "inkMuted": "#C0C0CA",
+      "inkInverse": "#111111",
+      "border": "#F0F0EC",
+      "shadow": "#787886",
+      "backdrop": "rgba(6, 6, 8, 0.76)",
+      "hues": {
+        "blue": {
+          "fill": "#4D96FF",
+          "onFill": "#111111",
+          "ink": "#78B0FF"
+        },
+        "azure": {
+          "fill": "#3DC7FF",
+          "onFill": "#111111",
+          "ink": "#6ED5FF"
+        },
+        "indigo": {
+          "fill": "#8C73FF",
+          "onFill": "#111111",
+          "ink": "#A894FF"
+        },
+        "purple": {
+          "fill": "#D26BFF",
+          "onFill": "#111111",
+          "ink": "#DD8FFF"
+        },
+        "pink": {
+          "fill": "#FF3DCB",
+          "onFill": "#111111",
+          "ink": "#FF70D9"
+        },
+        "red": {
+          "fill": "#FF3B30",
+          "onFill": "#111111",
+          "ink": "#FF6E66"
+        },
+        "orange": {
+          "fill": "#FF851B",
+          "onFill": "#111111",
+          "ink": "#FF9E47"
+        },
+        "yellow": {
+          "fill": "#FFE600",
+          "onFill": "#111111",
+          "ink": "#FFE838"
+        },
+        "lime": {
+          "fill": "#C6FF3D",
+          "onFill": "#111111",
+          "ink": "#CCFF52"
+        },
+        "green": {
+          "fill": "#3DDC84",
+          "onFill": "#111111",
+          "ink": "#5AE397"
+        },
+        "teal": {
+          "fill": "#26F2CE",
+          "onFill": "#111111",
+          "ink": "#4CF5D7"
+        },
+        "cyan": {
+          "fill": "#3DD6FF",
+          "onFill": "#111111",
+          "ink": "#66DFFF"
+        }
+      },
+      "roles": {
+        "primary": {
+          "fill": "#C6FF3D",
+          "onFill": "#111111",
+          "ink": "#CCFF52"
+        },
+        "secondary": {
+          "fill": "#FF3DCB",
+          "onFill": "#111111",
+          "ink": "#FF70D9"
+        },
+        "success": {
+          "fill": "#3DDC84",
+          "onFill": "#111111",
+          "ink": "#5AE397"
+        },
+        "warning": {
+          "fill": "#FFE600",
+          "onFill": "#111111",
+          "ink": "#FFE838"
+        },
+        "danger": {
+          "fill": "#FF3B30",
+          "onFill": "#111111",
+          "ink": "#FF6E66"
+        },
+        "info": {
+          "fill": "#3DD6FF",
+          "onFill": "#111111",
+          "ink": "#66DFFF"
+        }
+      }
+    }
+  }
+}

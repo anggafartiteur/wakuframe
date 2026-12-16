@@ -1,0 +1,224 @@
+{
+  "id": "candy",
+  "name": "Candy Pastel",
+  "description": "Soft pastel fills with crisp dark borders on peach-cream paper (Light & Dark).",
+  "isDefault": false,
+  "neutrals": {
+    "black": "#111111",
+    "white": "#FFFFFF"
+  },
+  "modes": {
+    "light": {
+      "paper": "#FFF7EE",
+      "surface": "#FFFFFF",
+      "surfaceSubtle": null,
+      "surfaceMuted": null,
+      "ink": "#111111",
+      "inkMuted": null,
+      "inkInverse": "#FFFFFF",
+      "border": "#111111",
+      "shadow": "#111111",
+      "backdrop": null,
+      "hues": {
+        "blue": {
+          "fill": "#9DC2FF",
+          "onFill": "#111111",
+          "ink": "#3B5FA6"
+        },
+        "azure": {
+          "fill": "#9AD9FF",
+          "onFill": "#111111",
+          "ink": "#2C6A94"
+        },
+        "indigo": {
+          "fill": "#B8A1FF",
+          "onFill": "#111111",
+          "ink": "#5D48A8"
+        },
+        "purple": {
+          "fill": "#D6ACFF",
+          "onFill": "#111111",
+          "ink": "#754A9E"
+        },
+        "pink": {
+          "fill": "#FFB5C8",
+          "onFill": "#111111",
+          "ink": "#9E435D"
+        },
+        "red": {
+          "fill": "#FF9AA2",
+          "onFill": "#111111",
+          "ink": "#A83E49"
+        },
+        "orange": {
+          "fill": "#FFC48C",
+          "onFill": "#111111",
+          "ink": "#96541C"
+        },
+        "yellow": {
+          "fill": "#FFE08A",
+          "onFill": "#111111",
+          "ink": "#785F12"
+        },
+        "lime": {
+          "fill": "#CCF58C",
+          "onFill": "#111111",
+          "ink": "#4C6E15"
+        },
+        "green": {
+          "fill": "#A7F0C5",
+          "onFill": "#111111",
+          "ink": "#1F7347"
+        },
+        "teal": {
+          "fill": "#99EFE0",
+          "onFill": "#111111",
+          "ink": "#186E62"
+        },
+        "cyan": {
+          "fill": "#A3ECFA",
+          "onFill": "#111111",
+          "ink": "#1F6B7A"
+        }
+      },
+      "roles": {
+        "primary": {
+          "fill": "#B8A1FF",
+          "onFill": "#111111",
+          "ink": "#5D48A8"
+        },
+        "secondary": {
+          "fill": "#FFB5C8",
+          "onFill": "#111111",
+          "ink": "#9E435D"
+        },
+        "success": {
+          "fill": "#A7F0C5",
+          "onFill": "#111111",
+          "ink": "#1F7347"
+        },
+        "warning": {
+          "fill": "#FFE08A",
+          "onFill": "#111111",
+          "ink": "#785F12"
+        },
+        "danger": {
+          "fill": "#FF9AA2",
+          "onFill": "#111111",
+          "ink": "#A83E49"
+        },
+        "info": {
+          "fill": "#9AD9FF",
+          "onFill": "#111111",
+          "ink": "#2C6A94"
+        }
+      }
+    },
+    "dark": {
+      "paper": "#17131D",
+      "surface": "#221C2A",
+      "surfaceSubtle": "#2F2838",
+      "surfaceMuted": "#3E354A",
+      "ink": "#FAF5F0",
+      "inkMuted": "#CCC0D4",
+      "inkInverse": "#111111",
+      "border": "#F2EBF8",
+      "shadow": "#85759E",
+      "backdrop": "rgba(12, 8, 16, 0.74)",
+      "hues": {
+        "blue": {
+          "fill": "#9DC2FF",
+          "onFill": "#111111",
+          "ink": "#A8C9FF"
+        },
+        "azure": {
+          "fill": "#9AD9FF",
+          "onFill": "#111111",
+          "ink": "#A6DEFF"
+        },
+        "indigo": {
+          "fill": "#B8A1FF",
+          "onFill": "#111111",
+          "ink": "#C3B0FF"
+        },
+        "purple": {
+          "fill": "#D6ACFF",
+          "onFill": "#111111",
+          "ink": "#DFBDFF"
+        },
+        "pink": {
+          "fill": "#FFB5C8",
+          "onFill": "#111111",
+          "ink": "#FFC2D2"
+        },
+        "red": {
+          "fill": "#FF9AA2",
+          "onFill": "#111111",
+          "ink": "#FFA6AD"
+        },
+        "orange": {
+          "fill": "#FFC48C",
+          "onFill": "#111111",
+          "ink": "#FFCCA0"
+        },
+        "yellow": {
+          "fill": "#FFE08A",
+          "onFill": "#111111",
+          "ink": "#FFE499"
+        },
+        "lime": {
+          "fill": "#CCF58C",
+          "onFill": "#111111",
+          "ink": "#D4F79C"
+        },
+        "green": {
+          "fill": "#A7F0C5",
+          "onFill": "#111111",
+          "ink": "#B3F2CE"
+        },
+        "teal": {
+          "fill": "#99EFE0",
+          "onFill": "#111111",
+          "ink": "#A6F2E5"
+        },
+        "cyan": {
+          "fill": "#A3ECFA",
+          "onFill": "#111111",
+          "ink": "#B0EFFB"
+        }
+      },
+      "roles": {
+        "primary": {
+          "fill": "#B8A1FF",
+          "onFill": "#111111",
+          "ink": "#C3B0FF"
+        },
+        "secondary": {
+          "fill": "#FFB5C8",
+          "onFill": "#111111",
+          "ink": "#FFC2D2"
+        },
+        "success": {
+          "fill": "#A7F0C5",
+          "onFill": "#111111",
+          "ink": "#B3F2CE"
+        },
+        "warning": {
+          "fill": "#FFE08A",
+          "onFill": "#111111",
+          "ink": "#FFE499"
+        },
+        "danger": {
+          "fill": "#FF9AA2",
+          "onFill": "#111111",
+          "ink": "#FFA6AD"
+        },
+        "info": {
+          "fill": "#9AD9FF",
+          "onFill": "#111111",
+          "ink": "#A6DEFF"
+        }
+      }
+    }
+  }
+}

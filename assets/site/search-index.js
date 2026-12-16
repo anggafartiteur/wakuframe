@@ -194,6 +194,22 @@ window.WAKUFRAME_SEARCH_INDEX = [
         "text": "All 12 Hues (3 Palettes x Light / Dark x 12 Hues = 72 States)"
       },
       {
+        "id": "11-step-oklch-hue-scales",
+        "text": "11-Step OKLCH Hue Scales"
+      },
+      {
+        "id": "pop-classic-data-wk-palette-pop-11-step-hue-scales",
+        "text": "Pop Classic (data-wk-palette=\"pop\") — 11-Step Hue Scales"
+      },
+      {
+        "id": "candy-pastel-data-wk-palette-candy-11-step-hue-scales",
+        "text": "Candy Pastel (data-wk-palette=\"candy\") — 11-Step Hue Scales"
+      },
+      {
+        "id": "acid-mono-data-wk-palette-acid-11-step-hue-scales",
+        "text": "Acid Mono (data-wk-palette=\"acid\") — 11-Step Hue Scales"
+      },
+      {
         "id": "theme-and-customization",
         "text": "Theme and Customization"
       },
@@ -208,6 +224,34 @@ window.WAKUFRAME_SEARCH_INDEX = [
       {
         "id": "javascript-api-wakuframe-theme",
         "text": "JavaScript API (Wakuframe.theme)"
+      }
+    ]
+  },
+  {
+    "title": "Make Your Own Palette",
+    "description": "Author a custom JSON palette, run contrast warning checks with scripts/palette.mjs, generate a theme CSS file, and activate it with data-wk-palette.",
+    "group": "Foundations",
+    "url": "docs/make-your-own-palette/index.html",
+    "headings": [
+      {
+        "id": "overview",
+        "text": "Overview"
+      },
+      {
+        "id": "palette-json-format",
+        "text": "Palette JSON Format"
+      },
+      {
+        "id": "1-check-contrast-warnings-check",
+        "text": "1. Check Contrast Warnings (check)"
+      },
+      {
+        "id": "2-generate-your-theme-css-build",
+        "text": "2. Generate Your Theme CSS (build)"
+      },
+      {
+        "id": "3-register-and-load-in-html",
+        "text": "3. Register and Load in HTML"
       }
     ]
   },
