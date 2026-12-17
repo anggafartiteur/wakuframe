@@ -42,8 +42,8 @@ window.WAKUFRAME_SEARCH_INDEX = [
         "text": "Option 1: Plain HTML (file:// or Static Server)"
       },
       {
-        "id": "option-2-jsdelivr-cdn-latest-published-tag-v0-6-0",
-        "text": "Option 2: jsDelivr CDN (Latest Published Tag @v0.6.0)"
+        "id": "option-2-jsdelivr-cdn-latest-published-tag-v0-6-1",
+        "text": "Option 2: jsDelivr CDN (Latest Published Tag @v0.6.1)"
       },
       {
         "id": "option-3-github-release-download",
