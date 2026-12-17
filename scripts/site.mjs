@@ -105,7 +105,7 @@ async function generateOgBanner(cfg) {
             <div class="wk-flex wk-flex-wrap wk-gap-2">
               <span class="wk-badge wk-badge--success">Ready to Drop In</span>
               <span class="wk-badge wk-badge--info">Works Offline &amp; Online</span>
-              <span class="wk-badge wk-badge--accent">3 Themes</span>
+              <span class="wk-badge wk-badge--accent">3 Palettes</span>
             </div>
           </div>
           <div class="wk-flex wk-flex-col wk-gap-4">
@@ -116,7 +116,7 @@ async function generateOgBanner(cfg) {
               </div>
               <div class="wk-stat-value">18 Components</div>
               <div class="wk-stat-footer">
-                <span class="wk-stat-delta wk-stat-delta--up">3 built-in themes included</span>
+                <span class="wk-stat-delta wk-stat-delta--up">Light, dark &amp; RTL ready</span>
               </div>
             </div>
             <div class="wk-alert wk-alert--info">
@@ -636,9 +636,9 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec7Title: 'Status pra-1.0 dan langkah berikutnya',
         sec7Lead: 'Wakuframe saat ini berada di versi v' + cfg.version + ' (pra-1.0). Nama kelas, variabel tema, dan fungsi JavaScript masih bisa disesuaikan sebelum rilis 1.0.',
         roadmapItems: [
-          { tag: 'Selesai · v0.5.0', title: 'Dibuktikan di Laravel, Vite, Django & Statis', desc: 'Menjalankan proyek sungguhan tiap ekosistem dengan batas ukuran modul yang ketat.' },
           { tag: 'Selesai · v0.6.0', title: 'Palet Pop/Candy/Acid, mode terang/gelap & panel warna', desc: 'Tiga palet lengkap dengan pilihan warna utama/kedua dan mode terang, gelap, atau sistem.' },
-          { tag: 'Berikutnya · v0.6.1–0.7.0', title: 'Skala 11 langkah, huruf & sudut kartu', desc: 'Skala warna lengkap 11 tingkat serta pengaturan jenis huruf dan bentuk sudut di seluruh kit.' }
+          { tag: 'Selesai · v0.6.1', title: 'Skala warna, pembuat palet, RTL & panel di semua halaman', desc: 'Skala 11 langkah dari JSON, panel warna di seluruh halaman, serta tata letak kanan-ke-kiri.' },
+          { tag: 'Berikutnya · v0.6.2–0.7.0', title: 'Demo komponen terkelompok, huruf & sudut kartu', desc: 'Halaman demo komponen yang rapi serta pengaturan huruf dan bentuk sudut di seluruh kit.' }
         ],
         changelogBtn: 'Baca CHANGELOG.md',
 
@@ -780,9 +780,9 @@ function renderLandingPage(cfg, lang, relRoot) {
         sec7Title: 'Pre-1.0 status and upcoming milestones',
         sec7Lead: 'Wakuframe is currently at v' + cfg.version + ' (pre-1.0). Class names, theme variables, and JavaScript helpers may still change before v1.0.0.',
         roadmapItems: [
-          { tag: 'Done · v0.5.0', title: 'Proved in Laravel, Vite, Django & Static', desc: 'Booted real project apps in automated checks alongside per-piece size limits.' },
           { tag: 'Done · v0.6.0', title: '3 color palettes, light/dark modes & live customizer', desc: 'Pop Classic, Candy Pastel, and Acid Mono palettes with light, dark, and system switching.' },
-          { tag: 'Next · v0.6.1–0.7.0', title: '11-step scales, fonts & corner rounding', desc: 'Full 11-step color scales, custom font family choices, and corner radius controls across the kit.' }
+          { tag: 'Done · v0.6.1', title: '11-step scales, custom palettes, RTL & site-wide picker', desc: 'Single-source palette JSON, custom palette tool, right-to-left support, and a floating picker on every page.' },
+          { tag: 'Next · v0.6.2–0.7.0', title: 'Grouped component demos, custom fonts & corner rounding', desc: 'Clean group-by-group component pages plus font family and corner radius choices across the kit.' }
         ],
         changelogBtn: 'Read CHANGELOG.md',
 
