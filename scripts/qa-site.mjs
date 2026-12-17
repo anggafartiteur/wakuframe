@@ -355,12 +355,12 @@ function runStaticChecks() {
   const t0 = performance.now();
   console.log('\n[Site QA Tier 0] Static CSS, HTML, Metadata, Accessibility, Link & Copy Audit...');
 
-  // 0. Site version alignment (0.6.0)
-  const expectedSiteVersion = '0.6.0';
+  // 0. Site version alignment (reads single source wakuframe.config.json)
   const wkConfig = JSON.parse(readUtf8('wakuframe.config.json'));
+  const expectedSiteVersion = String(wkConfig.version || '').trim();
   const pkgJson = JSON.parse(readUtf8('package.json'));
   assert(
-    wkConfig.version === expectedSiteVersion && pkgJson.version === expectedSiteVersion,
+    expectedSiteVersion.length > 0 && pkgJson.version === expectedSiteVersion,
     'Site version',
     `wakuframe.config.json (${wkConfig.version}) and package.json (${pkgJson.version}) match ${expectedSiteVersion}`
   );
@@ -866,7 +866,7 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
         }
       }
 
-      const expectedVer = '0.6.0';
+      const expectedVer = '0.6.1';
       return {
         innerWidth,
         scrollWidth,
@@ -971,9 +971,9 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
     if (audit.headerOverlaps.length) defects.push(audit.headerOverlaps.join('; '));
     if (audit.brokenImgs.length) defects.push(`broken images: ${audit.brokenImgs.join(', ')}`);
     if (!audit.fabOk) defects.push(`theme panel button check failed (${audit.fabIssue})`);
-    if (!audit.footerHasExpectedVer) defects.push('site footer missing 0.6.0 or still shows 0.3.x after hydration');
-    if (!audit.cardFooterOk) defects.push('card footer missing 0.6.0 or still shows 0.3.x after hydration');
-    if (!audit.siteVersionOk) defects.push('[data-wk-site-version] did not preserve 0.6.0 after hydration');
+    if (!audit.footerHasExpectedVer) defects.push('site footer missing expected version or still shows 0.3.x after hydration');
+    if (!audit.cardFooterOk) defects.push('card footer missing expected version or still shows 0.3.x after hydration');
+    if (!audit.siteVersionOk) defects.push('[data-wk-site-version] did not preserve expected version after hydration');
 
     recordCheck(
       defects.length === 0,

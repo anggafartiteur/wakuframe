@@ -2,6 +2,16 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.6.1] - 2026-12-16
+
+### Added
+- **11-Step Color Scales & Custom Palette Tool:** Stored shipped palettes in single-source JSON files (`palettes/{pop,candy,acid}.json`), generated full `50`–`950` color ramps (`dist/colors/scales.min.css`), and added `scripts/palette.mjs` (`check` / `build`) plus a "Make your own palette" guide.
+- **Site-Wide Color Panel:** Promoted the `"Try the colors"` / `"Coba warnanya"` picker into an optional reusable kit component (`dist/components/theme-panel.min.{css,js}`) included on every site page and all six kit demo pages, replacing the separate landing switcher.
+- **Right-to-Left (`dir="rtl"`) Support:** Audited and converted physical left/right styles across kit, site, and extension stylesheets to logical CSS properties, mirrored directional icons with `.wk-rtl-flip`, adapted mobile drawer/dropdown/tab interactions for RTL, and added Playwright RTL checks.
+
+### Changed
+- **Smaller Core CSS & Refreshed Modular Budgets:** Moved the 6 non-default hues and `data-wk-primary`/`data-wk-secondary` overrides into optional `dist/colors/hues.min.css` (`986 B` gzip), shrinking `dist/wakuframe-core.min.css` to `5.76 KB` (`5897 B` gzip), resetting per-file budgets with ~20% headroom, and printing Typical Page Weight totals during builds.
+
 ## [0.6.0] - 2026-12-15
 
 ### Added
