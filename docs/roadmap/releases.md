@@ -37,7 +37,7 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 - **Done when:** Tagged `v0.6.0`, automated contrast matrix (`3` palettes x `2` modes x `12` hues + dark border/shadow visibility) passes, customizer persists safely with blocked-storage fallback, all three browser engines pass, and pinned live install URLs return HTTP `200`.
 - **Risks:** Neo-brutalist hard shadows disappearing against dark paper; enforce non-black border/shadow tokens in dark variants and check automatically in CI.
 
-### 0.6.1 — Color Scales, Custom Palettes, Universal Theme Panel, RTL Audit & Budget Reset *(Planned)*
+### 0.6.1 — Color Scales, Custom Palettes, Universal Theme Panel, RTL Audit & Budget Reset *(Released)*
 - **Goal:** Generate palettes and 11-step OKLCH hue scales from a single JSON source, expose the customizer as an opt-in kit component on every page, complete the RTL logical-property audit, and split optional color bundles cleanly.
 - **Scope:**
   - Palette JSON source files (`palettes/pop.json`, `candy.json`, `acid.json`) preserving exact `0.6.0` shipped fill/ink values + OKLCH 11-step scales (`50..950`, anchors `300`/`400`/`700`), strict AA enforcement for shipped palettes, and `scripts/palette.mjs` (`check` contrast warnings, `build` CSS output) + `palettes/example-custom.json` + "Make your own palette" docs
@@ -48,16 +48,16 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 - **Done when:** Color snapshot matches `0.6.0`, custom-palette warnings never exit non-zero, `theme-panel` works across pages and `375px` touch without overlap, physical CSS scan + RTL Playwright pass across all 3 engines, and size budgets pass CI.
 - **Risks:** Breaking `--wk-color-*` names before `0.8.0` publish or breaking existing users of `default`/`dark`/`mint`; preserve token aliases and legacy theme files cleanly.
 
-### 0.6.2 — Manifest-Driven Multi-Page Component Demo Restructure *(Planned)*
-- **Goal:** Split the growing component demo into one page per component group driven from a single machine-readable component manifest.
+### 0.6.2 — Structured Manifest-Driven Live Component Demo *(Planned)*
+- **Goal:** Replace the single long showcase with one page per component and entry driven from a single `components.json` manifest with an enforced build-time coverage gate.
 - **Scope:**
-  - Single `components.json` manifest listing every component's `name`, `group`, `description`, `variants`, and copyable HTML `code` snippet
-  - Generated grouped demo pages with a grouped left navigation menu (off-canvas drawer on mobile) and a dedicated top menu entry for Colors
-  - Build-time check warning whenever any `.wk-*` component class in CSS lacks a manifest entry
-  - `pages/showcase.html` kept as an index page linking to the new group pages so existing URLs continue working cleanly
+  - Single `components.json` manifest owning every component's id, name, group, one-line description, CSS classes, single-source preview/code HTML variants, states, `needsJs` flag & init note, accessibility note, mobile note, and status
+  - Build-time coverage check: fails build when a component-root CSS class lacks a manifest entry; warns on missing modifier/sub-element classes; prints coverage report
+  - Generated pages (`/demo/<group>/<slug>/index.html`) using the kit's own admin shell with collapsible left menu (mobile off-canvas drawer), offline menu filter, Colors at the top of the menu, preview-only LTR/RTL toggle, copy buttons with `file://` fallback, prev/next links, and GitHub edit links to `components.json`
+  - Backward compatibility: `pages/showcase.html` kept as an index page with hash-anchor redirect script; docs `components-forms`/`data`/`feedback` turned into short group index pages linking to the new demo groups; EN/ID demo hub gains a plain-language "Browse components" section and main nav adds "Components"
 - **Dependencies:** `0.6.1` modular colors, universal `theme-panel`, and logical RTL shell.
-- **Done when:** All manifest-generated group pages render cleanly across `320px–1440px` and both `ltr`/`rtl`, build warns on uncataloged classes, and `pages/showcase.html` resolves cleanly without broken links.
-- **Risks:** Drifting component markup between docs examples and live demo pages; keep `components.json` as the single source of truth.
+- **Done when:** All manifest pages pass Tier 0 & 3-engine CI checks (full `375`/`1280` + sampled `320`–`1440` & RTL), fake component-root test fails the build, old URLs resolve cleanly, and `git status` stays clean after fresh LF builds.
+- **Risks:** CI runtime growth in Firefox with ~38 new demo pages; monitor Firefox duration and shard `site` vs `demo` if it exceeds ~4 minutes.
 
 ### 0.7.0 — Typography, Corner Radius & Kit-Wide Preferences *(Planned)*
 - **Goal:** Add font family and corner radius customization on top of the `0.6.x` color system and apply all user choices cleanly across the whole kit.
