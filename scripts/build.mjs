@@ -3,6 +3,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { syncShippedPaletteFiles } from './palette.mjs';
+import { checkManifestCoverage, formatCoverageReport } from './lib/manifest-coverage.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -922,6 +923,14 @@ function main() {
     console.log(pwHeader);
     console.log('-'.repeat(pwHeader.length));
     console.log(pageWeightLines.join('\n'));
+  }
+
+  const coverage = checkManifestCoverage();
+  console.log(formatCoverageReport(coverage));
+
+  if (!coverage.ok) {
+    console.error(`\nBuild failed: ${coverage.errors.join('; ')}`);
+    process.exit(1);
   }
 
   if (failedRows.length > 0) {
