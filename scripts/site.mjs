@@ -22,10 +22,14 @@ function ensureDir(dirAbs) {
   fs.mkdirSync(dirAbs, { recursive: true });
 }
 
+function toLf(text) {
+  return String(text).replace(/\r\n/g, '\n');
+}
+
 function writeOutput(relPath, content) {
   const abs = path.join(ROOT_DIR, relPath);
   ensureDir(path.dirname(abs));
-  fs.writeFileSync(abs, content, 'utf8');
+  fs.writeFileSync(abs, toLf(content), 'utf8');
   return relPath;
 }
 
@@ -54,14 +58,8 @@ function icon(name) {
 
 function copySiteAssets() {
   ensureDir(path.join(ROOT_DIR, 'assets/site/screenshots'));
-  fs.copyFileSync(
-    path.join(ROOT_DIR, 'site/css/site.css'),
-    path.join(ROOT_DIR, 'assets/site/site.css')
-  );
-  fs.copyFileSync(
-    path.join(ROOT_DIR, 'site/js/site.js'),
-    path.join(ROOT_DIR, 'assets/site/site.js')
-  );
+  writeOutput('assets/site/site.css', fs.readFileSync(path.join(ROOT_DIR, 'site/css/site.css'), 'utf8'));
+  writeOutput('assets/site/site.js', fs.readFileSync(path.join(ROOT_DIR, 'site/js/site.js'), 'utf8'));
 }
 
 async function generateOgBanner(cfg) {

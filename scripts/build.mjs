@@ -649,18 +649,24 @@ declare global {
 `;
 }
 
+function toLf(text) {
+  return String(text).replace(/\r\n/g, '\n');
+}
+
 function writeCssPair(outPath, rawContent) {
   const minPath = outPath.replace(/\.css$/, '.min.css');
+  const lf = toLf(rawContent);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  fs.writeFileSync(outPath, rawContent, 'utf8');
-  fs.writeFileSync(minPath, minifyCss(rawContent) + '\n', 'utf8');
+  fs.writeFileSync(outPath, lf, 'utf8');
+  fs.writeFileSync(minPath, toLf(minifyCss(lf)) + '\n', 'utf8');
 }
 
 function writeJsPair(outPath, rawContent) {
   const minPath = outPath.replace(/\.js$/, '.min.js');
+  const lf = toLf(rawContent);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  fs.writeFileSync(outPath, rawContent, 'utf8');
-  fs.writeFileSync(minPath, minifyJs(rawContent), 'utf8');
+  fs.writeFileSync(outPath, lf, 'utf8');
+  fs.writeFileSync(minPath, toLf(minifyJs(lf)), 'utf8');
 }
 
 function measureOutputRow(relMinPath, rawContent, budgets) {
@@ -770,7 +776,7 @@ function main() {
 
   // 1. Generate src/js/config.js
   fs.mkdirSync(path.dirname(GENERATED_CONFIG_JS), { recursive: true });
-  fs.writeFileSync(GENERATED_CONFIG_JS, buildConfigJs(config), 'utf8');
+  fs.writeFileSync(GENERATED_CONFIG_JS, toLf(buildConfigJs(config)), 'utf8');
 
   // 2. Ensure dist directories exist
   const distComponentsDir = path.join(DIST_DIR, 'components');
@@ -783,8 +789,8 @@ function main() {
   // 3. Build full CSS & core-only CSS bundles
   const cssResult = concatFiles(CSS_FILES);
   const cssMinified = minifyCss(cssResult.content) + '\n';
-  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.css'), cssResult.content, 'utf8');
-  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.min.css'), cssMinified, 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.css'), toLf(cssResult.content), 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.min.css'), toLf(cssMinified), 'utf8');
   measuredEntries.push(['dist/wakuframe.min.css', cssResult.content]);
 
   const coreCssResult = concatFiles(CORE_CSS_FILES);
@@ -835,8 +841,8 @@ function main() {
   // 6. Build full JS IIFE bundle, core-only JS bundle, per-component JS, ESM wrapper, and TypeScript types
   const jsResult = concatFiles(JS_FILES);
   const jsMinified = minifyJs(jsResult.content);
-  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.js'), jsResult.content, 'utf8');
-  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.min.js'), jsMinified, 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.js'), toLf(jsResult.content), 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.min.js'), toLf(jsMinified), 'utf8');
   measuredEntries.push(['dist/wakuframe.min.js', jsResult.content]);
 
   const coreJsResult = concatFiles(CORE_JS_FILES);
@@ -853,8 +859,8 @@ function main() {
     measuredEntries.push([`dist/components/${baseName.replace(/\.js$/, '.min.js')}`, content]);
   }
 
-  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.esm.js'), buildEsmWrapper(jsResult.content), 'utf8');
-  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.d.ts'), buildTypeDefinitions(), 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.esm.js'), toLf(buildEsmWrapper(jsResult.content)), 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'wakuframe.d.ts'), toLf(buildTypeDefinitions()), 'utf8');
 
   const rows = measuredEntries.map(([relMinPath, rawContent]) => measureOutputRow(relMinPath, rawContent, budgets));
   const failedRows = rows.filter((r) => r.failed);

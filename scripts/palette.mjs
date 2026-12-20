@@ -58,7 +58,7 @@ function cmdBuild(fileArg, outArg) {
   const css = generateCustomThemeCss(palette);
 
   fs.mkdirSync(path.dirname(absOut), { recursive: true });
-  fs.writeFileSync(absOut, css, 'utf8');
+  fs.writeFileSync(absOut, css.replace(/\r\n/g, '\n'), 'utf8');
 
   console.log(`Built custom theme CSS: ${absOut}`);
   if (warnings.length > 0) {
@@ -79,13 +79,13 @@ export function syncShippedPaletteFiles() {
     throw new Error('Missing palettes/pop.json');
   }
 
-  fs.writeFileSync(path.join(ROOT_DIR, 'src/css/tokens-core.css'), generateCoreTokensCss(pop), 'utf8');
+  fs.writeFileSync(path.join(ROOT_DIR, 'src/css/tokens-core.css'), generateCoreTokensCss(pop).replace(/\r\n/g, '\n'), 'utf8');
   fs.mkdirSync(path.join(ROOT_DIR, 'src/css/colors'), { recursive: true });
-  fs.writeFileSync(path.join(ROOT_DIR, 'src/css/colors/hues.css'), generateHuesCss(pop), 'utf8');
-  fs.writeFileSync(path.join(ROOT_DIR, 'src/css/colors/scales.css'), generateScalesCss(palettes), 'utf8');
+  fs.writeFileSync(path.join(ROOT_DIR, 'src/css/colors/hues.css'), generateHuesCss(pop).replace(/\r\n/g, '\n'), 'utf8');
+  fs.writeFileSync(path.join(ROOT_DIR, 'src/css/colors/scales.css'), generateScalesCss(palettes).replace(/\r\n/g, '\n'), 'utf8');
 
   for (const palette of palettes) {
-    fs.writeFileSync(path.join(ROOT_DIR, 'themes', `${palette.id}.css`), generateThemeCss(palette), 'utf8');
+    fs.writeFileSync(path.join(ROOT_DIR, 'themes', `${palette.id}.css`), generateThemeCss(palette).replace(/\r\n/g, '\n'), 'utf8');
   }
 
   return palettes;
