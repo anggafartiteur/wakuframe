@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildColorMatrix } from './lib/color-matrix.mjs';
 import { SCALE_STEPS, HUE_NAMES, evaluatePaletteContrast, loadShippedPalettes } from './lib/palette-gen.mjs';
+import { checkManifestCoverage } from './lib/manifest-coverage.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -2127,6 +2128,16 @@ async function main() {
   checkBehavioralDom();
   checkSingleSourceConfigAndTokens();
   checkMobileBudgetsAndMeta();
+
+  console.log('\n[9b] Checking components.json manifest coverage...');
+  const coverage = checkManifestCoverage();
+  assert(
+    coverage.ok,
+    'Manifest coverage',
+    coverage.ok
+      ? `${coverage.entries} entries, ${coverage.rootClassesCovered}/${coverage.rootClassesTotal} component roots covered, ${coverage.allClassesCovered}/${coverage.allClassesTotal} classes covered (${coverage.warnings.length} warnings)`
+      : coverage.errors.join('; ')
+  );
 
   if (process.argv.includes('--render')) {
     await checkRenderQa();
