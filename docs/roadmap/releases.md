@@ -66,11 +66,17 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 - **Done when:** All 3 browser engines and 4 stacks pass CI, dark OS + no saved choice renders light yellow, avoided-terms scan passes, and live verification matches.
 - **Risks:** `primary` (`#FFD93D`) and `warning` (`#FFD23F`) fills look close side by side in Pop Classic light mode; `#7A681D` yellow ink passes AA (`5.31:1`) with an earthy olive-gold tone — hand-tuning left to the owner.
 
-### 0.6.4 — Public Claims Cleanup & Landing Page Focused on Customization *(Ready to tag)*
+### 0.6.4 — Public Claims Cleanup & Landing Page Focused on Customization *(Released)*
 - **Goal:** Remove public testing/count/MIT/clean-room claims and turn the landing page into a live customization studio right beneath the hero.
-- **Scope:** Dynamic changelog version/date badge (`releaseDate` in `wakuframe.config.json`), remove `Mobile & accessibility` and `Status & roadmap` landing sections, `/roadmap/` redirect stub to `/blog/`, remove `Roadmap` from nav/footer and `Known Issues` from footers, plain `Browser support` docs, inline `theme-panel` mount (`Wakuframe.themePanel.mount()`) synced with the floating dialog, large live admin preview + `Copy settings` + `Make your own palette`, and 4 curated manifest examples (`input`, `checkbox-radio`, `tabs`, `progress`).
+- **Scope:** Dynamic changelog version/date badge (`releaseDate` in `wakuframe.config.json`), remove `Mobile & accessibility` and `Status & roadmap` landing sections, `/roadmap/` redirect stub to `/blog/`, remove `Roadmap` from nav/footer and `Known Issues` from footers, plain `Browser support` docs, inline `theme-panel` mount (`Wakuframe.themePanel.mount()`) synced with the floating dialog, large live admin preview + `Copy settings` + `Make your own palette`, and 4 curated manifest examples.
 - **Dependencies:** `0.6.3` light yellow default and English-only site.
 - **Done when:** Tier 0 avoided-terms scan passes with zero hits on non-technical pages, all 3 browser engines and 4 stacks pass CI, and live verification matches at `375x812` and `1280x800`.
+
+### 0.6.5 — Simplified Demo Navigation, `nav-submenu` Component & Landing/Blog Polish *(Ready to tag)*
+- **Goal:** Shorten the navigation flow to `Landing` → `Demo hub` → `View live demo`, bring the grouped `Components` menu into the live demo sidebar as an optional CSS component, fix skip-link visibility under reduced motion, and sharpen landing previews.
+- **Scope:** Optional `src/css/components/nav-submenu.css` (`703B` gzip, logical CSS, tokens only), unified `Components` → group → component sidebar in `pages/{dashboard,list,form,showcase}.html` (with demo-deletion comment) and `/demo/<group>/<slug>/`, `.wk-site-skip` focus fix across all demo/site pages, removed `Components` from landing header, renamed hero CTA to `Demo hub`, added `View live demo` on Demo Hub, upgraded `What you get` to 4 large `landingPreview` blocks (`stat-card`, `table`, `input`, `alert`), removed registry status card from `index.html`, and cleaned remaining claims in both blog posts.
+- **Dependencies:** `0.6.4` focused landing page and claims cleanup.
+- **Done when:** Tier 0 + 3-engine CI + 4-stack smoke tests pass, skip links stay hidden before focus and reveal on focus, and live verification matches at `375x812` and `1280x800`.
 
 ### 0.7.0 — Typography, Corner Radius & Kit-Wide Preferences *(Planned)*
 - **Goal:** Add font family and corner radius customization on top of the `0.6.x` color system and apply all user choices cleanly across the whole kit.

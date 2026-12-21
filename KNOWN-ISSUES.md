@@ -1,6 +1,6 @@
 # Known Issues & Scope Boundaries
 
-This document tracks intentional scope limits and browser notes in Wakuframe `0.6.4`.
+This document tracks intentional scope limits and browser notes in Wakuframe `0.6.5`.
 
 1. **Color Scales `color-mix()` & Legacy Themes Scope:**
    - Full 11-step OKLCH color scales and surface hover/soft tints rely on CSS `color-mix()` (supported in Chrome 111+, Firefox 113+, Safari 16.2+ without legacy fallbacks).

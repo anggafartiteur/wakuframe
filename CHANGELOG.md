@@ -2,6 +2,18 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.6.5] - 2026-12-21
+
+### Added
+- **Optional Nested Sidebar Submenu (`dist/components/nav-submenu.min.css`):** Added a standalone CSS component (logical properties, tokens only, `703 B` gzip) supporting collapsible `Components` → group → component menus in the sidebar, included in the full bundle and registered in `components.json`.
+
+### Changed
+- **Simplified Demo Navigation Flow:** Removed `Components` from the landing page header nav, renamed the hero CTA to **Demo hub** (`demo/index.html`), added **View live demo** (`pages/dashboard.html`) next to **Back to Home** on the demo hub, and unified the sidebar across `pages/{dashboard,list,form,showcase}.html` and `/demo/<group>/<slug>/index.html` with a generated `Components` submenu (marked with a demo-deletion comment in starter pages).
+- **Stronger Landing Page Examples & Cleaner Copy:** Upgraded **What you get** to 4 larger `landingPreview` blocks (`stat-card`, `table`, `input`, `alert`), removed the package registry status card from `index.html`, and removed remaining testing/count claims from both blog posts.
+
+### Fixed
+- **Skip-Link Focus Visibility:** Replaced the undefined `.wk-skip-link` class on component demo pages with `.wk-site-skip` and fixed `.wk-site-skip` (`position: fixed; transition: none; :focus, :focus-visible`) so `"Skip to main content"` stays hidden until focused even under `prefers-reduced-motion: reduce`.
+
 ## [0.6.4] - 2026-12-21
 
 ### Changed
