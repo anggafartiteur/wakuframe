@@ -215,89 +215,51 @@ function renderLayout(opts) {
     bodyHtml
   } = opts;
 
-  const isId = lang === 'id';
   const toCanonicalUrl = (p) => `${SITE_BASE_URL}/${p}`.replace(/\/index\.html$/, '/');
   const canonicalUrl = toCanonicalUrl(canonicalPath);
-  const enFullUrl = toCanonicalUrl(enCanonicalPath);
-  const idFullUrl = toCanonicalUrl(idCanonicalPath);
   const ogImageUrl = `${SITE_BASE_URL}/assets/site/og-wakuframe.png`;
 
-  const labels = isId
-    ? {
-        skip: 'Langsung ke konten utama',
-        navLabel: 'Navigasi utama',
-        menuOpen: 'Buka menu navigasi',
-        menuClose: 'Tutup menu navigasi',
-        menuTitle: 'Menu',
-        home: 'Beranda',
-        demo: 'Demo',
-        components: 'Komponen',
-        docs: 'Panduan',
-        blog: 'Blog',
-        supportNav: 'Dukungan',
-        roadmap: 'Peta Jalan',
-        about: 'Tentang',
-        rssFeed: 'Umpan RSS',
-        support: 'Dukung di Trakteer',
-        langSwitchLabel: 'Pilihan bahasa',
-        footerColProduct: 'Kit & Panduan',
-        footerColCommunity: 'Komunitas',
-        footerColProject: 'Proyek',
-        footerShowcase: 'Pameran Komponen',
-        footerDemoHub: 'Pusat Demo',
-        footerDocs: 'Dokumentasi',
-        footerInstallDoc: 'Panduan Instalasi',
-        footerKnownIssues: 'Isu Diketahui',
-        footerChangelog: 'Catatan Perubahan',
-        footerLicense: 'Lisensi MIT',
-        footerNotices: 'Pemberitahuan Pihak Ketiga',
-        footerRepo: 'Repositori GitHub',
-        footerSummary: 'Kit UI admin neo-brutalist bergaris tegas yang tinggal pasang di proyek web apa pun. Gratis dan open source di bawah Lisensi MIT.',
-        footerMoreLabel: 'Halaman Proyek',
-        footerBy: 'oleh Wakuteka'
-      }
-    : {
-        skip: 'Skip to main content',
-        navLabel: 'Primary navigation',
-        menuOpen: 'Open navigation menu',
-        menuClose: 'Close navigation menu',
-        menuTitle: 'Menu',
-        home: 'Home',
-        demo: 'Demo',
-        components: 'Components',
-        docs: 'Docs',
-        blog: 'Blog',
-        supportNav: 'Support',
-        roadmap: 'Roadmap',
-        about: 'About',
-        rssFeed: 'RSS Feed',
-        support: 'Support on Trakteer',
-        langSwitchLabel: 'Language selector',
-        footerColProduct: 'Kit & Docs',
-        footerColCommunity: 'Community',
-        footerColProject: 'Project',
-        footerShowcase: 'Component Showcase',
-        footerDemoHub: 'Demo Hub',
-        footerDocs: 'Documentation',
-        footerInstallDoc: 'Installation Guide',
-        footerKnownIssues: 'Known Issues',
-        footerChangelog: 'Changelog',
-        footerLicense: 'MIT License',
-        footerNotices: 'Third-Party Notices',
-        footerRepo: 'GitHub Repository',
-        footerSummary: 'A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source under the MIT License.',
-        footerMoreLabel: 'Project Pages',
-        footerBy: 'by Wakuteka'
-      };
+  const labels = {
+    skip: 'Skip to main content',
+    navLabel: 'Primary navigation',
+    menuOpen: 'Open navigation menu',
+    menuClose: 'Close navigation menu',
+    menuTitle: 'Menu',
+    home: 'Home',
+    demo: 'Demo',
+    components: 'Components',
+    docs: 'Docs',
+    blog: 'Blog',
+    supportNav: 'Support',
+    roadmap: 'Roadmap',
+    about: 'About',
+    rssFeed: 'RSS Feed',
+    support: 'Support on Trakteer',
+    footerColProduct: 'Kit & Docs',
+    footerColCommunity: 'Community',
+    footerColProject: 'Project',
+    footerShowcase: 'Component Showcase',
+    footerDemoHub: 'Demo Hub',
+    footerDocs: 'Documentation',
+    footerInstallDoc: 'Installation Guide',
+    footerKnownIssues: 'Known Issues',
+    footerChangelog: 'Changelog',
+    footerLicense: 'MIT License',
+    footerNotices: 'Third-Party Notices',
+    footerRepo: 'GitHub Repository',
+    footerSummary: 'A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source under the MIT License.',
+    footerMoreLabel: 'Project Pages',
+    footerBy: 'by Wakuteka'
+  };
 
-  const homeHref = isId ? `${relRoot}id/index.html` : `${relRoot}index.html`;
-  const demoHref = isId ? `${relRoot}id/demo/index.html` : `${relRoot}demo/index.html`;
+  const homeHref = `${relRoot}index.html`;
+  const demoHref = `${relRoot}demo/index.html`;
   const componentsHref = `${relRoot}demo/start/overview/index.html`;
-  const docsHref = isId ? `${relRoot}id/docs/index.html` : `${relRoot}docs/index.html`;
-  const blogHref = isId ? `${relRoot}id/blog/index.html` : `${relRoot}blog/index.html`;
-  const supportHref = isId ? `${relRoot}id/support/index.html` : `${relRoot}support/index.html`;
-  const roadmapHref = isId ? `${relRoot}id/roadmap/index.html` : `${relRoot}roadmap/index.html`;
-  const aboutHref = isId ? `${relRoot}id/about/index.html` : `${relRoot}about/index.html`;
+  const docsHref = `${relRoot}docs/index.html`;
+  const blogHref = `${relRoot}blog/index.html`;
+  const supportHref = `${relRoot}support/index.html`;
+  const roadmapHref = `${relRoot}roadmap/index.html`;
+  const aboutHref = `${relRoot}about/index.html`;
 
   const navItems = [
     { key: 'home', label: labels.home, href: homeHref },
@@ -331,11 +293,8 @@ function renderLayout(opts) {
     })
     .join('\n            ');
 
-  const enActiveCls = !isId ? ' wk-lang-link--active' : '';
-  const idActiveCls = isId ? ' wk-lang-link--active' : '';
-
   return `<!DOCTYPE html>
-<html lang="${lang}">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -353,10 +312,7 @@ function renderLayout(opts) {
   <meta name="twitter:title" content="${escapeHtml(pageTitle)} — ${escapeHtml(cfg.brandName)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
-  <link rel="alternate" hreflang="en" href="${escapeHtml(enFullUrl)}">
-  <link rel="alternate" hreflang="id" href="${escapeHtml(idFullUrl)}">
-  <link rel="alternate" hreflang="x-default" href="${escapeHtml(enFullUrl)}">
-  <link rel="alternate" type="application/rss+xml" title="${escapeHtml(isId ? `Blog ${cfg.brandName} (ID)` : `${cfg.brandName} Blog (EN)`)}" href="${relRoot}${isId ? 'id/' : ''}blog/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="${escapeHtml(`${cfg.brandName} Blog`)}" href="${relRoot}blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="${relRoot}assets/site/favicon.svg">
   <link rel="stylesheet" href="${relRoot}dist/wakuframe.min.css">
   <link rel="stylesheet" href="${relRoot}dist/themes/palettes.min.css">
@@ -400,10 +356,6 @@ function renderLayout(opts) {
       </nav>
 
       <div class="wk-site-header-actions">
-        <div class="wk-lang-switch" role="group" aria-label="${escapeHtml(labels.langSwitchLabel)}">
-          <a class="wk-lang-link${enActiveCls}" href="${escapeHtml(enHref)}" hreflang="en" lang="en"${!isId ? ' aria-current="true"' : ''}>EN</a>
-          <a class="wk-lang-link${idActiveCls}" href="${escapeHtml(idHref)}" hreflang="id" lang="id"${isId ? ' aria-current="true"' : ''}>ID</a>
-        </div>
         <a class="wk-btn wk-btn--sm wk-btn--secondary wk-site-header-support" href="${TRAKTEER_URL}" target="_blank" rel="noopener noreferrer">
           <span>${escapeHtml(labels.support)}</span>
         </a>
@@ -447,7 +399,7 @@ function renderLayout(opts) {
           <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">${escapeHtml(labels.footerColCommunity)}</h2>
           <ul class="wk-site-footer-list">
             <li><a class="wk-site-footer-link" href="${escapeHtml(blogHref)}">${escapeHtml(labels.blog)}</a></li>
-            <li><a class="wk-site-footer-link" href="${relRoot}${isId ? 'id/' : ''}blog/feed.xml">${escapeHtml(labels.rssFeed)}</a></li>
+            <li><a class="wk-site-footer-link" href="${relRoot}blog/feed.xml">${escapeHtml(labels.rssFeed)}</a></li>
             <li><a class="wk-site-footer-link" href="${escapeHtml(aboutHref)}">${escapeHtml(labels.about)}</a></li>
             <li><a class="wk-site-footer-link" href="${escapeHtml(supportHref)}">${escapeHtml(labels.supportNav)}</a></li>
             <li><a class="wk-site-footer-link" href="${TRAKTEER_URL}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels.support)}</a></li>
@@ -482,10 +434,9 @@ function renderLayout(opts) {
 `;
 }
 
-function renderLandingPage(cfg, lang, relRoot) {
-  const isId = lang === 'id';
-  const idPrefix = isId ? 'id-' : '';
-  const demoUrl = isId ? 'demo/index.html' : 'demo/index.html';
+function renderLandingPage(cfg, _lang, relRoot) {
+  const idPrefix = '';
+  const demoUrl = 'demo/index.html';
   const releaseUrl = `${REPO_URL}/releases/tag/${PUBLISHED_TAG}`;
   const cdnCssUrl = `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@${PUBLISHED_TAG}/dist/wakuframe.min.css`;
   const cdnJsUrl = `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@${PUBLISHED_TAG}/dist/wakuframe.min.js`;
@@ -494,7 +445,7 @@ function renderLandingPage(cfg, lang, relRoot) {
 &lt;script src="${escapeHtml(cdnJsUrl)}" defer&gt;&lt;/script&gt;`;
 
   const plainHtmlSnippet = `&lt;!DOCTYPE html&gt;
-&lt;html lang="${lang}" data-wk-theme="default"&gt;
+&lt;html lang="en" data-wk-theme="default"&gt;
 &lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"&gt;
@@ -507,152 +458,7 @@ function renderLandingPage(cfg, lang, relRoot) {
 &lt;/body&gt;
 &lt;/html&gt;`;
 
-  const copyText = isId
-    ? {
-        heroKicker: `Pra-1.0 (v${cfg.version}) · Gratis & Open Source`,
-        heroTitle: 'Bikin dashboard admin bergaya neo-brutalist yang tegas dan kontras tinggi.',
-        heroDesc: 'Dibangun dengan HTML, CSS, dan sedikit JavaScript polos — tinggal pakai tata letak, formulir, tabel, dan tema siap jalan di backend apa pun.',
-        heroCtaDemo: 'Lihat demo langsung',
-        heroCtaStart: 'Mulai sekarang',
-        heroCtaSupport: 'Dukung di Trakteer',
-        heroBadges: ['Tinggal Pasang', 'Jalan Lokal & Online', '3 Palet (Terang & Gelap)'],
-        shotLabel: 'pages/dashboard.html · 1024×768',
-        shotAlt: 'Pratinjau halaman dashboard Wakuframe menampilkan navigasi sidebar, kartu statistik, dan tata letak.',
-        shotCaption: 'Pratinjau langsung pages/dashboard.html (tangkapan layar 1024×768).',
-
-        sec2Kicker: '01 · Isi paket',
-        sec2Title: 'Komponen admin siap pakai yang langsung jalan di halamanmu',
-        sec2Lead: 'Tata letak aplikasi, formulir, tabel responsif, notifikasi, modal, 6 halaman contoh, serta 3 palet warna mode terang & gelap. Semua contoh di bawah ini memakai komponen Wakuframe asli.',
-        stat1Label: 'Halaman Contoh',
-        stat1Val: '6',
-        stat1Delta: 'Dashboard, daftar, formulir, login, 404, showcase',
-        stat2Label: 'Komponen UI',
-        stat2Val: '18',
-        stat2Delta: 'Tombol, formulir, tabel, modal, tab & lainnya',
-        stat3Label: 'Palet Warna',
-        stat3Val: '3 × 2',
-        stat3Delta: 'Pop, Candy, dan Acid di mode terang & gelap',
-        tab1Label: 'Shell & Umpan Balik',
-        tab2Label: 'Formulir & Progres',
-        tab3Label: 'Tema & Halaman Demo',
-        tab1AlertTitle: 'Komponen interaktif langsung aktif otomatis',
-        tab1AlertDesc: 'Tab, modal, dropdown, toast, dan menu drawer mobile langsung jalan otomatis, termasuk saat kamu memperbarui isi halaman.',
-        tab1BtnsLabel: 'Tombol:',
-        tab1Btn1: 'Aksi Utama',
-        tab1Btn2: 'Sekunder',
-        tab1Btn3: 'Aksen',
-        tab1BadgesLabel: 'Label status:',
-        tab1Badge1: 'Aktif',
-        tab1Badge2: 'Peringatan',
-        tab1Badge3: 'Berhasil',
-        tab2FieldLabel: 'Contoh Input Teks',
-        tab2FieldPlaceholder: 'mis. admin-proyek-internal',
-        tab2FieldHelp: 'Ukuran huruf otomatis menjadi 16px di layar ponsel agar nyaman diketik.',
-        tab2ProgressLabel: 'Contoh Progres Implementasi (75%)',
-        tab3Desc: 'Warna, jarak, garis tepi, dan bayangan mengikuti tema aktif secara serentak. Enam halaman demo mencakup dashboard, daftar data, formulir, login, 404, dan pameran komponen.',
-        tab3Btn: 'Buka Pameran Komponen',
-        sec2TechSummary: 'Detail teknis',
-        sec2TechItems: [
-          'Ukuran bundel inti gzipped (budgets.json): dist/wakuframe-core.min.css (5.30 KB <= 6.50 KB) dan dist/wakuframe-core.min.js (2.78 KB <= 3.50 KB); bundel lengkap bersifat informasional (CSS 9.93 KB / batas 12 KB, JS 7.79 KB / batas 8 KB).',
-          'Urutan kaskade CSS eksplisit: @layer tokens, base, layout, components, utilities, overrides; dengan 79 CSS custom properties semantik (--wk-*) di atas palet --wk-raw-*.',
-          'Mendukung skrip IIFE (window.Wakuframe untuk file://) maupun modul ESM (dist/wakuframe.esm.js) serta komponen terpisah yang terisolasi di dist/components/.'
-        ],
-        sec2TechDocLinkLabel: 'Baca panduan ukuran & token',
-
-        sec3Kicker: '02 · Mengapa Wakuframe',
-        sec3Title: 'Cocok untuk aplikasi backend dan alat internal',
-        sec3Lead: 'Kebanyakan panel admin internal lebih cepat dibuat dengan HTML yang sudah dirender dari server, tanpa aplikasi front-end berat atau konfigurasi rumit. Wakuframe tinggal dipasang ke halaman yang sudah ada.',
-        whoCards: [
-          {
-            title: 'Aplikasi Backend (SSR)',
-            desc: 'Cukup tautkan dua berkas statis di templat PHP (Laravel, CodeIgniter), Python (Django, Flask, FastAPI), Go, Rails, Java, atau .NET milikmu.',
-            badge: 'Ramah Backend'
-          },
-          {
-            title: 'HTML Statis & Alat Offline',
-            desc: 'Buka halaman langsung dari folder lokal tanpa server atau kompilasi. Praktis untuk prototipe cepat, alat offline, dan panduan internal.',
-            badge: 'Tanpa Kompilasi'
-          },
-          {
-            title: 'Mudah Disesuaikan',
-            desc: 'Ubah warna, garis tepi, atau jarak tampilan lewat satu berkas CSS tambahan tanpa perlu mengotak-atik berkas inti kit.',
-            badge: 'Kustomisasi Rapi'
-          }
-        ],
-
-        sec4Kicker: '03 · Mulai memakai',
-        sec4Title: 'Cara memasang Wakuframe hari ini',
-        sec4Lead: 'Pakai satu berkas lengkap untuk langsung mencoba, atau pasang bagian inti plus komponen yang dipakai saja saat produksi. Gunakan salah satu jalur aktif di bawah ini (rilis ' + PUBLISHED_TAG + ').',
-        installGhTitle: '1. Unduh Rilis GitHub',
-        installGhDesc: 'Ambil arsip rilis terbit terakhir (' + PUBLISHED_TAG + ') langsung dari GitHub Releases dan salin folder dist/ ke proyekmu.',
-        installGhBtn: 'Unduh Rilis ' + PUBLISHED_TAG,
-        installCdnTitle: '2. CDN jsDelivr (Jalur GitHub)',
-        installCdnCodeTitle: 'HTML · CDN jsDelivr ' + PUBLISHED_TAG,
-        installHtmlTitle: '3. Salin HTML Polos (dist/)',
-        installHtmlCodeTitle: 'HTML · Templat Awal Minimal',
-        copyBtn: 'Salin',
-        copiedBtn: 'Tersalin',
-        registryTitle: 'Status Paket Registri (Belum Dipublikasikan)',
-        registryNote: 'Jangan jalankan perintah instalasi registri dulu — paket berikut masih belum dipublikasikan:',
-        registryItems: [
-          'npm (wakuframe) — Segera hadir (belum dipublikasikan ke npmjs.com)',
-          'Packagist (wakuframe/wakuframe-php) — Segera hadir (belum dipublikasikan ke Packagist)',
-          'PyPI (wakuframe-static) — Segera hadir (belum dipublikasikan ke PyPI)'
-        ],
-        installLinksTitle: 'Lihat panduan lengkap:',
-        installLinkGuide: 'Panduan Instalasi',
-        installLinkPlain: 'Starter HTML Polos',
-        installLinkCdn: 'Catatan CDN & SRI',
-
-        sec5Kicker: '04 · Mobile & aksesibilitas',
-        sec5Title: 'Sudah dicek di Chrome, Firefox, dan mesin Safari — jujur soal batasannya',
-        sec5Lead: 'Tombol nyaman disentuh di ponsel, tabel merapikan diri di layar sempit, dan teks tetap kontras di ketiga tema.',
-        a11yVerifiedTitle: 'Dicek otomatis di 3 mesin browser',
-        a11yBadge: 'Chrome · Firefox · WebKit',
-        a11yVerifiedItems: [
-          'Sudah aku cek otomatis di Chrome, Firefox, dan mesin Safari (WebKit) tanpa geser samping dari 320px sampai 1440px.',
-          'Tombol nyaman disentuh, input ponsel 16px, menu drawer, dropdown, dan tooltip sudah dicek di ketiganya.',
-          'Fokus keyboard terlihat jelas dan pasangan warna kontras tinggi di ketiga tema.'
-        ],
-        a11yLimitTitle: 'Dicek di 2 ponsel nyata; perangkat lain belum diuji',
-        a11yLimitDesc: 'Sudah dicek di Samsung Galaxy Flip 5 dan iPhone 17 Pro dan berjalan lancar; ponsel dan versi sistem lain belum dites.',
-        a11yLinkIssues: 'Baca Isu Diketahui',
-        a11yLinkShowcase: 'Cek Daftar Ponsel Nyata',
-        sec5TechSummary: 'Detail teknis',
-        sec5TechItems: [
-          'Diperiksa otomatis lewat GitHub Actions CI (scripts/qa.mjs, scripts/qa-render.mjs, scripts/qa-site.mjs) pada Chromium, Firefox, dan WebKit headless (320px, 375px, 414px, 768px, 1024px, dan 1440px).',
-          'Uji nyata di Laravel, Vite, Django, dan berkas statis (HTTP & file://) lewat matriks stacks di CI.',
-          'Kontras WCAG AA terprogram >= 4.5:1 di seluruh pasangan warna tema default, dark, dan mint; catatan perbedaan kosmetik antar mesin serta pemeriksaan Samsung Galaxy Flip 5 dan iPhone 17 Pro tercatat di KNOWN-ISSUES.md.'
-        ],
-        sec5TechDocLinkLabel: 'Baca catatan aksesibilitas & browser',
-
-        sec6Kicker: '05 · Sesuaikan tampilan',
-        sec6Title: 'Sesuaikan warna dengan proyekmu',
-        sec6Lead: 'Pilih dari 3 palet warna dalam mode terang atau gelap, atur warna utama dan kedua, lalu lihat hasilnya langsung di setiap halaman situs ini.',
-        themePreviewTitle: 'Pratinjau Warna Langsung',
-        themePreviewDesc: 'Kartu, badge, kotak peringatan, dan tombol ini langsung ikut berubah begitu kamu mengganti palet atau warna di panel warna.',
-        themePreviewAlertTitle: 'Tetap jelas dibaca di setiap palet',
-        themePreviewAlertDesc: 'Teks, garis tepi, dan permukaan kartu tetap tajam pada palet Pop, Candy, maupun Acid di mode terang dan gelap.',
-
-        sec7Kicker: '06 · Status & peta jalan',
-        sec7Title: 'Status pra-1.0 dan langkah berikutnya',
-        sec7Lead: 'Wakuframe saat ini berada di versi v' + cfg.version + ' (pra-1.0). Nama kelas, variabel tema, dan fungsi JavaScript masih bisa disesuaikan sebelum rilis 1.0.',
-        roadmapItems: [
-          { tag: 'Selesai · v0.6.0', title: 'Palet Pop/Candy/Acid, mode terang/gelap & panel warna', desc: 'Tiga palet lengkap dengan pilihan warna utama/kedua dan mode terang, gelap, atau sistem.' },
-          { tag: 'Selesai · v0.6.1', title: 'Skala warna, pembuat palet, RTL & panel di semua halaman', desc: 'Skala 11 langkah dari JSON, panel warna di seluruh halaman, serta tata letak kanan-ke-kiri.' },
-          { tag: 'Berikutnya · v0.6.2–0.7.0', title: 'Demo komponen terkelompok, huruf & sudut kartu', desc: 'Halaman demo komponen yang rapi serta pengaturan huruf dan bentuk sudut di seluruh kit.' }
-        ],
-        changelogBtn: 'Baca CHANGELOG.md',
-
-        sec8Kicker: '07 · Dukung proyek ini',
-        sec8Title: 'Bantu menjaga Wakuframe tetap gratis dan open source',
-        sec8Desc: 'Wakuframe gratis dan open source. Jika kit ini membantumu membangun panel admin lebih cepat, dukungan sukarela di Trakteer membantu mendanai waktu pengembangan, pengujian di perangkat nyata, dan panduan yang lebih jelas.',
-        sec8Note: 'Tanpa skrip pelacak atau widget pihak ketiga — hanya tautan langsung ke Trakteer. Gratis dan open source di bawah Lisensi MIT.',
-        sec8Btn: 'Dukung di Trakteer',
-
-        customizerTrigger: 'Coba warnanya'
-      }
-    : {
+  const copyText = {
         heroKicker: `Pre-1.0 (v${cfg.version}) · Free & Open Source`,
         heroTitle: 'Bold, high-contrast neo-brutalist admin UI ready to drop in.',
         heroDesc: 'Built with plain HTML, CSS, and JavaScript — thick ink borders, flat color blocks, and ready-made layouts, forms, and tables for any backend or static page.',
@@ -1183,7 +989,7 @@ function renderLandingPage(cfg, lang, relRoot) {
         </div>
 
         <div class="wk-flex wk-flex-wrap wk-gap-3">
-          <a class="wk-btn wk-btn--primary" href="${relRoot}${isId ? 'id/' : ''}roadmap/index.html">${escapeHtml(isId ? 'Lihat Peta Jalan Lengkap' : 'View Full Roadmap')}</a>
+          <a class="wk-btn wk-btn--primary" href="${relRoot}roadmap/index.html">View Full Roadmap</a>
           <a class="wk-btn wk-btn--secondary" href="${relRoot}CHANGELOG.md">${escapeHtml(copyText.changelogBtn)}</a>
         </div>
       </div>
@@ -1204,7 +1010,7 @@ function renderLandingPage(cfg, lang, relRoot) {
                 ${icon('bell')}
                 <span>${escapeHtml(copyText.sec8Btn)}</span>
               </a>
-              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="${relRoot}${isId ? 'id/' : ''}support/index.html">${escapeHtml(isId ? 'Detail Dukungan & FAQ' : 'Support Details & FAQ')}</a>
+              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="${relRoot}support/index.html">Support Details &amp; FAQ</a>
               <span class="wk-font-mono wk-text-xs wk-text-muted">trakteer.id/anggafartiteur</span>
             </div>
           </div>
@@ -1214,64 +1020,10 @@ function renderLandingPage(cfg, lang, relRoot) {
   `;
 }
 
-function renderDemoHubPage(cfg, lang, relRoot) {
-  const isId = lang === 'id';
-  const landingHref = isId ? `${relRoot}id/index.html` : `${relRoot}index.html`;
+function renderDemoHubPage(cfg, _lang, relRoot) {
+  const landingHref = `${relRoot}index.html`;
 
-  const copyText = isId
-    ? {
-        kicker: `Pusat Demo · v${cfg.version}`,
-        title: 'Halaman demo & templat awal siap buka',
-        lead: 'Semua demo di bawah ini adalah halaman HTML statis langsung dari folder pages/ — bisa dicoba langsung di browser tanpa server tambahan.',
-        backBtn: 'Kembali ke Beranda',
-        items: [
-          {
-            title: 'Dashboard',
-            file: 'pages/dashboard.html',
-            shot: 'dashboard-crop.jpg',
-            alt: 'Pratinjau halaman dashboard Wakuframe (1024×768).',
-            desc: 'Sidebar, kartu statistik, grafik batang, dan tabel.'
-          },
-          {
-            title: 'Showcase',
-            file: 'pages/showcase.html',
-            shot: 'showcase-crop.jpg',
-            alt: 'Pratinjau halaman pameran komponen Wakuframe (1024×768).',
-            desc: 'Palet warna, 34 ikon, tombol, modal, dan tab.'
-          },
-          {
-            title: 'Daftar Data',
-            file: 'pages/list.html',
-            shot: 'list-crop.jpg',
-            alt: 'Pratinjau halaman daftar data Wakuframe (1024×768).',
-            desc: 'Bilah filter, urut kolom, badge, dan baris ponsel.'
-          },
-          {
-            title: 'Formulir',
-            file: 'pages/form.html',
-            shot: 'form-crop.jpg',
-            alt: 'Pratinjau halaman formulir Wakuframe (1024×768).',
-            desc: 'Input teks, pilihan, switch, dan status validasi.'
-          }
-        ],
-        extras: [
-          {
-            title: 'Halaman Login',
-            file: 'pages/login.html',
-            desc: 'Tata letak masuk terpusat dan pemulihan akun.'
-          },
-          {
-            title: 'Halaman Error 404',
-            file: 'pages/404.html',
-            desc: 'Halaman error siap pakai dengan tombol kembali.'
-          }
-        ],
-        plainTitle: 'Starter HTML Polos (integrations/plain-html/index.html)',
-        plainBadge: 'Starter',
-        plainDesc: 'Templat awal paling ringkas untuk langsung disalin ke server statis atau dibuka dari folder lokal.',
-        plainBtn: 'Buka Starter HTML Polos'
-      }
-    : {
+  const copyText = {
         kicker: `Demo Hub · v${cfg.version}`,
         title: 'Live demo pages & starter templates',
         lead: 'Every demo below is a standalone static HTML page from pages/ that you can open directly in your browser.',
@@ -1373,32 +1125,19 @@ function renderDemoHubPage(cfg, lang, relRoot) {
 
         <section class="wk-mb-8" aria-labelledby="browse-components-heading">
           <div class="wk-site-section-head wk-mb-5">
-            <h2 id="browse-components-heading">${isId ? 'Jelajahi komponen' : 'Browse components'}</h2>
-            <p class="wk-site-lead">${isId
-              ? 'Lihat tiap bagian satu per satu dengan pratinjau langsung dan contoh yang siap disalin.'
-              : 'Open each group to inspect live previews and copy-ready HTML one piece at a time.'}</p>
+            <h2 id="browse-components-heading">Browse components</h2>
+            <p class="wk-site-lead">Open each group to inspect live previews and copy-ready HTML one piece at a time.</p>
           </div>
           <div class="wk-grid wk-grid-cols-3 wk-gap-4">
-            ${(isId
-              ? [
-                  { title: 'Mulai', count: '3', href: 'demo/start/overview/index.html', desc: 'Pilihan warna langsung, ringkasan, dan gaya teks yang enak dibaca.' },
-                  { title: 'Tata letak', count: '7', href: 'demo/layout/shell/index.html', desc: 'Kerangka halaman, menu samping, bilah atas, judul, dan bilah bawah.' },
-                  { title: 'Formulir', count: '5', href: 'demo/forms/button/index.html', desc: 'Tombol, kotak isian, pilihan, kotak centang, dan sakelar.' },
-                  { title: 'Tampilan data', count: '7', href: 'demo/data-display/card/index.html', desc: 'Kartu, angka ringkas, tabel, lencana, avatar, dan layar kosong.' },
-                  { title: 'Umpan balik', count: '7', href: 'demo/feedback/alert/index.html', desc: 'Pesan peringatan, dialog, menu aksi, notifikasi, petunjuk, dan bilah progres.' },
-                  { title: 'Navigasi', count: '3', href: 'demo/navigation/tabs/index.html', desc: 'Tab, nomor halaman, dan jejak posisi.' },
-                  { title: 'Halaman', count: '6', href: 'demo/pages/dashboard/index.html', desc: 'Enam halaman contoh lengkap yang langsung bisa kamu buka.' }
-                ]
-              : [
-                  { title: 'Start', count: '3', href: 'demo/start/overview/index.html', desc: 'Live color choices, quick overview, and readable text styles.' },
-                  { title: 'Layout', count: '7', href: 'demo/layout/shell/index.html', desc: 'Page frame, side menu, top bar, headers, and bottom bar.' },
-                  { title: 'Forms', count: '5', href: 'demo/forms/button/index.html', desc: 'Buttons, text boxes, dropdown selects, checkboxes, and switches.' },
-                  { title: 'Data display', count: '7', href: 'demo/data-display/card/index.html', desc: 'Cards, summary numbers, tables, badges, avatars, and empty states.' },
-                  { title: 'Feedback & overlays', count: '7', href: 'demo/feedback/alert/index.html', desc: 'Alerts, pop-up dialogs, action menus, notices, tips, and progress bars.' },
-                  { title: 'Navigation', count: '3', href: 'demo/navigation/tabs/index.html', desc: 'Tabs, page numbers, and location trails.' },
-                  { title: 'Pages', count: '6', href: 'demo/pages/dashboard/index.html', desc: 'Six ready-made starter screens you can open right away.' }
-                ]
-            ).map((grp) => `<a class="wk-card wk-card--flat" href="${relRoot}${grp.href}">
+            ${[
+              { title: 'Start', count: '3', href: 'demo/start/overview/index.html', desc: 'Live color choices, quick overview, and readable text styles.' },
+              { title: 'Layout', count: '7', href: 'demo/layout/shell/index.html', desc: 'Page frame, side menu, top bar, headers, and bottom bar.' },
+              { title: 'Forms', count: '5', href: 'demo/forms/button/index.html', desc: 'Buttons, text boxes, dropdown selects, checkboxes, and switches.' },
+              { title: 'Data display', count: '7', href: 'demo/data-display/card/index.html', desc: 'Cards, summary numbers, tables, badges, avatars, and empty states.' },
+              { title: 'Feedback & overlays', count: '7', href: 'demo/feedback/alert/index.html', desc: 'Alerts, pop-up dialogs, action menus, notices, tips, and progress bars.' },
+              { title: 'Navigation', count: '3', href: 'demo/navigation/tabs/index.html', desc: 'Tabs, page numbers, and location trails.' },
+              { title: 'Pages', count: '6', href: 'demo/pages/dashboard/index.html', desc: 'Six ready-made starter screens you can open right away.' }
+            ].map((grp) => `<a class="wk-card wk-card--flat" href="${relRoot}${grp.href}">
               <header class="wk-card-header">
                 <h3 class="wk-card-title">${escapeHtml(grp.title)}</h3>
                 <span class="wk-badge wk-badge--outline">${grp.count}</span>
@@ -1446,9 +1185,8 @@ function render404Page(cfg, relRoot) {
             <div class="wk-flex wk-flex-wrap wk-gap-3">
               <a class="wk-btn wk-btn--primary" href="${relRoot}index.html">
                 ${icon('home')}
-                <span>Wakuframe Home (EN)</span>
+                <span>Wakuframe Home</span>
               </a>
-              <a class="wk-btn wk-btn--secondary" href="${relRoot}id/index.html">Beranda (ID)</a>
               <a class="wk-btn wk-btn--secondary" href="${relRoot}docs/index.html">Documentation</a>
               <a class="wk-btn wk-btn--secondary" href="${relRoot}demo/index.html">Demo Hub</a>
               <a class="wk-btn wk-btn--secondary" href="${relRoot}pages/showcase.html">Component Showcase</a>
@@ -1757,71 +1495,41 @@ function renderDocsShellPage(opts) {
     mainHtml
   } = opts;
 
-  const isId = lang === 'id';
   const toCanonicalUrl = (p) => `${SITE_BASE_URL}/${p}`.replace(/\/index\.html$/, '/');
   const canonicalUrl = toCanonicalUrl(canonicalPath);
-  const enFullUrl = toCanonicalUrl(enCanonicalPath);
-  const idFullUrl = toCanonicalUrl(idCanonicalPath);
   const ogImageUrl = `${SITE_BASE_URL}/assets/site/og-wakuframe.png`;
 
-  const labels = isId
-    ? {
-        skip: 'Langsung ke konten utama',
-        brandHref: `${relRoot}id/index.html`,
-        home: 'Beranda',
-        demo: 'Demo Langsung',
-        components: 'Komponen',
-        blog: 'Blog',
-        roadmap: 'Peta Jalan',
-        about: 'Tentang',
-        supportPage: 'Dukungan',
-        support: 'Dukung di Trakteer',
-        sidebarLabel: 'Navigasi dokumentasi',
-        sidebarClose: 'Tutup navigasi',
-        drawerOpen: 'Buka navigasi',
-        collapseLabel: 'Ciutkan bilah samping',
-        searchLabel: 'Cari dokumentasi',
-        searchPlaceholder: 'Cari dokumentasi (EN)...',
-        searchResultsLabel: 'Hasil pencarian dokumentasi',
-        siteGroup: 'Situs',
-        langSwitchLabel: 'Pilihan bahasa',
-        footerKnownIssues: 'Isu Diketahui',
-        footerChangelog: 'Catatan Perubahan',
-        footerLicense: 'Lisensi MIT',
-        footerNotices: 'Pihak Ketiga'
-      }
-    : {
-        skip: 'Skip to main content',
-        brandHref: `${relRoot}index.html`,
-        home: 'Home',
-        demo: 'Demo Hub',
-        components: 'Components',
-        blog: 'Blog',
-        roadmap: 'Roadmap',
-        about: 'About',
-        supportPage: 'Support',
-        support: 'Support on Trakteer',
-        sidebarLabel: 'Documentation navigation',
-        sidebarClose: 'Close navigation',
-        drawerOpen: 'Open navigation',
-        collapseLabel: 'Toggle sidebar',
-        searchLabel: 'Search documentation',
-        searchPlaceholder: 'Search docs...',
-        searchResultsLabel: 'Documentation search results',
-        siteGroup: 'Site',
-        langSwitchLabel: 'Language selector',
-        footerKnownIssues: 'Known Issues',
-        footerChangelog: 'Changelog',
-        footerLicense: 'MIT License',
-        footerNotices: 'Third-Party Notices'
-      };
+  const labels = {
+    skip: 'Skip to main content',
+    brandHref: `${relRoot}index.html`,
+    home: 'Home',
+    demo: 'Demo Hub',
+    components: 'Components',
+    blog: 'Blog',
+    roadmap: 'Roadmap',
+    about: 'About',
+    supportPage: 'Support',
+    support: 'Support on Trakteer',
+    sidebarLabel: 'Documentation navigation',
+    sidebarClose: 'Close navigation',
+    drawerOpen: 'Open navigation',
+    collapseLabel: 'Toggle sidebar',
+    searchLabel: 'Search documentation',
+    searchPlaceholder: 'Search docs...',
+    searchResultsLabel: 'Documentation search results',
+    siteGroup: 'Site',
+    footerKnownIssues: 'Known Issues',
+    footerChangelog: 'Changelog',
+    footerLicense: 'MIT License',
+    footerNotices: 'Third-Party Notices'
+  };
 
-  const homeHref = isId ? `${relRoot}id/index.html` : `${relRoot}index.html`;
-  const demoHref = isId ? `${relRoot}id/demo/index.html` : `${relRoot}demo/index.html`;
-  const blogHref = isId ? `${relRoot}id/blog/index.html` : `${relRoot}blog/index.html`;
-  const roadmapHref = isId ? `${relRoot}id/roadmap/index.html` : `${relRoot}roadmap/index.html`;
-  const aboutHref = isId ? `${relRoot}id/about/index.html` : `${relRoot}about/index.html`;
-  const supportHref = isId ? `${relRoot}id/support/index.html` : `${relRoot}support/index.html`;
+  const homeHref = `${relRoot}index.html`;
+  const demoHref = `${relRoot}demo/index.html`;
+  const blogHref = `${relRoot}blog/index.html`;
+  const roadmapHref = `${relRoot}roadmap/index.html`;
+  const aboutHref = `${relRoot}about/index.html`;
+  const supportHref = `${relRoot}support/index.html`;
 
   const sidebarGroupsHtml = groups
     .map((group) => {
@@ -1849,11 +1557,8 @@ ${itemsHtml}
     })
     .join('\n\n');
 
-  const enActiveCls = !isId ? ' wk-lang-link--active' : '';
-  const idActiveCls = isId ? ' wk-lang-link--active' : '';
-
   return `<!DOCTYPE html>
-<html lang="${lang}">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1871,10 +1576,7 @@ ${itemsHtml}
   <meta name="twitter:title" content="${escapeHtml(pageTitle)} — ${escapeHtml(cfg.brandName)} Docs">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
-  <link rel="alternate" hreflang="en" href="${escapeHtml(enFullUrl)}">
-  <link rel="alternate" hreflang="id" href="${escapeHtml(idFullUrl)}">
-  <link rel="alternate" hreflang="x-default" href="${escapeHtml(enFullUrl)}">
-  <link rel="alternate" type="application/rss+xml" title="${escapeHtml(isId ? `Blog ${cfg.brandName} (ID)` : `${cfg.brandName} Blog (EN)`)}" href="${relRoot}${isId ? 'id/' : ''}blog/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="${escapeHtml(`${cfg.brandName} Blog`)}" href="${relRoot}blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="${relRoot}assets/site/favicon.svg">
   <link rel="stylesheet" href="${relRoot}dist/wakuframe.min.css">
   <link rel="stylesheet" href="${relRoot}dist/themes/palettes.min.css">
@@ -1992,10 +1694,6 @@ ${sidebarGroupsHtml}
             <a class="wk-doc-top-link" href="${escapeHtml(blogHref)}">${escapeHtml(labels.blog)}</a>
             <a class="wk-doc-top-link" href="${escapeHtml(supportHref)}">${escapeHtml(labels.supportPage)}</a>
           </div>
-          <div class="wk-lang-switch" role="group" aria-label="${escapeHtml(labels.langSwitchLabel)}">
-            <a class="wk-lang-link${enActiveCls}" href="${escapeHtml(enHref)}" hreflang="en" lang="en"${!isId ? ' aria-current="true"' : ''}>EN</a>
-            <a class="wk-lang-link${idActiveCls}" href="${escapeHtml(idHref)}" hreflang="id" lang="id"${isId ? ' aria-current="true"' : ''}>ID</a>
-          </div>
         </div>
       </header>
 
@@ -2085,81 +1783,6 @@ ${bodyHtml}
         </nav>`;
 }
 
-function renderIdDocsBridgeMain(cfg, groups, relRoot) {
-  const groupCardsHtml = groups
-    .map((group) => {
-      const linksHtml = group.items
-        .map(
-          (item) => `<li>
-                <a class="wk-site-footer-link" href="${relRoot}${escapeHtml(item.url)}">${escapeHtml(item.title)}</a>
-                <p class="wk-text-xs wk-text-muted wk-mb-0">${escapeHtml(item.description)}</p>
-              </li>`
-        )
-        .join('\n              ');
-
-      return `<article class="wk-card">
-            <header class="wk-card-header">
-              <h2 class="wk-card-title">${escapeHtml(group.name)}</h2>
-              <span class="wk-badge wk-badge--outline">English</span>
-            </header>
-            <div class="wk-card-body">
-              <ul class="wk-site-footer-list">
-              ${linksHtml}
-              </ul>
-            </div>
-          </article>`;
-    })
-    .join('\n          ');
-
-  return `        <div class="wk-page-header">
-          <div class="wk-page-header-main">
-            <nav aria-label="Breadcrumb">
-              <ol class="wk-breadcrumb-list">
-                <li><a href="${relRoot}id/index.html">Beranda</a></li>
-                <li aria-current="page">Dokumentasi</li>
-              </ol>
-            </nav>
-            <h1 class="wk-page-title">Dokumentasi Wakuframe (Jembatan Bahasa)</h1>
-            <p class="wk-page-subtitle">Panduan teknis lengkap saat ini tersedia dalam bahasa Inggris sambil mempertahankan beranda dan pusat demo berbahasa Indonesia.</p>
-          </div>
-          <div class="wk-page-actions">
-            <a class="wk-btn wk-btn--primary" href="${relRoot}docs/index.html">
-              ${icon('chevron-right')}
-              <span>Buka Dokumentasi (EN)</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="wk-alert wk-alert--info wk-mb-6" role="status">
-          <span class="wk-alert-icon" aria-hidden="true">${icon('info')}</span>
-          <div class="wk-alert-body">
-            <p class="wk-alert-title">Dokumentasi Teknis Saat Ini Berbahasa Inggris</p>
-            <p class="wk-alert-desc">
-              Untuk menjaga keakuratan referensi kelas <code>.wk-*</code>, token <code>--wk-*</code>, dan API JavaScript selama masa pra-1.0 (<code>v${escapeHtml(cfg.version)}</code>), halaman dokumentasi mendalam ditulis dalam bahasa Inggris. Beranda (<a href="${relRoot}id/index.html">Beranda ID</a>) dan <a href="${relRoot}id/demo/index.html">Pusat Demo ID</a> tetap tersedia dalam bahasa Indonesia.
-            </p>
-          </div>
-        </div>
-
-        <div class="wk-grid wk-grid-cols-2 wk-gap-6 wk-mb-6">
-          ${groupCardsHtml}
-        </div>
-
-        <article class="wk-card wk-card--accent">
-          <header class="wk-card-header">
-            <h2 class="wk-card-title">Tautan Cepat Repositori</h2>
-            <span class="wk-badge wk-badge--primary">v${escapeHtml(cfg.version)}</span>
-          </header>
-          <div class="wk-card-body">
-            <div class="wk-flex wk-flex-wrap wk-gap-3">
-              <a class="wk-btn wk-btn--primary" href="${relRoot}docs/quick-start/index.html">Quick Start (EN)</a>
-              <a class="wk-btn wk-btn--secondary" href="${relRoot}docs/installation/index.html">Installation Matrix (EN)</a>
-              <a class="wk-btn wk-btn--secondary" href="${relRoot}id/demo/index.html">Pusat Demo (ID)</a>
-              <a class="wk-btn wk-btn--secondary" href="${relRoot}KNOWN-ISSUES.md">KNOWN-ISSUES.md</a>
-            </div>
-          </div>
-        </article>`;
-}
-
 function escapeXml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -2224,7 +1847,7 @@ function parseBlogFrontMatter(rawContent, fileRel) {
   if (!Array.isArray(meta.tags) || meta.tags.length === 0) {
     throw new Error(`Missing front matter "tags" array in ${fileRel}`);
   }
-  if (meta.lang !== 'en' && meta.lang !== 'id') {
+  if (meta.lang !== 'en') {
     throw new Error(`Invalid front matter lang "${meta.lang}" in ${fileRel}`);
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) {
@@ -2240,7 +1863,7 @@ function loadBlogPosts() {
   }
 
   const posts = [];
-  for (const lang of ['en', 'id']) {
+  for (const lang of ['en']) {
     const langDir = path.join(blogBaseDir, lang);
     if (!fs.existsSync(langDir)) {
       continue;
@@ -2357,20 +1980,9 @@ ${rowsHtml}
   return md.parse(rawBody);
 }
 
-function renderBlogIndexPage(cfg, lang, posts, allTags, relRoot) {
-  const isId = lang === 'id';
-  const homeHref = isId ? `${relRoot}id/index.html` : `${relRoot}index.html`;
-  const copyText = isId
-    ? {
-        kicker: `Blog · v${cfg.version} (Pra-1.0)`,
-        title: 'Blog & Catatan Pengembangan Wakuframe',
-        lead: 'Catatan tentang alasan di balik desain Wakuframe, progres pengembangan yang jujur, dan hal-hal yang masih terus diuji.',
-        rssBtn: 'Umpan RSS (XML)',
-        backBtn: 'Kembali ke Beranda',
-        allTags: 'Semua Topik',
-        readBtn: 'Baca artikel'
-      }
-    : {
+function renderBlogIndexPage(cfg, _lang, posts, allTags, relRoot) {
+  const homeHref = `${relRoot}index.html`;
+  const copyText = {
         kicker: `Blog · v${cfg.version} (Pre-1.0)`,
         title: 'Wakuframe Blog & Devlogs',
         lead: 'Notes on how Wakuframe is designed, what works today, and honest progress updates on the road to 1.0.',
@@ -2426,7 +2038,7 @@ function renderBlogIndexPage(cfg, lang, posts, allTags, relRoot) {
           <h1>${escapeHtml(copyText.title)}</h1>
           <p class="wk-site-lead">${escapeHtml(copyText.lead)}</p>
           <div class="wk-flex wk-flex-wrap wk-gap-3">
-            <a class="wk-btn wk-btn--primary" href="${relRoot}${isId ? 'id/' : ''}blog/feed.xml">
+            <a class="wk-btn wk-btn--primary" href="${relRoot}blog/feed.xml">
               ${icon('bell')}
               <span>${escapeHtml(copyText.rssBtn)}</span>
             </a>
@@ -2450,35 +2062,21 @@ function renderBlogIndexPage(cfg, lang, posts, allTags, relRoot) {
   `;
 }
 
-function renderBlogPostPage(cfg, post, prevPost, nextPost, siblingPost, relRoot, bodyHtml) {
-  const isId = post.lang === 'id';
-  const homeHref = isId ? `${relRoot}id/index.html` : `${relRoot}index.html`;
-  const blogHref = isId ? `${relRoot}id/blog/index.html` : `${relRoot}blog/index.html`;
+function renderBlogPostPage(cfg, post, prevPost, nextPost, _siblingPost, relRoot, bodyHtml) {
+  const homeHref = `${relRoot}index.html`;
+  const blogHref = `${relRoot}blog/index.html`;
   const editUrl = `${REPO_URL}/blob/main/${post.fileRel}`;
 
-  const labels = isId
-    ? {
-        home: 'Beranda',
-        blog: 'Blog',
-        published: 'Diterbitkan',
-        langAlt: 'Read in English',
-        backToBlog: 'Semua Artikel',
-        prev: 'Sebelumnya',
-        next: 'Berikutnya',
-        edit: 'Sunting di GitHub',
-        rss: 'Umpan RSS'
-      }
-    : {
-        home: 'Home',
-        blog: 'Blog',
-        published: 'Published',
-        langAlt: 'Baca dalam Bahasa Indonesia',
-        backToBlog: 'All Posts',
-        prev: 'Previous',
-        next: 'Next',
-        edit: 'Edit on GitHub',
-        rss: 'RSS Feed'
-      };
+  const labels = {
+    home: 'Home',
+    blog: 'Blog',
+    published: 'Published',
+    backToBlog: 'All Posts',
+    prev: 'Previous',
+    next: 'Next',
+    edit: 'Edit on GitHub',
+    rss: 'RSS Feed'
+  };
 
   const tagsHtml = post.tags
     .map(
@@ -2486,9 +2084,7 @@ function renderBlogPostPage(cfg, post, prevPost, nextPost, siblingPost, relRoot,
     )
     .join('\n          ');
 
-  const siblingHtml = siblingPost
-    ? `<a class="wk-btn wk-btn--secondary wk-btn--sm" href="${relRoot}${escapeHtml(siblingPost.out)}">${escapeHtml(labels.langAlt)}</a>`
-    : '';
+  const siblingHtml = '';
 
   const prevHtml = prevPost
     ? `<a class="wk-doc-pager-card" href="${relRoot}${escapeHtml(prevPost.out)}">
@@ -2531,7 +2127,7 @@ function renderBlogPostPage(cfg, post, prevPost, nextPost, siblingPost, relRoot,
               ${icon('chevron-left')}
               <span>${escapeHtml(labels.backToBlog)}</span>
             </a>
-            <a class="wk-btn wk-btn--secondary wk-btn--sm" href="${relRoot}${isId ? 'id/' : ''}blog/feed.xml">${escapeHtml(labels.rss)}</a>
+            <a class="wk-btn wk-btn--secondary wk-btn--sm" href="${relRoot}blog/feed.xml">${escapeHtml(labels.rss)}</a>
           </div>
         </div>
 
@@ -2567,7 +2163,7 @@ function renderBlogTagPage(cfg, tag, matchingPosts, allTags, relRoot) {
 
   const cardsHtml = matchingPosts
     .map((post) => {
-      const readLabel = post.lang === 'id' ? 'Baca artikel (ID)' : 'Read article (EN)';
+      const readLabel = 'Read article';
       return `<article class="wk-card">
           <header class="wk-card-header">
             <h2 class="wk-card-title">${escapeHtml(post.title)}</h2>
@@ -2602,15 +2198,13 @@ function renderBlogTagPage(cfg, tag, matchingPosts, allTags, relRoot) {
           </nav>
           <span class="wk-site-kicker">Tag Archive · v${escapeHtml(cfg.version)}</span>
           <h1>Posts tagged #${escapeHtml(tag)}</h1>
-          <p class="wk-site-lead">Showing ${matchingPosts.length} bilingual post entries tagged with "${escapeHtml(tag)}".</p>
+          <p class="wk-site-lead">Showing ${matchingPosts.length} post${matchingPosts.length === 1 ? '' : 's'} tagged with "${escapeHtml(tag)}".</p>
           <div class="wk-flex wk-flex-wrap wk-gap-3">
             <a class="wk-btn wk-btn--secondary" href="${relRoot}blog/index.html">
               ${icon('chevron-left')}
-              <span>Blog Index (EN)</span>
+              <span>Blog Index</span>
             </a>
-            <a class="wk-btn wk-btn--secondary" href="${relRoot}id/blog/index.html">Blog Index (ID)</a>
-            <a class="wk-btn wk-btn--secondary" href="${relRoot}blog/feed.xml">RSS Feed (EN)</a>
-            <a class="wk-btn wk-btn--secondary" href="${relRoot}id/blog/feed.xml">Umpan RSS (ID)</a>
+            <a class="wk-btn wk-btn--secondary" href="${relRoot}blog/feed.xml">RSS Feed</a>
           </div>
         </div>
 
@@ -2659,15 +2253,13 @@ function generateBlogTagRedirects(cfg) {
   return written;
 }
 
-function generateBlogRssFeed(cfg, lang, posts, buildDateUtc) {
-  const isId = lang === 'id';
-  const out = isId ? 'id/blog/feed.xml' : 'blog/feed.xml';
-  const blogLink = isId ? `${SITE_BASE_URL}/id/blog/` : `${SITE_BASE_URL}/blog/`;
+function generateBlogRssFeed(cfg, _lang, posts, buildDateUtc) {
+  const lang = 'en';
+  const out = 'blog/feed.xml';
+  const blogLink = `${SITE_BASE_URL}/blog/`;
   const selfLink = `${SITE_BASE_URL}/${out}`;
-  const title = isId ? `Blog ${cfg.brandName}` : `${cfg.brandName} Blog`;
-  const description = isId
-    ? `Catatan dan devlog yang aku tulis sambil bikin ${cfg.brandName} — kit UI admin gratis dan open source (masih pra-1.0, v${cfg.version}).`
-    : `Notes and devlogs I write while building ${cfg.brandName} — a free, open-source admin UI kit (still pre-1.0, v${cfg.version}).`;
+  const title = `${cfg.brandName} Blog`;
+  const description = `Notes and devlogs I write while building ${cfg.brandName} — a free, open-source admin UI kit (still pre-1.0, v${cfg.version}).`;
 
   const itemsXml = posts
     .map((post) => {
@@ -2703,62 +2295,11 @@ ${itemsXml}
   return writeOutput(out, rssXml);
 }
 
-function renderSupportPage(cfg, lang, relRoot) {
-  const isId = lang === 'id';
-  const homeHref = isId ? `${relRoot}id/index.html` : `${relRoot}index.html`;
-  const aboutHref = isId ? `${relRoot}id/about/index.html` : `${relRoot}about/index.html`;
+function renderSupportPage(cfg, _lang, relRoot) {
+  const homeHref = `${relRoot}index.html`;
+  const aboutHref = `${relRoot}about/index.html`;
 
-  const copyText = isId
-    ? {
-        kicker: `Dukungan Sukarela · v${cfg.version}`,
-        title: 'Dukung Pengembangan Wakuframe',
-        lead: 'Wakuframe gratis dan open source. Kalau kit ini membantu kerjamu lebih cepat, dukungan sukarela lewat Trakteer sangat berarti untuk menjaga proyek ini terus jalan — tanpa paksaan sama sekali.',
-        boxKicker: 'Trakteer',
-        boxTitle: 'Dukung lewat Trakteer',
-        boxDesc: 'Tombol di bawah ini adalah tautan biasa ke halaman Trakteer. Situs Wakuframe tidak memasang widget pihak ketiga, skrip pelacak, atau cookie.',
-        boxBtn: 'Dukung di Trakteer',
-        fundsTitle: 'Untuk apa dukungan ini digunakan',
-        fundsCards: [
-          {
-            badge: '01 · Pengembangan',
-            title: 'Waktu untuk Terus Membangun',
-            desc: 'Menyempurnakan komponen yang ada, membereskan bug kecil, dan memoles kit menuju rilis 1.0 yang stabil.'
-          },
-          {
-            badge: '02 · Perangkat',
-            title: 'Uji di Lebih Banyak Perangkat Nyata',
-            desc: 'Menguji tampilan langsung di ponsel, tablet, dan browser selain Chromium seperti Firefox dan Safari.'
-          },
-          {
-            badge: '03 · Panduan',
-            title: 'Menulis Panduan yang Lebih Jelas',
-            desc: 'Membuat panduan pemasangan yang mudah diikuti, contoh HTML polos, dan dokumentasi bahasa Indonesia & Inggris.'
-          }
-        ],
-        faqTitle: 'Pertanyaan yang Sering Ditanyakan',
-        faqs: [
-          {
-            q: 'Apakah Wakuframe akan tetap gratis?',
-            a: 'Ya. Wakuframe dirilis di bawah Lisensi MIT dan akan selalu gratis serta terbuka.'
-          },
-          {
-            q: 'Apakah ada fitur berbayar atau paket khusus?',
-            a: 'Tidak ada. Semua komponen, tema, ikon, dan templat awal tersedia di repositori yang sama untuk semua orang.'
-          },
-          {
-            q: 'Kenapa tidak ada penghitung donatur atau widget Trakteer?',
-            a: 'Supaya halaman tetap cepat, bisa dibuka langsung dari folder lokal, dan bebas dari pelacak atau skrip pihak ketiga.'
-          },
-          {
-            q: 'Bagaimana cara membantu selain berdonasi?',
-            a: 'Melaporkan bug, memberi masukan soal kenyamanan pakai, atau mengirim pull request di GitHub sudah sangat membantu.'
-          }
-        ],
-        backBtn: 'Kembali ke Beranda',
-        aboutBtn: 'Tentang Wakuteka',
-        licenseBtn: 'Baca Lisensi MIT'
-      }
-    : {
+  const copyText = {
         kicker: `Voluntary Support · v${cfg.version}`,
         title: 'Support Wakuframe Development',
         lead: 'Wakuframe is free and open source. If it helps you ship an admin UI faster, voluntary support on Trakteer helps keep the project moving — with zero pressure.',
@@ -2781,7 +2322,7 @@ function renderSupportPage(cfg, lang, relRoot) {
           {
             badge: '03 · Guides',
             title: 'Writing Clearer Guides',
-            desc: 'Creating step-by-step setup guides, plain HTML starters, and clearer English/Indonesian docs.'
+            desc: 'Creating step-by-step setup guides, plain HTML starters, and clearer English docs.'
           }
         ],
         faqTitle: 'Frequently Asked Questions',
@@ -2884,100 +2425,10 @@ function renderSupportPage(cfg, lang, relRoot) {
   `;
 }
 
-function renderRoadmapPage(cfg, lang, relRoot) {
-  const isId = lang === 'id';
-  const homeHref = isId ? `${relRoot}id/index.html` : `${relRoot}index.html`;
+function renderRoadmapPage(cfg, _lang, relRoot) {
+  const homeHref = `${relRoot}index.html`;
 
-  const copyText = isId
-    ? {
-        kicker: `Peta Jalan Produk · v${cfg.version} (Pra-1.0)`,
-        title: 'Peta Jalan Produk Wakuframe',
-        lead: 'Peta jalan ini merangkum fitur produk yang sudah rilis dan rencana ke depan. Wakuframe tetap gratis dan open source di bawah Lisensi MIT.',
-        noticeTitle: 'Status Pra-1.0',
-        noticeDesc: `Wakuframe saat ini berada di versi v${cfg.version}. Nama kelas dan beberapa detail masih bisa disempurnakan sebelum rilis v1.0.0.`,
-        backBtn: 'Kembali ke Beranda',
-        changelogBtn: 'Baca CHANGELOG.md',
-        issuesBtn: 'Baca KNOWN-ISSUES.md',
-        techSummary: 'Detail teknis rilis & target',
-        techItems: [
-          'v0.1.0: Token --wk-* inti, skrip JS IIFE yang aman untuk file://, serta build.mjs dan qa.mjs tanpa dependensi.',
-          'v0.2.0: Kaskade CSS @layer, 3 tema terverifikasi WCAG AA, modul ESM, dan pencarian dokumentasi offline.',
-          'v0.4.0: Matriks CI otomatis lintas browser (Chromium, Firefox, WebKit) dari 320px hingga 1440px + emulasi sentuh 375px.',
-          'v0.5.0: Anggaran ukuran per modul lewat budgets.json + dist/wakuframe-core.min.js dan uji proyek nyata di CI (Laravel, Vite, Django, Statis).',
-          'v0.6.0: Sistem 12 hue x 9 role warna, 3 palet dual-mode (Pop Classic, Candy Pastel, Acid Mono), mode terang/gelap/sistem tanpa kedip, dan panel kustomisasi interaktif.',
-          'Berikutnya: Skala 11 langkah & audit properti logis CSS (v0.6.1), pengaturan huruf & sudut (v0.7.0), dan rilis paket registri (v0.8.0).'
-        ],
-        techDocLabel: 'Baca dokumentasi changelog & versi',
-        milestones: [
-          {
-            version: 'v0.1.0',
-            status: 'Selesai',
-            badgeCls: 'wk-badge--success',
-            title: 'Kit Inti, Tata Letak Shell & 6 Halaman Demo',
-            items: [
-              'Gaya dasar, tata letak sidebar responsif, formulir, tabel, dan komponen notifikasi serta modal.',
-              'Komponen interaktif (sidebar, dropdown, modal, tab, toast) dan 34 ikon bawaan yang bisa dibuka langsung dari folder lokal.',
-              'Enam halaman demo siap pakai (dashboard, daftar data, formulir, showcase komponen, login, dan 404).'
-            ]
-          },
-          {
-            version: 'v0.2.0',
-            status: 'Selesai',
-            badgeCls: 'wk-badge--success',
-            title: '3 Tema, Poles Layar Sentuh & Starter Framework',
-            items: [
-              'Tiga tema kontras tinggi siap pakai (Default, Dark, dan Mint) yang bisa diganti seketika.',
-              'Polesan layar sentuh di ponsel (tombol nyaman disentuh, input 16px, tabel bertumpuk, dan navigasi bawah).',
-              'Pembaruan komponen untuk konten dinamis, paket terpisah per komponen, dan starter PHP serta Node.'
-            ]
-          },
-          {
-            version: 'v0.4.0',
-            status: 'Selesai',
-            badgeCls: 'wk-badge--success',
-            title: 'Uji Otomatis Chrome, Firefox & WebKit + Daftar Cek Ponsel',
-            items: [
-              'Lolos pengujian otomatis penuh di Chrome (Chromium), Firefox, dan mesin Safari (WebKit) dari lebar 320px sampai 1440px.',
-              'Perbaikan pembungkus grup tombol di 320px, penutupan dropdown/tooltip saat sentuh luar di WebKit, dan ukuran judul di layar sangat sempit.',
-              'Panduan uji 10 menit untuk perangkat ponsel nyata (dicek di Samsung Galaxy Flip 5 dan iPhone 17 Pro).'
-            ]
-          },
-          {
-            version: 'v0.5.0',
-            status: 'Selesai',
-            badgeCls: 'wk-badge--success',
-            title: 'Batas Ukuran Modular & Uji Proyek Nyata (Laravel, Vite, Django, Statis)',
-            items: [
-              'Memisahkan paket inti berukuran ramping sehingga pengguna produksi cukup memuat bagian yang dipakai saja.',
-              'Membuktikan Wakuframe di proyek nyata Laravel, Vite, Django, dan halaman statis langsung dalam uji otomatis.',
-              'Menetapkan urutan peta jalan produk hingga v1.0.0 bersama prioritas grafik, tabel data, dan editor teks.'
-            ]
-          },
-          {
-            version: 'v0.6.0',
-            status: 'Selesai',
-            badgeCls: 'wk-badge--success',
-            title: '3 Palet Warna, Mode Terang/Gelap & Panel Kustomisasi Beranda',
-            items: [
-              'Sistem warna baru dengan 12 keluarga warna, 3 warna netral, dan 9 peran semantik dengan aturan teks di atas isi.',
-              'Tiga palet mode ganda (Pop Classic, Candy Pastel, Acid Mono) yang otomatis menjaga keterbacaan teks, garis tepi, dan bayangan.',
-              'Panel Coba Warnanya di beranda untuk mencoba palet, mode terang/gelap/sistem, serta warna utama dan kedua langsung di browser.'
-            ]
-          },
-          {
-            version: 'v0.6.1–0.8.0',
-            status: 'Berikutnya',
-            badgeCls: 'wk-badge--primary',
-            title: 'Skala 11 Langkah, Huruf/Sudut & Rilis Paket Registri',
-            items: [
-              'Skala warna 11 tingkat, peringatan kontras untuk palet buatan sendiri, dan perapihan tata letak kanan-ke-kiri (v0.6.1).',
-              'Pengaturan jenis huruf dan sudut kartu yang diterapkan ke seluruh kit (v0.7.0).',
-              'Merilis paket resmi ke npm, Composer/Packagist, dan PyPI untuk instalasi satu perintah (v0.8.0).'
-            ]
-          }
-        ]
-      }
-    : {
+  const copyText = {
         kicker: `Product Roadmap · v${cfg.version} (Pre-1.0)`,
         title: 'Public Product Roadmap',
         lead: 'What has shipped in the kit so far and what comes next. Wakuframe stays free and open source under the MIT License.',
@@ -3129,45 +2580,11 @@ function renderRoadmapPage(cfg, lang, relRoot) {
   `;
 }
 
-function renderAboutPage(cfg, lang, relRoot) {
-  const isId = lang === 'id';
-  const homeHref = isId ? `${relRoot}id/index.html` : `${relRoot}index.html`;
-  const supportHref = isId ? `${relRoot}id/support/index.html` : `${relRoot}support/index.html`;
+function renderAboutPage(cfg, _lang, relRoot) {
+  const homeHref = `${relRoot}index.html`;
+  const supportHref = `${relRoot}support/index.html`;
 
-  const copyText = isId
-    ? {
-        kicker: `Tentang Proyek · v${cfg.version}`,
-        title: 'Tentang Wakuframe & Wakuteka',
-        lead: 'Wakuteka adalah studio perangkat lunak independen di balik Wakuframe, membangun alat pengembang yang ringkas, jujur, dan bebas ketergantungan berlebih.',
-        whoTitle: 'Siapa yang membangun Wakuframe',
-        whoDesc: 'Wakuframe dibuat dan dipelihara oleh anggafartiteur di Wakuteka sebagai kit UI admin neo-brutalist untuk aplikasi backend, alat internal, dan halaman HTML statis.',
-        philTitle: 'Dibuat dari Nol & Tanpa Beban Runtime',
-        philBadge: 'Original',
-        philItems: [
-          'Seluruh kelas CSS (wk-*), variabel warna, dan 34 ikon bawaan ditulis sendiri dari nol tanpa menyalin kode dari kit UI lain.',
-          'Tanpa dependensi tambahan — cukup pasang dist/wakuframe.min.css dan dist/wakuframe.min.js, langsung jalan dari folder lokal maupun di belakang backend apa pun.',
-          'Warna kontras tinggi dan navigasi keyboard yang jelas diperiksa secara otomatis sebelum setiap rilis.'
-        ],
-        techSummary: 'Detail teknis',
-        techItems: [
-          'Disiplin CSS token-only: 79 semantic CSS custom properties (--wk-*) dengan 0 warna literal di luar tokens-core.css.',
-          'Kontras WCAG AA (>= 4.5:1) terverifikasi terprogram di tema default, dark, dan mint.',
-          'Build pipeline Node.js tanpa dependensi eksternal (scripts/build.mjs) serta audit QA otomatis dan render Playwright Chromium (scripts/qa.mjs, scripts/qa-render.mjs).'
-        ],
-        techDocLabel: 'Baca dokumen pengenalan',
-        legalTitle: 'Lisensi & Keterbukaan',
-        legalDesc: 'Wakuframe gratis dan open source di bawah Lisensi MIT. Alat bantu build dan pengujian dicatat secara terbuka beserta batasan pengujian yang berlaku saat ini.',
-        contribTitle: 'Cara Berkontribusi',
-        contribDesc: 'Laporkan bug, temuan aksesibilitas, atau kirim pull request melalui GitHub. Pastikan perubahan mengikuti gaya kode dari nol dan lolos pemeriksaan otomatis.',
-        repoBtn: 'Buka Repositori GitHub',
-        supportBtn: 'Dukungan Proyek',
-        backBtn: 'Kembali ke Beranda',
-        licenseLink: 'Lisensi MIT (LICENSE)',
-        noticesLink: 'Pemberitahuan Pihak Ketiga',
-        decisionsLink: 'Keputusan Arsitektur (DECISIONS.md)',
-        issuesLink: 'Isu Diketahui (KNOWN-ISSUES.md)'
-      }
-    : {
+  const copyText = {
         kicker: `About · v${cfg.version}`,
         title: 'About Wakuframe & Wakuteka',
         lead: 'Wakuteka is the independent software studio behind Wakuframe, focused on straightforward, dependency-light developer tools and admin interfaces.',
@@ -3380,8 +2797,6 @@ function renderDemoComponentPage(opts) {
   <title>${escapeHtml(entry.name)} — Components — ${escapeHtml(cfg.brandName)}</title>
   <meta name="description" content="${escapeHtml(entry.description)}">
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
-  <link rel="alternate" hreflang="en" href="${escapeHtml(canonicalUrl)}">
-  <link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalUrl)}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escapeHtml(entry.name)} — ${escapeHtml(cfg.brandName)} Components">
   <meta property="og:description" content="${escapeHtml(entry.description)}">
@@ -3673,79 +3088,84 @@ Sitemap: ${SITE_BASE_URL}/sitemap.xml
 `;
   writeOutput('robots.txt', robots);
 
-  const urlPairs = [
-    { en: `${SITE_BASE_URL}/`, id: `${SITE_BASE_URL}/id/` },
-    { en: `${SITE_BASE_URL}/demo/`, id: `${SITE_BASE_URL}/id/demo/` },
-    { en: `${SITE_BASE_URL}/blog/`, id: `${SITE_BASE_URL}/id/blog/` },
-    { en: `${SITE_BASE_URL}/support/`, id: `${SITE_BASE_URL}/id/support/` },
-    { en: `${SITE_BASE_URL}/roadmap/`, id: `${SITE_BASE_URL}/id/roadmap/` },
-    { en: `${SITE_BASE_URL}/about/`, id: `${SITE_BASE_URL}/id/about/` }
+  const urls = [
+    `${SITE_BASE_URL}/`,
+    `${SITE_BASE_URL}/demo/`,
+    `${SITE_BASE_URL}/blog/`,
+    `${SITE_BASE_URL}/support/`,
+    `${SITE_BASE_URL}/roadmap/`,
+    `${SITE_BASE_URL}/about/`
   ];
 
   const blogSlugs = [...new Set(blogPosts.map((p) => p.slug))].sort();
   for (const slug of blogSlugs) {
-    urlPairs.push({
-      en: `${SITE_BASE_URL}/blog/${slug}/`,
-      id: `${SITE_BASE_URL}/id/blog/${slug}/`
-    });
-  }
-
-  const entries = [];
-  for (const pair of urlPairs) {
-    for (const loc of [pair.en, pair.id]) {
-      entries.push(`  <url>
-    <loc>${loc}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${pair.en}" />
-    <xhtml:link rel="alternate" hreflang="id" href="${pair.id}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${pair.en}" />
-  </url>`);
-    }
+    urls.push(`${SITE_BASE_URL}/blog/${slug}/`);
   }
 
   for (const tag of blogTags) {
-    const tagUrl = `${SITE_BASE_URL}/blog/tags/${tag}/`;
-    entries.push(`  <url>
-    <loc>${tagUrl}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${tagUrl}" />
-    <xhtml:link rel="alternate" hreflang="id" href="${SITE_BASE_URL}/id/blog/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${tagUrl}" />
-  </url>`);
+    urls.push(`${SITE_BASE_URL}/blog/tags/${tag}/`);
   }
 
-  const idDocsUrl = `${SITE_BASE_URL}/id/docs/`;
   for (const doc of docs) {
-    const enDocUrl = `${SITE_BASE_URL}/${doc.canonicalPath}`.replace(/\/index\.html$/, '/');
-    entries.push(`  <url>
-    <loc>${enDocUrl}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${enDocUrl}" />
-    <xhtml:link rel="alternate" hreflang="id" href="${idDocsUrl}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${enDocUrl}" />
-  </url>`);
+    urls.push(`${SITE_BASE_URL}/${doc.canonicalPath}`.replace(/\/index\.html$/, '/'));
   }
-
-  entries.push(`  <url>
-    <loc>${idDocsUrl}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE_BASE_URL}/docs/" />
-    <xhtml:link rel="alternate" hreflang="id" href="${idDocsUrl}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_BASE_URL}/docs/" />
-  </url>`);
 
   for (const demoEntry of demoEntries) {
-    const demoUrl = `${SITE_BASE_URL}/${demoEntry.canonicalPath}`.replace(/\/index\.html$/, '/');
-    entries.push(`  <url>
-    <loc>${demoUrl}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${demoUrl}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${demoUrl}" />
-  </url>`);
+    urls.push(`${SITE_BASE_URL}/${demoEntry.canonicalPath}`.replace(/\/index\.html$/, '/'));
   }
 
+  const entries = urls.map((loc) => `  <url>
+    <loc>${loc}</loc>
+  </url>`);
+
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries.join('\n')}
 </urlset>
 `;
   writeOutput('sitemap.xml', sitemap);
+}
+
+function generateIndonesianRedirectStubs(cfg, enPosts) {
+  const redirects = [
+    { out: 'id/index.html', targetRel: '../index.html', canonical: `${SITE_BASE_URL}/`, label: 'English home page' },
+    { out: 'id/demo/index.html', targetRel: '../../demo/index.html', canonical: `${SITE_BASE_URL}/demo/`, label: 'English demo hub' },
+    { out: 'id/support/index.html', targetRel: '../../support/index.html', canonical: `${SITE_BASE_URL}/support/`, label: 'English support page' },
+    { out: 'id/roadmap/index.html', targetRel: '../../roadmap/index.html', canonical: `${SITE_BASE_URL}/roadmap/`, label: 'English roadmap page' },
+    { out: 'id/about/index.html', targetRel: '../../about/index.html', canonical: `${SITE_BASE_URL}/about/`, label: 'English about page' },
+    { out: 'id/docs/index.html', targetRel: '../../docs/index.html', canonical: `${SITE_BASE_URL}/docs/`, label: 'English documentation' },
+    { out: 'id/blog/index.html', targetRel: '../../blog/index.html', canonical: `${SITE_BASE_URL}/blog/`, label: 'English blog' }
+  ];
+
+  for (const post of enPosts) {
+    redirects.push({
+      out: `id/blog/${post.slug}/index.html`,
+      targetRel: `../../../blog/${post.slug}/index.html`,
+      canonical: `${SITE_BASE_URL}/blog/${post.slug}/`,
+      label: `${post.title} (English)`
+    });
+  }
+
+  const written = [];
+  for (const item of redirects) {
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Redirecting — ${escapeHtml(cfg.brandName)}</title>
+  <link rel="canonical" href="${escapeHtml(item.canonical)}">
+  <meta http-equiv="refresh" content="0; url=${escapeHtml(item.targetRel)}">
+</head>
+<body>
+  <p>This page has moved to the <a href="${escapeHtml(item.targetRel)}">${escapeHtml(item.label)}</a>.</p>
+</body>
+</html>
+`;
+    written.push(writeOutput(item.out, html));
+  }
+  return written;
 }
 
 async function main() {
@@ -3763,7 +3183,6 @@ async function main() {
   const docGroups = groupDocsForSidebar(docs);
   const blogPosts = loadBlogPosts();
   const enPosts = blogPosts.filter((p) => p.lang === 'en');
-  const idPosts = blogPosts.filter((p) => p.lang === 'id');
   const allBlogTags = [...new Set(blogPosts.flatMap((p) => p.tags))].sort();
 
   const pages = [
@@ -3782,20 +3201,6 @@ async function main() {
       render: (relRoot) => renderLandingPage(cfg, 'en', relRoot)
     },
     {
-      out: 'id/index.html',
-      lang: 'id',
-      pageTitle: 'Kit UI Admin Neo-Brutalist',
-      description: 'Dashboard admin neo-brutalist bergaris tegas dan kontras tinggi, lengkap dengan formulir, tabel, dan 3 tema bawaan.',
-      canonicalPath: 'id/index.html',
-      enHref: '../index.html',
-      idHref: 'index.html',
-      enCanonicalPath: 'index.html',
-      idCanonicalPath: 'id/index.html',
-      activeNav: 'home',
-      navBase: 'landing',
-      render: (relRoot) => renderLandingPage(cfg, 'id', relRoot)
-    },
-    {
       out: 'demo/index.html',
       lang: 'en',
       pageTitle: 'Live Demo Hub',
@@ -3808,20 +3213,6 @@ async function main() {
       activeNav: 'demo',
       navBase: 'demo',
       render: (relRoot) => renderDemoHubPage(cfg, 'en', relRoot)
-    },
-    {
-      out: 'id/demo/index.html',
-      lang: 'id',
-      pageTitle: 'Pusat Demo Langsung',
-      description: 'Coba langsung halaman demo Wakuframe: dashboard, daftar data, formulir, login, 404, dan pameran komponen.',
-      canonicalPath: 'id/demo/index.html',
-      enHref: '../../demo/index.html',
-      idHref: 'index.html',
-      enCanonicalPath: 'demo/index.html',
-      idCanonicalPath: 'id/demo/index.html',
-      activeNav: 'demo',
-      navBase: 'demo',
-      render: (relRoot) => renderDemoHubPage(cfg, 'id', relRoot)
     },
     {
       out: 'blog/index.html',
@@ -3838,20 +3229,6 @@ async function main() {
       render: (relRoot) => renderBlogIndexPage(cfg, 'en', enPosts, allBlogTags, relRoot)
     },
     {
-      out: 'id/blog/index.html',
-      lang: 'id',
-      pageTitle: 'Blog & Catatan Pengembangan',
-      description: 'Catatan pengembangan dan cerita progres membangun Wakuframe (gratis, open source, pra-1.0).',
-      canonicalPath: 'id/blog/index.html',
-      enHref: '../../blog/index.html',
-      idHref: 'index.html',
-      enCanonicalPath: 'blog/index.html',
-      idCanonicalPath: 'id/blog/index.html',
-      activeNav: 'blog',
-      navBase: 'blog',
-      render: (relRoot) => renderBlogIndexPage(cfg, 'id', idPosts, allBlogTags, relRoot)
-    },
-    {
       out: 'support/index.html',
       lang: 'en',
       pageTitle: 'Support Wakuframe',
@@ -3864,20 +3241,6 @@ async function main() {
       activeNav: 'support',
       navBase: 'support',
       render: (relRoot) => renderSupportPage(cfg, 'en', relRoot)
-    },
-    {
-      out: 'id/support/index.html',
-      lang: 'id',
-      pageTitle: 'Dukung Wakuframe',
-      description: 'Dukung Wakuframe lewat Trakteer — agar kit UI admin ini tetap gratis dan open source.',
-      canonicalPath: 'id/support/index.html',
-      enHref: '../../support/index.html',
-      idHref: 'index.html',
-      enCanonicalPath: 'support/index.html',
-      idCanonicalPath: 'id/support/index.html',
-      activeNav: 'support',
-      navBase: 'support',
-      render: (relRoot) => renderSupportPage(cfg, 'id', relRoot)
     },
     {
       out: 'roadmap/index.html',
@@ -3894,20 +3257,6 @@ async function main() {
       render: (relRoot) => renderRoadmapPage(cfg, 'en', relRoot)
     },
     {
-      out: 'id/roadmap/index.html',
-      lang: 'id',
-      pageTitle: 'Peta Jalan Produk',
-      description: 'Peta jalan produk Wakuframe untuk rilis yang sudah berjalan hingga target menuju v1.0.',
-      canonicalPath: 'id/roadmap/index.html',
-      enHref: '../../roadmap/index.html',
-      idHref: 'index.html',
-      enCanonicalPath: 'roadmap/index.html',
-      idCanonicalPath: 'id/roadmap/index.html',
-      activeNav: 'roadmap',
-      navBase: 'roadmap',
-      render: (relRoot) => renderRoadmapPage(cfg, 'id', relRoot)
-    },
-    {
       out: 'about/index.html',
       lang: 'en',
       pageTitle: 'About Wakuframe & Wakuteka',
@@ -3920,20 +3269,6 @@ async function main() {
       activeNav: 'about',
       navBase: 'about',
       render: (relRoot) => renderAboutPage(cfg, 'en', relRoot)
-    },
-    {
-      out: 'id/about/index.html',
-      lang: 'id',
-      pageTitle: 'Tentang Wakuframe & Wakuteka',
-      description: 'Kenali Wakuteka, cara Wakuframe dibangun dari nol, lisensi MIT, dan cara ikut berkontribusi.',
-      canonicalPath: 'id/about/index.html',
-      enHref: '../../about/index.html',
-      idHref: 'index.html',
-      enCanonicalPath: 'about/index.html',
-      idCanonicalPath: 'id/about/index.html',
-      activeNav: 'about',
-      navBase: 'about',
-      render: (relRoot) => renderAboutPage(cfg, 'id', relRoot)
     },
     {
       out: '404.html',
@@ -4006,25 +3341,6 @@ async function main() {
     written.push(writeOutput(doc.out, pageHtml));
   }
 
-  // Indonesian docs bridge page (/id/docs/index.html)
-  const idDocsRelRoot = getRelRoot('id/docs/index.html');
-  const idDocsHtml = renderDocsShellPage({
-    cfg,
-    lang: 'id',
-    relRoot: idDocsRelRoot,
-    pageTitle: 'Dokumentasi (Jembatan Bahasa)',
-    description: 'Dokumentasi teknis Wakuframe saat ini tersedia dalam bahasa Inggris, dengan indeks tautan lengkap dalam bahasa Indonesia.',
-    canonicalPath: 'id/docs/index.html',
-    enHref: `${idDocsRelRoot}docs/index.html`,
-    idHref: 'index.html',
-    enCanonicalPath: 'docs/index.html',
-    idCanonicalPath: 'id/docs/index.html',
-    groups: docGroups,
-    activeOut: '',
-    mainHtml: renderIdDocsBridgeMain(cfg, docGroups, idDocsRelRoot)
-  });
-  written.push(writeOutput('id/docs/index.html', idDocsHtml));
-
   // Manifest-driven component demo pages (/demo/<group>/<slug>/index.html) + legacy pages/showcase.html index
   const { groups: demoGroups, orderedEntries: demoEntries } = loadComponentsManifest();
   for (let i = 0; i < demoEntries.length; i++) {
@@ -4055,8 +3371,8 @@ async function main() {
   const searchIndexJs = `window.WAKUFRAME_SEARCH_INDEX = ${JSON.stringify(searchIndex, null, 2)};\n`;
   written.push(writeOutput('assets/site/search-index.js', searchIndexJs));
 
-  // Blog posts (EN & ID)
-  for (const langList of [enPosts, idPosts]) {
+  // Blog posts (EN only)
+  for (const langList of [enPosts]) {
     for (let i = 0; i < langList.length; i++) {
       const post = langList[i];
       const relRoot = getRelRoot(post.out);
@@ -4113,10 +3429,12 @@ async function main() {
   }
   written.push(...generateBlogTagRedirects(cfg));
 
-  // RSS 2.0 Feeds per language (/blog/feed.xml and /id/blog/feed.xml)
+  // Redirect stubs for removed /id/ URLs (removable before 1.0)
+  written.push(...generateIndonesianRedirectStubs(cfg, enPosts));
+
+  // RSS 2.0 Feed (/blog/feed.xml)
   const buildDateUtc = new Date().toUTCString();
   written.push(generateBlogRssFeed(cfg, 'en', enPosts, buildDateUtc));
-  written.push(generateBlogRssFeed(cfg, 'id', idPosts, buildDateUtc));
 
   generateRobotsAndSitemap(docs, blogPosts, allBlogTags, demoEntries);
   written.push('robots.txt', 'sitemap.xml', 'assets/site/site.css', 'assets/site/site.js', 'assets/site/og-wakuframe.png', ...generatedCrops);

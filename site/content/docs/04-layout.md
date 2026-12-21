@@ -185,4 +185,4 @@ All core Wakuframe stylesheets (`src/css/`, `src/css/components/`, `extensions/`
   ```
   The sidebar rail, mobile off-canvas drawer, floating theme panel button, stacked mobile tables, dropdown alignment, switches, tabs keyboard arrows, and scroll-snap strips automatically mirror.
 - **Mirror directional icons:** Add the `.wk-rtl-flip` utility class to horizontal navigation arrows or chevrons (`<svg class="wk-icon wk-rtl-flip">...</svg>`) so they flip cleanly when `[dir="rtl"]` is set.
-- **Known limits:** Right-to-left readiness covers layout geometry and navigation mirroring; documentation prose and component labels remain English/Indonesian until translated kit strings arrive in `0.19.0`, and any third-party plugin library must be configured with its own RTL option if used.
+- **Known limits:** Right-to-left readiness covers layout geometry and navigation mirroring; the public website is English-only, kit component labels stay English until translated kit strings arrive in `0.19.0`, and any third-party plugin library must be configured with its own RTL option if used.
