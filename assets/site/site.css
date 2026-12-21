@@ -139,6 +139,12 @@
   white-space: nowrap;
 }
 
+@media (max-width: 1140px) {
+  .wk-site-nav-link {
+    padding-inline: var(--wk-space-2);
+  }
+}
+
 .wk-site-nav-link:hover {
   background-color: var(--wk-color-surface-subtle);
   border-color: var(--wk-color-border);
