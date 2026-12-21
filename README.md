@@ -38,18 +38,18 @@ See [integrations/plain-html/index.html](integrations/plain-html/index.html) or 
 
 ### 2. jsDelivr CDN (GitHub Release Tag)
 
-Load the latest published release bundle (`v0.6.4`) directly from GitHub via jsDelivr:
+Load the latest published release bundle (`v0.6.5`) directly from GitHub via jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.4/dist/wakuframe.min.css">
-<script src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.4/dist/wakuframe.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.5/dist/wakuframe.min.css">
+<script src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.5/dist/wakuframe.min.js" defer></script>
 ```
 
-See [integrations/cdn/README.md](integrations/cdn/README.md) for theme overrides and Subresource Integrity (`sha384`) instructions. *(Note: `v0.6.4` is the latest published GitHub Release tag; npm and Packagist registry packages are coming soon and not yet published. You can download the `v0.6.4` release archive from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.6.4).)*
+See [integrations/cdn/README.md](integrations/cdn/README.md) for theme overrides and Subresource Integrity (`sha384`) instructions. *(Note: `v0.6.5` is the latest published GitHub Release tag; npm and Packagist registry packages are coming soon and not yet published. You can download the `v0.6.5` release archive from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.6.5).)*
 
 ### 3. PHP / Laravel / CodeIgniter
 
-Download `dist/` from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.6.4) (latest published tag `v0.6.4`) and copy it to `public/vendor/wakuframe/` (a local Composer path starter is also in [integrations/php/](integrations/php/README.md); Packagist release coming soon):
+Download `dist/` from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.6.5) (latest published tag `v0.6.5`) and copy it to `public/vendor/wakuframe/` (a local Composer path starter is also in [integrations/php/](integrations/php/README.md); Packagist release coming soon):
 
 ```php
 <?php
