@@ -569,10 +569,12 @@ function buildPaletteBaseDecls(palette, includeAnchors, includeTransition) {
         let whereSel;
         if (isMediaBlock) {
           whereSel = isDefault
-            ? `:where(:root:not([data-wk-palette]), [data-wk-palette="${id}"]):not([data-wk-mode="light"]):not([data-wk-mode="dark"]):not([data-wk-${role}])`
-            : `:where([data-wk-palette="${id}"]):not([data-wk-mode="light"]):not([data-wk-mode="dark"]):not([data-wk-${role}])`;
+            ? `:where(:root:not([data-wk-palette]), [data-wk-palette="${id}"])[data-wk-mode="system"]:not([data-wk-${role}])`
+            : `:where([data-wk-palette="${id}"])[data-wk-mode="system"]:not([data-wk-${role}])`;
         } else {
-          whereSel = `:where([data-wk-palette="${id}"][data-wk-mode="dark"]):not([data-wk-${role}])`;
+          whereSel = isDefault
+            ? `:where(:root:not([data-wk-palette]), [data-wk-palette="${id}"])[data-wk-mode="dark"]:not([data-wk-${role}])`
+            : `:where([data-wk-palette="${id}"][data-wk-mode="dark"]):not([data-wk-${role}])`;
         }
         lines.push(`${indent}${whereSel} {`);
         if (lr && normalizeHex(dr.fill) !== normalizeHex(lr.fill)) {
@@ -584,12 +586,15 @@ function buildPaletteBaseDecls(palette, includeAnchors, includeTransition) {
       }
     };
 
-    writeDarkBlock(`[data-wk-palette="${id}"][data-wk-mode="dark"]`, '  ', false);
+    const darkSelector = isDefault
+      ? `:root:not([data-wk-palette])[data-wk-mode="dark"],\n  [data-wk-palette="${id}"][data-wk-mode="dark"]`
+      : `[data-wk-palette="${id}"][data-wk-mode="dark"]`;
+    writeDarkBlock(darkSelector, '  ', false);
 
     lines.push('  @media (prefers-color-scheme: dark) {');
     const mediaSelector = isDefault
-      ? `:root:not([data-wk-palette]):not([data-wk-mode="light"]):not([data-wk-mode="dark"]),\n    [data-wk-palette="${id}"]:not([data-wk-mode="light"]):not([data-wk-mode="dark"])`
-      : `[data-wk-palette="${id}"]:not([data-wk-mode="light"]):not([data-wk-mode="dark"])`;
+      ? `:root:not([data-wk-palette])[data-wk-mode="system"],\n    [data-wk-palette="${id}"][data-wk-mode="system"]`
+      : `[data-wk-palette="${id}"][data-wk-mode="system"]`;
     writeDarkBlock(mediaSelector, '    ', true);
     lines.push('  }');
   }

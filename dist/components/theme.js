@@ -71,7 +71,7 @@
       : (saved && inList(PALETTES, saved.palette) ? saved.palette : 'pop');
     var mode = inList(MODES, attrMode)
       ? attrMode
-      : (saved && inList(MODES, saved.mode) ? saved.mode : 'system');
+      : (saved && inList(MODES, saved.mode) ? saved.mode : 'light');
     var primary = inList(HUES, attrPrimary)
       ? attrPrimary
       : (saved && inList(HUES, saved.primary) ? saved.primary : null);
@@ -156,8 +156,8 @@
   function resetState() {
     var next = {
       palette: 'pop',
-      mode: 'system',
-      resolvedMode: resolveSystemDark() ? 'dark' : 'light',
+      mode: 'light',
+      resolvedMode: 'light',
       primary: null,
       secondary: null
     };

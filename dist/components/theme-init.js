@@ -15,7 +15,7 @@
   }
 
   var palette = 'pop';
-  var mode = 'system';
+  var mode = 'light';
   var primary = '';
   var secondary = '';
 
@@ -31,7 +31,7 @@
       }
     }
   } catch (e) {
-    /* Storage blocked or unavailable: keep safe pop/system defaults. */
+    /* Storage blocked or unavailable: keep safe pop/light defaults. */
   }
 
   docEl.setAttribute('data-wk-palette', palette);

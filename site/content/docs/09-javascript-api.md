@@ -38,7 +38,7 @@ Optional runtime helper (`1496 B` gzip) for managing dual-mode palettes and hue 
 
 - `Wakuframe.theme.get()` — returns `{ palette, mode, resolvedMode, primary, secondary }`.
 - `Wakuframe.theme.set({ palette, mode, primary, secondary })` — updates `<html>` attributes, saves `{ palette, mode, primary, secondary }` inside `try/catch` to `localStorage`, and dispatches `wk:theme-change`.
-- `Wakuframe.theme.reset()` — clears saved preference and restores `palette: 'pop'`, `mode: 'system'`, `primary: null`, `secondary: null`.
+- `Wakuframe.theme.reset()` — clears saved preference and restores `palette: 'pop'`, `mode: 'light'`, `primary: null`, `secondary: null` (defaulting Pop Classic to `yellow` primary and `pink` secondary; Candy Pastel and Acid Mono keep their own role defaults when selected without an explicit hue override).
 - Pair with synchronous `dist/components/theme-init.min.js` (`508 B` gzip) in `<head>` to prevent flash of wrong theme before first paint.
 
 ## `data-wk-*` Attribute Reference

@@ -299,7 +299,7 @@
 <ul>
 <li><code>Wakuframe.theme.get()</code> — returns <code>{ palette, mode, resolvedMode, primary, secondary }</code>.</li>
 <li><code>Wakuframe.theme.set({ palette, mode, primary, secondary })</code> — updates <code>&lt;html&gt;</code> attributes, saves <code>{ palette, mode, primary, secondary }</code> inside <code>try/catch</code> to <code>localStorage</code>, and dispatches <code>wk:theme-change</code>.</li>
-<li><code>Wakuframe.theme.reset()</code> — clears saved preference and restores <code>palette: &#39;pop&#39;</code>, <code>mode: &#39;system&#39;</code>, <code>primary: null</code>, <code>secondary: null</code>.</li>
+<li><code>Wakuframe.theme.reset()</code> — clears saved preference and restores <code>palette: &#39;pop&#39;</code>, <code>mode: &#39;light&#39;</code>, <code>primary: null</code>, <code>secondary: null</code> (defaulting Pop Classic to <code>yellow</code> primary and <code>pink</code> secondary; Candy Pastel and Acid Mono keep their own role defaults when selected without an explicit hue override).</li>
 <li>Pair with synchronous <code>dist/components/theme-init.min.js</code> (<code>508 B</code> gzip) in <code>&lt;head&gt;</code> to prevent flash of wrong theme before first paint.</li>
 </ul>
 <h2 id="data-wk-attribute-reference"><code>data-wk-*</code> Attribute Reference <a class="wk-doc-anchor" href="#data-wk-attribute-reference" aria-label="Link to section: data-wk-* Attribute Reference">#</a></h2>
