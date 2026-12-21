@@ -1,9 +1,9 @@
 # Wakuframe
 
-**Wakuframe** (`v0.6.3`) is a clean-room, zero-dependency **neo-brutalist admin UI kit** built with plain semantic HTML, `@layer`-ordered CSS custom properties, and progressive IIFE/ESM JavaScript. It works directly over `file://`, behind PHP/Python/Ruby/Go/Java/.NET backends, or inside modern bundlers like Vite.
+**Wakuframe** (`v0.6.3`) is a zero-dependency **neo-brutalist admin UI kit** built with plain semantic HTML, `@layer`-ordered CSS custom properties, and progressive IIFE/ESM JavaScript. It works directly from local files, behind any server-rendered backend, or inside modern bundlers like Vite.
 
-- **Crisp Neo-Brutalist Visuals & Dual-Mode Palettes:** `2px`/`3px` ink borders, `0px` corners, hard-offset shadows, JSON-driven 11-step OKLCH color scales + `scripts/palette.mjs` custom palette builder, and three Light/Dark/System palettes (`Pop Classic`, `Candy Pastel`, `Acid Mono`) plus legacy `default`, `dark`, and `mint` themes verified for `>= 4.5:1` WCAG AA contrast.
-- **Cross-Browser, RTL & Real-Stack Verified:** Automated CI verifies Chromium, Firefox, and WebKit (`320px`–`1440px`, `375px` touch, and `dir="rtl"` logical layout) plus real **Laravel**, **Vite**, **Django**, and **Static** stacks (`tests/stacks/`). Checked on real phones (`Samsung Galaxy Flip 5` and `iPhone 17 Pro`) and worked; broader device coverage remains unverified ([docs/REAL-DEVICE-CHECKLIST.md](docs/REAL-DEVICE-CHECKLIST.md)).
+- **Crisp Neo-Brutalist Visuals & Dual-Mode Palettes:** `2px`/`3px` ink borders, `0px` corners, hard-offset shadows, JSON-driven OKLCH color scales + `scripts/palette.mjs` custom palette builder, and Light/Dark/System palettes (`Pop Classic`, `Candy Pastel`, `Acid Mono`) plus legacy `default`, `dark`, and `mint` themes.
+- **Modular Layout & Mobile Support:** Responsive sidebar shell, comfortable touch targets, `16px` mobile inputs, right-to-left (`dir="rtl"`) logical layout, and standalone starter layouts under `integrations/`.
 - **Tiny Payload & Modular Production Path:** Full bundle `dist/wakuframe.min.css` (`13.95 KB` gzip) and `dist/wakuframe.min.js` (`7.99 KB` gzip) work immediately to get started, while production apps can load `wakuframe-core.min.{css,js}` (`5.76 KB` CSS / `2.78 KB` JS gzip) plus only needed files from `dist/components/*`, `dist/colors/*`, and `dist/themes/*` (enforced per file in [budgets.json](budgets.json)).
 - **Expandable Without Core Edits:** `@layer` cascade, two-tier `--wk-raw-*` / `--wk-*` tokens, `Wakuframe.register()` plugin API, subtree `init(root)`/`destroy(root)` for htmx/Turbo/Livewire/SPAs, and `wk:*` custom events.
 
@@ -94,7 +94,7 @@ node scripts/qa.mjs --render  # Full QA including Playwright Chromium (320–144
 
 ## Documentation Index
 
-- **[Installation Matrix (All Tiers & Stacks)](docs/INSTALLATION.md)** — Decision table for Plain HTML, CDN, npm, Node frameworks, PHP, Python, Rails, Go, Java, .NET, Elixir, Hugo/Jekyll, and verification status.
+- **[Installation Matrix](docs/INSTALLATION.md)** — Decision table for Plain HTML, CDN, npm, Node frameworks, PHP, Python, Rails, Go, Java, .NET, Elixir, and Hugo/Jekyll.
 - **[Extending Wakuframe](docs/EXTENDING.md)** — CSS `@layer` cascade, two-tier tokens, creating themes, registering JS plugins, and SemVer stability policy.
 - **[Release Checklist](docs/RELEASE-CHECKLIST.md)** — Pre-publish registry checks, dry-run commands, SRI hashing, and 2FA hygiene.
 - **[Changelog](CHANGELOG.md)** · **[Architectural Decisions](DECISIONS.md)** · **[Known Issues](KNOWN-ISSUES.md)** · **[Third-Party Notices](THIRD-PARTY-NOTICES.md)** · **[License (MIT)](LICENSE)**

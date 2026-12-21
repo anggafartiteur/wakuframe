@@ -191,12 +191,6 @@
               </a>
             </li>
             <li>
-              <a href="../../roadmap/index.html" class="wk-nav-link">
-                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-clock"></use></svg>
-                <span class="wk-nav-text">Roadmap</span>
-              </a>
-            </li>
-            <li>
               <a href="../../about/index.html" class="wk-nav-link">
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
                 <span class="wk-nav-text">About</span>
@@ -397,9 +391,9 @@
 <h2 id="4-extension-acceptance-checklist">4. Extension Acceptance Checklist <a class="wk-doc-anchor" href="#4-extension-acceptance-checklist" aria-label="Link to section: 4. Extension Acceptance Checklist">#</a></h2>
 <p>Before shipping a theme or extension component:</p>
 <ul>
-<li>Uses only <code>wk-</code>, <code>data-wk-</code>, and <code>wk:*</code> identifiers authored clean-room.</li>
+<li>Uses only <code>wk-</code>, <code>data-wk-</code>, and <code>wk:*</code> identifiers.</li>
 <li>CSS lives inside <code>@layer components</code> or <code>@layer overrides</code> with zero hard-coded colors in component rules.</li>
-<li>WCAG AA contrast (<code>&gt;= 4.5:1</code>) verified across <code>default</code>, <code>dark</code>, and <code>mint</code> themes.</li>
+<li>WCAG AA contrast (<code>&gt;= 4.5:1</code>) across supported themes.</li>
 <li>Interactive targets meet <code>&gt;= 44x44px</code> (<code>var(--wk-touch-target)</code>) and cause zero horizontal overflow from <code>320px</code> to <code>1440px</code>.</li>
 <li>JS module is an IIFE compatible with <code>file://</code>, idempotent under <code>Wakuframe.init(subtree)</code>, and cleans up listeners under <code>Wakuframe.destroy(subtree)</code>.</li>
 </ul>
@@ -428,13 +422,12 @@
 
       <footer class="wk-footer">
         <div class="wk-footer-inner">
-          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; MIT License</p>
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; Free and open source</p>
           <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
-            <a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a>
             <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
-            <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
+            <a class="wk-site-footer-link" href="../../LICENSE">License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span></span>
           </div>
         </div>
       </footer>

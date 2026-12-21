@@ -62,6 +62,21 @@ function copySiteAssets() {
   writeOutput('assets/site/site.js', fs.readFileSync(path.join(ROOT_DIR, 'site/js/site.js'), 'utf8'));
 }
 
+function formatReleaseDate(iso) {
+  const safeIso = String(iso || '').trim();
+  const match = safeIso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) {
+    throw new Error(`Invalid releaseDate in wakuframe.config.json: "${safeIso}" (expected YYYY-MM-DD)`);
+  }
+  const date = new Date(`${safeIso}T00:00:00Z`);
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC'
+  });
+}
+
 async function generateOgBanner(cfg) {
   const ogOutPath = path.join(ROOT_DIR, 'assets/site/og-wakuframe.png');
   const shouldBuildOg = process.argv.includes('--og') || !fs.existsSync(ogOutPath);
@@ -99,28 +114,28 @@ async function generateOgBanner(cfg) {
           <div class="wk-flex wk-flex-col wk-gap-4">
             <span class="wk-site-kicker">Neo-Brutalist Admin UI Kit</span>
             <h1 class="wk-hero-title">Bold, high-contrast admin UI.</h1>
-            <p class="wk-hero-desc">Drop-in admin layouts, forms, tables, and 3 themes for any backend or static page.</p>
+            <p class="wk-hero-desc">Drop-in admin layouts, forms, tables, and live palettes for any backend or static page.</p>
             <div class="wk-flex wk-flex-wrap wk-gap-2">
-              <span class="wk-badge wk-badge--success">Ready to Drop In</span>
-              <span class="wk-badge wk-badge--info">Works Offline &amp; Online</span>
-              <span class="wk-badge wk-badge--accent">3 Palettes</span>
+              <span class="wk-badge wk-badge--success">Light &amp; Dark</span>
+              <span class="wk-badge wk-badge--info">Live Palettes</span>
+              <span class="wk-badge wk-badge--accent">Free &amp; Open Source</span>
             </div>
           </div>
           <div class="wk-flex wk-flex-col wk-gap-4">
             <div class="wk-stat-card">
               <div class="wk-stat-header">
-                <span class="wk-stat-label">Ready-Made Kit</span>
-                <span class="wk-badge wk-badge--primary">6 Starter Pages</span>
+                <span class="wk-stat-label">Admin UI Kit</span>
+                <span class="wk-badge wk-badge--primary">v${escapeHtml(cfg.version)}</span>
               </div>
-              <div class="wk-stat-value">18 Components</div>
+              <div class="wk-stat-value">Make it yours</div>
               <div class="wk-stat-footer">
-                <span class="wk-stat-delta wk-stat-delta--up">Light, dark &amp; RTL ready</span>
+                <span class="wk-stat-delta wk-stat-delta--up">Palettes, light/dark &amp; RTL ready</span>
               </div>
             </div>
             <div class="wk-alert wk-alert--info">
               <div class="wk-alert-body">
-                <p class="wk-alert-title">Checked in Chrome, Firefox &amp; WebKit</p>
-                <p class="wk-alert-desc">Works directly from local files or behind any server-rendered backend.</p>
+                <p class="wk-alert-title">Free and open source</p>
+                <p class="wk-alert-desc">Drop straight into any backend or static HTML page.</p>
               </div>
             </div>
           </div>
@@ -231,7 +246,6 @@ function renderLayout(opts) {
     docs: 'Docs',
     blog: 'Blog',
     supportNav: 'Support',
-    roadmap: 'Roadmap',
     about: 'About',
     rssFeed: 'RSS Feed',
     support: 'Support on Trakteer',
@@ -242,12 +256,11 @@ function renderLayout(opts) {
     footerDemoHub: 'Demo Hub',
     footerDocs: 'Documentation',
     footerInstallDoc: 'Installation Guide',
-    footerKnownIssues: 'Known Issues',
     footerChangelog: 'Changelog',
-    footerLicense: 'MIT License',
+    footerLicense: 'License',
     footerNotices: 'Third-Party Notices',
     footerRepo: 'GitHub Repository',
-    footerSummary: 'A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source under the MIT License.',
+    footerSummary: 'A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source.',
     footerMoreLabel: 'Project Pages',
     footerBy: 'by Wakuteka'
   };
@@ -258,7 +271,6 @@ function renderLayout(opts) {
   const docsHref = `${relRoot}docs/index.html`;
   const blogHref = `${relRoot}blog/index.html`;
   const supportHref = `${relRoot}support/index.html`;
-  const roadmapHref = `${relRoot}roadmap/index.html`;
   const aboutHref = `${relRoot}about/index.html`;
 
   const navItems = [
@@ -271,7 +283,6 @@ function renderLayout(opts) {
   ];
 
   const mobileExtraLinks = [
-    { key: 'roadmap', label: labels.roadmap, href: roadmapHref },
     { key: 'about', label: labels.about, href: aboutHref },
     { key: 'changelog', label: labels.footerChangelog, href: `${relRoot}CHANGELOG.md` },
     { key: 'license', label: labels.footerLicense, href: `${relRoot}LICENSE` }
@@ -391,7 +402,6 @@ function renderLayout(opts) {
             <li><a class="wk-site-footer-link" href="${relRoot}pages/showcase.html">${escapeHtml(labels.footerShowcase)}</a></li>
             <li><a class="wk-site-footer-link" href="${escapeHtml(docsHref)}">${escapeHtml(labels.footerDocs)}</a></li>
             <li><a class="wk-site-footer-link" href="${relRoot}docs/installation/index.html">${escapeHtml(labels.footerInstallDoc)}</a></li>
-            <li><a class="wk-site-footer-link" href="${escapeHtml(roadmapHref)}">${escapeHtml(labels.roadmap)}</a></li>
           </ul>
         </div>
 
@@ -410,7 +420,6 @@ function renderLayout(opts) {
           <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">${escapeHtml(labels.footerColProject)}</h2>
           <ul class="wk-site-footer-list">
             <li><a class="wk-site-footer-link" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels.footerRepo)}</a></li>
-            <li><a class="wk-site-footer-link" href="${relRoot}KNOWN-ISSUES.md">${escapeHtml(labels.footerKnownIssues)}</a></li>
             <li><a class="wk-site-footer-link" href="${relRoot}CHANGELOG.md">${escapeHtml(labels.footerChangelog)}</a></li>
             <li><a class="wk-site-footer-link" href="${relRoot}LICENSE">${escapeHtml(labels.footerLicense)}</a></li>
             <li><a class="wk-site-footer-link" href="${relRoot}THIRD-PARTY-NOTICES.md">${escapeHtml(labels.footerNotices)}</a></li>
@@ -419,8 +428,8 @@ function renderLayout(opts) {
       </div>
 
       <div class="wk-site-footer-bottom">
-        <p class="wk-mb-0">&copy; <span data-wk-year>${escapeHtml(cfg.copyrightYear)}</span> <strong data-wk-brand>${escapeHtml(cfg.brandName)}</strong> &middot; ${escapeHtml(labels.footerBy)} &middot; MIT License</p>
-        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>${escapeHtml(cfg.version)}</span> (pre-1.0)</p>
+        <p class="wk-mb-0">&copy; <span data-wk-year>${escapeHtml(cfg.copyrightYear)}</span> <strong data-wk-brand>${escapeHtml(cfg.brandName)}</strong> &middot; ${escapeHtml(labels.footerBy)} &middot; Free and open source</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>${escapeHtml(cfg.version)}</span></p>
       </div>
     </div>
   </footer>
@@ -457,8 +466,9 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
 &lt;/body&gt;
 &lt;/html&gt;`;
 
+  const releaseDateLabel = formatReleaseDate(cfg.releaseDate);
   const copyText = {
-        heroKicker: `Pre-1.0 (v${cfg.version}) · Free & Open Source`,
+        heroKicker: `v${cfg.version} · Updated ${releaseDateLabel}`,
         heroTitle: 'Bold, high-contrast neo-brutalist admin UI ready to drop in.',
         heroDesc: 'Built with plain HTML, CSS, and JavaScript — thick ink borders, flat color blocks, and ready-made layouts, forms, and tables for any backend or static page.',
         heroCtaDemo: 'View live demo',
@@ -480,7 +490,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
         whoCards: [
           {
             title: 'Server-Rendered Backends',
-            desc: 'Link two static files in your PHP (Laravel, CodeIgniter), Python (Django, Flask, FastAPI), Go, Rails, Java, or .NET templates and start building.',
+            desc: 'Link two static files in any backend template or plain HTML page and start building.',
             badge: 'Backend Friendly'
           },
           {
@@ -497,7 +507,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
 
         sec4Kicker: '03 · Get started',
         sec4Title: 'Ways to add Wakuframe today',
-        sec4Lead: 'Use the full download to get started quickly, or load core plus only the pieces you need in production. Pick a working option below (' + PUBLISHED_TAG + ' release).',
+        sec4Lead: 'Use the full download to get started quickly, or load core plus only the pieces you need in production. Pick an option below (' + PUBLISHED_TAG + ' release).',
         installGhTitle: '1. GitHub Release Download',
         installGhDesc: 'Download the latest published ' + PUBLISHED_TAG + ' release archive from GitHub Releases and copy dist/ into your project.',
         installGhBtn: 'Download ' + PUBLISHED_TAG + ' Release',
@@ -519,50 +529,18 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
         installLinkPlain: 'Plain HTML Starter',
         installLinkCdn: 'CDN & SRI Notes',
 
-        sec5Kicker: '04 · Mobile & accessibility',
-        sec5Title: 'Checked in Chrome, Firefox, and Safari engine — honest about limits',
-        sec5Lead: 'Controls stay easy to tap on phones, tables collapse neatly on narrow screens, and text contrast stays readable across all three themes.',
-        a11yVerifiedTitle: 'Checked in 3 browser engines',
-        a11yBadge: 'Chrome · Firefox · WebKit',
-        a11yVerifiedItems: [
-          'Checked automatically in Chrome, Firefox, and Safari’s engine (WebKit) with zero sideways scrolling from 320px phones to wide desktops.',
-          'Comfortable tap targets, 16px mobile inputs, drawer navigation, dropdowns, and tooltips verified in all three engines.',
-          'Clear keyboard focus rings and high-contrast colors checked across all three themes.'
-        ],
-        a11yLimitTitle: 'Checked on 2 real phones; broader coverage unverified',
-        a11yLimitDesc: 'Checked on real phones (Samsung Galaxy Flip 5 and iPhone 17 Pro) and worked; other phone models and OS versions remain untested.',
-        a11yLinkIssues: 'Read Known Issues',
-        a11yLinkShowcase: 'Real-Device Checklist',
-        sec5TechSummary: 'Technical details',
-        sec5TechItems: [
-          'Automated CI checks run scripts/qa.mjs, scripts/qa-render.mjs, and scripts/qa-site.mjs across Chromium, Firefox, and WebKit at 320px, 375px, 414px, 768px, 1024px, and 1440px.',
-          'Live CI stack smoke suite verifies Laravel, Vite, Django, and Static (HTTP & file://) including dynamic fragment re-initialization.',
-          'Programmatic WCAG AA contrast >= 4.5:1 verified across default, dark, and mint themes; hardware check notes (Samsung Galaxy Flip 5 and iPhone 17 Pro) and engine details live in KNOWN-ISSUES.md.'
-        ],
-        sec5TechDocLinkLabel: 'Read accessibility & browser docs',
-
-        sec6Kicker: '05 · Make it yours',
+        sec6Kicker: '04 · Make it yours',
         sec6Title: 'Match the colors to your project',
-        sec6Lead: 'Pick from 3 palettes in light or dark mode, choose main and secondary colors, and see every change right across the site and demo pages.',
+        sec6Lead: 'Pick from built-in palettes in light or dark mode, choose main and secondary colors, and see every change right across the site and demo pages.',
         themePreviewTitle: 'Live Color Preview',
         themePreviewDesc: 'This card, its badges, alert box, and buttons update immediately whenever you switch colors in the color panel.',
         themePreviewAlertTitle: 'Readable contrast in every palette',
         themePreviewAlertDesc: 'Text, borders, and surfaces stay crisp across Pop Classic, Candy Pastel, and Acid Mono in both light and dark modes.',
 
-        sec7Kicker: '06 · Status & roadmap',
-        sec7Title: 'Pre-1.0 status and upcoming milestones',
-        sec7Lead: 'Wakuframe is currently at v' + cfg.version + ' (pre-1.0). Class names, theme variables, and JavaScript helpers may still change before v1.0.0.',
-        roadmapItems: [
-          { tag: 'Done · v0.6.0', title: '3 color palettes, light/dark modes & live customizer', desc: 'Pop Classic, Candy Pastel, and Acid Mono palettes with light, dark, and system switching.' },
-          { tag: 'Done · v0.6.1', title: '11-step scales, custom palettes, RTL & site-wide picker', desc: 'Single-source palette JSON, custom palette tool, right-to-left support, and a floating picker on every page.' },
-          { tag: 'Next · v0.6.2–0.7.0', title: 'Grouped component demos, custom fonts & corner rounding', desc: 'Clean group-by-group component pages plus font family and corner radius choices across the kit.' }
-        ],
-        changelogBtn: 'Read CHANGELOG.md',
-
-        sec8Kicker: '07 · Support the project',
+        sec8Kicker: '05 · Support the project',
         sec8Title: 'Help keep Wakuframe free and open source',
-        sec8Desc: 'Wakuframe is free and open source. If it saves you time building internal tools or admin panels, a voluntary tip on Trakteer helps fund development time, real-device testing, and clearer guides.',
-        sec8Note: 'No tracking widgets or third-party scripts — just a plain link to Trakteer. Free and open source under the MIT License.',
+        sec8Desc: 'Wakuframe is free and open source. If it saves you time building internal tools or admin panels, a voluntary tip on Trakteer helps fund development time, device polish, and clearer guides.',
+        sec8Note: 'No tracking widgets or third-party scripts — just a plain link to Trakteer. Free and open source.',
         sec8Btn: 'Support on Trakteer',
 
         customizerTrigger: 'Try the colors'
@@ -573,7 +551,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
       <div class="wk-container">
         <div class="wk-hero-grid">
           <div class="wk-hero-copy">
-            <span class="wk-site-kicker">${escapeHtml(copyText.heroKicker)}</span>
+            <a class="wk-site-kicker" href="${relRoot}docs/changelog-versioning/index.html">${escapeHtml(copyText.heroKicker)}</a>
             <h1 class="wk-hero-title">${escapeHtml(copyText.heroTitle)}</h1>
             <p class="wk-hero-desc">${escapeHtml(copyText.heroDesc)}</p>
             <div class="wk-hero-actions">
@@ -754,7 +732,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
           <article class="wk-card">
             <header class="wk-card-header">
               <h3 class="wk-card-title">${escapeHtml(copyText.registryTitle)}</h3>
-              <span class="wk-badge wk-badge--warning">Pre-1.0</span>
+              <span class="wk-badge wk-badge--warning">Coming Soon</span>
             </header>
             <div class="wk-card-body">
               <p class="wk-mb-3">${escapeHtml(copyText.registryNote)}</p>
@@ -767,57 +745,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
       </div>
     </section>
 
-    <section class="wk-site-section" id="accessibility">
-      <div class="wk-container">
-        <div class="wk-site-section-head">
-          <span class="wk-site-kicker">${escapeHtml(copyText.sec5Kicker)}</span>
-          <h2>${escapeHtml(copyText.sec5Title)}</h2>
-          <p class="wk-site-lead">${escapeHtml(copyText.sec5Lead)}</p>
-        </div>
-
-        <div class="wk-grid wk-grid-cols-2 wk-gap-6">
-          <article class="wk-card">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">${escapeHtml(copyText.a11yVerifiedTitle)}</h3>
-              <span class="wk-badge wk-badge--success">${escapeHtml(copyText.a11yBadge)}</span>
-            </header>
-            <div class="wk-card-body">
-              <ul class="wk-site-list">
-                ${copyText.a11yVerifiedItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n                ')}
-              </ul>
-            </div>
-          </article>
-
-          <article class="wk-card wk-card--accent">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">${escapeHtml(copyText.a11yLimitTitle)}</h3>
-              <span class="wk-badge wk-badge--warning">Scope</span>
-            </header>
-            <div class="wk-card-body">
-              <p class="wk-mb-4">${escapeHtml(copyText.a11yLimitDesc)}</p>
-              <div class="wk-flex wk-flex-wrap wk-gap-3">
-                <a class="wk-btn wk-btn--secondary" href="${relRoot}KNOWN-ISSUES.md">${escapeHtml(copyText.a11yLinkIssues)}</a>
-                <a class="wk-btn wk-btn--secondary" href="${relRoot}docs/REAL-DEVICE-CHECKLIST.md">${escapeHtml(copyText.a11yLinkShowcase)}</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <details class="wk-tech-details">
-          <summary>${escapeHtml(copyText.sec5TechSummary)}</summary>
-          <div class="wk-tech-details-body">
-            <ul class="wk-site-list">
-              ${copyText.sec5TechItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n              ')}
-            </ul>
-            <div>
-              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="${relRoot}docs/accessibility-browsers/index.html">${escapeHtml(copyText.sec5TechDocLinkLabel)}</a>
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section class="wk-site-section wk-site-section--subtle" id="themes">
+    <section class="wk-site-section" id="themes">
       <div class="wk-container">
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">${escapeHtml(copyText.sec6Kicker)}</span>
@@ -852,37 +780,6 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
             </div>
           </div>
         </article>
-      </div>
-    </section>
-
-    <section class="wk-site-section" id="roadmap">
-      <div class="wk-container">
-        <div class="wk-site-section-head">
-          <span class="wk-site-kicker">${escapeHtml(copyText.sec7Kicker)}</span>
-          <h2>${escapeHtml(copyText.sec7Title)}</h2>
-          <p class="wk-site-lead">${escapeHtml(copyText.sec7Lead)}</p>
-        </div>
-
-        <div class="wk-grid wk-grid-cols-3 wk-gap-5 wk-mb-6">
-          ${copyText.roadmapItems
-            .map(
-              (item) => `<article class="wk-card">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">${escapeHtml(item.title)}</h3>
-              <span class="wk-badge wk-badge--primary">${escapeHtml(item.tag)}</span>
-            </header>
-            <div class="wk-card-body">
-              <p>${escapeHtml(item.desc)}</p>
-            </div>
-          </article>`
-            )
-            .join('\n          ')}
-        </div>
-
-        <div class="wk-flex wk-flex-wrap wk-gap-3">
-          <a class="wk-btn wk-btn--primary" href="${relRoot}roadmap/index.html">View Full Roadmap</a>
-          <a class="wk-btn wk-btn--secondary" href="${relRoot}CHANGELOG.md">${escapeHtml(copyText.changelogBtn)}</a>
-        </div>
       </div>
     </section>
 
@@ -932,7 +829,7 @@ function renderDemoHubPage(cfg, _lang, relRoot) {
             file: 'pages/showcase.html',
             shot: 'showcase-crop.jpg',
             alt: 'Preview of the Wakuframe component showcase page (1024×768).',
-            desc: 'Colors, 34 icons, buttons, modals, and tabs.'
+            desc: 'Colors, icons, buttons, modals, and tabs.'
           },
           {
             title: 'List',
@@ -1021,17 +918,16 @@ function renderDemoHubPage(cfg, _lang, relRoot) {
           </div>
           <div class="wk-grid wk-grid-cols-3 wk-gap-4">
             ${[
-              { title: 'Start', count: '3', href: 'demo/start/overview/index.html', desc: 'Live color choices, quick overview, and readable text styles.' },
-              { title: 'Layout', count: '7', href: 'demo/layout/shell/index.html', desc: 'Page frame, side menu, top bar, headers, and bottom bar.' },
-              { title: 'Forms', count: '5', href: 'demo/forms/button/index.html', desc: 'Buttons, text boxes, dropdown selects, checkboxes, and switches.' },
-              { title: 'Data display', count: '7', href: 'demo/data-display/card/index.html', desc: 'Cards, summary numbers, tables, badges, avatars, and empty states.' },
-              { title: 'Feedback & overlays', count: '7', href: 'demo/feedback/alert/index.html', desc: 'Alerts, pop-up dialogs, action menus, notices, tips, and progress bars.' },
-              { title: 'Navigation', count: '3', href: 'demo/navigation/tabs/index.html', desc: 'Tabs, page numbers, and location trails.' },
-              { title: 'Pages', count: '6', href: 'demo/pages/dashboard/index.html', desc: 'Six ready-made starter screens you can open right away.' }
+              { title: 'Start', href: 'demo/start/overview/index.html', desc: 'Live color choices, quick overview, and readable text styles.' },
+              { title: 'Layout', href: 'demo/layout/shell/index.html', desc: 'Page frame, side menu, top bar, headers, and bottom bar.' },
+              { title: 'Forms', href: 'demo/forms/button/index.html', desc: 'Buttons, text boxes, dropdown selects, checkboxes, and switches.' },
+              { title: 'Data display', href: 'demo/data-display/card/index.html', desc: 'Cards, summary numbers, tables, badges, avatars, and empty states.' },
+              { title: 'Feedback & overlays', href: 'demo/feedback/alert/index.html', desc: 'Alerts, pop-up dialogs, action menus, notices, tips, and progress bars.' },
+              { title: 'Navigation', href: 'demo/navigation/tabs/index.html', desc: 'Tabs, page numbers, and location trails.' },
+              { title: 'Pages', href: 'demo/pages/dashboard/index.html', desc: 'Ready-made starter screens you can open right away.' }
             ].map((grp) => `<a class="wk-card wk-card--flat" href="${relRoot}${grp.href}">
               <header class="wk-card-header">
                 <h3 class="wk-card-title">${escapeHtml(grp.title)}</h3>
-                <span class="wk-badge wk-badge--outline">${grp.count}</span>
               </header>
               <div class="wk-card-body">
                 <p class="wk-text-sm wk-m-0">${escapeHtml(grp.desc)}</p>
@@ -1397,7 +1293,6 @@ function renderDocsShellPage(opts) {
     demo: 'Demo Hub',
     components: 'Components',
     blog: 'Blog',
-    roadmap: 'Roadmap',
     about: 'About',
     supportPage: 'Support',
     support: 'Support on Trakteer',
@@ -1409,16 +1304,14 @@ function renderDocsShellPage(opts) {
     searchPlaceholder: 'Search docs...',
     searchResultsLabel: 'Documentation search results',
     siteGroup: 'Site',
-    footerKnownIssues: 'Known Issues',
     footerChangelog: 'Changelog',
-    footerLicense: 'MIT License',
+    footerLicense: 'License',
     footerNotices: 'Third-Party Notices'
   };
 
   const homeHref = `${relRoot}index.html`;
   const demoHref = `${relRoot}demo/index.html`;
   const blogHref = `${relRoot}blog/index.html`;
-  const roadmapHref = `${relRoot}roadmap/index.html`;
   const aboutHref = `${relRoot}about/index.html`;
   const supportHref = `${relRoot}support/index.html`;
 
@@ -1523,12 +1416,6 @@ ${sidebarGroupsHtml}
               </a>
             </li>
             <li>
-              <a href="${escapeHtml(roadmapHref)}" class="wk-nav-link">
-                ${icon('clock')}
-                <span class="wk-nav-text">${escapeHtml(labels.roadmap)}</span>
-              </a>
-            </li>
-            <li>
               <a href="${escapeHtml(aboutHref)}" class="wk-nav-link">
                 ${icon('info')}
                 <span class="wk-nav-text">${escapeHtml(labels.about)}</span>
@@ -1594,13 +1481,12 @@ ${mainHtml}
 
       <footer class="wk-footer">
         <div class="wk-footer-inner">
-          <p class="wk-mb-0">&copy; <span data-wk-year>${escapeHtml(cfg.copyrightYear)}</span> <strong data-wk-brand>${escapeHtml(cfg.brandName)}</strong> &middot; MIT License</p>
+          <p class="wk-mb-0">&copy; <span data-wk-year>${escapeHtml(cfg.copyrightYear)}</span> <strong data-wk-brand>${escapeHtml(cfg.brandName)}</strong> &middot; Free and open source</p>
           <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
-            <a class="wk-site-footer-link" href="${relRoot}KNOWN-ISSUES.md">${escapeHtml(labels.footerKnownIssues)}</a>
             <a class="wk-site-footer-link" href="${relRoot}CHANGELOG.md">${escapeHtml(labels.footerChangelog)}</a>
             <a class="wk-site-footer-link" href="${relRoot}LICENSE">${escapeHtml(labels.footerLicense)}</a>
             <a class="wk-site-footer-link" href="${relRoot}THIRD-PARTY-NOTICES.md">${escapeHtml(labels.footerNotices)}</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>${escapeHtml(cfg.version)}</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>${escapeHtml(cfg.version)}</span></span>
           </div>
         </div>
       </footer>
@@ -1874,9 +1760,9 @@ ${rowsHtml}
 function renderBlogIndexPage(cfg, _lang, posts, allTags, relRoot) {
   const homeHref = `${relRoot}index.html`;
   const copyText = {
-        kicker: `Blog · v${cfg.version} (Pre-1.0)`,
+        kicker: `Blog · v${cfg.version}`,
         title: 'Wakuframe Blog & Devlogs',
-        lead: 'Notes on how Wakuframe is designed, what works today, and honest progress updates on the road to 1.0.',
+        lead: 'Notes on how Wakuframe is built and updates along the way.',
         rssBtn: 'RSS Feed (XML)',
         backBtn: 'Back to Home',
         allTags: 'All Topics',
@@ -2150,7 +2036,7 @@ function generateBlogRssFeed(cfg, _lang, posts, buildDateUtc) {
   const blogLink = `${SITE_BASE_URL}/blog/`;
   const selfLink = `${SITE_BASE_URL}/${out}`;
   const title = `${cfg.brandName} Blog`;
-  const description = `Notes and devlogs I write while building ${cfg.brandName} — a free, open-source admin UI kit (still pre-1.0, v${cfg.version}).`;
+  const description = `Notes and devlogs I write while building ${cfg.brandName} — a free, open-source admin UI kit (v${cfg.version}).`;
 
   const itemsXml = posts
     .map((post) => {
@@ -2207,8 +2093,8 @@ function renderSupportPage(cfg, _lang, relRoot) {
           },
           {
             badge: '02 · Devices',
-            title: 'Testing on More Real Devices',
-            desc: 'Testing on physical phones, tablets, and browsers beyond Chromium such as Firefox and Safari.'
+            title: 'Working on More Real Devices',
+            desc: 'Covering more physical phones, tablets, and browsers so layouts feel right everywhere.'
           },
           {
             badge: '03 · Guides',
@@ -2220,7 +2106,7 @@ function renderSupportPage(cfg, _lang, relRoot) {
         faqs: [
           {
             q: 'Does Wakuframe stay free?',
-            a: 'Yes. Wakuframe is free and open source under the MIT License forever.'
+            a: 'Yes. Wakuframe is free and open source forever.'
           },
           {
             q: 'Are there paid plans or locked components?',
@@ -2237,7 +2123,7 @@ function renderSupportPage(cfg, _lang, relRoot) {
         ],
         backBtn: 'Back to Home',
         aboutBtn: 'About Wakuteka',
-        licenseBtn: 'Read MIT License'
+        licenseBtn: 'Read License'
       };
 
   const fundsHtml = copyText.fundsCards
@@ -2481,28 +2367,28 @@ function renderAboutPage(cfg, _lang, relRoot) {
         lead: 'Wakuteka is the independent software studio behind Wakuframe, focused on straightforward, dependency-light developer tools and admin interfaces.',
         whoTitle: 'Who builds Wakuframe',
         whoDesc: 'Wakuframe is built and maintained by anggafartiteur at Wakuteka as a neo-brutalist admin UI kit for server-rendered backends, internal tools, and static HTML projects.',
-        philTitle: 'Built from Scratch & Zero Runtime Deps',
-        philBadge: 'Original',
+        philTitle: 'What It Focuses On',
+        philBadge: 'Open Source',
         philItems: [
-          'Authored from scratch with wk-* class names, theme variables, and 34 geometric SVG icons — zero code or markup copied from external UI kits.',
-          'Zero extra dependencies — dist/wakuframe.min.css and dist/wakuframe.min.js run straight from local HTML files or behind any backend.',
-          'High-contrast color pairs and keyboard focus indicators are checked automatically before every release.'
+          'Simple wk-* class names, theme variables, and geometric SVG icons bundled right inside the kit.',
+          'Zero extra dependencies — drop the CSS and JavaScript into static HTML files or any backend.',
+          'Clear focus outlines and readable, high-contrast color palettes in light and dark modes.'
         ],
         techSummary: 'Technical details',
         techItems: [
-          'Token-only CSS discipline: 79 semantic CSS custom properties (--wk-*) with zero hard-coded colors outside tokens-core.css.',
-          'Programmatic WCAG AA (>= 4.5:1) contrast verification across default, dark, and mint themes.',
-          'Zero-dependency Node.js build pipeline (scripts/build.mjs) plus automated QA harness and Playwright Chromium rendering checks.'
+          'Token-based CSS using --wk-* custom properties without hard-coded colors in component rules.',
+          'Consistent light and dark color palettes defined in JSON under palettes/.',
+          'Built with scripts/build.mjs using built-in Node.js modules.'
         ],
         techDocLabel: 'Read introduction docs',
-        legalTitle: 'Licensing & Open Documentation',
-        legalDesc: 'Wakuframe is free and open source under the MIT License. Build-time and testing tools are documented openly alongside current testing boundaries.',
+        legalTitle: 'Licensing & Documentation',
+        legalDesc: 'Wakuframe is free and open source. Build-time tools and notices are documented in the repository.',
         contribTitle: 'How to Contribute',
-        contribDesc: 'Open an issue for bugs or usability findings, or submit an original pull request on GitHub that passes automated checks.',
+        contribDesc: 'Open an issue for bugs or usability feedback, or submit a pull request on GitHub.',
         repoBtn: 'GitHub Repository',
         supportBtn: 'Support Page',
         backBtn: 'Back to Home',
-        licenseLink: 'MIT License (LICENSE)',
+        licenseLink: 'License (LICENSE)',
         noticesLink: 'Third-Party Notices',
         decisionsLink: 'Architectural Decisions (DECISIONS.md)',
         issuesLink: 'Known Issues (KNOWN-ISSUES.md)'
@@ -2569,7 +2455,7 @@ function renderAboutPage(cfg, _lang, relRoot) {
         <article class="wk-card wk-mb-8">
           <header class="wk-card-header">
             <h2 class="wk-card-title">${escapeHtml(copyText.legalTitle)}</h2>
-            <span class="wk-badge wk-badge--outline">MIT</span>
+            <span class="wk-badge wk-badge--outline">Open Source</span>
           </header>
           <div class="wk-card-body wk-flex wk-flex-col wk-gap-4">
             <p class="wk-mb-0">${escapeHtml(copyText.legalDesc)}</p>
@@ -2821,7 +2707,7 @@ function renderDemoComponentPage(opts) {
 
       <footer class="wk-footer">
         <div class="wk-footer-inner">
-          <span>${escapeHtml(cfg.brandName)} v<span data-wk-site-version>${escapeHtml(cfg.version)}</span> · MIT License · by Wakuteka</span>
+          <span>${escapeHtml(cfg.brandName)} v<span data-wk-site-version>${escapeHtml(cfg.version)}</span> · Free and open source · by Wakuteka</span>
           <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </footer>
@@ -2984,7 +2870,6 @@ Sitemap: ${SITE_BASE_URL}/sitemap.xml
     `${SITE_BASE_URL}/demo/`,
     `${SITE_BASE_URL}/blog/`,
     `${SITE_BASE_URL}/support/`,
-    `${SITE_BASE_URL}/roadmap/`,
     `${SITE_BASE_URL}/about/`
   ];
 
@@ -3017,12 +2902,34 @@ ${entries.join('\n')}
   writeOutput('sitemap.xml', sitemap);
 }
 
+function generateRoadmapRedirectStub(cfg) {
+  const out = 'roadmap/index.html';
+  const targetRel = '../blog/index.html';
+  const targetCanonical = `${SITE_BASE_URL}/blog/`;
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Redirecting — ${escapeHtml(cfg.brandName)}</title>
+  <link rel="canonical" href="${escapeHtml(targetCanonical)}">
+  <meta http-equiv="refresh" content="0; url=${escapeHtml(targetRel)}">
+</head>
+<body>
+  <p>This page has moved to the <a href="${escapeHtml(targetRel)}">Wakuframe blog</a>.</p>
+</body>
+</html>
+`;
+  return writeOutput(out, html);
+}
+
 function generateIndonesianRedirectStubs(cfg, enPosts) {
   const redirects = [
     { out: 'id/index.html', targetRel: '../index.html', canonical: `${SITE_BASE_URL}/`, label: 'English home page' },
     { out: 'id/demo/index.html', targetRel: '../../demo/index.html', canonical: `${SITE_BASE_URL}/demo/`, label: 'English demo hub' },
     { out: 'id/support/index.html', targetRel: '../../support/index.html', canonical: `${SITE_BASE_URL}/support/`, label: 'English support page' },
-    { out: 'id/roadmap/index.html', targetRel: '../../roadmap/index.html', canonical: `${SITE_BASE_URL}/roadmap/`, label: 'English roadmap page' },
+    { out: 'id/roadmap/index.html', targetRel: '../../blog/index.html', canonical: `${SITE_BASE_URL}/blog/`, label: 'Wakuframe blog' },
     { out: 'id/about/index.html', targetRel: '../../about/index.html', canonical: `${SITE_BASE_URL}/about/`, label: 'English about page' },
     { out: 'id/docs/index.html', targetRel: '../../docs/index.html', canonical: `${SITE_BASE_URL}/docs/`, label: 'English documentation' },
     { out: 'id/blog/index.html', targetRel: '../../blog/index.html', canonical: `${SITE_BASE_URL}/blog/`, label: 'English blog' }
@@ -3110,7 +3017,7 @@ async function main() {
       out: 'blog/index.html',
       lang: 'en',
       pageTitle: 'Blog & Devlogs',
-      description: 'Notes, devlogs, and honest progress updates from building Wakuframe (free, open-source, pre-1.0).',
+      description: 'Notes, devlogs, and updates from building Wakuframe.',
       canonicalPath: 'blog/index.html',
       enHref: 'index.html',
       idHref: '../id/blog/index.html',
@@ -3135,24 +3042,10 @@ async function main() {
       render: (relRoot) => renderSupportPage(cfg, 'en', relRoot)
     },
     {
-      out: 'roadmap/index.html',
-      lang: 'en',
-      pageTitle: 'Product Roadmap',
-      description: 'Public product roadmap for Wakuframe across past releases and upcoming pre-1.0 milestones.',
-      canonicalPath: 'roadmap/index.html',
-      enHref: 'index.html',
-      idHref: '../id/roadmap/index.html',
-      enCanonicalPath: 'roadmap/index.html',
-      idCanonicalPath: 'id/roadmap/index.html',
-      activeNav: 'roadmap',
-      navBase: 'roadmap',
-      render: (relRoot) => renderRoadmapPage(cfg, 'en', relRoot)
-    },
-    {
       out: 'about/index.html',
       lang: 'en',
       pageTitle: 'About Wakuframe & Wakuteka',
-      description: 'Learn about Wakuteka, how Wakuframe is built from scratch, MIT licensing, and how to contribute.',
+      description: 'Learn about Wakuteka, Wakuframe, and how to contribute. Free and open source.',
       canonicalPath: 'about/index.html',
       enHref: 'index.html',
       idHref: '../id/about/index.html',
@@ -3319,6 +3212,9 @@ async function main() {
     written.push(writeOutput(out, html));
   }
   written.push(...generateBlogTagRedirects(cfg));
+
+  // Redirect stub for removed /roadmap/ URL
+  written.push(generateRoadmapRedirectStub(cfg));
 
   // Redirect stubs for removed /id/ URLs (removable before 1.0)
   written.push(...generateIndonesianRedirectStubs(cfg, enPosts));

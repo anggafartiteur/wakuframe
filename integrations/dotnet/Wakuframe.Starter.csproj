@@ -9,7 +9,7 @@
     <PackageId>Wakuframe.Starter</PackageId>
     <Version>0.2.0</Version>
     <Authors>Wakuframe Contributors</Authors>
-    <Description>Clean-room neo-brutalist admin UI kit static web assets and shared Razor layout for ASP.NET Core.</Description>
+    <Description>Neo-brutalist admin UI kit static web assets and shared Razor layout for ASP.NET Core.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>wakuframe;admin-ui;neo-brutalist;css;razor;aspnet-core</PackageTags>
     <StaticWebAssetBasePath>_content/Wakuframe.Starter</StaticWebAssetBasePath>

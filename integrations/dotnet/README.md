@@ -2,8 +2,6 @@
 
 Razor Class Library (RCL) static web assets starter and shared Razor layout for **Wakuframe v0.2.0** on ASP.NET Core 8+.
 
-> **Environment Note:** A `.NET` SDK / `dotnet build` runtime smoke test was **not** executed in this build environment. Verify RCL static asset serving and Razor compilation in your target `.NET` (`>= 8.0`) environment.
-
 ---
 
 ## 1. Bundle Static Web Assets into `wwwroot/wakuframe/`

@@ -20,7 +20,7 @@ Wakuframe follows Semantic Versioning (`0.MINOR.PATCH` while pre-1.0) and [Keep 
 
 - **Modular Size Budgets (`budgets.json`):** Added `dist/wakuframe-core.{js,min.js}`, enforced per-component and theme gzip limits in `scripts/build.mjs` & `scripts/qa.mjs`, and added standalone CSS/JS isolation checks while keeping full `dist/wakuframe.*` bundles compatible.
 - **CI Real-Stack Smoke Tests (`tests/stacks/`):** Verified real **Laravel**, **Vite**, **Django**, and **Static** (`v0.4.0` release zip over HTTP & `file://`) apps in GitHub Actions Chromium checks (`375px` & `1280px`, persisted theme switch, dynamic fragment `Wakuframe.init()`).
-- **Validated Roadmap & Real-Phone Checks:** Published [docs/ROADMAP.md]({{root}}docs/ROADMAP.md) with recorded owner decisions and real-phone verification notes (`Samsung Galaxy Flip 5` and `iPhone 17 Pro`).
+- **Validated Roadmap & Real-Phone Checklist:** Published [docs/ROADMAP.md]({{root}}docs/ROADMAP.md) and [docs/REAL-DEVICE-CHECKLIST.md]({{root}}docs/REAL-DEVICE-CHECKLIST.md).
 
 ### `v0.4.0` (2026-12-15)
 
@@ -50,7 +50,7 @@ Wakuframe follows Semantic Versioning (`0.MINOR.PATCH` while pre-1.0) and [Keep 
 
 ### `v0.1.0` (2026-12-13)
 
-- Initial clean-room MVP of Wakuframe neo-brutalist admin UI kit.
+- Initial MVP of Wakuframe neo-brutalist admin UI kit.
 - Core tokens, base reset, responsive `.wk-shell` layout, form/data-display/feedback components, and utilities.
 - Zero-dependency `file://`-compatible IIFE modules (`config.js`, `icons.js` with 34 SVG symbols, `sidebar.js`, `dropdown.js`, `modal.js`, `tabs.js`, `toast.js`, `index.js`).
 - Six standalone demo pages (`pages/dashboard.html`, `list.html`, `form.html`, `showcase.html`, `login.html`, `404.html`).

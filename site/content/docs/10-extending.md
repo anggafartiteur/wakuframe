@@ -119,8 +119,8 @@ The repository includes a working gate extension in `extensions/callout/` (wired
 
 Before shipping a theme or extension component:
 
-- Uses only `wk-`, `data-wk-`, and `wk:*` identifiers authored clean-room.
+- Uses only `wk-`, `data-wk-`, and `wk:*` identifiers.
 - CSS lives inside `@layer components` or `@layer overrides` with zero hard-coded colors in component rules.
-- WCAG AA contrast (`>= 4.5:1`) verified across `default`, `dark`, and `mint` themes.
+- WCAG AA contrast (`>= 4.5:1`) across supported themes.
 - Interactive targets meet `>= 44x44px` (`var(--wk-touch-target)`) and cause zero horizontal overflow from `320px` to `1440px`.
 - JS module is an IIFE compatible with `file://`, idempotent under `Wakuframe.init(subtree)`, and cleans up listeners under `Wakuframe.destroy(subtree)`.

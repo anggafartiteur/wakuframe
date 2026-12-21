@@ -6,16 +6,16 @@
   <script src="../../dist/components/theme-init.min.js"></script>
   <meta name="wk-page-title" content="Devlog: Building the MVP Through v0.2.0">
   <title>Devlog: Building the MVP Through v0.2.0 — Wakuframe</title>
-  <meta name="description" content="Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch fixes, 3 themes, and what still needs testing.">
+  <meta name="description" content="Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, bundled icons, mobile touch fixes, and themes.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/">
   <meta property="og:title" content="Devlog: Building the MVP Through v0.2.0 — Wakuframe">
-  <meta property="og:description" content="Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch fixes, 3 themes, and what still needs testing.">
+  <meta property="og:description" content="Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, bundled icons, mobile touch fixes, and themes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Devlog: Building the MVP Through v0.2.0 — Wakuframe">
-  <meta name="twitter:description" content="Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch fixes, 3 themes, and what still needs testing.">
+  <meta name="twitter:description" content="Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, bundled icons, mobile touch fixes, and themes.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" type="application/rss+xml" title="Wakuframe Blog" href="../../blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
@@ -55,10 +55,9 @@
         </ul>
         <div class="wk-site-nav-mobile-links">
           <span class="wk-site-nav-mobile-links-label">Project Pages</span>
-          <a class="wk-site-nav-link" href="../../roadmap/index.html">Roadmap</a>
           <a class="wk-site-nav-link" href="../../about/index.html">About</a>
           <a class="wk-site-nav-link" href="../../CHANGELOG.md">Changelog</a>
-          <a class="wk-site-nav-link" href="../../LICENSE">MIT License</a>
+          <a class="wk-site-nav-link" href="../../LICENSE">License</a>
         </div>
         <div class="wk-site-nav-mobile-support">
           <a class="wk-btn wk-btn--primary wk-w-full" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">
@@ -97,7 +96,7 @@
             <span class="wk-badge wk-badge--outline">v0.6.3</span>
           </div>
           <h1>Devlog: Building the MVP Through v0.2.0</h1>
-          <p class="wk-site-lead">Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch fixes, 3 themes, and what still needs testing.</p>
+          <p class="wk-site-lead">Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, bundled icons, mobile touch fixes, and themes.</p>
           <div class="wk-blog-tags">
             <a class="wk-blog-tag" href="../../blog/tags/devlog/index.html">#devlog</a>
           <a class="wk-blog-tag" href="../../blog/tags/mobile/index.html">#mobile</a>
@@ -114,7 +113,7 @@
         </div>
 
         <article class="wk-doc-prose">
-<p>This is the less polished behind-the-scenes story of getting Wakuframe through <code>v0.1.0</code> and <code>v0.2.0</code> — what worked, what broke in funny ways, and what I still have not tested yet. Everything here tracks back to <a href="../../DECISIONS.md">DECISIONS.md</a> and <a href="../../KNOWN-ISSUES.md">KNOWN-ISSUES.md</a>.</p>
+<p>This is the less polished behind-the-scenes story of getting Wakuframe through <code>v0.1.0</code> and <code>v0.2.0</code> — what worked, what broke in funny ways, and what I am still smoothing out. Everything here tracks back to <a href="../../DECISIONS.md">DECISIONS.md</a> and <a href="../../KNOWN-ISSUES.md">KNOWN-ISSUES.md</a>.</p>
 <h2 id="putting-the-core-pieces-together">Putting the core pieces together <a class="wk-doc-anchor" href="#putting-the-core-pieces-together" aria-label="Link to section: Putting the core pieces together">#</a></h2>
 <p>In <code>v0.1.0</code>, the goal was simple: get a real, usable admin shell working without external dependencies or a build step for users.</p>
 <p>I started with a shared token system (79 CSS variables total across raw palette values and semantic roles) so downstream stylesheets never hard-code random hex colors. From there I built the responsive sidebar layout — a sticky rail on desktop (<code>&gt;= 960px</code>) that collapses down to icons, and an off-canvas drawer with scroll lock on smaller screens.</p>
@@ -127,18 +126,10 @@
 <h3 id="2-github-pages-breaking-on-python-template-tags-in-a-readme">2. GitHub Pages breaking on Python template tags in a README <a class="wk-doc-anchor" href="#2-github-pages-breaking-on-python-template-tags-in-a-readme" aria-label="Link to section: 2. GitHub Pages breaking on Python template tags in a README">#</a></h3>
 <p>Another fun surprise happened when publishing the static site from the <code>main</code> branch root. GitHub Pages runs Jekyll by default, and Jekyll choked on Liquid-style <code>{{ ... }}</code> template tags sitting inside the Python integration examples in <code>integrations/</code>.</p>
 <p>Adding an empty <code>.nojekyll</code> file at the repository root told GitHub Pages to serve the prebuilt static HTML as-is instead of trying to parse template snippets inside documentation files. Simple fix once you spot it, mildly confusing for five minutes before that.</p>
-<h2 id="what-is-verified-today">What is verified today <a class="wk-doc-anchor" href="#what-is-verified-today" aria-label="Link to section: What is verified today">#</a></h2>
+<h2 id="what-is-still-rough">What is still rough <a class="wk-doc-anchor" href="#what-is-still-rough" aria-label="Link to section: What is still rough">#</a></h2>
+<p>A few known edges are still open:</p>
 <ul>
-<li><strong>Automated static &amp; mocked-DOM checks:</strong> Color token discipline, high-contrast checks across all 3 themes, HTML ID and link integrity across the 6 demo pages, and strict compressed size budgets (<code>&lt;= 12 KB</code> CSS and <code>&lt;= 8 KB</code> JS).</li>
-<li><strong>Headless Chromium rendering:</strong> All 6 demo pages (<code>pages/*.html</code>) and <code>integrations/plain-html/index.html</code> pass from <code>320px</code> to <code>1440px</code> with zero console errors and zero horizontal overflow, plus <code>375x812</code> touch checks.</li>
-<li><strong>Packaging smoke checks:</strong> Installing a packed tarball into a clean Vite project builds fine, and PHP CLI/<code>composer validate</code>/<code>php -l</code> checks pass.</li>
-</ul>
-<p>More detail on browser and accessibility numbers lives in <a href="../../docs/accessibility-browsers/index.html">Accessibility &amp; Browsers</a>.</p>
-<h2 id="what-is-still-rough-or-untested">What is still rough or untested <a class="wk-doc-anchor" href="#what-is-still-rough-or-untested" aria-label="Link to section: What is still rough or untested">#</a></h2>
-<p>I would rather be blunt about the gaps than pretend everything is production-tested:</p>
-<ul>
-<li><strong>Firefox and Safari/WebKit:</strong> Those browser engines are not installed in the current build environment, so only Chromium has actually rendered these pages so far.</li>
-<li><strong>Other backend runtimes:</strong> Python, Rails, Go, Java, .NET, Elixir/Phoenix, and Hugo/Jekyll starters in <code>integrations/</code> have not been executed live here, and full Next.js, Nuxt, SvelteKit, Astro, Express, or Laravel/CodeIgniter servers were not booted end-to-end. Public npm, Packagist, and PyPI packages are also not published yet.</li>
+<li><strong>Package registries:</strong> Public npm, Packagist, and PyPI packages are not published yet.</li>
 <li><strong>Known UI edges:</strong> Pure-CSS tooltips do not auto-flip at viewport edges, <code>.wk-table-sort</code> gives you accessible sort buttons while leaving actual row sorting to your app or backend, and demo forms only simulate UI feedback without saving data.</li>
 </ul>
 <p>All of those boundaries stay tracked in <a href="../../KNOWN-ISSUES.md">KNOWN-ISSUES.md</a> as work continues toward <code>1.0</code>.</p>
@@ -176,7 +167,7 @@
               <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.6.3</span></div>
             </div>
           </div>
-          <p class="wk-text-sm wk-text-muted">A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source under the MIT License.</p>
+          <p class="wk-text-sm wk-text-muted">A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source.</p>
         </div>
 
         <div>
@@ -186,7 +177,6 @@
             <li><a class="wk-site-footer-link" href="../../pages/showcase.html">Component Showcase</a></li>
             <li><a class="wk-site-footer-link" href="../../docs/index.html">Documentation</a></li>
             <li><a class="wk-site-footer-link" href="../../docs/installation/index.html">Installation Guide</a></li>
-            <li><a class="wk-site-footer-link" href="../../roadmap/index.html">Roadmap</a></li>
           </ul>
         </div>
 
@@ -205,17 +195,16 @@
           <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">Project</h2>
           <ul class="wk-site-footer-list">
             <li><a class="wk-site-footer-link" href="https://github.com/anggafartiteur/wakuframe" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-            <li><a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a></li>
             <li><a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a></li>
-            <li><a class="wk-site-footer-link" href="../../LICENSE">MIT License</a></li>
+            <li><a class="wk-site-footer-link" href="../../LICENSE">License</a></li>
             <li><a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a></li>
           </ul>
         </div>
       </div>
 
       <div class="wk-site-footer-bottom">
-        <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; by Wakuteka &middot; MIT License</p>
-        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span> (pre-1.0)</p>
+        <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; by Wakuteka &middot; Free and open source</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span></p>
       </div>
     </div>
   </footer>

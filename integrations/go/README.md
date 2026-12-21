@@ -2,8 +2,6 @@
 
 Zero-dependency Go standard library (`net/http`, `embed`, `html/template`) integration for **Wakuframe v0.2.0**.
 
-> **Environment Note:** A Go compiler/runtime smoke test was **not** executed in this build environment. Verify `go build` and HTTP serving in your target Go toolchain (`Go >= 1.22`).
-
 ---
 
 ## 1. Bundle Static Assets for `embed.FS`

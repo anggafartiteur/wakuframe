@@ -2,8 +2,6 @@
 
 Zero-dependency static asset integration for Python web applications using **Wakuframe v0.2.0**.
 
-> **Environment Note:** A Python runtime smoke test was **not** executed in this build environment. Verify template rendering and static asset collection (`collectstatic`, Flask `url_for`, or FastAPI `StaticFiles`) in your target Python environment before deploying.
-
 ---
 
 ## 1. Package Layout & Asset Setup

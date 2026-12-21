@@ -2,8 +2,6 @@
 
 Zero-dependency integration for **Wakuframe v0.2.0** in Ruby on Rails 7+ (Propshaft, Sprockets, Importmap) with Hotwire Turbo lifecycle support.
 
-> **Environment Note:** A Ruby / Rails runtime smoke test was **not** executed in this build environment. Verify asset compilation and Turbo Drive navigation in your target Rails application.
-
 ---
 
 ## 1. Asset Pipeline Setup

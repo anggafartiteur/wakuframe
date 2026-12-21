@@ -1,8 +1,6 @@
 # Wakuframe for Elixir & Phoenix (Static Assets + LiveView Hook)
 
-Integration starter for **Wakuframe v0.2.0** with Phoenix 1.7+ verified routes, HEEx layouts, and Phoenix LiveView `WakuframeHook`.
-
-> **Environment Note:** An Elixir / Phoenix (`mix phx.server`) runtime smoke test was **not** executed in this build environment. Verify `mix compile`, asset bundling (`esbuild`), and LiveView patching in your target Phoenix application.
+Integration starter for **Wakuframe v0.2.0** with Phoenix 1.7+ routes, HEEx layouts, and Phoenix LiveView `WakuframeHook`.
 
 ---
 

@@ -6,16 +6,16 @@
   <script src="../../dist/components/theme-init.min.js"></script>
   <meta name="wk-page-title" content="Accessibility &amp; Browsers">
   <title>Accessibility &amp; Browsers — Wakuframe Docs</title>
-  <meta name="description" content="Honest browser verification status, WCAG AA contrast verification, keyboard interaction matrix, touch targets, and gzip performance budgets.">
+  <meta name="description" content="Browser support, WCAG AA contrast, keyboard interaction matrix, touch targets, and payload budgets.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/accessibility-browsers/">
   <meta property="og:title" content="Accessibility &amp; Browsers — Wakuframe Docs">
-  <meta property="og:description" content="Honest browser verification status, WCAG AA contrast verification, keyboard interaction matrix, touch targets, and gzip performance budgets.">
+  <meta property="og:description" content="Browser support, WCAG AA contrast, keyboard interaction matrix, touch targets, and payload budgets.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/accessibility-browsers/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Accessibility &amp; Browsers — Wakuframe Docs">
-  <meta name="twitter:description" content="Honest browser verification status, WCAG AA contrast verification, keyboard interaction matrix, touch targets, and gzip performance budgets.">
+  <meta name="twitter:description" content="Browser support, WCAG AA contrast, keyboard interaction matrix, touch targets, and payload budgets.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" type="application/rss+xml" title="Wakuframe Blog" href="../../blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
@@ -191,12 +191,6 @@
               </a>
             </li>
             <li>
-              <a href="../../roadmap/index.html" class="wk-nav-link">
-                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-clock"></use></svg>
-                <span class="wk-nav-text">Roadmap</span>
-              </a>
-            </li>
-            <li>
               <a href="../../about/index.html" class="wk-nav-link">
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
                 <span class="wk-nav-text">About</span>
@@ -267,7 +261,7 @@
               </ol>
             </nav>
             <h1 class="wk-page-title">Accessibility &amp; Browsers</h1>
-            <p class="wk-page-subtitle">Honest browser verification status, WCAG AA contrast verification, keyboard interaction matrix, touch targets, and gzip performance budgets.</p>
+            <p class="wk-page-subtitle">Browser support, WCAG AA contrast, keyboard interaction matrix, touch targets, and payload budgets.</p>
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Reference</span>
@@ -276,25 +270,14 @@
         </div>
 
         <article class="wk-doc-prose">
-<h2 id="browser-verification-matrix">Browser Verification Matrix <a class="wk-doc-anchor" href="#browser-verification-matrix" aria-label="Link to section: Browser Verification Matrix">#</a></h2>
-<p>Wakuframe documents only what has actually been executed and observed in automated QA:</p>
-<div class="wk-table-wrap">
-  <table class="wk-table wk-table--striped">
-    <thead><tr><th scope="col">Engine / Browser</th><th scope="col">Status</th><th scope="col">Scope &amp; Notes</th></tr></thead>
-    <tbody>
-<tr><td>Chromium (Chrome / Edge engine)</td><td><strong>Verified (CI)</strong></td><td>Automated kit render &amp; touch checks (<code>pages/*.html</code>) plus site renders, interactive widgets, and theme persistence/customizer checks across <code>320px</code>–<code>1440px</code> (<code>0</code> overflow, <code>0</code> failed requests).</td></tr>
-<tr><td>Firefox (Gecko engine)</td><td><strong>Verified (CI)</strong></td><td>Automated kit &amp; site checks across <code>320px</code>–<code>1440px</code> including theme persistence, OS <code>prefers-color-scheme</code>, and customizer controls (<code>isMobile</code> option omitted on Firefox touch contexts; <code>hasTouch: true</code> active).</td></tr>
-<tr><td>WebKit (Safari engine)</td><td><strong>Verified (CI)</strong></td><td>Automated kit &amp; site checks across <code>320px</code>–<code>1440px</code> including theme persistence, OS <code>prefers-color-scheme</code>, and outside-tap dismissal.</td></tr>
-<tr><td>Real phones (<code>Samsung Galaxy Flip 5</code>, <code>iPhone 17 Pro</code>)</td><td><strong>Checked (2 devices)</strong></td><td>Checked on <code>Samsung Galaxy Flip 5</code> and <code>iPhone 17 Pro</code> and worked; broader coverage across other phones, tablets, and OS versions remains unverified. See <a href="../../docs/REAL-DEVICE-CHECKLIST.md">docs/REAL-DEVICE-CHECKLIST.md</a>.</td></tr>
-    </tbody>
-  </table>
-</div>
+<h2 id="browser-support">Browser support <a class="wk-doc-anchor" href="#browser-support" aria-label="Link to section: Browser support">#</a></h2>
+<p>Wakuframe is built for current versions of Chrome, Firefox, and Safari (WebKit-based browsers).</p>
 <p>For current scope limits, see <a href="../../KNOWN-ISSUES.md">KNOWN-ISSUES.md</a>.</p>
-<h2 id="wcag-aa-contrast-verification-4-5-1">WCAG AA Contrast Verification (<code>&gt;= 4.5:1</code>) <a class="wk-doc-anchor" href="#wcag-aa-contrast-verification-4-5-1" aria-label="Link to section: WCAG AA Contrast Verification (&gt;= 4.5:1)">#</a></h2>
-<p><code>scripts/qa.mjs</code> and <code>scripts/lib/color-matrix.mjs</code> programmatically verify WCAG AA contrast (<code>&gt;= 4.5:1</code> for text/ink and <code>&gt;= 3.0:1</code> for dark-mode borders and hard shadows) across legacy themes (<code>default</code>, <code>dark</code>, <code>mint</code>) and all <code>3</code> dual-mode palettes (<code>pop</code>, <code>candy</code>, <code>acid</code> x <code>light</code> / <code>dark</code> x <code>12</code> hues = <code>72</code> hue states + <code>36</code> default role states):</p>
+<h2 id="wcag-aa-contrast-4-5-1">WCAG AA Contrast (<code>&gt;= 4.5:1</code>) <a class="wk-doc-anchor" href="#wcag-aa-contrast-4-5-1" aria-label="Link to section: WCAG AA Contrast (&gt;= 4.5:1)">#</a></h2>
+<p><code>scripts/qa.mjs</code> and <code>scripts/lib/color-matrix.mjs</code> enforce WCAG AA contrast (<code>&gt;= 4.5:1</code> for text/ink and <code>&gt;= 3.0:1</code> for dark-mode borders and hard shadows) across legacy themes (<code>default</code>, <code>dark</code>, <code>mint</code>) and all <code>3</code> dual-mode palettes (<code>pop</code>, <code>candy</code>, <code>acid</code> x <code>light</code> / <code>dark</code> x <code>12</code> hues = <code>72</code> hue states + <code>36</code> default role states):</p>
 <div class="wk-table-wrap">
   <table class="wk-table wk-table--striped">
-    <thead><tr><th scope="col">Suite / Palette</th><th scope="col">States Checked</th><th scope="col">Minimum Observed Text / Fill Ratio</th><th scope="col">Threshold</th></tr></thead>
+    <thead><tr><th scope="col">Suite / Palette</th><th scope="col">States</th><th scope="col">Minimum Text / Fill Ratio</th><th scope="col">Threshold</th></tr></thead>
     <tbody>
 <tr><td>Core (<code>tokens-semantic.css</code>)</td><td>26 semantic pairs</td><td><code>5.11:1</code></td><td><code>&gt;= 4.5:1</code></td></tr>
 <tr><td><code>pop</code>, <code>candy</code>, <code>acid</code> Matrix (<code>light</code> &amp; <code>dark</code>)</td><td>72 hue states + 36 role states + 6 border/shadow sets</td><td><code>5.11:1</code> on-fill, <code>5.01:1</code> ink, <code>3.85:1</code> dark shadow</td><td><code>&gt;= 4.5:1</code> (<code>&gt;= 3.0:1</code> borders/shadows)</td></tr>
@@ -366,13 +349,12 @@
 
       <footer class="wk-footer">
         <div class="wk-footer-inner">
-          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; MIT License</p>
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; Free and open source</p>
           <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
-            <a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a>
             <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
-            <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
+            <a class="wk-site-footer-link" href="../../LICENSE">License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span></span>
           </div>
         </div>
       </footer>

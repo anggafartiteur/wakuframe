@@ -1,7 +1,7 @@
 window.WAKUFRAME_SEARCH_INDEX = [
   {
     "title": "Introduction",
-    "description": "What Wakuframe is, why it exists, its pre-1.0 status, and its clean-room engineering guarantee.",
+    "description": "What Wakuframe is, why it exists, and its pre-1.0 status.",
     "group": "Getting Started",
     "url": "docs/index.html",
     "headings": [
@@ -18,8 +18,8 @@ window.WAKUFRAME_SEARCH_INDEX = [
         "text": "Pre-1.0 Status"
       },
       {
-        "id": "clean-room-promise",
-        "text": "Clean-Room Promise"
+        "id": "namespace-license",
+        "text": "Namespace & License"
       },
       {
         "id": "next-steps",
@@ -61,29 +61,33 @@ window.WAKUFRAME_SEARCH_INDEX = [
   },
   {
     "title": "Installation",
-    "description": "Ecosystem installation matrix, bundle contents, and honest verification boundaries synced with docs/INSTALLATION.md.",
+    "description": "Installation guides for CDN, release download, Plain HTML, Laravel, Vite, and Django.",
     "group": "Getting Started",
     "url": "docs/installation/index.html",
     "headings": [
       {
-        "id": "ecosystem-decision-matrix",
-        "text": "Ecosystem Decision Matrix"
+        "id": "featured-setup-paths",
+        "text": "Featured Setup Paths"
       },
       {
         "id": "what-is-inside-dist",
         "text": "What Is Inside dist/"
       },
       {
-        "id": "local-tarball-bundler-setup-pre-publish",
-        "text": "Local Tarball & Bundler Setup (Pre-Publish)"
+        "id": "vite-local-tarball-setup",
+        "text": "Vite & Local Tarball Setup"
       },
       {
-        "id": "php-laravel-codeigniter-notes",
-        "text": "PHP / Laravel / CodeIgniter Notes"
+        "id": "laravel-php-notes",
+        "text": "Laravel (PHP) Notes"
       },
       {
-        "id": "tier-2-spa-lifecycle-starters",
-        "text": "Tier 2 & SPA Lifecycle Starters"
+        "id": "django-python-notes",
+        "text": "Django (Python) Notes"
+      },
+      {
+        "id": "dynamic-fragment-lifecycle",
+        "text": "Dynamic Fragment Lifecycle"
       }
     ]
   },
@@ -382,17 +386,17 @@ window.WAKUFRAME_SEARCH_INDEX = [
   },
   {
     "title": "Accessibility & Browsers",
-    "description": "Honest browser verification status, WCAG AA contrast verification, keyboard interaction matrix, touch targets, and gzip performance budgets.",
+    "description": "Browser support, WCAG AA contrast, keyboard interaction matrix, touch targets, and payload budgets.",
     "group": "Reference",
     "url": "docs/accessibility-browsers/index.html",
     "headings": [
       {
-        "id": "browser-verification-matrix",
-        "text": "Browser Verification Matrix"
+        "id": "browser-support",
+        "text": "Browser support"
       },
       {
-        "id": "wcag-aa-contrast-verification-4-5-1",
-        "text": "WCAG AA Contrast Verification (>= 4.5:1)"
+        "id": "wcag-aa-contrast-4-5-1",
+        "text": "WCAG AA Contrast (>= 4.5:1)"
       },
       {
         "id": "focus-motion-touch-accessibility",
@@ -450,13 +454,13 @@ window.WAKUFRAME_SEARCH_INDEX = [
   },
   {
     "title": "Contributing & License",
-    "description": "Clean-room contribution rules, automated QA commands, MIT license terms, and third-party notices.",
+    "description": "Contribution rules, build and QA commands, MIT license terms, and third-party notices.",
     "group": "Reference",
     "url": "docs/contributing-license/index.html",
     "headings": [
       {
-        "id": "clean-room-contribution-rule",
-        "text": "Clean-Room Contribution Rule"
+        "id": "contribution-rules",
+        "text": "Contribution Rules"
       },
       {
         "id": "build-qa-commands",

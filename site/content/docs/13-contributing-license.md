@@ -1,20 +1,19 @@
 ---
 title: Contributing & License
-description: Clean-room contribution rules, automated QA commands, MIT license terms, and third-party notices.
+description: Contribution rules, build and QA commands, MIT license terms, and third-party notices.
 group: Reference
 order: 13
 slug: contributing-license
 ---
 
-## Clean-Room Contribution Rule
+## Contribution Rules
 
-All contributions to Wakuframe must follow the project's clean-room engineering policy:
+All contributions to Wakuframe should follow these project conventions:
 
-1. **Original authorship only:** Never copy, paste, or adapt CSS, JavaScript, HTML markup, class names, or SVG path data from Tabler, Brutopia, Bootstrap, Tailwind, Heroicons, Lucide, or any external UI kit.
-2. **Namespace discipline:** Use only `wk-`, `--wk-`, `data-wk-`, `#wk-icon-*`, and `wk:*` identifiers.
-3. **Token discipline:** Never hard-code hex, `rgb()`, `rgba()`, or `hsl()` colors outside `src/css/tokens-core.css` and `themes/*.css`. Every token in `tokens-core.css` and `tokens-semantic.css` must be referenced.
-4. **Zero inline styles:** Demo pages, site templates, and documentation previews must contain zero `style="..."` attributes and zero `<style>` tags.
-5. **Honest documentation:** Never claim untested browsers, unpublished registries, or unverified framework runtimes as verified.
+1. **Namespace discipline:** Use only `wk-`, `--wk-`, `data-wk-`, `#wk-icon-*`, and `wk:*` identifiers.
+2. **Token discipline:** Never hard-code hex, `rgb()`, `rgba()`, or `hsl()` colors outside `src/css/tokens-core.css` and `themes/*.css`. Every token in `tokens-core.css` and `tokens-semantic.css` must be referenced.
+3. **Zero inline styles:** Demo pages, site templates, and documentation previews must contain zero `style="..."` attributes and zero `<style>` tags.
+4. **Honest documentation:** Keep package availability and scope limits accurate.
 
 ## Build & QA Commands
 

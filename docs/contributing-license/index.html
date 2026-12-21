@@ -6,16 +6,16 @@
   <script src="../../dist/components/theme-init.min.js"></script>
   <meta name="wk-page-title" content="Contributing &amp; License">
   <title>Contributing &amp; License — Wakuframe Docs</title>
-  <meta name="description" content="Clean-room contribution rules, automated QA commands, MIT license terms, and third-party notices.">
+  <meta name="description" content="Contribution rules, build and QA commands, MIT license terms, and third-party notices.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/contributing-license/">
   <meta property="og:title" content="Contributing &amp; License — Wakuframe Docs">
-  <meta property="og:description" content="Clean-room contribution rules, automated QA commands, MIT license terms, and third-party notices.">
+  <meta property="og:description" content="Contribution rules, build and QA commands, MIT license terms, and third-party notices.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/contributing-license/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contributing &amp; License — Wakuframe Docs">
-  <meta name="twitter:description" content="Clean-room contribution rules, automated QA commands, MIT license terms, and third-party notices.">
+  <meta name="twitter:description" content="Contribution rules, build and QA commands, MIT license terms, and third-party notices.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" type="application/rss+xml" title="Wakuframe Blog" href="../../blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
@@ -191,12 +191,6 @@
               </a>
             </li>
             <li>
-              <a href="../../roadmap/index.html" class="wk-nav-link">
-                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-clock"></use></svg>
-                <span class="wk-nav-text">Roadmap</span>
-              </a>
-            </li>
-            <li>
               <a href="../../about/index.html" class="wk-nav-link">
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
                 <span class="wk-nav-text">About</span>
@@ -267,7 +261,7 @@
               </ol>
             </nav>
             <h1 class="wk-page-title">Contributing &amp; License</h1>
-            <p class="wk-page-subtitle">Clean-room contribution rules, automated QA commands, MIT license terms, and third-party notices.</p>
+            <p class="wk-page-subtitle">Contribution rules, build and QA commands, MIT license terms, and third-party notices.</p>
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Reference</span>
@@ -276,14 +270,13 @@
         </div>
 
         <article class="wk-doc-prose">
-<h2 id="clean-room-contribution-rule">Clean-Room Contribution Rule <a class="wk-doc-anchor" href="#clean-room-contribution-rule" aria-label="Link to section: Clean-Room Contribution Rule">#</a></h2>
-<p>All contributions to Wakuframe must follow the project&#39;s clean-room engineering policy:</p>
+<h2 id="contribution-rules">Contribution Rules <a class="wk-doc-anchor" href="#contribution-rules" aria-label="Link to section: Contribution Rules">#</a></h2>
+<p>All contributions to Wakuframe should follow these project conventions:</p>
 <ol>
-<li><strong>Original authorship only:</strong> Never copy, paste, or adapt CSS, JavaScript, HTML markup, class names, or SVG path data from Tabler, Brutopia, Bootstrap, Tailwind, Heroicons, Lucide, or any external UI kit.</li>
 <li><strong>Namespace discipline:</strong> Use only <code>wk-</code>, <code>--wk-</code>, <code>data-wk-</code>, <code>#wk-icon-*</code>, and <code>wk:*</code> identifiers.</li>
 <li><strong>Token discipline:</strong> Never hard-code hex, <code>rgb()</code>, <code>rgba()</code>, or <code>hsl()</code> colors outside <code>src/css/tokens-core.css</code> and <code>themes/*.css</code>. Every token in <code>tokens-core.css</code> and <code>tokens-semantic.css</code> must be referenced.</li>
 <li><strong>Zero inline styles:</strong> Demo pages, site templates, and documentation previews must contain zero <code>style=&quot;...&quot;</code> attributes and zero <code>&lt;style&gt;</code> tags.</li>
-<li><strong>Honest documentation:</strong> Never claim untested browsers, unpublished registries, or unverified framework runtimes as verified.</li>
+<li><strong>Honest documentation:</strong> Keep package availability and scope limits accurate.</li>
 </ol>
 <h2 id="build-qa-commands">Build &amp; QA Commands <a class="wk-doc-anchor" href="#build-qa-commands" aria-label="Link to section: Build &amp; QA Commands">#</a></h2>
 <p>Run the full build and verification pipeline locally before opening a pull request:</p>
@@ -348,13 +341,12 @@ node scripts/qa-site.mjs</code></pre>
 
       <footer class="wk-footer">
         <div class="wk-footer-inner">
-          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; MIT License</p>
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; Free and open source</p>
           <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
-            <a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a>
             <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
-            <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
+            <a class="wk-site-footer-link" href="../../LICENSE">License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span></span>
           </div>
         </div>
       </footer>
