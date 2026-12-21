@@ -434,8 +434,7 @@ function renderLayout(opts) {
 `;
 }
 
-function renderLandingPage(cfg, _lang, relRoot) {
-  const idPrefix = '';
+function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = []) {
   const demoUrl = 'demo/index.html';
   const releaseUrl = `${REPO_URL}/releases/tag/${PUBLISHED_TAG}`;
   const cdnCssUrl = `https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@${PUBLISHED_TAG}/dist/wakuframe.min.css`;
@@ -465,49 +464,15 @@ function renderLandingPage(cfg, _lang, relRoot) {
         heroCtaDemo: 'View live demo',
         heroCtaStart: 'Get started',
         heroCtaSupport: 'Support on Trakteer',
-        heroBadges: ['Ready to Drop In', 'Works Offline & Online', '3 Palettes (Light & Dark)'],
         shotLabel: 'pages/dashboard.html · 1024×768',
         shotAlt: 'Above-the-fold preview of the Wakuframe dashboard demo page showing sidebar navigation, stat cards, and layout.',
         shotCaption: 'Live preview of pages/dashboard.html (1024×768 capture).',
 
         sec2Kicker: '01 · What you get',
-        sec2Title: 'Ready-to-use admin blocks you can drop straight into your pages',
-        sec2Lead: 'Responsive app shell, forms, mobile-friendly tables, alerts, modals, 6 starter pages, and 3 color palettes in light & dark mode. Everything below is live Wakuframe HTML.',
-        stat1Label: 'Starter Pages',
-        stat1Val: '6',
-        stat1Delta: 'Dashboard, list, form, login, 404, showcase',
-        stat2Label: 'UI Components',
-        stat2Val: '18',
-        stat2Delta: 'Buttons, forms, tables, modals, tabs & more',
-        stat3Label: 'Color Palettes',
-        stat3Val: '3 × 2',
-        stat3Delta: 'Pop, Candy, and Acid in light & dark',
-        tab1Label: 'Shell & Feedback',
-        tab2Label: 'Forms & Progress',
-        tab3Label: 'Themes & Demo Pages',
-        tab1AlertTitle: 'Interactive components ready out of the box',
-        tab1AlertDesc: 'Tabs, modals, dropdowns, toast alerts, and the mobile navigation drawer start working automatically, even after you swap fresh sections into a page.',
-        tab1BtnsLabel: 'Buttons:',
-        tab1Btn1: 'Primary Action',
-        tab1Btn2: 'Secondary',
-        tab1Btn3: 'Accent',
-        tab1BadgesLabel: 'Status badges:',
-        tab1Badge1: 'Active',
-        tab1Badge2: 'Warning',
-        tab1Badge3: 'Verified',
-        tab2FieldLabel: 'Sample Text Input',
-        tab2FieldPlaceholder: 'e.g. internal-admin-portal',
-        tab2FieldHelp: 'Switches to a comfortable 16px text size on phones and tablets.',
-        tab2ProgressLabel: 'Sample Rollout Progress (75%)',
-        tab3Desc: 'Colors, spacing, borders, and shadows update together across every component. Six complete demo pages cover dashboard, data list, form, login, 404, and component showcase.',
-        tab3Btn: 'Open Component Showcase',
-        sec2TechSummary: 'Technical details',
-        sec2TechItems: [
-          'Core gzipped sizes (budgets.json): dist/wakuframe-core.min.css (5.30 KB <= 6.50 KB) and dist/wakuframe-core.min.js (2.78 KB <= 3.50 KB); monolithic full bundles track informational ceilings (12 KB CSS / 8 KB JS).',
-          'Explicit CSS cascade order: @layer tokens, base, layout, components, utilities, overrides; powered by 79 semantic --wk-* CSS custom properties over --wk-raw-* palette tokens.',
-          'Ships as file://-ready IIFE modules on window.Wakuframe plus an ESM wrapper (dist/wakuframe.esm.js) and dependency-isolated modules in dist/components/.'
-        ],
-        sec2TechDocLinkLabel: 'Read bundle sizes & tokens docs',
+        sec2Title: 'Start with what you need, mix pieces freely, make it yours',
+        sec2Lead: 'Pick a layout shell, add forms or tables, restyle colors with Try the colors, and extend with your own blocks whenever your project grows.',
+        sec2PreviewNote: 'Every live piece below follows the colors you choose in the Try the colors panel.',
+        sec2BrowseAll: 'Browse everything',
 
         sec3Kicker: '02 · Why Wakuframe',
         sec3Title: 'Made for server-rendered apps and internal tools',
@@ -612,13 +577,13 @@ function renderLandingPage(cfg, _lang, relRoot) {
             <h1 class="wk-hero-title">${escapeHtml(copyText.heroTitle)}</h1>
             <p class="wk-hero-desc">${escapeHtml(copyText.heroDesc)}</p>
             <div class="wk-hero-actions">
-              <a class="wk-btn wk-btn--lg wk-btn--primary" href="${demoUrl}">
-                ${icon('dashboard')}
-                <span>${escapeHtml(copyText.heroCtaDemo)}</span>
-              </a>
-              <a class="wk-btn wk-btn--lg wk-btn--secondary" href="#install">
+              <a class="wk-btn wk-btn--lg wk-btn--primary" href="#install">
                 ${icon('download')}
                 <span>${escapeHtml(copyText.heroCtaStart)}</span>
+              </a>
+              <a class="wk-btn wk-btn--lg wk-btn--secondary" href="${demoUrl}">
+                ${icon('dashboard')}
+                <span>${escapeHtml(copyText.heroCtaDemo)}</span>
               </a>
               <button type="button" class="wk-btn wk-btn--lg wk-btn--outline" data-wk-theme-panel-open aria-haspopup="dialog" aria-controls="wk-theme-panel" aria-expanded="false">
                 ${icon('settings')}
@@ -627,9 +592,6 @@ function renderLandingPage(cfg, _lang, relRoot) {
               <a class="wk-btn wk-btn--md wk-btn--ghost" href="${TRAKTEER_URL}" target="_blank" rel="noopener noreferrer">
                 <span>${escapeHtml(copyText.heroCtaSupport)}</span>
               </a>
-            </div>
-            <div class="wk-hero-meta">
-              ${copyText.heroBadges.map((b) => `<span class="wk-badge wk-badge--outline">${escapeHtml(b)}</span>`).join('\n              ')}
             </div>
           </div>
 
@@ -655,116 +617,45 @@ function renderLandingPage(cfg, _lang, relRoot) {
           <span class="wk-site-kicker">${escapeHtml(copyText.sec2Kicker)}</span>
           <h2>${escapeHtml(copyText.sec2Title)}</h2>
           <p class="wk-site-lead">${escapeHtml(copyText.sec2Lead)}</p>
+          <p class="wk-text-sm wk-text-muted wk-mb-0">${escapeHtml(copyText.sec2PreviewNote)}</p>
         </div>
 
-        <div class="wk-grid wk-grid-cols-3 wk-gap-5 wk-mb-6">
-          <div class="wk-stat-card">
-            <div class="wk-stat-header">
-              <span class="wk-stat-label">${escapeHtml(copyText.stat1Label)}</span>
-              <span class="wk-stat-icon">${icon('check-circle')}</span>
+        <div class="wk-landing-groups wk-mb-6">
+          ${demoGroups
+            .map((group) => {
+              const groupEntries = demoEntries.filter((e) => e.group === group.id);
+              const featured = groupEntries.find((e) => e.featured === true) || groupEntries[0];
+              if (!featured) return '';
+              const rawHtml = String(featured.variants?.[0]?.html || '');
+              const previewHtml = rawHtml
+                .replace(/\.\.\/\.\.\/\.\.\//g, relRoot)
+                .replace(/#wk-demo-main/g, '#components');
+              const targetHref = `${relRoot}${featured.url}`;
+              return `<article class="wk-card wk-landing-group-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">${escapeHtml(group.name)}</h3>
+              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="${escapeHtml(targetHref)}">
+                <span>Open</span>
+                ${icon('chevron-right')}
+              </a>
+            </header>
+            <div class="wk-card-body wk-flex wk-flex-col wk-gap-4">
+              <p class="wk-text-sm wk-text-muted wk-mb-0">${escapeHtml(group.description)}</p>
+              <div class="wk-landing-preview">
+                ${previewHtml}
+              </div>
             </div>
-            <div class="wk-stat-value">${escapeHtml(copyText.stat1Val)}</div>
-            <div class="wk-stat-footer">
-              <span class="wk-stat-delta wk-stat-delta--up">${escapeHtml(copyText.stat1Delta)}</span>
-            </div>
-          </div>
-
-          <div class="wk-stat-card">
-            <div class="wk-stat-header">
-              <span class="wk-stat-label">${escapeHtml(copyText.stat2Label)}</span>
-              <span class="wk-stat-icon">${icon('download')}</span>
-            </div>
-            <div class="wk-stat-value">${escapeHtml(copyText.stat2Val)}</div>
-            <div class="wk-stat-footer">
-              <span class="wk-stat-delta">${escapeHtml(copyText.stat2Delta)}</span>
-            </div>
-          </div>
-
-          <div class="wk-stat-card">
-            <div class="wk-stat-header">
-              <span class="wk-stat-label">${escapeHtml(copyText.stat3Label)}</span>
-              <span class="wk-stat-icon">${icon('components')}</span>
-            </div>
-            <div class="wk-stat-value">${escapeHtml(copyText.stat3Val)}</div>
-            <div class="wk-stat-footer">
-              <span class="wk-stat-delta">${escapeHtml(copyText.stat3Delta)}</span>
-            </div>
-          </div>
+          </article>`;
+            })
+            .join('\n          ')}
         </div>
 
-        <div class="wk-tabs" data-wk-tabs>
-          <div class="wk-tab-list" role="tablist" aria-label="${escapeHtml(copyText.sec2Title)}">
-            <button type="button" class="wk-tab wk-tab--active" role="tab" id="${idPrefix}tab-btn-1" aria-selected="true" aria-controls="${idPrefix}tab-panel-1">${escapeHtml(copyText.tab1Label)}</button>
-            <button type="button" class="wk-tab" role="tab" id="${idPrefix}tab-btn-2" aria-selected="false" aria-controls="${idPrefix}tab-panel-2" tabindex="-1">${escapeHtml(copyText.tab2Label)}</button>
-            <button type="button" class="wk-tab" role="tab" id="${idPrefix}tab-btn-3" aria-selected="false" aria-controls="${idPrefix}tab-panel-3" tabindex="-1">${escapeHtml(copyText.tab3Label)}</button>
-          </div>
-
-          <div class="wk-tab-panel" role="tabpanel" id="${idPrefix}tab-panel-1" aria-labelledby="${idPrefix}tab-btn-1">
-            <div class="wk-flex wk-flex-col wk-gap-5">
-              <div class="wk-alert wk-alert--info">
-                <span class="wk-alert-icon">${icon('info')}</span>
-                <div class="wk-alert-body">
-                  <h3 class="wk-alert-title">${escapeHtml(copyText.tab1AlertTitle)}</h3>
-                  <p class="wk-alert-desc">${escapeHtml(copyText.tab1AlertDesc)}</p>
-                </div>
-              </div>
-              <div class="wk-flex wk-flex-col wk-gap-3">
-                <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-3">
-                  <span class="wk-font-mono wk-text-xs wk-font-bold">${escapeHtml(copyText.tab1BtnsLabel)}</span>
-                  <button type="button" class="wk-btn wk-btn--primary">${escapeHtml(copyText.tab1Btn1)}</button>
-                  <button type="button" class="wk-btn wk-btn--secondary">${escapeHtml(copyText.tab1Btn2)}</button>
-                  <button type="button" class="wk-btn wk-btn--accent">${escapeHtml(copyText.tab1Btn3)}</button>
-                </div>
-                <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
-                  <span class="wk-font-mono wk-text-xs wk-font-bold">${escapeHtml(copyText.tab1BadgesLabel)}</span>
-                  <span class="wk-badge wk-badge--primary">${escapeHtml(copyText.tab1Badge1)}</span>
-                  <span class="wk-badge wk-badge--warning">${escapeHtml(copyText.tab1Badge2)}</span>
-                  <span class="wk-badge wk-badge--success">${escapeHtml(copyText.tab1Badge3)}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="wk-tab-panel" role="tabpanel" id="${idPrefix}tab-panel-2" aria-labelledby="${idPrefix}tab-btn-2" hidden>
-            <div class="wk-grid wk-grid-cols-2 wk-gap-5">
-              <div class="wk-field">
-                <label class="wk-label" for="${idPrefix}demo-input">${escapeHtml(copyText.tab2FieldLabel)}</label>
-                <input id="${idPrefix}demo-input" class="wk-input" type="text" placeholder="${escapeHtml(copyText.tab2FieldPlaceholder)}">
-                <span class="wk-help">${escapeHtml(copyText.tab2FieldHelp)}</span>
-              </div>
-              <div class="wk-field">
-                <span class="wk-label">${escapeHtml(copyText.tab2ProgressLabel)}</span>
-                <div class="wk-progress wk-progress--lg" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(copyText.tab2ProgressLabel)}">
-                  <div class="wk-progress-bar wk-progress-bar--primary wk-progress-bar--75">75%</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="wk-tab-panel" role="tabpanel" id="${idPrefix}tab-panel-3" aria-labelledby="${idPrefix}tab-btn-3" hidden>
-            <div class="wk-flex wk-flex-col wk-gap-4">
-              <p>${escapeHtml(copyText.tab3Desc)}</p>
-              <div>
-                <a class="wk-btn wk-btn--primary" href="${relRoot}pages/showcase.html">
-                  ${icon('components')}
-                  <span>${escapeHtml(copyText.tab3Btn)}</span>
-                </a>
-              </div>
-            </div>
-          </div>
+        <div class="wk-flex wk-flex-wrap wk-gap-3">
+          <a class="wk-btn wk-btn--lg wk-btn--primary" href="${relRoot}demo/start/overview/index.html">
+            ${icon('components')}
+            <span>${escapeHtml(copyText.sec2BrowseAll)}</span>
+          </a>
         </div>
-
-        <details class="wk-tech-details">
-          <summary>${escapeHtml(copyText.sec2TechSummary)}</summary>
-          <div class="wk-tech-details-body">
-            <ul class="wk-site-list">
-              ${copyText.sec2TechItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n              ')}
-            </ul>
-            <div>
-              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="${relRoot}docs/tokens-theming/index.html">${escapeHtml(copyText.sec2TechDocLinkLabel)}</a>
-            </div>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -3181,6 +3072,7 @@ async function main() {
 
   const docs = loadDocs();
   const docGroups = groupDocsForSidebar(docs);
+  const { groups: demoGroups, orderedEntries: demoEntries } = loadComponentsManifest();
   const blogPosts = loadBlogPosts();
   const enPosts = blogPosts.filter((p) => p.lang === 'en');
   const allBlogTags = [...new Set(blogPosts.flatMap((p) => p.tags))].sort();
@@ -3198,7 +3090,7 @@ async function main() {
       idCanonicalPath: 'id/index.html',
       activeNav: 'home',
       navBase: 'landing',
-      render: (relRoot) => renderLandingPage(cfg, 'en', relRoot)
+      render: (relRoot) => renderLandingPage(cfg, 'en', relRoot, demoGroups, demoEntries)
     },
     {
       out: 'demo/index.html',
@@ -3342,7 +3234,6 @@ async function main() {
   }
 
   // Manifest-driven component demo pages (/demo/<group>/<slug>/index.html) + legacy pages/showcase.html index
-  const { groups: demoGroups, orderedEntries: demoEntries } = loadComponentsManifest();
   for (let i = 0; i < demoEntries.length; i++) {
     const entry = demoEntries[i];
     const prevEntry = i > 0 ? demoEntries[i - 1] : null;

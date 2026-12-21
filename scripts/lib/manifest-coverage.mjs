@@ -119,10 +119,27 @@ export function checkManifestCoverage(options = {}) {
     ? [`Undocumented component-root CSS classes (${missingRoots.length}): ${missingRoots.join(', ')}`]
     : [];
 
+  const groups = Array.isArray(manifest.groups) ? manifest.groups : [];
+  for (const group of groups) {
+    if (!group || typeof group.description !== 'string' || !group.description.trim()) {
+      errors.push(`Manifest group "${group?.id || '(unknown)'}" is missing a non-empty description`);
+    }
+    const groupEntries = entries.filter((e) => e.group === group?.id);
+    const featured = groupEntries.filter((e) => e.featured === true);
+    if (featured.length !== 1) {
+      errors.push(`Manifest group "${group?.id || '(unknown)'}" must have exactly 1 entry with "featured": true (found ${featured.length})`);
+    } else {
+      const html = featured[0]?.variants?.[0]?.html;
+      if (typeof html !== 'string' || !html.trim()) {
+        errors.push(`Featured entry "${featured[0].id}" in group "${group.id}" is missing non-empty variants[0].html`);
+      }
+    }
+  }
+
   return {
     ok: errors.length === 0,
     entries: entries.length,
-    groups: Array.isArray(manifest.groups) ? manifest.groups.length : 0,
+    groups: groups.length,
     rootClassesTotal,
     rootClassesCovered,
     allClassesTotal: allComponentClasses.size,
