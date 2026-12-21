@@ -90,9 +90,9 @@
   }
 
   :where(:root, [data-wk-palette="pop"]):not([data-wk-primary]) {
-    --wk-role-primary-fill: var(--wk-hue-blue-fill);
+    --wk-role-primary-fill: var(--wk-hue-yellow-fill);
     --wk-role-primary-on-fill: var(--wk-neutral-black);
-    --wk-role-primary-ink: var(--wk-hue-blue-ink);
+    --wk-role-primary-ink: var(--wk-hue-yellow-ink);
   }
 
   :where(:root, [data-wk-palette="pop"]):not([data-wk-secondary]) {
@@ -101,6 +101,7 @@
     --wk-role-secondary-ink: #A34272;
   }
 
+  :root:not([data-wk-palette])[data-wk-mode="dark"],
   [data-wk-palette="pop"][data-wk-mode="dark"] {
     --wk-neutral-paper: #14141A;
     --wk-color-surface: #1E1E28;
@@ -130,13 +131,13 @@
     --wk-role-info-ink: #5CE0F5;
   }
 
-  :where([data-wk-palette="pop"][data-wk-mode="dark"]):not([data-wk-secondary]) {
+  :where(:root:not([data-wk-palette]), [data-wk-palette="pop"])[data-wk-mode="dark"]:not([data-wk-secondary]) {
     --wk-role-secondary-ink: #FF8EC2;
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-wk-palette]):not([data-wk-mode="light"]):not([data-wk-mode="dark"]),
-    [data-wk-palette="pop"]:not([data-wk-mode="light"]):not([data-wk-mode="dark"]) {
+    :root:not([data-wk-palette])[data-wk-mode="system"],
+    [data-wk-palette="pop"][data-wk-mode="system"] {
       --wk-neutral-paper: #14141A;
       --wk-color-surface: #1E1E28;
       --wk-color-surface-subtle: #2A2A36;
@@ -165,7 +166,7 @@
       --wk-role-info-ink: #5CE0F5;
     }
 
-    :where(:root:not([data-wk-palette]), [data-wk-palette="pop"]):not([data-wk-mode="light"]):not([data-wk-mode="dark"]):not([data-wk-secondary]) {
+    :where(:root:not([data-wk-palette]), [data-wk-palette="pop"])[data-wk-mode="system"]:not([data-wk-secondary]) {
       --wk-role-secondary-ink: #FF8EC2;
     }
 

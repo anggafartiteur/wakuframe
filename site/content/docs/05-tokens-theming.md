@@ -64,7 +64,7 @@ Approximate mappings to the current palette system:
 
 | Classic Theme (Legacy) | Closest New Palette Equivalent |
 | --- | --- |
-| `default` (`dist/themes/default.min.css`) | `data-wk-palette="pop" data-wk-mode="light"` with `data-wk-primary="yellow"` (`indigo` accent) |
+| `default` (`dist/themes/default.min.css`) | `data-wk-palette="pop" data-wk-mode="light"` (default `yellow` primary, `pink` secondary) |
 | `dark` (`dist/themes/dark.min.css`) | `data-wk-palette="pop" data-wk-mode="dark"` with `data-wk-primary="yellow"` |
 | `mint` (`dist/themes/mint.min.css`) | `data-wk-palette="candy" data-wk-mode="light"` with `data-wk-primary="green"` (`azure` accent) |
 

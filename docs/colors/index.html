@@ -315,13 +315,13 @@
   <table class="wk-table wk-table--striped">
     <thead><tr><th scope="col">Palette</th><th scope="col">Mode</th><th scope="col">Role</th><th scope="col">Fill</th><th scope="col">On-Fill</th><th scope="col">Ink</th><th scope="col">On-Fill vs Fill</th><th scope="col">Ink vs Paper</th><th scope="col">Ink vs Surface</th></tr></thead>
     <tbody>
-<tr><td>Pop Classic</td><td>light</td><td><code>primary</code></td><td><code>#5B8DFF</code></td><td><code>#111111</code></td><td><code>#4368BD</code></td><td>6.02:1</td><td>5.14:1</td><td>5.31:1</td></tr>
+<tr><td>Pop Classic</td><td>light</td><td><code>primary</code></td><td><code>#FFD93D</code></td><td><code>#111111</code></td><td><code>#7A681D</code></td><td>13.71:1</td><td>5.31:1</td><td>5.49:1</td></tr>
 <tr><td>Pop Classic</td><td>light</td><td><code>secondary</code></td><td><code>#FF6FB1</code></td><td><code>#111111</code></td><td><code>#A34272</code></td><td>7.34:1</td><td>5.67:1</td><td>5.87:1</td></tr>
 <tr><td>Pop Classic</td><td>light</td><td><code>success</code></td><td><code>#2FD67B</code></td><td><code>#111111</code></td><td><code>#1E7545</code></td><td>9.91:1</td><td>5.51:1</td><td>5.70:1</td></tr>
 <tr><td>Pop Classic</td><td>light</td><td><code>warning</code></td><td><code>#FFD23F</code></td><td><code>#111111</code></td><td><code>#7A6314</code></td><td>13.08:1</td><td>5.61:1</td><td>5.80:1</td></tr>
 <tr><td>Pop Classic</td><td>light</td><td><code>danger</code></td><td><code>#FF4D4D</code></td><td><code>#111111</code></td><td><code>#BA3232</code></td><td>5.77:1</td><td>5.66:1</td><td>5.85:1</td></tr>
 <tr><td>Pop Classic</td><td>light</td><td><code>info</code></td><td><code>#4CC9F0</code></td><td><code>#111111</code></td><td><code>#1F728C</code></td><td>9.82:1</td><td>5.28:1</td><td>5.46:1</td></tr>
-<tr><td>Pop Classic</td><td>dark</td><td><code>primary</code></td><td><code>#5B8DFF</code></td><td><code>#111111</code></td><td><code>#82A9FF</code></td><td>6.02:1</td><td>7.92:1</td><td>7.13:1</td></tr>
+<tr><td>Pop Classic</td><td>dark</td><td><code>primary</code></td><td><code>#FFD93D</code></td><td><code>#111111</code></td><td><code>#FFD93D</code></td><td>13.71:1</td><td>13.32:1</td><td>11.99:1</td></tr>
 <tr><td>Pop Classic</td><td>dark</td><td><code>secondary</code></td><td><code>#FF6FB1</code></td><td><code>#111111</code></td><td><code>#FF8EC2</code></td><td>7.34:1</td><td>8.65:1</td><td>7.79:1</td></tr>
 <tr><td>Pop Classic</td><td>dark</td><td><code>success</code></td><td><code>#2FD67B</code></td><td><code>#111111</code></td><td><code>#4CE390</code></td><td>9.91:1</td><td>11.09:1</td><td>9.99:1</td></tr>
 <tr><td>Pop Classic</td><td>dark</td><td><code>warning</code></td><td><code>#FFD23F</code></td><td><code>#111111</code></td><td><code>#FFD93D</code></td><td>13.08:1</td><td>13.32:1</td><td>11.99:1</td></tr>
@@ -511,14 +511,14 @@
     <thead><tr><th scope="col">Attribute</th><th scope="col">Values</th><th scope="col">Default</th><th scope="col">Effect</th></tr></thead>
     <tbody>
 <tr><td><code>data-wk-palette</code></td><td><code>pop</code>, <code>candy</code>, <code>acid</code></td><td><code>pop</code></td><td>Selects one of the three dual-mode color palettes from <code>dist/themes/palettes.min.css</code></td></tr>
-<tr><td><code>data-wk-mode</code></td><td><code>light</code>, <code>dark</code>, <code>system</code></td><td><code>system</code></td><td>Locks light/dark mode or follows OS <code>prefers-color-scheme</code></td></tr>
-<tr><td><code>data-wk-primary</code></td><td>Any of the 12 hue names</td><td>Palette default</td><td>Overrides <code>--wk-role-primary-{fill,on-fill,ink}</code> with the chosen hue</td></tr>
+<tr><td><code>data-wk-mode</code></td><td><code>light</code>, <code>dark</code>, <code>system</code></td><td><code>light</code></td><td>Locks light/dark mode or explicitly follows OS <code>prefers-color-scheme</code> when set to <code>system</code></td></tr>
+<tr><td><code>data-wk-primary</code></td><td>Any of the 12 hue names</td><td>Palette default (<code>yellow</code> for Pop Classic; Candy Pastel and Acid Mono keep their own defaults)</td><td>Overrides <code>--wk-role-primary-{fill,on-fill,ink}</code> with the chosen hue</td></tr>
 <tr><td><code>data-wk-secondary</code></td><td>Any of the 12 hue names</td><td>Palette default</td><td>Overrides <code>--wk-role-secondary-{fill,on-fill,ink}</code> with the chosen hue</td></tr>
     </tbody>
   </table>
 </div>
 <h3 id="zero-flash-early-boot-script">Zero-Flash Early Boot Script (<code>&lt;head&gt;</code>) <a class="wk-doc-anchor" href="#zero-flash-early-boot-script" aria-label="Link to section: Zero-Flash Early Boot Script (&lt;head&gt;)">#</a></h3>
-<p>Load <code>dist/components/theme-init.min.js</code> (<code>508 B</code> gzip) synchronously inside <code>&lt;head&gt;</code> before your stylesheets so saved preferences in <code>localStorage</code> apply before first paint (wrapped in <code>try/catch</code>, falling back to <code>pop</code> + <code>system</code> when storage is blocked or private):</p>
+<p>Load <code>dist/components/theme-init.min.js</code> (<code>508 B</code> gzip) synchronously inside <code>&lt;head&gt;</code> before your stylesheets so saved preferences in <code>localStorage</code> apply before first paint (wrapped in <code>try/catch</code>, falling back to <code>pop</code> + <code>light</code> when storage is blocked or private; <code>mode: &#39;system&#39;</code> remains selectable for OS-following behavior):</p>
 <div class="wk-code-block">
   <div class="wk-code-header">
     <span class="wk-code-title">HTML</span>

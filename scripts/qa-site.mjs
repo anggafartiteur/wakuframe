@@ -1268,6 +1268,72 @@ async function runBrowserChecks(opts) {
         }
 
         {
+          const context = await browser.newContext({
+            viewport: { width: 1280, height: 800 },
+            colorScheme: 'dark',
+            reducedMotion: 'reduce'
+          });
+          let localFail = false;
+          try {
+            const page = await context.newPage();
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
+            const initial = await page.evaluate(() => {
+              const probe = document.createElement('button');
+              probe.className = 'wk-btn wk-btn--primary';
+              probe.textContent = 'probe';
+              document.body.appendChild(probe);
+              const primaryBg = getComputedStyle(probe).backgroundColor;
+              probe.remove();
+              return {
+                palette: document.documentElement.getAttribute('data-wk-palette'),
+                mode: document.documentElement.getAttribute('data-wk-mode'),
+                bodyBg: getComputedStyle(document.body).backgroundColor,
+                primaryBg
+              };
+            });
+            const defOk = initial.palette === 'pop' && initial.mode === 'light'
+              && initial.bodyBg === 'rgb(255, 251, 240)'
+              && initial.primaryBg === 'rgb(255, 217, 61)';
+            if (!defOk) localFail = true;
+            track(defOk, 'Default look under dark OS', `No saved choice + dark OS renders ${initial.palette}/${initial.mode} (body=${initial.bodyBg}, primary=${initial.primaryBg})`);
+
+            // Switch to dark/blue, then Reset must return to pop/light/yellow even with emulated dark OS
+            await page.evaluate(() => window.Wakuframe.theme.set({ palette: 'acid', mode: 'dark', primary: 'blue' }));
+            await page.click('[data-wk-theme-panel-fab]');
+            await page.click('[data-wk-theme-panel-reset]');
+            await page.waitForFunction(() => getComputedStyle(document.body).backgroundColor === 'rgb(255, 251, 240)');
+            const afterReset = await page.evaluate(() => {
+              const probe = document.createElement('button');
+              probe.className = 'wk-btn wk-btn--primary';
+              probe.textContent = 'probe';
+              document.body.appendChild(probe);
+              const primaryBg = getComputedStyle(probe).backgroundColor;
+              probe.remove();
+              return {
+                palette: document.documentElement.getAttribute('data-wk-palette'),
+                mode: document.documentElement.getAttribute('data-wk-mode'),
+                primaryAttr: document.documentElement.getAttribute('data-wk-primary'),
+                bodyBg: getComputedStyle(document.body).backgroundColor,
+                primaryBg,
+                checkedYellow: document.querySelector('[data-wk-primary-choice="yellow"]')?.getAttribute('aria-checked')
+              };
+            });
+            const resetOk = afterReset.palette === 'pop' && afterReset.mode === 'light'
+              && !afterReset.primaryAttr
+              && afterReset.bodyBg === 'rgb(255, 251, 240)'
+              && afterReset.primaryBg === 'rgb(255, 217, 61)'
+              && afterReset.checkedYellow === 'true';
+            if (!resetOk) localFail = true;
+            track(resetOk, 'Reset restores light yellow', `Reset under dark OS returns pop/light/yellow (body=${afterReset.bodyBg}, primary=${afterReset.primaryBg}, checkedYellow=${afterReset.checkedYellow})`);
+          } catch (err) {
+            localFail = true;
+            track(false, 'Default look under dark OS', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
+          } finally {
+            await context.close();
+          }
+        }
+
+        {
           const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
           let localFail = false;
           try {
@@ -1295,9 +1361,9 @@ async function runBrowserChecks(opts) {
             await page.click('[data-wk-theme-panel-fab]');
             await page.click('[data-wk-palette-choice="candy"]');
             const switched = await page.evaluate(() => document.documentElement.getAttribute('data-wk-palette'));
-            const storageOk = consoleErrors.length === 0 && initAttr.palette === 'pop' && initAttr.mode === 'system' && switched === 'candy';
+            const storageOk = consoleErrors.length === 0 && initAttr.palette === 'pop' && initAttr.mode === 'light' && switched === 'candy';
             if (!storageOk) localFail = true;
-            track(storageOk, 'Blocked storage fallback', 'Defaults to pop/system with 0 errors and still switches live when storage throws');
+            track(storageOk, 'Blocked storage fallback', 'Defaults to pop/light with 0 errors and still switches live when storage throws');
           } catch (err) {
             localFail = true;
             track(false, 'Blocked storage fallback', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);

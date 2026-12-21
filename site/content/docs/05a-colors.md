@@ -49,13 +49,13 @@ You can control the active palette, light/dark preference, and main/secondary hu
 | Attribute | Values | Default | Effect |
 | --- | --- | --- | --- |
 | `data-wk-palette` | `pop`, `candy`, `acid` | `pop` | Selects one of the three dual-mode color palettes from `dist/themes/palettes.min.css` |
-| `data-wk-mode` | `light`, `dark`, `system` | `system` | Locks light/dark mode or follows OS `prefers-color-scheme` |
-| `data-wk-primary` | Any of the 12 hue names | Palette default | Overrides `--wk-role-primary-{fill,on-fill,ink}` with the chosen hue |
+| `data-wk-mode` | `light`, `dark`, `system` | `light` | Locks light/dark mode or explicitly follows OS `prefers-color-scheme` when set to `system` |
+| `data-wk-primary` | Any of the 12 hue names | Palette default (`yellow` for Pop Classic; Candy Pastel and Acid Mono keep their own defaults) | Overrides `--wk-role-primary-{fill,on-fill,ink}` with the chosen hue |
 | `data-wk-secondary` | Any of the 12 hue names | Palette default | Overrides `--wk-role-secondary-{fill,on-fill,ink}` with the chosen hue |
 
 ### Zero-Flash Early Boot Script (`<head>`)
 
-Load `dist/components/theme-init.min.js` (`508 B` gzip) synchronously inside `<head>` before your stylesheets so saved preferences in `localStorage` apply before first paint (wrapped in `try/catch`, falling back to `pop` + `system` when storage is blocked or private):
+Load `dist/components/theme-init.min.js` (`508 B` gzip) synchronously inside `<head>` before your stylesheets so saved preferences in `localStorage` apply before first paint (wrapped in `try/catch`, falling back to `pop` + `light` when storage is blocked or private; `mode: 'system'` remains selectable for OS-following behavior):
 
 ```html
 <!DOCTYPE html>

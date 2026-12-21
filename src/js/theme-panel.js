@@ -220,11 +220,13 @@
     if (!panel) {
       return;
     }
-    var s = state || (Wakuframe.theme ? Wakuframe.theme.get() : { palette: 'pop', mode: 'system', primary: null, secondary: null });
+    var s = state || (Wakuframe.theme ? Wakuframe.theme.get() : { palette: 'pop', mode: 'light', primary: null, secondary: null });
+    var displayPrimary = s.primary || (s.palette === 'pop' ? 'yellow' : null);
+    var displaySecondary = s.secondary || (s.palette === 'pop' ? 'pink' : null);
     updateGroupChecks(panel, '[data-wk-palette-choice]', s.palette);
     updateGroupChecks(panel, '[data-wk-mode-choice]', s.mode);
-    updateGroupChecks(panel, '[data-wk-primary-choice]', s.primary);
-    updateGroupChecks(panel, '[data-wk-secondary-choice]', s.secondary);
+    updateGroupChecks(panel, '[data-wk-primary-choice]', displayPrimary);
+    updateGroupChecks(panel, '[data-wk-secondary-choice]', displaySecondary);
   }
 
   function setOpen(open, restoreFocus) {

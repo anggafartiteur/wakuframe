@@ -126,7 +126,7 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    [data-wk-palette="candy"]:not([data-wk-mode="light"]):not([data-wk-mode="dark"]) {
+    [data-wk-palette="candy"][data-wk-mode="system"] {
       --wk-neutral-paper: #17131D;
       --wk-color-surface: #221C2A;
       --wk-color-surface-subtle: #2F2838;

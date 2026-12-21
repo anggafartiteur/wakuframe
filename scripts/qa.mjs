@@ -1789,11 +1789,13 @@ function checkBehavioralDom() {
   const afterReset = themeEnv.win.Wakuframe.theme.reset();
   assert(
     afterReset.palette === 'pop' &&
-      afterReset.mode === 'system' &&
+      afterReset.mode === 'light' &&
+      afterReset.resolvedMode === 'light' &&
       themeEnv.doc.documentElement.getAttribute('data-wk-palette') === 'pop' &&
+      themeEnv.doc.documentElement.getAttribute('data-wk-mode') === 'light' &&
       !themeEnv.doc.documentElement.hasAttribute('data-wk-primary'),
     'Wakuframe.theme.reset',
-    'theme.reset() restores pop/system defaults and clears primary/secondary overrides'
+    'theme.reset() restores pop/light defaults and clears primary/secondary overrides'
   );
 
   const blockedEnv = createMockEnvironment();

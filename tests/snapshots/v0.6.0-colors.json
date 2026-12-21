@@ -639,9 +639,9 @@
       "palette": "pop",
       "mode": "light",
       "role": "primary",
-      "fill": "#5B8DFF",
+      "fill": "#FFD93D",
       "onFill": "#111111",
-      "ink": "#4368BD"
+      "ink": "#7A681D"
     },
     {
       "palette": "pop",
@@ -687,9 +687,9 @@
       "palette": "pop",
       "mode": "dark",
       "role": "primary",
-      "fill": "#5B8DFF",
+      "fill": "#FFD93D",
       "onFill": "#111111",
-      "ink": "#82A9FF"
+      "ink": "#FFD93D"
     },
     {
       "palette": "pop",

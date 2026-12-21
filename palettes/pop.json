@@ -83,9 +83,9 @@
       },
       "roles": {
         "primary": {
-          "fill": "#5B8DFF",
+          "fill": "#FFD93D",
           "onFill": "#111111",
-          "ink": "#4368BD"
+          "ink": "#7A681D"
         },
         "secondary": {
           "fill": "#FF6FB1",
@@ -189,9 +189,9 @@
       },
       "roles": {
         "primary": {
-          "fill": "#5B8DFF",
+          "fill": "#FFD93D",
           "onFill": "#111111",
-          "ink": "#82A9FF"
+          "ink": "#FFD93D"
         },
         "secondary": {
           "fill": "#FF6FB1",

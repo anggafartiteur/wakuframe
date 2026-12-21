@@ -618,9 +618,9 @@
     --wk-role-white: var(--wk-neutral-white);
     --wk-role-paper: var(--wk-neutral-paper);
 
-    --wk-role-primary-fill: var(--wk-hue-indigo-fill);
-    --wk-role-primary-on-fill: var(--wk-hue-indigo-on-fill);
-    --wk-role-primary-ink: var(--wk-hue-indigo-ink);
+    --wk-role-primary-fill: var(--wk-hue-yellow-fill);
+    --wk-role-primary-on-fill: var(--wk-hue-yellow-on-fill);
+    --wk-role-primary-ink: var(--wk-hue-yellow-ink);
 
     --wk-role-secondary-fill: var(--wk-hue-pink-fill);
     --wk-role-secondary-on-fill: var(--wk-hue-pink-on-fill);
