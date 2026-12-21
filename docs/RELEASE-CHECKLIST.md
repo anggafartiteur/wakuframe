@@ -1,8 +1,8 @@
-# Wakuframe Pre-Release Checklist (`v0.6.3`)
+# Wakuframe Pre-Release Checklist (`v0.6.4`)
 
 Complete every section below in order before publishing a Wakuframe release to package registries, CDNs, or GitHub Releases.
 
-> **Current live install pointer policy:** Before `v0.6.3` is tagged and pushed on GitHub, all public download and CDN URLs (`releases/tag/v0.6.2` and `@v0.6.2`) point to the latest existing remote tag (`v0.6.2`). Only flip them to `@v0.6.3` after the `v0.6.3` release PR merges, CI is green on `main`, and the `v0.6.3` tag & GitHub Release exist on `origin`.
+> **Current live install pointer policy:** Before `v0.6.4` is tagged and pushed on GitHub, all public download and CDN URLs (`releases/tag/v0.6.3` and `@v0.6.3`) point to the latest existing remote tag (`v0.6.3`). Only flip them to `@v0.6.4` after the `v0.6.4` release PR merges, CI is green on `main`, and the `v0.6.4` tag & GitHub Release exist on `origin`.
 
 ---
 
@@ -92,36 +92,36 @@ Run the full build and headless Chromium QA suite after all version/documentatio
 - [ ] **Clean Working Tree Commit:** Commit release prep changes (`git status` clean, no untracked `debug.log` or temporary files).
 - [ ] **Tag & Push (only after explicit owner approval):** Run the commands below once `main` passes all checks.
 
-## Post-Approval Commands for `v0.6.3`
+## Post-Approval Commands for `v0.6.4`
 
-Run these commands from a clean `main` checkout **only after** the `release-0.6.3` PR is merged, CI is green on `main`, and explicit owner approval (`approved` or `go`) is given:
+Run these commands from a clean `main` checkout **only after** the `release-0.6.4` PR is merged, CI is green on `main`, and explicit owner approval (`approved` or `go`) is given:
 
 ```powershell
-# 1. Confirm you are on latest merged main and dist/ reports 0.6.3
+# 1. Confirm you are on latest merged main and dist/ reports 0.6.4
 git checkout main
 git pull --ff-only origin main
 git status --short
 
 # 2. Create and push the annotated release tag
-git tag -a v0.6.3 -m "Release v0.6.3"
-git push origin v0.6.3
+git tag -a v0.6.4 -m "Release v0.6.4"
+git push origin v0.6.4
 
 # 3. Package archive ensuring top-level path starts with dist/ and verify contents
-tar -a -c -f wakuframe-v0.6.3-dist.zip dist LICENSE README.md THIRD-PARTY-NOTICES.md CHANGELOG.md
-tar -tf wakuframe-v0.6.3-dist.zip | Select-Object -First 10
+tar -a -c -f wakuframe-v0.6.4-dist.zip dist LICENSE README.md THIRD-PARTY-NOTICES.md CHANGELOG.md
+tar -tf wakuframe-v0.6.4-dist.zip | Select-Object -First 10
 
 # 4. Create the GitHub Release with dist archive attached, then remove local zip
-gh release create v0.6.3 wakuframe-v0.6.3-dist.zip --title "Wakuframe v0.6.3" --generate-notes
-Remove-Item wakuframe-v0.6.3-dist.zip
+gh release create v0.6.4 wakuframe-v0.6.4-dist.zip --title "Wakuframe v0.6.4" --generate-notes
+Remove-Item wakuframe-v0.6.4-dist.zip
 ```
 
-### Install Snippets to Flip from `@v0.6.2` to `@v0.6.3` Once the Tag Exists
+### Install Snippets to Flip from `@v0.6.3` to `@v0.6.4` Once the Tag Exists
 
-After `v0.6.3` is tagged and the GitHub Release is published, update these files from `v0.6.2` -> `v0.6.3` in a follow-up PR and rebuild the static site (`node scripts/site.mjs`):
+After `v0.6.4` is tagged and the GitHub Release is published, update these files from `v0.6.3` -> `v0.6.4` in a follow-up PR and rebuild the static site (`node scripts/site.mjs`):
 
-1. `scripts/site.mjs`: update `const PUBLISHED_TAG = 'v0.6.2';` -> `'v0.6.3'`.
-2. `README.md`: jsDelivr CSS/JS `@v0.6.2` URLs and GitHub Releases `@v0.6.2` links.
-3. `site/content/docs/01-introduction.md`, `02-quick-start.md`, `03-installation.md`, and `docs/INSTALLATION.md`: Release links and jsDelivr `@v0.6.2` URLs.
-4. `integrations/cdn/README.md`: pinned `@v0.6.2` CDN URLs.
-5. `scripts/qa-site.mjs`: update untagged-ref regex to disallow `@v0.6.2` once `@v0.6.3` is live.
+1. `scripts/site.mjs`: update `const PUBLISHED_TAG = 'v0.6.3';` -> `'v0.6.4'`.
+2. `README.md`: jsDelivr CSS/JS `@v0.6.3` URLs and GitHub Releases `@v0.6.3` links.
+3. `site/content/docs/01-introduction.md`, `02-quick-start.md`, `03-installation.md`, and `docs/INSTALLATION.md`: Release links and jsDelivr `@v0.6.3` URLs.
+4. `integrations/cdn/README.md`: pinned `@v0.6.3` CDN URLs.
+5. `scripts/qa-site.mjs`: update untagged-ref regex to disallow `@v0.6.3` once `@v0.6.4` is live.
 6. Rebuild site (`node scripts/site.mjs`), run `node scripts/qa-site.mjs --tier0`, open PR, merge after CI, and verify every pinned install URL returns HTTP `200`.

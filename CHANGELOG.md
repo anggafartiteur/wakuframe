@@ -2,6 +2,16 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.6.4] - 2026-12-21
+
+### Changed
+- **Focused Landing Page & Inline Theme Studio:** Moved **Make it yours** directly beneath the hero with inline palette, light/dark/system, and main/secondary color controls beside a live admin preview (synced in both directions with the floating panel), a **Copy settings** button that outputs only non-default `<html>` attributes, and a **Make your own palette** link. Replaced the group cards in **What you get** with 4 curated manifest examples (`input`, `checkbox-radio`, `tabs`, `progress`).
+- **Public Claims & Navigation Cleanup:** Replaced the landing hero badge with a link to the changelog showing `v<version> · Updated <Mon D, YYYY>` from `wakuframe.config.json`, removed public testing/verification claims, clean-room phrasing, numeric asset counts, and `MIT` copy from non-technical pages, removed the landing **Mobile & accessibility** and **Status & roadmap** sections, removed `Roadmap` from nav/footer and `Known Issues` from footers, and turned `/roadmap/` into a `noindex` redirect stub to `/blog/`.
+- **Plain Browser Support Docs:** Replaced the browser verification matrix in `docs/accessibility-browsers/` with a plain **Browser support** section and limited featured site install guides to CDN, release download, Plain HTML, Laravel, Vite, and Django.
+
+### Added
+- **`Wakuframe.themePanel.mount(container)`:** Added inline mounting support in `src/js/theme-panel.js` (auto-mounting `[data-wk-theme-panel-inline]` containers) with matching TypeScript definitions in `dist/wakuframe.d.ts` and logical-property `.wk-theme-panel-inline` styles.
+
 ## [0.6.3] - 2026-12-21
 
 ### Changed

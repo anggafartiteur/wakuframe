@@ -1,6 +1,6 @@
 ---
 title: Changelog & Versioning
-description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.5.0 releases.
+description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.6.4 releases.
 group: Reference
 order: 12
 slug: changelog-versioning
@@ -10,11 +10,20 @@ slug: changelog-versioning
 
 Wakuframe follows Semantic Versioning (`0.MINOR.PATCH` while pre-1.0) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) formatting in [CHANGELOG.md]({{root}}CHANGELOG.md).
 
-- **Pre-1.0 status (`v0.5.0`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
+- **Pre-1.0 status (`v0.6.4`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
 - **API stability surface:** Within a `0.x` minor series (and across `1.x+` major releases), public `.wk-*` class names, semantic `--wk-*` tokens, `data-wk-*` attribute hooks, `window.Wakuframe` methods, and `wk:*` custom event names are treated as public API and will not be changed without a deprecation notice in `CHANGELOG.md`.
-- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.5.0`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
+- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.6.4`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
 
 ## Release Summary
+
+### `v0.6.4` (2026-12-21)
+
+- **Focused Landing Page & Inline Theme Studio:** Added `Wakuframe.themePanel.mount(container)` (`[data-wk-theme-panel-inline]`) synced with the floating dialog, a live admin preview beside the inline controls, `Copy settings` (emitting only non-default `<html>` attributes), and 4 curated manifest examples (`input`, `checkbox-radio`, `tabs`, `progress`).
+- **Public Claims Cleanup:** Hero badge shows `v<version> · Updated <Mon D, YYYY>` linking to this page; removed public testing/count/clean-room/`MIT` claims, `Mobile & accessibility`, `Status & roadmap`, `/roadmap/` (redirect stub to `/blog/`), `Roadmap` nav/footer links, and `Known Issues` footer links. Replaced the browser matrix on `Accessibility & Browsers` with a plain **Browser support** section.
+
+### `v0.6.3` (2026-12-21)
+
+- **Light Yellow Default Look & English-Only Site:** Default state switched to Pop Classic light mode with yellow primary (`System` stays selectable), removed Indonesian public site pages (keeping 9 `/id/` redirect stubs; kit `STRINGS.id` intact), and reworked the landing hero CTAs.
 
 ### `v0.5.0` (2026-12-15)
 
