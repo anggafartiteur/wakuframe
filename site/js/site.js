@@ -386,6 +386,10 @@
           groups[j].removeAttribute('open');
         }
       }
+      var submenu = menu.querySelector('[data-wk-demo-submenu]');
+      if (submenu && q && visibleTotal > 0) {
+        submenu.setAttribute('open', '');
+      }
       if (emptyMsg) {
         emptyMsg.hidden = visibleTotal > 0;
       }

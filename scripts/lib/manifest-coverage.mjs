@@ -141,9 +141,9 @@ export function checkManifestCoverage(options = {}) {
     errors.push(`components.json must have exactly 4 entries with "landing": true (found ${landingEntries.length})`);
   } else {
     for (const entry of landingEntries) {
-      const html = entry?.variants?.[0]?.html;
+      const html = entry?.landingPreview || entry?.variants?.[0]?.html;
       if (typeof html !== 'string' || !html.trim()) {
-        errors.push(`Landing entry "${entry.id}" is missing non-empty variants[0].html`);
+        errors.push(`Landing entry "${entry.id}" is missing non-empty landingPreview or variants[0].html`);
       }
     }
   }

@@ -2,11 +2,12 @@
 
 @layer components {
 .wk-site-skip {
-  position: absolute;
+  position: fixed;
   inset-inline-start: var(--wk-space-4);
   inset-block-start: var(--wk-space-2);
   z-index: var(--wk-z-toast);
   transform: translateY(-200%);
+  transition: none;
   display: inline-flex;
   align-items: center;
   min-height: var(--wk-touch-target);
@@ -19,7 +20,8 @@
   text-decoration: none;
 }
 
-.wk-site-skip:focus {
+.wk-site-skip:focus,
+.wk-site-skip:focus-visible {
   transform: translateY(0);
 }
 

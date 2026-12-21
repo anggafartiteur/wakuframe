@@ -48,7 +48,6 @@
         <ul class="wk-site-nav-links">
             <li><a class="wk-site-nav-link wk-site-nav-link--active" href="index.html" aria-current="page">Home</a></li>
             <li><a class="wk-site-nav-link" href="demo/index.html">Demo</a></li>
-            <li><a class="wk-site-nav-link" href="demo/start/overview/index.html">Components</a></li>
             <li><a class="wk-site-nav-link" href="docs/index.html">Docs</a></li>
             <li><a class="wk-site-nav-link" href="blog/index.html">Blog</a></li>
             <li><a class="wk-site-nav-link" href="support/index.html">Support</a></li>
@@ -94,7 +93,7 @@
               </a>
               <a class="wk-btn wk-btn--lg wk-btn--secondary" href="demo/index.html">
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
-                <span>View live demo</span>
+                <span>Demo hub</span>
               </a>
               <button type="button" class="wk-btn wk-btn--lg wk-btn--outline" data-wk-theme-panel-open aria-haspopup="dialog" aria-controls="wk-theme-panel" aria-expanded="false">
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
@@ -260,31 +259,68 @@
         <div class="wk-landing-curated wk-mb-6">
           <article class="wk-card wk-landing-group-card">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">Text fields &amp; messages</h3>
+              <h3 class="wk-card-title">Forms &amp; validation</h3>
               <a class="wk-btn wk-btn--sm wk-btn--secondary" href="demo/forms/input/index.html">
                 <span>Open</span>
                 <svg class="wk-icon wk-rtl-flip" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg>
               </a>
             </header>
             <div class="wk-card-body wk-flex wk-flex-col wk-gap-4">
-              <p class="wk-text-sm wk-text-muted wk-mb-0">Clean inputs with helper notes, prefixes, and clear success or error feedback.</p>
+              <p class="wk-text-sm wk-text-muted wk-mb-0">Inputs, addons, helper notes, and clear valid or error states ready for any backend.</p>
               <div class="wk-landing-preview">
                 <div class="wk-form">
-  <div class="wk-field">
-    <label class="wk-label wk-label--required" for="wk-demo-in-name">Project name</label>
-    <input id="wk-demo-in-name" class="wk-input" type="text" placeholder="Wakuframe Admin" aria-describedby="wk-demo-in-help">
-    <span id="wk-demo-in-help" class="wk-help">Shown in the sidebar brand area.</span>
+  <div class="wk-field wk-field--valid">
+    <label class="wk-label wk-label--required" for="wk-land-email">Work email</label>
+    <input id="wk-land-email" class="wk-input" type="email" value="admin@wakuteka.example" readonly>
+    <p class="wk-feedback wk-feedback--valid">Looks good and available.</p>
   </div>
-  <div class="wk-field">
-    <label class="wk-label" for="wk-demo-in-handle">Handle</label>
+  <div class="wk-field wk-field--invalid">
+    <label class="wk-label wk-label--required" for="wk-land-slug">Workspace slug</label>
     <div class="wk-input-group">
-      <span class="wk-input-addon">@</span>
-      <input id="wk-demo-in-handle" class="wk-input" type="text" placeholder="wakuteka">
+      <span class="wk-input-addon">app/</span>
+      <input id="wk-land-slug" class="wk-input" type="text" value="invalid slug" readonly>
+    </div>
+    <p class="wk-feedback wk-feedback--invalid">Use letters, numbers, or dashes only.</p>
+  </div>
+  <div class="wk-flex wk-flex-wrap wk-gap-2">
+    <button type="button" class="wk-btn wk-btn--sm wk-btn--primary">Save changes</button>
+    <button type="button" class="wk-btn wk-btn--sm wk-btn--secondary">Cancel</button>
+  </div>
+</div>
+              </div>
+            </div>
+          </article>
+          <article class="wk-card wk-landing-group-card">
+            <header class="wk-card-header">
+              <h3 class="wk-card-title">Summary cards</h3>
+              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="demo/data-display/stat-card/index.html">
+                <span>Open</span>
+                <svg class="wk-icon wk-rtl-flip" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg>
+              </a>
+            </header>
+            <div class="wk-card-body wk-flex wk-flex-col wk-gap-4">
+              <p class="wk-text-sm wk-text-muted wk-mb-0">Highlight key numbers, status badges, and trend indicators in a balanced row.</p>
+              <div class="wk-landing-preview">
+                <div class="wk-grid wk-grid-cols-2 wk-gap-3">
+  <div class="wk-stat-card">
+    <div class="wk-stat-header">
+      <span class="wk-stat-label">Active Users</span>
+      <span class="wk-stat-icon" aria-hidden="true"><svg class="wk-icon"><use href="#wk-icon-user"></use></svg></span>
+    </div>
+    <div class="wk-stat-value">4,280</div>
+    <div class="wk-stat-footer">
+      <span class="wk-stat-delta wk-stat-delta--up">+12.4% this month</span>
     </div>
   </div>
-  <div class="wk-field">
-    <label class="wk-label" for="wk-demo-in-notes">Notes</label>
-    <textarea id="wk-demo-in-notes" class="wk-textarea" rows="3" placeholder="Add optional release details..."></textarea>
+  <div class="wk-stat-card">
+    <div class="wk-stat-header">
+      <span class="wk-stat-label">Revenue</span>
+      <span class="wk-badge wk-badge--success">Paid</span>
+    </div>
+    <div class="wk-stat-value">$28.9K</div>
+    <div class="wk-stat-footer">
+      <span class="wk-stat-delta wk-stat-delta--up">+6.1% vs last week</span>
+    </div>
   </div>
 </div>
               </div>
@@ -292,82 +328,82 @@
           </article>
           <article class="wk-card wk-landing-group-card">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">Checkboxes &amp; radios</h3>
-              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="demo/forms/checkbox-radio/index.html">
+              <h3 class="wk-card-title">Data tables</h3>
+              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="demo/data-display/table/index.html">
                 <span>Open</span>
                 <svg class="wk-icon wk-rtl-flip" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg>
               </a>
             </header>
             <div class="wk-card-body wk-flex wk-flex-col wk-gap-4">
-              <p class="wk-text-sm wk-text-muted wk-mb-0">Bold choices that stay easy to spot and comfortable to tap on phones.</p>
+              <p class="wk-text-sm wk-text-muted wk-mb-0">Scan orders, records, or users with clear status badges and row actions.</p>
               <div class="wk-landing-preview">
-                <div class="wk-check-group">
-  <label class="wk-check" for="wk-demo-chk-1">
-    <input id="wk-demo-chk-1" class="wk-checkbox" type="checkbox" checked>
-    <span>Enable audit logs</span>
-  </label>
-  <label class="wk-check" for="wk-demo-chk-2">
-    <input id="wk-demo-chk-2" class="wk-checkbox" type="checkbox">
-    <span>Send weekly digest</span>
-  </label>
-  <label class="wk-check wk-check--disabled" for="wk-demo-chk-3">
-    <input id="wk-demo-chk-3" class="wk-checkbox" type="checkbox" disabled>
-    <span>Locked legacy flag</span>
-  </label>
+                <div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped wk-table--hover">
+    <thead>
+      <tr>
+        <th scope="col">Order</th>
+        <th scope="col">Customer</th>
+        <th scope="col">Status</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="wk-font-mono wk-text-xs">#1042</td>
+        <td>Nadia Park</td>
+        <td><span class="wk-badge wk-badge--success">Shipped</span></td>
+        <td><a class="wk-btn wk-btn--sm wk-btn--outline" href="#components">View</a></td>
+      </tr>
+      <tr>
+        <td class="wk-font-mono wk-text-xs">#1043</td>
+        <td>Bima Pratama</td>
+        <td><span class="wk-badge wk-badge--warning">Pending</span></td>
+        <td><a class="wk-btn wk-btn--sm wk-btn--outline" href="#components">Edit</a></td>
+      </tr>
+      <tr>
+        <td class="wk-font-mono wk-text-xs">#1044</td>
+        <td>Hana Sato</td>
+        <td><span class="wk-badge wk-badge--info">Review</span></td>
+        <td><a class="wk-btn wk-btn--sm wk-btn--outline" href="#components">View</a></td>
+      </tr>
+    </tbody>
+  </table>
 </div>
               </div>
             </div>
           </article>
           <article class="wk-card wk-landing-group-card">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">Progress bars</h3>
-              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="demo/feedback/progress/index.html">
+              <h3 class="wk-card-title">Contextual alerts</h3>
+              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="demo/feedback/alert/index.html">
                 <span>Open</span>
                 <svg class="wk-icon wk-rtl-flip" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg>
               </a>
             </header>
             <div class="wk-card-body wk-flex wk-flex-col wk-gap-4">
-              <p class="wk-text-sm wk-text-muted wk-mb-0">Simple bars for uploads, setup steps, or task completion.</p>
+              <p class="wk-text-sm wk-text-muted wk-mb-0">High-contrast info, success, warning, and danger banners that stand out immediately.</p>
               <div class="wk-landing-preview">
-                <div class="wk-flex wk-flex-col wk-gap-4">
-  <div class="wk-progress wk-progress--sm" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress">
-    <div class="wk-progress-bar wk-progress-bar--info wk-progress-bar--40"></div>
+                <div class="wk-flex wk-flex-col wk-gap-3">
+  <div class="wk-alert wk-alert--success" role="status">
+    <span class="wk-alert-icon" aria-hidden="true"><svg class="wk-icon"><use href="#wk-icon-check-circle"></use></svg></span>
+    <div class="wk-alert-body">
+      <p class="wk-alert-title">Changes saved</p>
+      <p class="wk-alert-desc wk-mb-0">Your workspace settings are now up to date.</p>
+    </div>
   </div>
-  <div class="wk-progress" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Build progress">
-    <div class="wk-progress-bar wk-progress-bar--primary wk-progress-bar--65"></div>
+  <div class="wk-alert wk-alert--warning" role="status">
+    <span class="wk-alert-icon" aria-hidden="true"><svg class="wk-icon"><use href="#wk-icon-alert-triangle"></use></svg></span>
+    <div class="wk-alert-body">
+      <p class="wk-alert-title">Action needed</p>
+      <p class="wk-alert-desc wk-mb-0">Review pending invites before publishing.</p>
+    </div>
   </div>
-  <div class="wk-progress wk-progress--lg" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Storage used">
-    <div class="wk-progress-bar wk-progress-bar--success wk-progress-bar--90">90%</div>
-  </div>
-</div>
-              </div>
-            </div>
-          </article>
-          <article class="wk-card wk-landing-group-card">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">Tabbed sections</h3>
-              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="demo/navigation/tabs/index.html">
-                <span>Open</span>
-                <svg class="wk-icon wk-rtl-flip" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg>
-              </a>
-            </header>
-            <div class="wk-card-body wk-flex wk-flex-col wk-gap-4">
-              <p class="wk-text-sm wk-text-muted wk-mb-0">Switch between views inside a card without leaving the page.</p>
-              <div class="wk-landing-preview">
-                <div class="wk-tabs" data-wk-tabs>
-  <div class="wk-tab-list" role="tablist" aria-label="Account sections">
-    <button type="button" class="wk-tab wk-tab--active" role="tab" id="wk-demo-tab-overview" aria-selected="true" aria-controls="wk-demo-panel-overview">Overview</button>
-    <button type="button" class="wk-tab" role="tab" id="wk-demo-tab-audit" aria-selected="false" aria-controls="wk-demo-panel-audit" tabindex="-1">Audit</button>
-    <button type="button" class="wk-tab" role="tab" id="wk-demo-tab-webhooks" aria-selected="false" aria-controls="wk-demo-panel-webhooks" tabindex="-1">Webhooks</button>
-  </div>
-  <div class="wk-tab-panel" role="tabpanel" id="wk-demo-panel-overview" aria-labelledby="wk-demo-tab-overview">
-    <p class="wk-m-0">Summary activity and active members for this workspace.</p>
-  </div>
-  <div class="wk-tab-panel" role="tabpanel" id="wk-demo-panel-audit" aria-labelledby="wk-demo-tab-audit" hidden>
-    <p class="wk-m-0">Recent sign-ins, config changes, and role updates.</p>
-  </div>
-  <div class="wk-tab-panel" role="tabpanel" id="wk-demo-panel-webhooks" aria-labelledby="wk-demo-tab-webhooks" hidden>
-    <p class="wk-m-0">Configured endpoints and recent delivery codes.</p>
+  <div class="wk-alert wk-alert--danger" role="alert">
+    <span class="wk-alert-icon" aria-hidden="true"><svg class="wk-icon"><use href="#wk-icon-alert-triangle"></use></svg></span>
+    <div class="wk-alert-body">
+      <p class="wk-alert-title">Connection lost</p>
+      <p class="wk-alert-desc wk-mb-0">Could not reach the server. Please try again.</p>
+    </div>
   </div>
 </div>
               </div>
@@ -472,21 +508,20 @@
           </div>
         </div>
 
-        <div class="wk-grid wk-grid-cols-2 wk-gap-6">
-          <div class="wk-card">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">3. Plain HTML Copy (dist/)</h3>
-              <span class="wk-badge wk-badge--success">dist/</span>
-            </header>
-            <div class="wk-card-body">
-              <div class="wk-code-block">
-                <div class="wk-code-header">
-                  <span class="wk-code-title">HTML · Minimal Starter Template</span>
-                  <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
-                    <span data-wk-copy-label>Copy</span>
-                  </button>
-                </div>
-                <pre class="wk-code-pre"><code>&lt;!DOCTYPE html&gt;
+        <div class="wk-card">
+          <header class="wk-card-header">
+            <h3 class="wk-card-title">3. Plain HTML Copy (dist/)</h3>
+            <span class="wk-badge wk-badge--success">dist/</span>
+          </header>
+          <div class="wk-card-body">
+            <div class="wk-code-block">
+              <div class="wk-code-header">
+                <span class="wk-code-title">HTML · Minimal Starter Template</span>
+                <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+                  <span data-wk-copy-label>Copy</span>
+                </button>
+              </div>
+              <pre class="wk-code-pre"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en" data-wk-theme="default"&gt;
 &lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
@@ -499,24 +534,8 @@
   &lt;script src="dist/wakuframe.min.js" defer&gt;&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-              </div>
             </div>
           </div>
-
-          <article class="wk-card">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">Package Registry Status (Not Yet Published)</h3>
-              <span class="wk-badge wk-badge--warning">Coming Soon</span>
-            </header>
-            <div class="wk-card-body">
-              <p class="wk-mb-3">Do not run registry install commands yet — the following packages are coming soon and not yet published:</p>
-              <ul class="wk-site-list">
-                <li>npm (wakuframe) — Coming soon (not yet published to npmjs.com)</li>
-                <li>Packagist (wakuframe/wakuframe-php) — Coming soon (not yet published to Packagist)</li>
-                <li>PyPI (wakuframe-static) — Coming soon (not yet published to PyPI)</li>
-              </ul>
-            </div>
-          </article>
         </div>
       </div>
     </section>

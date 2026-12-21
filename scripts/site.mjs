@@ -267,7 +267,6 @@ function renderLayout(opts) {
 
   const homeHref = `${relRoot}index.html`;
   const demoHref = `${relRoot}demo/index.html`;
-  const componentsHref = `${relRoot}demo/start/overview/index.html`;
   const docsHref = `${relRoot}docs/index.html`;
   const blogHref = `${relRoot}blog/index.html`;
   const supportHref = `${relRoot}support/index.html`;
@@ -276,7 +275,6 @@ function renderLayout(opts) {
   const navItems = [
     { key: 'home', label: labels.home, href: homeHref },
     { key: 'demo', label: labels.demo, href: demoHref },
-    { key: 'components', label: labels.components, href: componentsHref },
     { key: 'docs', label: labels.docs, href: docsHref },
     { key: 'blog', label: labels.blog, href: blogHref },
     { key: 'support', label: labels.supportNav, href: supportHref }
@@ -471,7 +469,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
         heroKicker: `v${cfg.version} · Updated ${releaseDateLabel}`,
         heroTitle: 'Bold, high-contrast neo-brutalist admin UI ready to drop in.',
         heroDesc: 'Built with plain HTML, CSS, and JavaScript — thick ink borders, flat color blocks, and ready-made layouts, forms, and tables for any backend or static page.',
-        heroCtaDemo: 'View live demo',
+        heroCtaDemo: 'Demo hub',
         heroCtaStart: 'Get started',
         heroCtaSupport: 'Support on Trakteer',
         shotLabel: 'pages/dashboard.html · 1024×768',
@@ -727,7 +725,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
           ${demoEntries
             .filter((entry) => entry.landing === true)
             .map((entry) => {
-              const rawHtml = String(entry.variants?.[0]?.html || '');
+              const rawHtml = String(entry.landingPreview || entry.variants?.[0]?.html || '');
               const previewHtml = rawHtml
                 .replace(/\.\.\/\.\.\/\.\.\//g, relRoot)
                 .replace(/#wk-demo-main/g, '#components');
@@ -835,37 +833,22 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
           </div>
         </div>
 
-        <div class="wk-grid wk-grid-cols-2 wk-gap-6">
-          <div class="wk-card">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">${escapeHtml(copyText.installHtmlTitle)}</h3>
-              <span class="wk-badge wk-badge--success">dist/</span>
-            </header>
-            <div class="wk-card-body">
-              <div class="wk-code-block">
-                <div class="wk-code-header">
-                  <span class="wk-code-title">${escapeHtml(copyText.installHtmlCodeTitle)}</span>
-                  <button type="button" class="wk-copy-btn" data-wk-copied-label="${escapeHtml(copyText.copiedBtn)}">
-                    <span data-wk-copy-label>${escapeHtml(copyText.copyBtn)}</span>
-                  </button>
-                </div>
-                <pre class="wk-code-pre"><code>${plainHtmlSnippet}</code></pre>
+        <div class="wk-card">
+          <header class="wk-card-header">
+            <h3 class="wk-card-title">${escapeHtml(copyText.installHtmlTitle)}</h3>
+            <span class="wk-badge wk-badge--success">dist/</span>
+          </header>
+          <div class="wk-card-body">
+            <div class="wk-code-block">
+              <div class="wk-code-header">
+                <span class="wk-code-title">${escapeHtml(copyText.installHtmlCodeTitle)}</span>
+                <button type="button" class="wk-copy-btn" data-wk-copied-label="${escapeHtml(copyText.copiedBtn)}">
+                  <span data-wk-copy-label>${escapeHtml(copyText.copyBtn)}</span>
+                </button>
               </div>
+              <pre class="wk-code-pre"><code>${plainHtmlSnippet}</code></pre>
             </div>
           </div>
-
-          <article class="wk-card">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">${escapeHtml(copyText.registryTitle)}</h3>
-              <span class="wk-badge wk-badge--warning">Coming Soon</span>
-            </header>
-            <div class="wk-card-body">
-              <p class="wk-mb-3">${escapeHtml(copyText.registryNote)}</p>
-              <ul class="wk-site-list">
-                ${copyText.registryItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n                ')}
-              </ul>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -982,10 +965,14 @@ function renderDemoHubPage(cfg, _lang, relRoot) {
           <span class="wk-site-kicker">${escapeHtml(copyText.kicker)}</span>
           <h1>${escapeHtml(copyText.title)}</h1>
           <p class="wk-site-lead">${escapeHtml(copyText.lead)}</p>
-          <div>
+          <div class="wk-flex wk-flex-wrap wk-gap-3">
             <a class="wk-btn wk-btn--secondary" href="${escapeHtml(landingHref)}">
               ${icon('chevron-left')}
               <span>${escapeHtml(copyText.backBtn)}</span>
+            </a>
+            <a class="wk-btn wk-btn--primary" href="${relRoot}pages/dashboard.html">
+              ${icon('dashboard')}
+              <span>View live demo</span>
             </a>
           </div>
         </div>
@@ -2589,37 +2576,73 @@ function loadComponentsManifest() {
   return { manifest, groups, orderedEntries };
 }
 
-function renderDemoSidebarGroups(groups, orderedEntries, activeOut, relRoot) {
-  const activeEntry = orderedEntries.find((e) => e.out === activeOut) || null;
-  const activeGroupId = activeEntry ? activeEntry.group : 'start';
-  return groups.map((grp) => {
+function renderComponentsSubmenuHtml(groups, orderedEntries, activeOut, relRoot, includeDemoComment = false) {
+  const activeEntry = activeOut ? orderedEntries.find((e) => e.out === activeOut) || null : null;
+  const activeGroupId = activeEntry ? activeEntry.group : null;
+  const submenuOpen = Boolean(activeEntry);
+
+  const groupsHtml = groups.map((grp) => {
     const grpEntries = orderedEntries.filter((e) => e.group === grp.id);
-    const isOpen = grp.id === activeGroupId || grp.id === 'start';
+    const isGroupOpen = grp.id === activeGroupId;
     const itemsHtml = grpEntries.map((entry) => {
       const isCurrent = entry.out === activeOut;
       const cls = isCurrent ? 'wk-nav-link wk-nav-link--active' : 'wk-nav-link';
       const currentAttr = isCurrent ? ' aria-current="page"' : '';
       const searchText = `${entry.name} ${grp.name} ${entry.description} ${(entry.classes || []).join(' ')}`.toLowerCase();
       return `<li data-wk-demo-menu-item data-wk-demo-search="${escapeHtml(searchText)}">
-                <a href="${relRoot}${entry.out}" class="${cls}"${currentAttr}>
-                  <span class="wk-nav-text">${escapeHtml(entry.name)}</span>
-                </a>
-              </li>`;
-    }).join('\n              ');
-    return `<details class="wk-demo-group-details" data-wk-demo-group${isOpen ? ' open' : ''}>
-              <summary class="wk-demo-group-summary">${escapeHtml(grp.name)}</summary>
-              <ul class="wk-nav-list">
-                ${itemsHtml}
-              </ul>
-            </details>`;
-  }).join('\n            ');
+                      <a href="${relRoot}${entry.out}" class="${cls}"${currentAttr}>
+                        <span class="wk-nav-text">${escapeHtml(entry.name)}</span>
+                      </a>
+                    </li>`;
+    }).join('\n                    ');
+    return `<details class="wk-nav-subgroup" data-wk-demo-group${isGroupOpen ? ' open' : ''}>
+                  <summary class="wk-nav-subgroup-summary">
+                    <span>${escapeHtml(grp.name)}</span>
+                    <svg class="wk-icon wk-nav-submenu-caret wk-rtl-flip" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg>
+                  </summary>
+                  <ul class="wk-nav-subgroup-list">
+                    ${itemsHtml}
+                  </ul>
+                </details>`;
+  }).join('\n                ');
+
+  const commentLine = includeDemoComment ? '\n              <!-- Demo navigation: safe to delete in a real project. -->' : '';
+  return `${commentLine}
+              <details class="wk-nav-submenu" data-wk-demo-submenu${submenuOpen ? ' open' : ''}>
+                <summary class="wk-nav-submenu-summary">
+                  ${icon('components')}
+                  <span class="wk-nav-text">Components</span>
+                  <svg class="wk-icon wk-nav-submenu-caret wk-rtl-flip" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg>
+                </summary>
+                <div class="wk-nav-submenu-body">
+                  ${groupsHtml}
+                </div>
+              </details>`;
+}
+
+function syncDemoPagesMenu(groups, orderedEntries) {
+  const submenuHtml = renderComponentsSubmenuHtml(groups, orderedEntries, '', '../', true);
+  const blockRe = /<!-- wk-demo-components-menu:start -->[\s\S]*?<!-- wk-demo-components-menu:end -->/;
+  const replacement = `<!-- wk-demo-components-menu:start -->${submenuHtml}\n              <!-- wk-demo-components-menu:end -->`;
+  const synced = [];
+  for (const rel of ['pages/dashboard.html', 'pages/list.html', 'pages/form.html']) {
+    const abs = path.join(ROOT_DIR, rel);
+    if (!fs.existsSync(abs)) continue;
+    const raw = fs.readFileSync(abs, 'utf8');
+    if (!blockRe.test(raw)) {
+      throw new Error(`Missing wk-demo-components-menu markers in ${rel}`);
+    }
+    const next = raw.replace(blockRe, replacement);
+    synced.push(writeOutput(rel, next));
+  }
+  return synced;
 }
 
 function renderDemoComponentPage(opts) {
   const { cfg, entry, prevEntry, nextEntry, groups, orderedEntries, relRoot } = opts;
   const canonicalUrl = `${SITE_BASE_URL}/${entry.canonicalPath}`.replace(/\/index\.html$/, '/');
   const ogImageUrl = `${SITE_BASE_URL}/assets/site/og-wakuframe.png`;
-  const sidebarGroupsHtml = renderDemoSidebarGroups(groups, orderedEntries, entry.out, relRoot);
+  const componentsSubmenuHtml = renderComponentsSubmenuHtml(groups, orderedEntries, entry.out, relRoot, false);
 
   const variantBlocks = (entry.variants || []).map((v, idx) => {
     const rawHtml = String(v.html || '');
@@ -2678,11 +2701,11 @@ function renderDemoComponentPage(opts) {
   <link rel="stylesheet" href="${relRoot}assets/site/site.css">
 </head>
 <body data-wk-site-root="${relRoot}">
-  <a href="#wk-demo-main" class="wk-skip-link">Skip to main content</a>
+  <a href="#wk-demo-main" class="wk-site-skip">Skip to main content</a>
   <div class="wk-shell">
-    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Component navigation">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Primary navigation">
       <div class="wk-sidebar-brand">
-        <a href="${relRoot}index.html" class="wk-brand-link">
+        <a href="${relRoot}pages/dashboard.html" class="wk-brand-link">
           <span class="wk-brand-mark">${escapeHtml(cfg.brandShort)}</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name">${escapeHtml(cfg.brandName)}</strong>
@@ -2697,8 +2720,23 @@ function renderDemoComponentPage(opts) {
         <label class="wk-sr-only" for="wk-demo-menu-filter">Filter components</label>
         <input id="wk-demo-menu-filter" type="search" class="wk-input wk-demo-filter" placeholder="Filter components..." data-wk-demo-filter autocomplete="off">
       </div>
-      <nav class="wk-sidebar-nav" aria-label="Component groups" data-wk-demo-menu>
-        ${sidebarGroupsHtml}
+      <nav class="wk-sidebar-nav" aria-label="Sidebar navigation" data-wk-demo-menu>
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Workspace</span>
+          <ul class="wk-nav-list">
+            <li><a href="${relRoot}pages/dashboard.html" class="wk-nav-link">${icon('dashboard')}<span class="wk-nav-text">Dashboard</span></a></li>
+            <li><a href="${relRoot}pages/list.html" class="wk-nav-link">${icon('list')}<span class="wk-nav-text">Data List</span></a></li>
+            <li><a href="${relRoot}pages/form.html" class="wk-nav-link">${icon('form')}<span class="wk-nav-text">Forms</span></a></li>
+            <li>${componentsSubmenuHtml}</li>
+          </ul>
+        </div>
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Standalone</span>
+          <ul class="wk-nav-list">
+            <li><a href="${relRoot}pages/login.html" class="wk-nav-link">${icon('login')}<span class="wk-nav-text">Login</span></a></li>
+            <li><a href="${relRoot}pages/404.html" class="wk-nav-link">${icon('alert-triangle')}<span class="wk-nav-text">404 Error</span></a></li>
+          </ul>
+        </div>
         <p class="wk-demo-filter-empty" data-wk-demo-filter-empty hidden>No matching components.</p>
       </nav>
     </aside>
@@ -2865,7 +2903,7 @@ function generateShowcaseIndexPage(cfg, groups, orderedEntries) {
             <li><a href="dashboard.html" class="wk-nav-link">${icon('dashboard')}<span class="wk-nav-text">Dashboard</span></a></li>
             <li><a href="list.html" class="wk-nav-link">${icon('list')}<span class="wk-nav-text">Data List</span></a></li>
             <li><a href="form.html" class="wk-nav-link">${icon('form')}<span class="wk-nav-text">Forms</span></a></li>
-            <li><a href="showcase.html" class="wk-nav-link wk-nav-link--active" aria-current="page">${icon('components')}<span class="wk-nav-text">Showcase</span></a></li>
+            <li>${renderComponentsSubmenuHtml(groups, orderedEntries, '', relRoot, true)}</li>
           </ul>
         </div>
         <div class="wk-nav-group">
@@ -3238,6 +3276,7 @@ async function main() {
     written.push(writeOutput(entry.out, html));
   }
   written.push(generateShowcaseIndexPage(cfg, demoGroups, demoEntries));
+  written.push(...syncDemoPagesMenu(demoGroups, demoEntries));
 
   const searchIndexJs = `window.WAKUFRAME_SEARCH_INDEX = ${JSON.stringify(searchIndex, null, 2)};\n`;
   written.push(writeOutput('assets/site/search-index.js', searchIndexJs));

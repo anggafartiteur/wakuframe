@@ -803,7 +803,8 @@ async function checkJsSyntax() {
     'dist/components/forms.css',
     'dist/components/data-display.css',
     'dist/components/feedback.css',
-    'dist/components/bottom-nav.css'
+    'dist/components/bottom-nav.css',
+    'dist/components/nav-submenu.css'
   ]) {
     const css = fs.existsSync(path.join(ROOT_DIR, rel)) ? readUtf8(rel) : '';
     assert(css.includes(layerHeader), '@layer header', `${rel} declares full @layer ordering`);
@@ -2032,6 +2033,8 @@ function checkMobileBudgetsAndMeta() {
     'dist/components/feedback.min.css',
     'dist/components/bottom-nav.css',
     'dist/components/bottom-nav.min.css',
+    'dist/components/nav-submenu.css',
+    'dist/components/nav-submenu.min.css',
     'dist/components/theme-panel.css',
     'dist/components/theme-panel.min.css',
     'dist/components/config.js',

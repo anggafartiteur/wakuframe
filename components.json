@@ -236,7 +236,14 @@
         "wk-nav-link--active",
         "wk-nav-text",
         "wk-sidebar-backdrop",
-        "wk-sidebar-backdrop--open"
+        "wk-sidebar-backdrop--open",
+        "wk-nav-submenu",
+        "wk-nav-submenu-summary",
+        "wk-nav-submenu-caret",
+        "wk-nav-submenu-body",
+        "wk-nav-subgroup",
+        "wk-nav-subgroup-summary",
+        "wk-nav-subgroup-list"
       ],
       "variants": [
         {
@@ -581,8 +588,9 @@
       "mobileNote": "Inputs use 16px font size on mobile to avoid automatic iOS zoom.",
       "status": "pre-1.0",
       "landing": true,
-      "landingTitle": "Text fields & messages",
-      "landingDescription": "Clean inputs with helper notes, prefixes, and clear success or error feedback."
+      "landingTitle": "Forms & validation",
+      "landingDescription": "Inputs, addons, helper notes, and clear valid or error states ready for any backend.",
+      "landingPreview": "<div class=\"wk-form\">\n  <div class=\"wk-field wk-field--valid\">\n    <label class=\"wk-label wk-label--required\" for=\"wk-land-email\">Work email</label>\n    <input id=\"wk-land-email\" class=\"wk-input\" type=\"email\" value=\"admin@wakuteka.example\" readonly>\n    <p class=\"wk-feedback wk-feedback--valid\">Looks good and available.</p>\n  </div>\n  <div class=\"wk-field wk-field--invalid\">\n    <label class=\"wk-label wk-label--required\" for=\"wk-land-slug\">Workspace slug</label>\n    <div class=\"wk-input-group\">\n      <span class=\"wk-input-addon\">app/</span>\n      <input id=\"wk-land-slug\" class=\"wk-input\" type=\"text\" value=\"invalid slug\" readonly>\n    </div>\n    <p class=\"wk-feedback wk-feedback--invalid\">Use letters, numbers, or dashes only.</p>\n  </div>\n  <div class=\"wk-flex wk-flex-wrap wk-gap-2\">\n    <button type=\"button\" class=\"wk-btn wk-btn--sm wk-btn--primary\">Save changes</button>\n    <button type=\"button\" class=\"wk-btn wk-btn--sm wk-btn--secondary\">Cancel</button>\n  </div>\n</div>"
     },
     {
       "id": "select",
@@ -652,10 +660,7 @@
       },
       "a11yNote": "Group related radios inside <fieldset> with a <legend> for proper screen-reader announcements.",
       "mobileNote": "Each .wk-check label gives >=44px vertical touch target height.",
-      "status": "pre-1.0",
-      "landing": true,
-      "landingTitle": "Checkboxes & radios",
-      "landingDescription": "Bold choices that stay easy to spot and comfortable to tap on phones."
+      "status": "pre-1.0"
     },
     {
       "id": "switch",
@@ -759,7 +764,11 @@
       "a11yNote": "Include directional text (+/-) alongside delta colors so meaning is not color-only.",
       "mobileNote": "KPI values wrap gracefully in single-column mobile grids.",
       "status": "pre-1.0",
-      "featured": true
+      "featured": true,
+      "landing": true,
+      "landingTitle": "Summary cards",
+      "landingDescription": "Highlight key numbers, status badges, and trend indicators in a balanced row.",
+      "landingPreview": "<div class=\"wk-grid wk-grid-cols-2 wk-gap-3\">\n  <div class=\"wk-stat-card\">\n    <div class=\"wk-stat-header\">\n      <span class=\"wk-stat-label\">Active Users</span>\n      <span class=\"wk-stat-icon\" aria-hidden=\"true\"><svg class=\"wk-icon\"><use href=\"#wk-icon-user\"></use></svg></span>\n    </div>\n    <div class=\"wk-stat-value\">4,280</div>\n    <div class=\"wk-stat-footer\">\n      <span class=\"wk-stat-delta wk-stat-delta--up\">+12.4% this month</span>\n    </div>\n  </div>\n  <div class=\"wk-stat-card\">\n    <div class=\"wk-stat-header\">\n      <span class=\"wk-stat-label\">Revenue</span>\n      <span class=\"wk-badge wk-badge--success\">Paid</span>\n    </div>\n    <div class=\"wk-stat-value\">$28.9K</div>\n    <div class=\"wk-stat-footer\">\n      <span class=\"wk-stat-delta wk-stat-delta--up\">+6.1% vs last week</span>\n    </div>\n  </div>\n</div>"
     },
     {
       "id": "table",
@@ -804,7 +813,11 @@
       },
       "a11yNote": "Use scope=\"col\" on header cells, buttons inside .wk-table-sort, and aria-label on icon-only row actions.",
       "mobileNote": "Choose .wk-table-wrap for horizontal scroll or .wk-table--stack with data-label attributes below 640px.",
-      "status": "pre-1.0"
+      "status": "pre-1.0",
+      "landing": true,
+      "landingTitle": "Data tables",
+      "landingDescription": "Scan orders, records, or users with clear status badges and row actions.",
+      "landingPreview": "<div class=\"wk-table-wrap\">\n  <table class=\"wk-table wk-table--striped wk-table--hover\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Order</th>\n        <th scope=\"col\">Customer</th>\n        <th scope=\"col\">Status</th>\n        <th scope=\"col\">Action</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td class=\"wk-font-mono wk-text-xs\">#1042</td>\n        <td>Nadia Park</td>\n        <td><span class=\"wk-badge wk-badge--success\">Shipped</span></td>\n        <td><a class=\"wk-btn wk-btn--sm wk-btn--outline\" href=\"#components\">View</a></td>\n      </tr>\n      <tr>\n        <td class=\"wk-font-mono wk-text-xs\">#1043</td>\n        <td>Bima Pratama</td>\n        <td><span class=\"wk-badge wk-badge--warning\">Pending</span></td>\n        <td><a class=\"wk-btn wk-btn--sm wk-btn--outline\" href=\"#components\">Edit</a></td>\n      </tr>\n      <tr>\n        <td class=\"wk-font-mono wk-text-xs\">#1044</td>\n        <td>Hana Sato</td>\n        <td><span class=\"wk-badge wk-badge--info\">Review</span></td>\n        <td><a class=\"wk-btn wk-btn--sm wk-btn--outline\" href=\"#components\">View</a></td>\n      </tr>\n    </tbody>\n  </table>\n</div>"
     },
     {
       "id": "badge",
@@ -990,7 +1003,11 @@
       "a11yNote": "Use role=\"status\" for passive notices and role=\"alert\" for urgent warnings or errors.",
       "mobileNote": "Close button meets 44x44px hit area.",
       "status": "pre-1.0",
-      "featured": true
+      "featured": true,
+      "landing": true,
+      "landingTitle": "Contextual alerts",
+      "landingDescription": "High-contrast info, success, warning, and danger banners that stand out immediately.",
+      "landingPreview": "<div class=\"wk-flex wk-flex-col wk-gap-3\">\n  <div class=\"wk-alert wk-alert--success\" role=\"status\">\n    <span class=\"wk-alert-icon\" aria-hidden=\"true\"><svg class=\"wk-icon\"><use href=\"#wk-icon-check-circle\"></use></svg></span>\n    <div class=\"wk-alert-body\">\n      <p class=\"wk-alert-title\">Changes saved</p>\n      <p class=\"wk-alert-desc wk-mb-0\">Your workspace settings are now up to date.</p>\n    </div>\n  </div>\n  <div class=\"wk-alert wk-alert--warning\" role=\"status\">\n    <span class=\"wk-alert-icon\" aria-hidden=\"true\"><svg class=\"wk-icon\"><use href=\"#wk-icon-alert-triangle\"></use></svg></span>\n    <div class=\"wk-alert-body\">\n      <p class=\"wk-alert-title\">Action needed</p>\n      <p class=\"wk-alert-desc wk-mb-0\">Review pending invites before publishing.</p>\n    </div>\n  </div>\n  <div class=\"wk-alert wk-alert--danger\" role=\"alert\">\n    <span class=\"wk-alert-icon\" aria-hidden=\"true\"><svg class=\"wk-icon\"><use href=\"#wk-icon-alert-triangle\"></use></svg></span>\n    <div class=\"wk-alert-body\">\n      <p class=\"wk-alert-title\">Connection lost</p>\n      <p class=\"wk-alert-desc wk-mb-0\">Could not reach the server. Please try again.</p>\n    </div>\n  </div>\n</div>"
     },
     {
       "id": "modal",
@@ -1187,10 +1204,7 @@
       },
       "a11yNote": "Include role=\"progressbar\", aria-valuenow, aria-valuemin, aria-valuemax, and aria-label.",
       "mobileNote": "Spans 100% container width cleanly on narrow screens.",
-      "status": "pre-1.0",
-      "landing": true,
-      "landingTitle": "Progress bars",
-      "landingDescription": "Simple bars for uploads, setup steps, or task completion."
+      "status": "pre-1.0"
     },
     {
       "id": "theme-panel",
@@ -1290,10 +1304,7 @@
       "a11yNote": "Roving tabindex with ArrowLeft/ArrowRight (mirrored under dir=\"rtl\"), Home, End, and aria-controls links.",
       "mobileNote": "Tab strip scrolls horizontally inside .wk-tab-list with >=44px tab height.",
       "status": "pre-1.0",
-      "featured": true,
-      "landing": true,
-      "landingTitle": "Tabbed sections",
-      "landingDescription": "Switch between views inside a card without leaving the page."
+      "featured": true
     },
     {
       "id": "pagination",

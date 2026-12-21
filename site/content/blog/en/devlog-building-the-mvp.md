@@ -13,9 +13,9 @@ This is the less polished behind-the-scenes story of getting Wakuframe through `
 
 In `v0.1.0`, the goal was simple: get a real, usable admin shell working without external dependencies or a build step for users.
 
-I started with a shared token system (79 CSS variables total across raw palette values and semantic roles) so downstream stylesheets never hard-code random hex colors. From there I built the responsive sidebar layout — a sticky rail on desktop (`>= 960px`) that collapses down to icons, and an off-canvas drawer with scroll lock on smaller screens.
+I started with a shared token system (shared palette values and semantic roles) so downstream stylesheets never hard-code random hex colors. From there I built the responsive sidebar layout — a sticky rail on desktop (`>= 960px`) that collapses down to icons, and an off-canvas drawer with scroll lock on smaller screens.
 
-Because `localStorage` can throw a `SecurityError` in strict privacy modes or over `file://`, even saving the sidebar collapse state is wrapped in `try/catch` so it fails quietly instead of crashing the rest of the page. On the icon side, injecting all 34 geometric icons once into an inline `<svg>` sprite solved local `file://` SVG restrictions without extra requests.
+Because `localStorage` can throw a `SecurityError` in strict privacy modes or over `file://`, even saving the sidebar collapse state is wrapped in `try/catch` so it fails quietly instead of crashing the rest of the page. On the icon side, injecting all bundled geometric icons once into an inline `<svg>` sprite solved local `file://` SVG restrictions without extra requests.
 
 By `v0.2.0`, I added `default`, `dark`, and `mint` themes, explicit CSS cascade layers, modular per-component outputs, and subtree `Wakuframe.init(root)` / `destroy(root)` helpers so tools like htmx or Turbo can swap fragments and re-bind cleanly. If you want the exact API surface and extension rules, they are all in the [JavaScript API]({{root}}docs/javascript-api/index.html) and [Extending Wakuframe]({{root}}docs/extending/index.html) docs.
 
@@ -23,9 +23,9 @@ By `v0.2.0`, I added `default`, `dark`, and `mint` themes, explicit CSS cascade 
 
 ### 1. The invisible tooltip that stretched mobile pages
 
-Static checks can give you a false sense of security. My static HTML and CSS checks said everything was fine, and then I ran headless Chromium across `320px` to `1440px` viewports.
+Opening the pages in a browser at phone widths caught something my markup review completely missed.
 
-Turns out inactive `.wk-tooltip::after` elements were sitting off-screen and silently causing horizontal overflow on mobile (`320px` and `375px`), alongside long inline `code` URLs, missing `min-width: 0` on grid children, and narrow controls that refused to wrap below `480px`. Switching inactive tooltips to `display: none` and tightening mobile wrapping fixed it, and led directly to `v0.2.0` touch hardening: `44px` minimum tap targets, `16px` mobile inputs to avoid iOS focus auto-zoom, stacked mobile tables, and a mobile bottom bar.
+Turns out inactive `.wk-tooltip::after` elements were sitting off-screen and silently causing horizontal overflow on mobile (`320px` and `375px`), alongside long inline `code` URLs, missing `min-width: 0` on grid children, and narrow controls that refused to wrap below `480px`. Switching inactive tooltips to `display: none` and tightening mobile wrapping fixed it, and led directly to `v0.2.0` touch hardening: `44px` minimum tap targets, `16px` mobile inputs to avoid mobile browser focus auto-zoom, stacked mobile tables, and a mobile bottom bar.
 
 ### 2. GitHub Pages breaking on Python template tags in a README
 
