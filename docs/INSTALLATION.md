@@ -1,4 +1,4 @@
-# Installing Wakuframe (`v0.6.3`)
+# Installing Wakuframe (`v0.6.4`)
 
 Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runtime dependencies. Choose the tier that matches your stack.
 
@@ -8,10 +8,10 @@ Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runti
 
 | Ecosystem | Tier | Recommended Install Method | Starter / Guide Link |
 | :--- | :--- | :--- | :--- |
-| **Plain HTML / Static (`file://`)** | Tier 1 | Download from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.6.3) (latest published tag `v0.6.3`) and copy `dist/wakuframe.min.css` + `dist/wakuframe.min.js` | [`integrations/plain-html/README.md`](../integrations/plain-html/README.md) · [`tests/stacks/static/`](../tests/stacks/static/README.md) |
-| **CDN (jsDelivr via GitHub)** | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.3/dist/...` (latest published tag) with `sha384` SRI integrity | [`integrations/cdn/README.md`](../integrations/cdn/README.md) |
-| **npm (Package Manager)** | Tier 1 | **Coming soon** (not yet published to npm; local tarball and `github:anggafartiteur/wakuframe#v0.6.3` available) | [`integrations/npm/README.md`](../integrations/npm/README.md) |
-| **Vite (Node / JS)** | Tier 1 | Install `github:anggafartiteur/wakuframe#v0.6.3` (npm coming soon), import `wakuframe/core.css` + components + theme | [`integrations/node-frameworks/vite/README.md`](../integrations/node-frameworks/vite/README.md) · [`tests/stacks/vite/`](../tests/stacks/vite/README.md) |
+| **Plain HTML / Static (`file://`)** | Tier 1 | Download from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.6.4) (latest published tag `v0.6.4`) and copy `dist/wakuframe.min.css` + `dist/wakuframe.min.js` | [`integrations/plain-html/README.md`](../integrations/plain-html/README.md) · [`tests/stacks/static/`](../tests/stacks/static/README.md) |
+| **CDN (jsDelivr via GitHub)** | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.4/dist/...` (latest published tag) with `sha384` SRI integrity | [`integrations/cdn/README.md`](../integrations/cdn/README.md) |
+| **npm (Package Manager)** | Tier 1 | **Coming soon** (not yet published to npm; local tarball and `github:anggafartiteur/wakuframe#v0.6.4` available) | [`integrations/npm/README.md`](../integrations/npm/README.md) |
+| **Vite (Node / JS)** | Tier 1 | Install `github:anggafartiteur/wakuframe#v0.6.4` (npm coming soon), import `wakuframe/core.css` + components + theme | [`integrations/node-frameworks/vite/README.md`](../integrations/node-frameworks/vite/README.md) · [`tests/stacks/vite/`](../tests/stacks/vite/README.md) |
 | **Next.js, Nuxt, SvelteKit, Astro, Express** | Tier 1 | Copy `dist/` or install local tarball (`npm` coming soon) | [`integrations/node-frameworks/README.md`](../integrations/node-frameworks/README.md) |
 | **PHP / Laravel** | Tier 1 | Copy `dist/` or use `wakuframe-publish` / Composer path repo (Packagist coming soon) | [`integrations/php/laravel/README.md`](../integrations/php/laravel/README.md) · [`tests/stacks/laravel/`](../tests/stacks/laravel/README.md) |
 | **PHP / CodeIgniter 3 & 4** | Tier 1 | Copy `dist/` or use Composer path repo + CI view helper | [`integrations/php/codeigniter/README.md`](../integrations/php/codeigniter/README.md) |
@@ -78,17 +78,17 @@ import Wakuframe, { init, destroy, register, toast } from "wakuframe";
 
 ### CDN Setup (jsDelivr via GitHub)
 
-Load pinned `v0.6.3` assets directly from the GitHub repository via jsDelivr with Subresource Integrity (`integrity="sha384-..."`):
+Load pinned `v0.6.4` assets directly from the GitHub repository via jsDelivr with Subresource Integrity (`integrity="sha384-..."`):
 
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.3/dist/wakuframe.min.css"
+  href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.4/dist/wakuframe.min.css"
   integrity="sha384-REPLACE_WITH_RELEASE_SHA384"
   crossorigin="anonymous"
 >
 <script
-  src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.3/dist/wakuframe.min.js"
+  src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.4/dist/wakuframe.min.js"
   integrity="sha384-REPLACE_WITH_RELEASE_SHA384"
   crossorigin="anonymous"
 ></script>
