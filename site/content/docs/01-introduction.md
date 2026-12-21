@@ -30,7 +30,7 @@ Most operational admin interfaces are built behind server-rendered backends (PHP
 
 > **Pre-1.0 Notice (`v0.6.5`):** Wakuframe is currently in active pre-1.0 development. Within the `0.6.x` series, class names, semantic tokens, and JavaScript hooks remain consistent, while breaking refinements may still occur before `v1.0.0`.
 
-Public `npm`, `Packagist`, and `PyPI` registry releases are **coming soon (not yet published)**. Today, install via GitHub Releases (`v0.6.4`), the pinned jsDelivr GitHub path (`@v0.6.4`), or by copying `dist/`.
+Public `npm`, `Packagist`, and `PyPI` registry releases are **coming soon (not yet published)**. Today, install via GitHub Releases (`v0.6.5`), the pinned jsDelivr GitHub path (`@v0.6.5`), or by copying `dist/`.
 
 ## Namespace & License
 
