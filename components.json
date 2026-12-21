@@ -141,7 +141,7 @@
       "variants": [
         {
           "label": "Grouped navigation links",
-          "html": "<nav class=\"wk-surface wk-border wk-p-3\" aria-label=\"Sample sidebar group\">\n  <div class=\"wk-nav-group\">\n    <span class=\"wk-nav-label\">Workspace</span>\n    <ul class=\"wk-nav-list\">\n      <li>\n        <a href=\"#demo-nav-active\" class=\"wk-nav-link wk-nav-link--active\" aria-current=\"page\">\n          <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-dashboard\"></use></svg>\n          <span class=\"wk-nav-text\">Dashboard</span>\n        </a>\n      </li>\n      <li>\n        <a href=\"#demo-nav-items\" class=\"wk-nav-link\">\n          <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-list\"></use></svg>\n          <span class=\"wk-nav-text\">Records</span>\n        </a>\n      </li>\n    </ul>\n  </div>\n</nav>"
+          "html": "<nav class=\"wk-surface wk-border wk-p-3\" aria-label=\"Sample sidebar group\">\n  <div class=\"wk-nav-group\">\n    <span class=\"wk-nav-label\">Workspace</span>\n    <ul class=\"wk-nav-list\">\n      <li>\n        <a href=\"#wk-demo-main\" class=\"wk-nav-link wk-nav-link--active\" aria-current=\"page\">\n          <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-dashboard\"></use></svg>\n          <span class=\"wk-nav-text\">Dashboard</span>\n        </a>\n      </li>\n      <li>\n        <a href=\"#wk-demo-main\" class=\"wk-nav-link\">\n          <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-list\"></use></svg>\n          <span class=\"wk-nav-text\">Records</span>\n        </a>\n      </li>\n    </ul>\n  </div>\n</nav>"
         }
       ],
       "states": ["Default", "Active (.wk-nav-link--active)", "Hover", "Desktop collapsed", "Mobile open"],
@@ -182,7 +182,7 @@
       "variants": [
         {
           "label": "Title, subtitle, and action",
-          "html": "<div class=\"wk-page-header wk-surface wk-border wk-p-4\">\n  <div class=\"wk-page-header-main\">\n    <h3 class=\"wk-page-title\">Orders</h3>\n    <p class=\"wk-page-subtitle\">Review recent customer shipments and statuses.</p>\n  </div>\n  <div class=\"wk-page-actions\">\n    <a href=\"#demo-create\" class=\"wk-page-action-link\">\n      <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-plus\"></use></svg>\n      <span>New Order</span>\n    </a>\n  </div>\n</div>"
+          "html": "<div class=\"wk-page-header wk-surface wk-border wk-p-4\">\n  <div class=\"wk-page-header-main\">\n    <h3 class=\"wk-page-title\">Orders</h3>\n    <p class=\"wk-page-subtitle\">Review recent customer shipments and statuses.</p>\n  </div>\n  <div class=\"wk-page-actions\">\n    <a href=\"#wk-demo-main\" class=\"wk-page-action-link\">\n      <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-plus\"></use></svg>\n      <span>New Order</span>\n    </a>\n  </div>\n</div>"
         }
       ],
       "states": ["Default", "Action hover / press"],
@@ -220,7 +220,7 @@
       "variants": [
         {
           "label": "Inline preview bar",
-          "html": "<nav class=\"wk-bottom-nav wk-bottom-nav--preview\" aria-label=\"Bottom navigation sample\">\n  <ul class=\"wk-bottom-nav-list\">\n    <li>\n      <a href=\"#demo-bn-home\" class=\"wk-bottom-nav-item wk-bottom-nav-item--active\" aria-current=\"page\">\n        <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-home\"></use></svg>\n        <span>Home</span>\n      </a>\n    </li>\n    <li>\n      <a href=\"#demo-bn-list\" class=\"wk-bottom-nav-item\">\n        <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-list\"></use></svg>\n        <span>List</span>\n      </a>\n    </li>\n    <li>\n      <a href=\"#demo-bn-form\" class=\"wk-bottom-nav-item\">\n        <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-form\"></use></svg>\n        <span>Form</span>\n      </a>\n    </li>\n  </ul>\n</nav>"
+          "html": "<nav class=\"wk-bottom-nav wk-bottom-nav--preview\" aria-label=\"Bottom navigation sample\">\n  <ul class=\"wk-bottom-nav-list\">\n    <li>\n      <a href=\"#wk-demo-main\" class=\"wk-bottom-nav-item wk-bottom-nav-item--active\" aria-current=\"page\">\n        <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-home\"></use></svg>\n        <span>Home</span>\n      </a>\n    </li>\n    <li>\n      <a href=\"#wk-demo-main\" class=\"wk-bottom-nav-item\">\n        <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-list\"></use></svg>\n        <span>List</span>\n      </a>\n    </li>\n    <li>\n      <a href=\"#wk-demo-main\" class=\"wk-bottom-nav-item\">\n        <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-form\"></use></svg>\n        <span>Form</span>\n      </a>\n    </li>\n  </ul>\n</nav>"
         }
       ],
       "states": ["Default", "Active (.wk-bottom-nav-item--active)", "Preview mode (.wk-bottom-nav--preview)"],
@@ -722,7 +722,7 @@
       "variants": [
         {
           "label": "Standard pagination bar",
-          "html": "<nav aria-label=\"Records pagination\">\n  <ul class=\"wk-pagination\">\n    <li class=\"wk-page-item\">\n      <a href=\"#demo-prev\" class=\"wk-page-link wk-page-link--disabled\" aria-disabled=\"true\" aria-label=\"Previous page\">\n        <svg class=\"wk-icon wk-rtl-flip\" aria-hidden=\"true\"><use href=\"#wk-icon-chevron-left\"></use></svg>\n      </a>\n    </li>\n    <li class=\"wk-page-item\"><a href=\"#demo-p1\" class=\"wk-page-link wk-page-link--active\" aria-current=\"page\">1</a></li>\n    <li class=\"wk-page-item\"><a href=\"#demo-p2\" class=\"wk-page-link\">2</a></li>\n    <li class=\"wk-page-item\"><a href=\"#demo-p3\" class=\"wk-page-link\">3</a></li>\n    <li class=\"wk-page-item\">\n      <a href=\"#demo-next\" class=\"wk-page-link\" aria-label=\"Next page\">\n        <svg class=\"wk-icon wk-rtl-flip\" aria-hidden=\"true\"><use href=\"#wk-icon-chevron-right\"></use></svg>\n      </a>\n    </li>\n  </ul>\n</nav>"
+          "html": "<nav aria-label=\"Records pagination\">\n  <ul class=\"wk-pagination\">\n    <li class=\"wk-page-item\">\n      <a href=\"#wk-demo-main\" class=\"wk-page-link wk-page-link--disabled\" aria-disabled=\"true\" aria-label=\"Previous page\">\n        <svg class=\"wk-icon wk-rtl-flip\" aria-hidden=\"true\"><use href=\"#wk-icon-chevron-left\"></use></svg>\n      </a>\n    </li>\n    <li class=\"wk-page-item\"><a href=\"#wk-demo-main\" class=\"wk-page-link wk-page-link--active\" aria-current=\"page\">1</a></li>\n    <li class=\"wk-page-item\"><a href=\"#wk-demo-main\" class=\"wk-page-link\">2</a></li>\n    <li class=\"wk-page-item\"><a href=\"#wk-demo-main\" class=\"wk-page-link\">3</a></li>\n    <li class=\"wk-page-item\">\n      <a href=\"#wk-demo-main\" class=\"wk-page-link\" aria-label=\"Next page\">\n        <svg class=\"wk-icon wk-rtl-flip\" aria-hidden=\"true\"><use href=\"#wk-icon-chevron-right\"></use></svg>\n      </a>\n    </li>\n  </ul>\n</nav>"
         }
       ],
       "states": ["Default", "Active (.wk-page-link--active)", "Disabled (.wk-page-link--disabled)"],
@@ -741,7 +741,7 @@
       "variants": [
         {
           "label": "Default breadcrumb trail",
-          "html": "<nav aria-label=\"Breadcrumb\">\n  <ol class=\"wk-breadcrumb\">\n    <li class=\"wk-breadcrumb-item\"><a href=\"#demo-bc-home\">Home</a></li>\n    <li class=\"wk-breadcrumb-item\"><a href=\"#demo-bc-cat\">Settings</a></li>\n    <li class=\"wk-breadcrumb-item wk-breadcrumb-current\" aria-current=\"page\">Colors</li>\n  </ol>\n</nav>"
+          "html": "<nav aria-label=\"Breadcrumb\">\n  <ol class=\"wk-breadcrumb\">\n    <li class=\"wk-breadcrumb-item\"><a href=\"#wk-demo-main\">Home</a></li>\n    <li class=\"wk-breadcrumb-item\"><a href=\"#wk-demo-main\">Settings</a></li>\n    <li class=\"wk-breadcrumb-item wk-breadcrumb-current\" aria-current=\"page\">Colors</li>\n  </ol>\n</nav>"
         }
       ],
       "states": ["Default slash separator", "Chevron separator (.wk-breadcrumb--chevron)"],

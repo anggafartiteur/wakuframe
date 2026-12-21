@@ -261,139 +261,24 @@ window.WAKUFRAME_SEARCH_INDEX = [
   },
   {
     "title": "Forms & Buttons",
-    "description": "Live previews, copyable HTML, variants, states, and accessibility notes for Wakuframe buttons and form controls.",
+    "description": "Index linking to the structured live component demo pages for buttons, inputs, selects, checkboxes, radios, and switches.",
     "group": "Components",
     "url": "docs/components-forms/index.html",
-    "headings": [
-      {
-        "id": "buttons",
-        "text": "Buttons"
-      },
-      {
-        "id": "button-variants",
-        "text": "Button Variants"
-      },
-      {
-        "id": "sizes-icons-disabled-states",
-        "text": "Sizes, Icons & Disabled States"
-      },
-      {
-        "id": "button-group",
-        "text": "Button Group"
-      },
-      {
-        "id": "text-inputs-textareas-selects",
-        "text": "Text Inputs, Textareas & Selects"
-      },
-      {
-        "id": "input-groups",
-        "text": "Input Groups"
-      },
-      {
-        "id": "checkboxes-radios-switches",
-        "text": "Checkboxes, Radios & Switches"
-      },
-      {
-        "id": "validation-readonly-disabled-states",
-        "text": "Validation, Readonly & Disabled States"
-      },
-      {
-        "id": "accessibility-checklist-for-forms",
-        "text": "Accessibility Checklist for Forms"
-      }
-    ]
+    "headings": []
   },
   {
     "title": "Data Display",
-    "description": "Live previews, copyable HTML, variants, and accessibility notes for cards, stat cards, tables, badges, avatars, pagination, breadcrumbs, progress bars, empty states, and charts.",
+    "description": "Index linking to the structured live component demo pages for cards, stat cards, tables, badges, avatars, empty states, and chart placeholders.",
     "group": "Components",
     "url": "docs/components-data/index.html",
-    "headings": [
-      {
-        "id": "card",
-        "text": "Card"
-      },
-      {
-        "id": "stat-card",
-        "text": "Stat Card"
-      },
-      {
-        "id": "table",
-        "text": "Table"
-      },
-      {
-        "id": "scrollable-table-wk-table-wrap",
-        "text": "Scrollable Table (.wk-table-wrap)"
-      },
-      {
-        "id": "stacked-mobile-table-wk-table-stack",
-        "text": "Stacked Mobile Table (.wk-table--stack)"
-      },
-      {
-        "id": "badge",
-        "text": "Badge"
-      },
-      {
-        "id": "avatar",
-        "text": "Avatar"
-      },
-      {
-        "id": "pagination",
-        "text": "Pagination"
-      },
-      {
-        "id": "breadcrumb",
-        "text": "Breadcrumb"
-      },
-      {
-        "id": "progress-bar",
-        "text": "Progress Bar"
-      },
-      {
-        "id": "empty-state",
-        "text": "Empty State"
-      },
-      {
-        "id": "chart-placeholder",
-        "text": "Chart Placeholder"
-      }
-    ]
+    "headings": []
   },
   {
     "title": "Feedback & Overlays",
-    "description": "Live interactive previews, keyboard matrices, and accessibility notes for alerts, modals, dropdowns, tabs, toasts, and tooltips.",
+    "description": "Index linking to the structured live component demo pages for alerts, modals, dropdowns, toasts, tooltips, progress bars, and the theme panel.",
     "group": "Components",
     "url": "docs/components-feedback/index.html",
-    "headings": [
-      {
-        "id": "alert",
-        "text": "Alert"
-      },
-      {
-        "id": "modal",
-        "text": "Modal"
-      },
-      {
-        "id": "dropdown",
-        "text": "Dropdown"
-      },
-      {
-        "id": "tabs",
-        "text": "Tabs"
-      },
-      {
-        "id": "toast",
-        "text": "Toast"
-      },
-      {
-        "id": "tooltip",
-        "text": "Tooltip"
-      },
-      {
-        "id": "keyboard-interaction-summary",
-        "text": "Keyboard Interaction Summary"
-      }
-    ]
+    "headings": []
   },
   {
     "title": "JavaScript API",
@@ -584,6 +469,502 @@ window.WAKUFRAME_SEARCH_INDEX = [
       {
         "id": "third-party-notices",
         "text": "Third-Party Notices"
+      }
+    ]
+  },
+  {
+    "title": "Colors (Component)",
+    "description": "All 9 live theme roles (fill, on-fill, and ink) that respond immediately to the active palette and light/dark mode.",
+    "group": "Demo · Start",
+    "url": "demo/start/colors/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Semantic roles (fill & on-fill)"
+      },
+      {
+        "id": "variant-2",
+        "text": "Neutral roles (black, white, paper)"
+      }
+    ]
+  },
+  {
+    "title": "Overview (Component)",
+    "description": "Start exploring every Wakuframe layout part, form control, data display widget, overlay, and starter page from one menu.",
+    "group": "Demo · Start",
+    "url": "demo/start/overview/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Quick component starter card"
+      }
+    ]
+  },
+  {
+    "title": "Typography (Component)",
+    "description": "System sans and monospace type scale, font weights, leading tokens, and uppercase utility helpers.",
+    "group": "Demo · Start",
+    "url": "demo/start/typography/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Heading and body scale"
+      }
+    ]
+  },
+  {
+    "title": "Shell (Component)",
+    "description": "Outer flex frame pairing a sticky or off-canvas sidebar with the main content column.",
+    "group": "Demo · Layout",
+    "url": "demo/layout/shell/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Standalone auth card shell"
+      }
+    ]
+  },
+  {
+    "title": "Sidebar (Component)",
+    "description": "Collapsible grouped navigation rail on desktop that turns into a slide-in drawer below 960px.",
+    "group": "Demo · Layout",
+    "url": "demo/layout/sidebar/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Grouped navigation links"
+      }
+    ]
+  },
+  {
+    "title": "Topbar (Component)",
+    "description": "Sticky header bar housing mobile menu toggle, collapse button, search input, and action icons.",
+    "group": "Demo · Layout",
+    "url": "demo/layout/topbar/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Header bar with search and action"
+      }
+    ]
+  },
+  {
+    "title": "Page header (Component)",
+    "description": "Content header pairing breadcrumb, page title, subtitle, and primary action buttons.",
+    "group": "Demo · Layout",
+    "url": "demo/layout/page-header/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Title, subtitle, and action"
+      }
+    ]
+  },
+  {
+    "title": "Footer (Component)",
+    "description": "Bottom bar for copyright, version info, and secondary links with safe-area bottom spacing.",
+    "group": "Demo · Layout",
+    "url": "demo/layout/footer/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Standard footer bar"
+      }
+    ]
+  },
+  {
+    "title": "Bottom navigation (Component)",
+    "description": "Optional fixed bottom navigation bar for phone screens under 960px.",
+    "group": "Demo · Layout",
+    "url": "demo/layout/bottom-nav/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Inline preview bar"
+      }
+    ]
+  },
+  {
+    "title": "Utilities (Component)",
+    "description": "Token-backed spacing, flex, grid, border, shadow, surface, text, display, and RTL-flip helper classes.",
+    "group": "Demo · Layout",
+    "url": "demo/layout/utilities/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Grid, border, and hard shadows"
+      },
+      {
+        "id": "variant-2",
+        "text": "Directional icon RTL flip helper"
+      }
+    ]
+  },
+  {
+    "title": "Button (Component)",
+    "description": "High-contrast pressable buttons with semantic roles, sizes, icon-only squares, and wrapping button groups.",
+    "group": "Demo · Forms",
+    "url": "demo/forms/button/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Color roles"
+      },
+      {
+        "id": "variant-2",
+        "text": "Sizes, icon button, and disabled"
+      },
+      {
+        "id": "variant-3",
+        "text": "Button group"
+      }
+    ]
+  },
+  {
+    "title": "Input & Textarea (Component)",
+    "description": "Text inputs, input groups with addons, textareas, help text, and valid/invalid validation states.",
+    "group": "Demo · Forms",
+    "url": "demo/forms/input/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Basic field, addon group, and textarea"
+      },
+      {
+        "id": "variant-2",
+        "text": "Validation states"
+      }
+    ]
+  },
+  {
+    "title": "Select (Component)",
+    "description": "Styled native dropdown select with crisp border, logical caret placement, and RTL support.",
+    "group": "Demo · Forms",
+    "url": "demo/forms/select/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Standard select"
+      },
+      {
+        "id": "variant-2",
+        "text": "Disabled select"
+      }
+    ]
+  },
+  {
+    "title": "Checkbox & Radio (Component)",
+    "description": "Square neo-brutalist checkboxes and round radios inside large touch-friendly label hit areas.",
+    "group": "Demo · Forms",
+    "url": "demo/forms/checkbox-radio/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Checkboxes"
+      },
+      {
+        "id": "variant-2",
+        "text": "Radio buttons"
+      }
+    ]
+  },
+  {
+    "title": "Switch (Component)",
+    "description": "High-contrast toggle switch built on a native checkbox with smooth RTL-aware thumb travel.",
+    "group": "Demo · Forms",
+    "url": "demo/forms/switch/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "On, off, and disabled switches"
+      }
+    ]
+  },
+  {
+    "title": "Card (Component)",
+    "description": "Thick-bordered content container with optional header, body, actions, footer, flat, and accent variants.",
+    "group": "Demo · Data display",
+    "url": "demo/data-display/card/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Standard, flat, and accent cards"
+      }
+    ]
+  },
+  {
+    "title": "Stat card (Component)",
+    "description": "KPI summary block displaying label, icon tile, big figure, and up/down delta indicator.",
+    "group": "Demo · Data display",
+    "url": "demo/data-display/stat-card/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "KPI pair"
+      }
+    ]
+  },
+  {
+    "title": "Table (Component)",
+    "description": "Responsive data tables with striped rows, hover highlight, sortable-style headers, row actions, and stacked mobile cards.",
+    "group": "Demo · Data display",
+    "url": "demo/data-display/table/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Horizontal scroll wrapper with row actions"
+      },
+      {
+        "id": "variant-2",
+        "text": "Stacked card table on mobile (.wk-table--stack)"
+      }
+    ]
+  },
+  {
+    "title": "Badge (Component)",
+    "description": "Compact status pills for states, counts, and semantic role labels.",
+    "group": "Demo · Data display",
+    "url": "demo/data-display/badge/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "All semantic badge variants"
+      }
+    ]
+  },
+  {
+    "title": "Avatar (Component)",
+    "description": "Initials avatars in small, medium, and large sizes with overlapping group stacks.",
+    "group": "Demo · Data display",
+    "url": "demo/data-display/avatar/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Sizes and color variants"
+      },
+      {
+        "id": "variant-2",
+        "text": "Avatar group"
+      }
+    ]
+  },
+  {
+    "title": "Empty state (Component)",
+    "description": "Centered placeholder for zero-result tables, empty folders, or first-run screens.",
+    "group": "Demo · Data display",
+    "url": "demo/data-display/empty-state/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "No records placeholder"
+      }
+    ]
+  },
+  {
+    "title": "Chart placeholder (Component)",
+    "description": "Styled CSS-only bar chart placeholder block for dashboards before integrating an external chart library.",
+    "group": "Demo · Data display",
+    "url": "demo/data-display/chart-placeholder/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Static bar preview"
+      }
+    ]
+  },
+  {
+    "title": "Alert (Component)",
+    "description": "Contextual feedback banners for info, success, warning, and danger messages with optional dismiss button.",
+    "group": "Demo · Feedback and overlays",
+    "url": "demo/feedback/alert/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Semantic alert variants"
+      }
+    ]
+  },
+  {
+    "title": "Modal (Component)",
+    "description": "Focus-trapped dialog overlay in standard, small, and large widths with Escape and backdrop close.",
+    "group": "Demo · Feedback and overlays",
+    "url": "demo/feedback/modal/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Standard modal trigger and dialog"
+      }
+    ]
+  },
+  {
+    "title": "Dropdown (Component)",
+    "description": "Keyboard-operable action menu with automatic viewport collision flipping and RTL positioning.",
+    "group": "Demo · Feedback and overlays",
+    "url": "demo/feedback/dropdown/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Action dropdown menu"
+      }
+    ]
+  },
+  {
+    "title": "Toast (Component)",
+    "description": "Transient stacked notifications triggered declaratively or via Wakuframe.toast().",
+    "group": "Demo · Feedback and overlays",
+    "url": "demo/feedback/toast/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Interactive trigger buttons"
+      },
+      {
+        "id": "variant-2",
+        "text": "Static toast preview"
+      }
+    ]
+  },
+  {
+    "title": "Tooltip (Component)",
+    "description": "Zero-dependency CSS hover/focus tooltips with lightweight tap toggle for touch screens.",
+    "group": "Demo · Feedback and overlays",
+    "url": "demo/feedback/tooltip/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Directional tooltips"
+      }
+    ]
+  },
+  {
+    "title": "Progress bar (Component)",
+    "description": "Crisp bordered progress bars with size presets, percentage widths, and role colors.",
+    "group": "Demo · Feedback and overlays",
+    "url": "demo/feedback/progress/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Sizes and role colors"
+      }
+    ]
+  },
+  {
+    "title": "Theme panel (Component)",
+    "description": "Opt-in floating palette, light/dark mode, and main/secondary accent picker backed by localStorage.",
+    "group": "Demo · Feedback and overlays",
+    "url": "demo/feedback/theme-panel/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Open the live floating panel"
+      }
+    ]
+  },
+  {
+    "title": "Tabs (Component)",
+    "description": "Keyboard-accessible tabbed panels supporting ArrowLeft/ArrowRight navigation in both LTR and RTL.",
+    "group": "Demo · Navigation",
+    "url": "demo/navigation/tabs/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Interactive tablist"
+      }
+    ]
+  },
+  {
+    "title": "Pagination (Component)",
+    "description": "Square neo-brutalist page links with active, disabled, and RTL-flipped chevron controls.",
+    "group": "Demo · Navigation",
+    "url": "demo/navigation/pagination/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Standard pagination bar"
+      }
+    ]
+  },
+  {
+    "title": "Breadcrumb (Component)",
+    "description": "Compact location trail supporting slash or chevron separators.",
+    "group": "Demo · Navigation",
+    "url": "demo/navigation/breadcrumb/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Default breadcrumb trail"
+      }
+    ]
+  },
+  {
+    "title": "Dashboard (Component)",
+    "description": "Overview starter page combining stat cards, recent activity table, and chart placeholder.",
+    "group": "Demo · Pages",
+    "url": "demo/pages/dashboard/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Open full page"
+      }
+    ]
+  },
+  {
+    "title": "List (Component)",
+    "description": "Filter bar, sortable-looking data table, row actions, and pagination in one starter page.",
+    "group": "Demo · Pages",
+    "url": "demo/pages/list/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Open full page"
+      }
+    ]
+  },
+  {
+    "title": "Form (Component)",
+    "description": "Create/edit record layout featuring grouped inputs, validation states, switches, and actions.",
+    "group": "Demo · Pages",
+    "url": "demo/pages/form/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Open full page"
+      }
+    ]
+  },
+  {
+    "title": "Login (Component)",
+    "description": "Centered standalone authentication card without the sidebar shell.",
+    "group": "Demo · Pages",
+    "url": "demo/pages/login/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Open full page"
+      }
+    ]
+  },
+  {
+    "title": "404 Not Found (Component)",
+    "description": "Centered error state page guiding users back to the dashboard.",
+    "group": "Demo · Pages",
+    "url": "demo/pages/404/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Open full page"
+      }
+    ]
+  },
+  {
+    "title": "Showcase index (Component)",
+    "description": "Legacy compatibility URL indexing every structured component demo page with hash redirects.",
+    "group": "Demo · Pages",
+    "url": "demo/pages/showcase/index.html",
+    "headings": [
+      {
+        "id": "variant-1",
+        "text": "Open legacy index"
       }
     ]
   }

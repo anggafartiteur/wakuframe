@@ -3234,7 +3234,387 @@ function renderAboutPage(cfg, lang, relRoot) {
   `;
 }
 
-function generateRobotsAndSitemap(docs, blogPosts, blogTags) {
+function loadComponentsManifest() {
+  const manifest = readJson('components.json');
+  const groups = Array.isArray(manifest.groups) ? manifest.groups : [];
+  const entries = Array.isArray(manifest.entries) ? manifest.entries : [];
+  const groupOrder = new Map(groups.map((g, i) => [g.id, i]));
+  const orderedEntries = [];
+  for (const grp of groups) {
+    for (const entry of entries) {
+      if (entry.group === grp.id) {
+        orderedEntries.push({
+          ...entry,
+          groupName: grp.name,
+          out: `demo/${entry.group}/${entry.slug}/index.html`,
+          canonicalPath: `demo/${entry.group}/${entry.slug}/index.html`,
+          url: `demo/${entry.group}/${entry.slug}/index.html`,
+          groupIndex: groupOrder.get(entry.group) ?? 99
+        });
+      }
+    }
+  }
+  return { manifest, groups, orderedEntries };
+}
+
+function renderDemoSidebarGroups(groups, orderedEntries, activeOut, relRoot) {
+  const activeEntry = orderedEntries.find((e) => e.out === activeOut) || null;
+  const activeGroupId = activeEntry ? activeEntry.group : 'start';
+  return groups.map((grp) => {
+    const grpEntries = orderedEntries.filter((e) => e.group === grp.id);
+    const isOpen = grp.id === activeGroupId || grp.id === 'start';
+    const itemsHtml = grpEntries.map((entry) => {
+      const isCurrent = entry.out === activeOut;
+      const cls = isCurrent ? 'wk-nav-link wk-nav-link--active' : 'wk-nav-link';
+      const currentAttr = isCurrent ? ' aria-current="page"' : '';
+      const searchText = `${entry.name} ${grp.name} ${entry.description} ${(entry.classes || []).join(' ')}`.toLowerCase();
+      return `<li data-wk-demo-menu-item data-wk-demo-search="${escapeHtml(searchText)}">
+                <a href="${relRoot}${entry.out}" class="${cls}"${currentAttr}>
+                  <span class="wk-nav-text">${escapeHtml(entry.name)}</span>
+                </a>
+              </li>`;
+    }).join('\n              ');
+    return `<details class="wk-demo-group-details" data-wk-demo-group${isOpen ? ' open' : ''}>
+              <summary class="wk-demo-group-summary">${escapeHtml(grp.name)}</summary>
+              <ul class="wk-nav-list">
+                ${itemsHtml}
+              </ul>
+            </details>`;
+  }).join('\n            ');
+}
+
+function renderDemoComponentPage(opts) {
+  const { cfg, entry, prevEntry, nextEntry, groups, orderedEntries, relRoot } = opts;
+  const canonicalUrl = `${SITE_BASE_URL}/${entry.canonicalPath}`.replace(/\/index\.html$/, '/');
+  const ogImageUrl = `${SITE_BASE_URL}/assets/site/og-wakuframe.png`;
+  const sidebarGroupsHtml = renderDemoSidebarGroups(groups, orderedEntries, entry.out, relRoot);
+
+  const variantBlocks = (entry.variants || []).map((v, idx) => {
+    const rawHtml = String(v.html || '');
+    const previewHtml = rawHtml.replace(/\.\.\/\.\.\/\.\.\//g, relRoot);
+    const escapedCode = escapeHtml(rawHtml);
+    return `<article class="wk-card wk-mb-6">
+          <header class="wk-card-header">
+            <h2 class="wk-card-title">${escapeHtml(v.label || `Variant ${idx + 1}`)}</h2>
+            <span class="wk-badge wk-badge--outline">Live Preview</span>
+          </header>
+          <div class="wk-card-body wk-demo-variant-card">
+            <div class="wk-demo-preview-stage" data-wk-preview-stage dir="ltr">
+              ${previewHtml}
+            </div>
+            <div class="wk-code-block">
+              <div class="wk-code-header">
+                <span class="wk-code-title">HTML Snippet</span>
+                <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
+                  <span data-wk-copy-label>Copy</span>
+                </button>
+              </div>
+              <pre class="wk-code-pre wk-demo-code-pre"><code>${escapedCode}</code></pre>
+            </div>
+          </div>
+        </article>`;
+  }).join('\n        ');
+
+  const statesHtml = (entry.states || []).map((s) => `<span class="wk-badge wk-badge--neutral">${escapeHtml(s)}</span>`).join(' ');
+  const classesHtml = (entry.classes || []).slice(0, 32).map((c) => `<code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.${escapeHtml(c)}</code>`).join(' ');
+  const moreClassesCount = Math.max(0, (entry.classes || []).length - 32);
+  const needsJsRequired = Boolean(entry.needsJs && entry.needsJs.required);
+  const editUrl = `${REPO_URL}/blob/main/components.json`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>${escapeHtml(entry.name)} — Components — ${escapeHtml(cfg.brandName)}</title>
+  <meta name="description" content="${escapeHtml(entry.description)}">
+  <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+  <link rel="alternate" hreflang="en" href="${escapeHtml(canonicalUrl)}">
+  <link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalUrl)}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtml(entry.name)} — ${escapeHtml(cfg.brandName)} Components">
+  <meta property="og:description" content="${escapeHtml(entry.description)}">
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+  <meta property="og:image" content="${escapeHtml(ogImageUrl)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(entry.name)} — ${escapeHtml(cfg.brandName)} Components">
+  <meta name="twitter:description" content="${escapeHtml(entry.description)}">
+  <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
+  <link rel="icon" type="image/svg+xml" href="${relRoot}assets/site/favicon.svg">
+  <script src="${relRoot}dist/components/theme-init.min.js"></script>
+  <link rel="stylesheet" href="${relRoot}dist/wakuframe.min.css">
+  <link rel="stylesheet" href="${relRoot}dist/themes/palettes.min.css">
+  <link rel="stylesheet" href="${relRoot}dist/components/theme-panel.min.css">
+  <link rel="stylesheet" href="${relRoot}assets/site/site.css">
+</head>
+<body data-wk-site-root="${relRoot}">
+  <a href="#wk-demo-main" class="wk-skip-link">Skip to main content</a>
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Component navigation">
+      <div class="wk-sidebar-brand">
+        <a href="${relRoot}index.html" class="wk-brand-link">
+          <span class="wk-brand-mark">${escapeHtml(cfg.brandShort)}</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name">${escapeHtml(cfg.brandName)}</strong>
+            <span class="wk-brand-version">v<span data-wk-site-version>${escapeHtml(cfg.version)}</span></span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          ${icon('x')}
+        </button>
+      </div>
+      <div class="wk-demo-filter-wrap">
+        <label class="wk-sr-only" for="wk-demo-menu-filter">Filter components</label>
+        <input id="wk-demo-menu-filter" type="search" class="wk-input wk-demo-filter" placeholder="Filter components..." data-wk-demo-filter autocomplete="off">
+      </div>
+      <nav class="wk-sidebar-nav" aria-label="Component groups" data-wk-demo-menu>
+        ${sidebarGroupsHtml}
+        <p class="wk-demo-filter-empty" data-wk-demo-filter-empty hidden>No matching components.</p>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            ${icon('menu')}
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            ${icon('chevron-left')}
+          </button>
+          <span class="wk-font-mono wk-text-xs wk-font-bold wk-uppercase">${escapeHtml(entry.groupName)}</span>
+        </div>
+        <div class="wk-topbar-actions">
+          <a href="${relRoot}demo/index.html" class="wk-btn wk-btn--sm wk-btn--ghost">Demo Hub</a>
+          <a href="${relRoot}docs/index.html" class="wk-btn wk-btn--sm wk-btn--secondary">Docs</a>
+        </div>
+      </header>
+
+      <main class="wk-content wk-demo-main-content" id="wk-demo-main">
+        <div class="wk-page-header wk-mb-6">
+          <div class="wk-page-header-main">
+            <nav aria-label="Breadcrumb">
+              <ol class="wk-breadcrumb wk-breadcrumb--chevron wk-mb-2">
+                <li class="wk-breadcrumb-item"><a href="${relRoot}demo/index.html">Demo</a></li>
+                <li class="wk-breadcrumb-item"><a href="${relRoot}demo/start/overview/index.html">${escapeHtml(entry.groupName)}</a></li>
+                <li class="wk-breadcrumb-item wk-breadcrumb-current" aria-current="page">${escapeHtml(entry.name)}</li>
+              </ol>
+            </nav>
+            <h1 class="wk-page-title">${escapeHtml(entry.name)}</h1>
+            <p class="wk-page-subtitle">${escapeHtml(entry.description)}</p>
+          </div>
+          <div class="wk-page-actions">
+            ${entry.fullPageHref ? `<a href="${relRoot}${escapeHtml(entry.fullPageHref)}" class="wk-btn wk-btn--primary wk-btn--sm">Open full page</a>` : ''}
+            ${entry.docsHref ? `<a href="${relRoot}${escapeHtml(entry.docsHref)}" class="wk-btn wk-btn--secondary wk-btn--sm">Full color tables</a>` : ''}
+            <a href="${escapeHtml(editUrl)}" class="wk-btn wk-btn--outline wk-btn--sm" target="_blank" rel="noopener noreferrer">Edit this page on GitHub</a>
+          </div>
+        </div>
+
+        <div class="wk-demo-toolbar wk-mb-5">
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
+            <span class="wk-badge wk-badge--outline">${escapeHtml(entry.status || 'pre-1.0')}</span>
+            ${needsJsRequired
+              ? '<span class="wk-badge wk-badge--warning">Needs JavaScript</span>'
+              : '<span class="wk-badge wk-badge--success">CSS only</span>'}
+          </div>
+          <div class="wk-demo-dir-toggle" role="group" aria-label="Preview text direction">
+            <span class="wk-text-xs wk-font-mono wk-font-bold">Preview:</span>
+            <button type="button" class="wk-btn wk-btn--sm wk-btn--primary" data-wk-preview-dir="ltr" aria-pressed="true">LTR</button>
+            <button type="button" class="wk-btn wk-btn--sm wk-btn--secondary" data-wk-preview-dir="rtl" aria-pressed="false">RTL</button>
+          </div>
+        </div>
+
+        ${variantBlocks}
+
+        <section class="wk-demo-meta-grid wk-mb-6" aria-label="Component notes">
+          <article class="wk-card wk-card--flat">
+            <header class="wk-card-header"><h2 class="wk-card-title">States &amp; JavaScript</h2></header>
+            <div class="wk-card-body wk-flex wk-flex-col wk-gap-3">
+              <div class="wk-flex wk-flex-wrap wk-gap-2">${statesHtml}</div>
+              <p class="wk-text-sm wk-m-0">${escapeHtml(entry.needsJs?.initNote || '')}</p>
+            </div>
+          </article>
+          <article class="wk-card wk-card--flat">
+            <header class="wk-card-header"><h2 class="wk-card-title">Accessibility &amp; Mobile</h2></header>
+            <div class="wk-card-body wk-flex wk-flex-col wk-gap-2">
+              <p class="wk-text-sm wk-m-0"><strong>Accessibility:</strong> ${escapeHtml(entry.a11yNote || '')}</p>
+              <p class="wk-text-sm wk-m-0"><strong>Mobile:</strong> ${escapeHtml(entry.mobileNote || '')}</p>
+            </div>
+          </article>
+        </section>
+
+        ${(entry.classes || []).length > 0 ? `<section class="wk-card wk-card--flat wk-mb-6" aria-label="CSS classes">
+          <header class="wk-card-header"><h2 class="wk-card-title">Owned CSS Classes</h2></header>
+          <div class="wk-card-body wk-demo-class-list">
+            ${classesHtml}${moreClassesCount > 0 ? `<span class="wk-badge wk-badge--neutral">+${moreClassesCount} more</span>` : ''}
+          </div>
+        </section>` : ''}
+
+        <nav class="wk-demo-pager" aria-label="Previous and next component">
+          <div>
+            ${prevEntry ? `<a href="${relRoot}${prevEntry.out}" class="wk-btn wk-btn--secondary" rel="prev">${icon('chevron-left')}<span>${escapeHtml(prevEntry.name)}</span></a>` : ''}
+          </div>
+          <div>
+            ${nextEntry ? `<a href="${relRoot}${nextEntry.out}" class="wk-btn wk-btn--secondary" rel="next"><span>${escapeHtml(nextEntry.name)}</span>${icon('chevron-right')}</a>` : ''}
+          </div>
+        </nav>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <span>${escapeHtml(cfg.brandName)} v<span data-wk-site-version>${escapeHtml(cfg.version)}</span> · MIT License · by Wakuteka</span>
+          <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="${relRoot}dist/wakuframe.min.js" defer></script>
+  <script src="${relRoot}dist/components/theme.min.js" defer></script>
+  <script src="${relRoot}dist/components/theme-panel.min.js" defer></script>
+  <script src="${relRoot}assets/site/site.js" defer></script>
+</body>
+</html>
+`;
+}
+
+function generateShowcaseIndexPage(cfg, groups, orderedEntries) {
+  const relRoot = '../';
+  const groupCards = groups.map((grp) => {
+    const items = orderedEntries.filter((e) => e.group === grp.id);
+    const links = items.map((e) => `<li><a href="${relRoot}${e.out}" class="wk-nav-link"><span class="wk-nav-text">${escapeHtml(e.name)}</span></a></li>`).join('\n                  ');
+    return `<article class="wk-card">
+            <header class="wk-card-header">
+              <h2 class="wk-card-title">${escapeHtml(grp.name)}</h2>
+              <span class="wk-badge wk-badge--outline">${items.length} pages</span>
+            </header>
+            <div class="wk-card-body">
+              <p class="wk-text-sm wk-text-muted wk-mb-3">${escapeHtml(grp.description)}</p>
+              <ul class="wk-nav-list">
+                ${links}
+              </ul>
+            </div>
+          </article>`;
+  }).join('\n          ');
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="wk-page-title" content="Component Showcase">
+  <title>Component Showcase — ${escapeHtml(cfg.brandName)}</title>
+  <script src="../dist/components/theme-init.min.js"></script>
+  <script src="../assets/site/showcase-redirect.js"></script>
+  <link rel="stylesheet" href="../dist/wakuframe.css">
+  <link rel="stylesheet" href="../dist/themes/palettes.min.css">
+  <link rel="stylesheet" href="../dist/components/theme-panel.min.css">
+  <link rel="stylesheet" href="../extensions/callout/callout.css">
+</head>
+<body>
+  <div class="wk-shell">
+    <aside class="wk-sidebar" id="wk-sidebar" aria-label="Primary navigation">
+      <div class="wk-sidebar-brand">
+        <a href="dashboard.html" class="wk-brand-link">
+          <span class="wk-brand-mark" data-wk-brand-short>${escapeHtml(cfg.brandShort)}</span>
+          <span class="wk-brand-text">
+            <strong class="wk-brand-name" data-wk-brand>${escapeHtml(cfg.brandName)}</strong>
+            <span class="wk-brand-version">v<span data-wk-version>${escapeHtml(cfg.version)}</span></span>
+          </span>
+        </a>
+        <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
+          ${icon('x')}
+        </button>
+      </div>
+      <nav class="wk-sidebar-nav" aria-label="Sidebar navigation">
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Workspace</span>
+          <ul class="wk-nav-list">
+            <li><a href="dashboard.html" class="wk-nav-link">${icon('dashboard')}<span class="wk-nav-text">Dashboard</span></a></li>
+            <li><a href="list.html" class="wk-nav-link">${icon('list')}<span class="wk-nav-text">Data List</span></a></li>
+            <li><a href="form.html" class="wk-nav-link">${icon('form')}<span class="wk-nav-text">Forms</span></a></li>
+            <li><a href="showcase.html" class="wk-nav-link wk-nav-link--active" aria-current="page">${icon('components')}<span class="wk-nav-text">Showcase</span></a></li>
+          </ul>
+        </div>
+        <div class="wk-nav-group">
+          <span class="wk-nav-label">Standalone</span>
+          <ul class="wk-nav-list">
+            <li><a href="login.html" class="wk-nav-link">${icon('login')}<span class="wk-nav-text">Login</span></a></li>
+            <li><a href="404.html" class="wk-nav-link">${icon('alert-triangle')}<span class="wk-nav-text">404 Error</span></a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="wk-sidebar-backdrop" data-wk-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="wk-main">
+      <header class="wk-topbar">
+        <div class="wk-topbar-left">
+          <button type="button" class="wk-topbar-menu-btn" data-wk-sidebar-toggle aria-controls="wk-sidebar" aria-expanded="false" aria-label="Open navigation">
+            ${icon('menu')}
+          </button>
+          <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            ${icon('chevron-left')}
+          </button>
+        </div>
+        <div class="wk-topbar-actions">
+          <a href="../demo/start/overview/index.html" class="wk-btn wk-btn--sm wk-btn--primary">Open Structured Demo</a>
+        </div>
+      </header>
+
+      <main class="wk-content">
+        <div class="wk-page-header wk-mb-6">
+          <div class="wk-page-header-main">
+            <h1 class="wk-page-title">Component Showcase Index</h1>
+            <p class="wk-page-subtitle">Each component now has its own dedicated page under /demo/&lt;group&gt;/&lt;slug&gt;/. Old hash links redirect automatically.</p>
+          </div>
+          <div class="wk-page-actions">
+            <a href="../demo/start/colors/index.html" class="wk-btn wk-btn--secondary">Live Colors</a>
+            <a href="../demo/start/overview/index.html" class="wk-btn wk-btn--primary">Start Browsing</a>
+          </div>
+        </div>
+
+        <section class="wk-grid wk-grid-cols-3 wk-gap-5 wk-mb-8" aria-label="Component groups">
+          ${groupCards}
+        </section>
+
+        <section id="extension-callout" class="wk-mb-6" aria-labelledby="extension-callout-heading">
+          <h2 id="extension-callout-heading" class="wk-text-xl wk-font-black wk-mb-3">Extension Example: Callout</h2>
+          <aside class="wk-callout wk-callout--accent" role="note">
+            <div class="wk-callout-header">
+              <strong class="wk-callout-title">Built without editing core files</strong>
+              <button type="button" class="wk-callout-close" data-wk-callout-dismiss aria-label="Dismiss callout">
+                ${icon('x')}
+              </button>
+            </div>
+            <p class="wk-callout-body">This dismissible callout lives under extensions/callout/ and registers via Wakuframe.register().</p>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="wk-footer">
+        <div class="wk-footer-inner">
+          <span><strong data-wk-brand>${escapeHtml(cfg.brandName)}</strong> v<span data-wk-version>${escapeHtml(cfg.version)}</span></span>
+          <span data-wk-year>${escapeHtml(cfg.copyrightYear)}</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../dist/wakuframe.js" defer></script>
+  <script src="../dist/components/theme.min.js" defer></script>
+  <script src="../dist/components/theme-panel.min.js" defer></script>
+  <script src="../extensions/callout/callout.js" defer></script>
+</body>
+</html>
+`;
+  return writeOutput('pages/showcase.html', html);
+}
+
+function generateRobotsAndSitemap(docs, blogPosts, blogTags, demoEntries = []) {
   const robots = `User-agent: *
 Allow: /
 
@@ -3298,6 +3678,15 @@ Sitemap: ${SITE_BASE_URL}/sitemap.xml
     <xhtml:link rel="alternate" hreflang="id" href="${idDocsUrl}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_BASE_URL}/docs/" />
   </url>`);
+
+  for (const demoEntry of demoEntries) {
+    const demoUrl = `${SITE_BASE_URL}/${demoEntry.canonicalPath}`.replace(/\/index\.html$/, '/');
+    entries.push(`  <url>
+    <loc>${demoUrl}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${demoUrl}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${demoUrl}" />
+  </url>`);
+  }
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -3585,6 +3974,33 @@ async function main() {
   });
   written.push(writeOutput('id/docs/index.html', idDocsHtml));
 
+  // Manifest-driven component demo pages (/demo/<group>/<slug>/index.html) + legacy pages/showcase.html index
+  const { groups: demoGroups, orderedEntries: demoEntries } = loadComponentsManifest();
+  for (let i = 0; i < demoEntries.length; i++) {
+    const entry = demoEntries[i];
+    const prevEntry = i > 0 ? demoEntries[i - 1] : null;
+    const nextEntry = i < demoEntries.length - 1 ? demoEntries[i + 1] : null;
+    const relRoot = getRelRoot(entry.out);
+    searchIndex.push({
+      title: `${entry.name} (Component)`,
+      description: entry.description,
+      group: `Demo · ${entry.groupName}`,
+      url: entry.url,
+      headings: (entry.variants || []).map((v, idx) => ({ id: `variant-${idx + 1}`, text: v.label || `Variant ${idx + 1}` }))
+    });
+    const html = renderDemoComponentPage({
+      cfg,
+      entry,
+      prevEntry,
+      nextEntry,
+      groups: demoGroups,
+      orderedEntries: demoEntries,
+      relRoot
+    });
+    written.push(writeOutput(entry.out, html));
+  }
+  written.push(generateShowcaseIndexPage(cfg, demoGroups, demoEntries));
+
   const searchIndexJs = `window.WAKUFRAME_SEARCH_INDEX = ${JSON.stringify(searchIndex, null, 2)};\n`;
   written.push(writeOutput('assets/site/search-index.js', searchIndexJs));
 
@@ -3651,7 +4067,7 @@ async function main() {
   written.push(generateBlogRssFeed(cfg, 'en', enPosts, buildDateUtc));
   written.push(generateBlogRssFeed(cfg, 'id', idPosts, buildDateUtc));
 
-  generateRobotsAndSitemap(docs, blogPosts, allBlogTags);
+  generateRobotsAndSitemap(docs, blogPosts, allBlogTags, demoEntries);
   written.push('robots.txt', 'sitemap.xml', 'assets/site/site.css', 'assets/site/site.js', 'assets/site/og-wakuframe.png', ...generatedCrops);
 
   console.log(`Site build complete (${written.length} outputs):`);

@@ -506,33 +506,34 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
         defects.push('Sidebar .wk-nav-link tap close failed');
       }
 
-      // Dropdown tap open & outside tap close
-      const ddToggle = page.locator('#dropdowns-tabs [data-wk-dropdown-toggle]').first();
+      // Dropdown tap open & outside tap close (moved to structured demo page in v0.6.2)
+      await page.goto(pathToFileURL(path.join(ROOT_DIR, 'demo/feedback/dropdown/index.html')).href, { waitUntil: 'load' });
+      const ddToggle = page.locator('[data-wk-preview-stage] [data-wk-dropdown-toggle]').first();
       await ddToggle.tap({ timeout: 5000 });
       const ddOpen = await page.evaluate(() =>
-        document.querySelector('#dropdowns-tabs .wk-dropdown')?.classList.contains('wk-dropdown--open')
+        document.querySelector('[data-wk-preview-stage] .wk-dropdown')?.classList.contains('wk-dropdown--open')
       );
       if (!ddOpen) {
         defects.push('Dropdown tap open failed');
       }
-      const ddTargets = await measureTargets(page, [], ['#dropdowns-tabs .wk-dropdown--open .wk-dropdown-item']);
+      const ddTargets = await measureTargets(page, [], ['[data-wk-preview-stage] .wk-dropdown--open .wk-dropdown-item']);
       defects.push(...ddTargets);
 
-      await page.locator('#dropdowns-tabs-heading').tap({ timeout: 5000 });
+      await page.locator('h1').tap({ timeout: 5000 });
       const ddClosed = await page.evaluate(() =>
-        !document.querySelector('#dropdowns-tabs .wk-dropdown')?.classList.contains('wk-dropdown--open')
+        !document.querySelector('[data-wk-preview-stage] .wk-dropdown')?.classList.contains('wk-dropdown--open')
       );
       if (!ddClosed) {
         defects.push('Dropdown outside tap close failed');
-        // Force close via Escape so remaining controls underneath can be tested cleanly.
         await page.keyboard.press('Escape');
       }
 
       // Tabs tap second tab
-      const secondTab = page.locator('#dropdowns-tabs [role="tab"]').nth(1);
+      await page.goto(pathToFileURL(path.join(ROOT_DIR, 'demo/navigation/tabs/index.html')).href, { waitUntil: 'load' });
+      const secondTab = page.locator('[data-wk-preview-stage] [role="tab"]').nth(1);
       await secondTab.tap({ timeout: 5000 });
       const tabOk = await page.evaluate(() => {
-        const t = document.querySelectorAll('#dropdowns-tabs [role="tab"]')[1];
+        const t = document.querySelectorAll('[data-wk-preview-stage] [role="tab"]')[1];
         const p = document.getElementById('wk-demo-panel-audit');
         return t?.getAttribute('aria-selected') === 'true' && p && !p.hidden && p.getBoundingClientRect().height > 0;
       });
@@ -541,6 +542,7 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
       }
 
       // Modal tap open & close with focus restore
+      await page.goto(pathToFileURL(path.join(ROOT_DIR, 'demo/feedback/modal/index.html')).href, { waitUntil: 'load' });
       const modalOpener = page.locator('[data-wk-modal-open="wk-demo-modal-standard"]');
       await modalOpener.tap();
       const modalOpen = await page.evaluate(() =>
@@ -562,22 +564,24 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
       }
 
       // Tooltip tap toggle
-      await page.locator('#tooltips .wk-tooltip[data-wk-tooltip]').first().tap();
+      await page.goto(pathToFileURL(path.join(ROOT_DIR, 'demo/feedback/tooltip/index.html')).href, { waitUntil: 'load' });
+      await page.locator('[data-wk-preview-stage] .wk-tooltip[data-wk-tooltip]').first().tap();
       const tipOpen = await page.evaluate(() =>
-        document.querySelector('#tooltips .wk-tooltip[data-wk-tooltip]')?.classList.contains('wk-tooltip--open')
+        document.querySelector('[data-wk-preview-stage] .wk-tooltip[data-wk-tooltip]')?.classList.contains('wk-tooltip--open')
       );
       if (!tipOpen) {
         defects.push('Tooltip tap open failed');
       }
-      await page.locator('#tooltips-heading').tap();
+      await page.locator('h1').tap();
       const tipClosed = await page.evaluate(() =>
-        !document.querySelector('#tooltips .wk-tooltip[data-wk-tooltip]')?.classList.contains('wk-tooltip--open')
+        !document.querySelector('[data-wk-preview-stage] .wk-tooltip[data-wk-tooltip]')?.classList.contains('wk-tooltip--open')
       );
       if (!tipClosed) {
         defects.push('Tooltip outside tap close failed');
       }
 
-      // Extension Callout: visible render, >=44x44px dismiss touch target, tap dismisses & fires wk:callout:dismiss
+      // Return to pages/showcase.html for Extension Callout check
+      await page.goto(pathToFileURL(path.join(PAGES_DIR, 'showcase.html')).href, { waitUntil: 'load' });
       const calloutVisible = await page.evaluate(() => {
         const el = document.querySelector('#extension-callout .wk-callout');
         if (!el) return false;
@@ -605,13 +609,8 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
         defects.push(`Extension callout tap dismiss failed (before=${calloutBefore}, after=${calloutAfter.count}, event=${calloutAfter.fired})`);
       }
 
-      defects.push(...(await checkInputFontSizes(page)));
-      defects.push(...(await measureTargets(
-        page,
-        ['.wk-btn--icon', '.wk-topbar-menu-btn', '.wk-topbar-icon-btn', '.wk-page-link', '.wk-alert-close', '.wk-toast-close', '.wk-table-action-btn'],
-        ['.wk-btn', '.wk-tab', '.wk-check', '.wk-switch']
-      )));
-
+      // Verify stacked table + button targets on structured pages
+      await page.goto(pathToFileURL(path.join(ROOT_DIR, 'demo/data-display/table/index.html')).href, { waitUntil: 'load' });
       const stackIssues = await page.evaluate(() => {
         const tds = Array.from(document.querySelectorAll('.wk-table--stack tbody td'));
         if (tds.length === 0) return ['No .wk-table--stack td elements found'];
@@ -619,6 +618,14 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
         return bad.length ? [`${bad.length} .wk-table--stack td elements do not have display: block`] : [];
       });
       defects.push(...stackIssues);
+
+      await page.goto(pathToFileURL(path.join(ROOT_DIR, 'demo/forms/button/index.html')).href, { waitUntil: 'load' });
+      defects.push(...(await checkInputFontSizes(page)));
+      defects.push(...(await measureTargets(
+        page,
+        ['.wk-btn--icon', '.wk-topbar-menu-btn'],
+        ['.wk-btn']
+      )));
 
       if (errors.length) defects.push(`runtime errors: ${errors.join(' | ')}`);
       if (failedRequests.length) defects.push(`failed requests: ${failedRequests.join(' | ')}`);

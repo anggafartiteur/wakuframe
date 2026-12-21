@@ -14,6 +14,13 @@ const SUPPORTED_ENGINES = new Set(['chromium', 'firefox', 'webkit']);
 const TECHNICAL_PATH_ALLOWLIST = [
   'docs/',
   'id/docs/',
+  'demo/start/',
+  'demo/layout/',
+  'demo/forms/',
+  'demo/data-display/',
+  'demo/feedback/',
+  'demo/navigation/',
+  'demo/pages/',
   'blog/what-is-wakuframe-and-why/',
   'blog/devlog-building-the-mvp/',
   'id/blog/what-is-wakuframe-and-why/',
@@ -21,6 +28,21 @@ const TECHNICAL_PATH_ALLOWLIST = [
   'blog/tags/',
   'pages/'
 ];
+
+const SAMPLED_DEMO_PAGES = new Set([
+  'demo/start/colors/index.html',
+  'demo/start/overview/index.html',
+  'demo/layout/shell/index.html',
+  'demo/forms/button/index.html',
+  'demo/data-display/table/index.html',
+  'demo/feedback/modal/index.html',
+  'demo/navigation/tabs/index.html',
+  'demo/pages/dashboard/index.html'
+]);
+
+function isDemoComponentPage(rel) {
+  return /^demo\/[^/]+\/[^/]+\/index\.html$/.test(rel);
+}
 
 const AVOIDED_TERM_PATTERNS = [
   { name: 'design token(s)', regex: /design tokens?/i },
@@ -65,6 +87,7 @@ function parseCliArgs(argv) {
   let pages = null;
   let engines = null;
   let trace = false;
+  let scope = 'all';
 
   for (const arg of argv) {
     if (arg === '--tier0') {
@@ -73,6 +96,12 @@ function parseCliArgs(argv) {
       tier1 = true;
     } else if (arg === '--trace') {
       trace = true;
+    } else if (arg.startsWith('--scope=')) {
+      const s = arg.slice('--scope='.length).trim().toLowerCase();
+      if (!['all', 'site', 'demo'].includes(s)) {
+        throw new Error(`Invalid --scope value: "${s}". Use all, site, or demo.`);
+      }
+      scope = s;
     } else if (arg.startsWith('--engines=')) {
       const raw = arg.slice('--engines='.length).trim();
       const list = raw.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
@@ -119,7 +148,8 @@ function parseCliArgs(argv) {
     widths,
     pages,
     engines: engines || ['chromium'],
-    trace
+    trace,
+    scope
   };
 }
 
@@ -186,6 +216,17 @@ function discoverSitePages() {
       .sort();
     for (const tag of tagDirs) {
       const rel = `blog/tags/${tag}/index.html`;
+      if (fs.existsSync(path.join(ROOT_DIR, rel))) {
+        pages.push(rel);
+      }
+    }
+  }
+
+  const manifestPath = path.join(ROOT_DIR, 'components.json');
+  if (fs.existsSync(manifestPath)) {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    for (const entry of manifest.entries || []) {
+      const rel = `demo/${entry.group}/${entry.slug}/index.html`;
       if (fs.existsSync(path.join(ROOT_DIR, rel))) {
         pages.push(rel);
       }
@@ -549,7 +590,8 @@ function runStaticChecks() {
     const hasTwitter = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image'].every((n) =>
       new RegExp(`<meta\\s+name="${n}"\\s+content="[^"]+"`, 'i').test(html)
     );
-    const hasHreflang = ['en', 'id', 'x-default'].every((hl) =>
+    const requiredHreflangs = isDemoComponentPage(rel) ? ['en', 'x-default'] : ['en', 'id', 'x-default'];
+    const hasHreflang = requiredHreflangs.every((hl) =>
       new RegExp(`<link\\s+rel="alternate"\\s+hreflang="${hl}"\\s+href="https://[^"]+"`, 'i').test(html)
     );
     assert(hasTitle && hasDesc && hasCanonical && hasOg && hasTwitter && hasHreflang, rel, 'Title, description, canonical, OG, Twitter, and hreflang tags present');
@@ -685,7 +727,7 @@ function runStaticChecks() {
     const siteVerSpans = [...html.matchAll(/<span\b[^>]*\bdata-wk-site-version\b[^>]*>([\s\S]*?)<\/span>/gi)]
       .map((m) => decodeBasicEntities(m[1]).trim());
     const footerMatches = [...html.matchAll(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi)].map((m) => m[0]);
-    const siteFooterHtml = footerMatches.find((f) => /\bwk-(?:site-)?footer\b/i.test(f)) || '';
+    const siteFooterHtml = footerMatches.filter((f) => /\bwk-(?:site-)?footer\b/i.test(f)).pop() || '';
     const siteFooterText = decodeBasicEntities(siteFooterHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
     const cardFooterHtml = rel === '404.html' ? (footerMatches.find((f) => /\bwk-card-footer\b/i.test(f)) || '') : '';
     const cardFooterText = decodeBasicEntities(cardFooterHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
@@ -833,7 +875,8 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
         };
       }
 
-      const siteFooter = document.querySelector('footer.wk-site-footer, footer.wk-footer');
+      const allFooters = Array.from(document.querySelectorAll('footer.wk-site-footer, footer.wk-footer'));
+      const siteFooter = allFooters.length ? allFooters[allFooters.length - 1] : null;
       const footerText = siteFooter ? (siteFooter.textContent || '') : '';
       const cardFooter = relPath === '404.html' ? document.querySelector('footer.wk-card-footer') : null;
       const cardFooterText = cardFooter ? (cardFooter.textContent || '') : '';
@@ -1001,6 +1044,11 @@ async function runBrowserChecks(opts) {
   fs.mkdirSync(REPORTS_DIR, { recursive: true });
 
   let pagesToCheck = SITE_PAGES;
+  if (opts.scope === 'site') {
+    pagesToCheck = SITE_PAGES.filter((p) => !isDemoComponentPage(p));
+  } else if (opts.scope === 'demo') {
+    pagesToCheck = SITE_PAGES.filter((p) => isDemoComponentPage(p));
+  }
   if (opts.pages) {
     for (const p of opts.pages) {
       assert(SITE_PAGES.includes(p), 'CLI --pages', `Page exists in SITE_PAGES: ${p}`);
@@ -1010,13 +1058,16 @@ async function runBrowserChecks(opts) {
 
   const tasks = [];
   for (const rel of pagesToCheck) {
-    const widthsForPage = opts.widths
-      ? opts.widths
-      : opts.isTier1
-        ? TIER1_WIDTHS
-        : REPRESENTATIVE_PAGES.has(rel)
-          ? VIEWPORT_WIDTHS
-          : [320, 1440];
+    let widthsForPage;
+    if (opts.widths) {
+      widthsForPage = opts.widths;
+    } else if (isDemoComponentPage(rel)) {
+      widthsForPage = SAMPLED_DEMO_PAGES.has(rel) ? [320, 375, 414, 768, 1024, 1280, 1440] : [375, 1280];
+    } else if (opts.isTier1) {
+      widthsForPage = TIER1_WIDTHS;
+    } else {
+      widthsForPage = REPRESENTATIVE_PAGES.has(rel) ? VIEWPORT_WIDTHS : [320, 1440];
+    }
 
     for (const width of widthsForPage) {
       tasks.push({ rel, width });
@@ -1055,7 +1106,7 @@ async function runBrowserChecks(opts) {
       });
       await Promise.all(workers);
 
-      const runIndexInteractive = !opts.pages || opts.pages.has('index.html');
+      const runIndexInteractive = opts.scope !== 'demo' && (!opts.pages || opts.pages.has('index.html'));
       if (runIndexInteractive) {
         {
           const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
@@ -1311,11 +1362,10 @@ async function runBrowserChecks(opts) {
         }
       }
 
-      const runDocsInteractive = !opts.pages || [
+      const runDocsInteractive = opts.scope !== 'demo' && (!opts.pages || [
         'docs/index.html',
-        'docs/components-feedback/index.html',
         'docs/tokens-theming/index.html'
-      ].some((p) => opts.pages.has(p));
+      ].some((p) => opts.pages.has(p)));
 
       if (runDocsInteractive) {
         {
@@ -1354,40 +1404,65 @@ async function runBrowserChecks(opts) {
             if (!searchHidden) localFail = true;
             track(searchHidden, 'Docs search Escape', 'Closes results panel on Escape');
 
-            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/components-feedback/index.html')).href, { waitUntil: 'load' });
-
-            await page.click('.wk-preview-canvas [data-wk-dropdown-toggle]');
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'demo/feedback/dropdown/index.html')).href, { waitUntil: 'load' });
+            await page.click('[data-wk-preview-stage] [data-wk-dropdown-toggle]');
             const dropdownOpen = await page.evaluate(() => {
-              const dd = document.querySelector('.wk-preview-canvas [data-wk-dropdown]');
-              const toggle = document.querySelector('.wk-preview-canvas [data-wk-dropdown-toggle]');
+              const dd = document.querySelector('[data-wk-preview-stage] [data-wk-dropdown]');
+              const toggle = document.querySelector('[data-wk-preview-stage] [data-wk-dropdown-toggle]');
               return Boolean(dd && dd.classList.contains('wk-dropdown--open') && toggle?.getAttribute('aria-expanded') === 'true');
             });
             if (!dropdownOpen) localFail = true;
-            track(dropdownOpen, 'Docs preview dropdown', 'Live dropdown preview opens interactively');
+            track(dropdownOpen, 'Demo preview dropdown', 'Live dropdown preview opens interactively');
 
-            await page.click('#doc-tab-btn-2');
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'demo/navigation/tabs/index.html')).href, { waitUntil: 'load' });
+            await page.click('#wk-demo-tab-audit');
             const docTab2Open = await page.evaluate(() => {
-              const btn = document.getElementById('doc-tab-btn-2');
-              const panel = document.getElementById('doc-tab-panel-2');
+              const btn = document.getElementById('wk-demo-tab-audit');
+              const panel = document.getElementById('wk-demo-panel-audit');
               return btn?.getAttribute('aria-selected') === 'true' && Boolean(panel && !panel.hidden);
             });
             if (!docTab2Open) localFail = true;
-            track(docTab2Open, 'Docs preview tabs', 'Live tabs preview switches panels interactively');
+            track(docTab2Open, 'Demo preview tabs', 'Live tabs preview switches panels interactively');
 
-            await page.click('[data-wk-modal-open="doc-modal-sample"]');
-            const modalOpen = await page.evaluate(() => Boolean(document.getElementById('doc-modal-sample')?.classList.contains('wk-modal--open')));
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'demo/feedback/modal/index.html')).href, { waitUntil: 'load' });
+            await page.click('[data-wk-modal-open="wk-demo-modal-standard"]');
+            const modalOpen = await page.evaluate(() => Boolean(document.getElementById('wk-demo-modal-standard')?.classList.contains('wk-modal--open')));
             if (!modalOpen) localFail = true;
-            track(modalOpen, 'Docs preview modal', 'Live modal preview opens interactively');
+            track(modalOpen, 'Demo preview modal', 'Live modal preview opens interactively');
             await page.keyboard.press('Escape');
-            const modalClosed = await page.evaluate(() => !document.getElementById('doc-modal-sample')?.classList.contains('wk-modal--open'));
+            const modalClosed = await page.evaluate(() => !document.getElementById('wk-demo-modal-standard')?.classList.contains('wk-modal--open'));
             if (!modalClosed) localFail = true;
-            track(modalClosed, 'Docs preview modal', 'Closes on Escape');
+            track(modalClosed, 'Demo preview modal', 'Closes on Escape');
 
             await page.click('.wk-copy-btn');
             const copyLabel = await page.locator('.wk-copy-btn [data-wk-copy-label]').first().textContent();
             const docCopyOk = copyLabel === 'Copied';
             if (!docCopyOk) localFail = true;
-            track(docCopyOk, 'Docs preview copy', `Copy button updates label to "${copyLabel}"`);
+            track(docCopyOk, 'Demo preview copy', `Copy button updates label to "${copyLabel}"`);
+
+            // Demo filter + preview-only LTR/RTL toggle + prev/next navigation
+            await page.fill('[data-wk-demo-filter]', 'button');
+            const filterResult = await page.evaluate(() => {
+              const visible = Array.from(document.querySelectorAll('[data-wk-demo-menu-item]')).filter((el) => !el.hidden);
+              return visible.map((el) => el.textContent.trim());
+            });
+            const filterOk = filterResult.some((t) => t === 'Button') && filterResult.length < 10;
+            if (!filterOk) localFail = true;
+            track(filterOk, 'Demo menu filter', `Filtering "button" narrowed menu to ${filterResult.length} items`);
+            await page.press('[data-wk-demo-filter]', 'Escape');
+
+            await page.click('[data-wk-preview-dir="rtl"]');
+            const dirState = await page.evaluate(() => ({
+              stageDir: document.querySelector('[data-wk-preview-stage]')?.getAttribute('dir'),
+              htmlDir: document.documentElement.getAttribute('dir') || ''
+            }));
+            const dirOk = dirState.stageDir === 'rtl' && dirState.htmlDir !== 'rtl';
+            if (!dirOk) localFail = true;
+            track(dirOk, 'Demo preview RTL toggle', 'Scopes dir="rtl" to preview stage only without modifying <html>');
+
+            const hasPrevNext = await page.evaluate(() => Boolean(document.querySelector('a[rel="prev"]') && document.querySelector('a[rel="next"]')));
+            if (!hasPrevNext) localFail = true;
+            track(hasPrevNext, 'Demo prev/next links', 'Both rel=prev and rel=next links present');
 
             await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/tokens-theming/index.html')).href, { waitUntil: 'load' });
             await page.click('[data-wk-theme-pick="dark"]');
@@ -1463,9 +1538,11 @@ async function runBrowserChecks(opts) {
         }
       }
 
-      // RTL layout verification across key site pages at 375 and 1280
-      const rtlPages = ['index.html', 'id/index.html', 'demo/index.html', 'docs/colors/index.html']
-        .filter((p) => !opts.pages || opts.pages.has(p));
+      // RTL layout verification across key site pages and sampled demo pages at 375 and 1280
+      const baseRtlPages = opts.scope === 'demo' ? [] : ['index.html', 'id/index.html', 'demo/index.html', 'docs/colors/index.html'];
+      const demoRtlPages = opts.scope === 'site' ? [] : [...SAMPLED_DEMO_PAGES];
+      const rtlPages = [...baseRtlPages, ...demoRtlPages]
+        .filter((p) => fs.existsSync(path.join(ROOT_DIR, p)) && (!opts.pages || opts.pages.has(p)));
       if (rtlPages.length > 0) {
         const rtlContext = await browser.newContext({ viewport: { width: 375, height: 812 }, reducedMotion: 'reduce' });
         try {
