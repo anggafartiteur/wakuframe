@@ -414,7 +414,7 @@ window.WAKUFRAME_SEARCH_INDEX = [
   },
   {
     "title": "Changelog & Versioning",
-    "description": "Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.5.0 releases.",
+    "description": "Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.6.4 releases.",
     "group": "Reference",
     "url": "docs/changelog-versioning/index.html",
     "headings": [
@@ -425,6 +425,14 @@ window.WAKUFRAME_SEARCH_INDEX = [
       {
         "id": "release-summary",
         "text": "Release Summary"
+      },
+      {
+        "id": "v0-6-4-2026-12-21",
+        "text": "v0.6.4 (2026-12-21)"
+      },
+      {
+        "id": "v0-6-3-2026-12-21",
+        "text": "v0.6.3 (2026-12-21)"
       },
       {
         "id": "v0-5-0-2026-12-15",
