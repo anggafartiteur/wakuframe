@@ -23,6 +23,7 @@
       "dist/components/data-display.min.css": 3136,
       "dist/components/feedback.min.css": 2368,
       "dist/components/bottom-nav.min.css": 832,
+      "dist/components/nav-submenu.min.css": 768,
       "dist/components/theme-panel.min.css": 3008
     }
   },
@@ -72,6 +73,7 @@
     "data-display.css": [],
     "feedback.css": [],
     "bottom-nav.css": [],
+    "nav-submenu.css": [],
     "theme-panel.css": ["hues.css"],
     "sidebar.js": [],
     "dropdown.js": [],

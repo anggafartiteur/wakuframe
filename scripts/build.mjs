@@ -35,7 +35,8 @@ const COMPONENT_CSS_FILES = [
   'src/css/components/forms.css',
   'src/css/components/data-display.css',
   'src/css/components/feedback.css',
-  'src/css/components/bottom-nav.css'
+  'src/css/components/bottom-nav.css',
+  'src/css/components/nav-submenu.css'
 ];
 
 const OPTIONAL_CSS_FILES = [

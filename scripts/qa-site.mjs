@@ -78,6 +78,7 @@ const AVOIDED_TERM_PATTERNS = [
   { name: 'Android', regex: /\bAndroid\b/i },
   { name: 'original implementation', regex: /original implementation/i },
   { name: 'not tested', regex: /not tested/i },
+  { name: 'not yet published', regex: /not yet published/i },
   { name: 'numeric asset count', regex: /\b\d+\s+(?:starter\s+|demo\s+|built-in\s+|color\s+|semantic\s+|named\s+|geometric\s+|svg\s+|inline\s+)*?(?:components?|pages?|themes?|palettes?|icons?|hues?|colors?)\b/i }
 ];
 
@@ -516,6 +517,16 @@ function runStaticChecks() {
     `assets/site/search-index.js contains ${parsedIndex.length} doc entries`
   );
 
+  // Verify synced nested Components submenu in live demo pages (dashboard, list, form)
+  for (const demoRel of ['pages/dashboard.html', 'pages/list.html', 'pages/form.html']) {
+    const demoHtml = readUtf8(demoRel);
+    const ok = demoHtml.includes('wk-nav-submenu')
+      && demoHtml.includes('wk-nav-subgroup')
+      && demoHtml.includes('Demo navigation: safe to delete in a real project.')
+      && demoHtml.includes('../demo/forms/input/index.html');
+    assert(ok, 'Demo sidebar submenu', `${demoRel} includes nested Components submenu and demo-deletion comment`);
+  }
+
   // 4. sitemap.xml & robots.txt checks
   const robotsTxt = readUtf8('robots.txt');
   const sitemapXml = readUtf8('sitemap.xml');
@@ -649,7 +660,29 @@ function runStaticChecks() {
         'Landing inline customizer',
         'Includes inline theme panel mount and Copy settings button'
       );
+      const navMatch = html.match(/<nav\b[^>]*id="wk-site-nav"[^>]*>([\s\S]*?)<\/nav>/i);
+      const hasComponentsNav = navMatch ? />\s*Components\s*<\/a>/i.test(navMatch[1]) : false;
+      assert(!hasComponentsNav, 'Landing header nav', 'Components link removed from landing header nav');
+      assert(
+        /href="demo\/index\.html"[\s\S]*?<span>Demo hub<\/span>/i.test(html),
+        'Landing hero CTA',
+        'Secondary hero CTA reads "Demo hub" linking to demo/index.html'
+      );
     }
+
+    if (rel === 'demo/index.html') {
+      assert(
+        /href="\.\.\/pages\/dashboard\.html"[\s\S]*?<span>View live demo<\/span>/i.test(html),
+        'Demo hub live link',
+        'Includes "View live demo" button linking to ../pages/dashboard.html'
+      );
+    }
+
+    assert(
+      /\bclass="wk-site-skip"/.test(html),
+      rel,
+      'Includes .wk-site-skip link (visually hidden until focus)'
+    );
 
     // Avoided-terms scan on non-technical pages
     const isTechnicalAllowed = TECHNICAL_PATH_ALLOWLIST.some((prefix) => rel.startsWith(prefix));
@@ -1179,17 +1212,51 @@ async function runBrowserChecks(opts) {
             if (!copyOk) localFail = true;
             track(copyOk, 'Copy button', `Copy button updates label to "${copyLabel}"`);
 
-            const tabButtons = page.locator('[data-wk-tabs] [role="tab"]');
-            await tabButtons.nth(1).click();
-            const tab2Active = await page.evaluate(() => {
-              const tabs = document.querySelectorAll('[data-wk-tabs] [role="tab"]');
-              const btn = tabs[1];
-              const panelId = btn?.getAttribute('aria-controls');
-              const panel = panelId ? document.getElementById(panelId) : null;
-              return btn?.getAttribute('aria-selected') === 'true' && Boolean(panel && !panel.hidden);
+            // Skip-link check on index.html, demo/index.html, and demo/start/overview/index.html
+            for (const skipRel of ['index.html', 'demo/index.html', 'demo/start/overview/index.html']) {
+              await page.goto(pathToFileURL(path.join(ROOT_DIR, skipRel)).href, { waitUntil: 'load' });
+              const beforeFocus = await page.evaluate(() => {
+                const el = document.querySelector('.wk-site-skip');
+                if (!el) return null;
+                const r = el.getBoundingClientRect();
+                return { top: r.top, bottom: r.bottom, width: r.width, height: r.height };
+              });
+              await page.locator('.wk-site-skip').focus();
+              const afterFocus = await page.evaluate(() => {
+                const el = document.querySelector('.wk-site-skip');
+                if (!el) return null;
+                const r = el.getBoundingClientRect();
+                return { top: r.top, bottom: r.bottom, width: r.width, height: r.height };
+              });
+              const skipOk = Boolean(
+                beforeFocus &&
+                (beforeFocus.bottom <= 0 || beforeFocus.top < 0) &&
+                afterFocus &&
+                afterFocus.top >= 0 &&
+                afterFocus.width > 0 &&
+                afterFocus.height > 0
+              );
+              if (!skipOk) localFail = true;
+              track(skipOk, 'Skip link visibility', `${skipRel}: hidden before focus (top=${beforeFocus?.top}), visible on focus (top=${afterFocus?.top})`);
+            }
+
+            // Nested Components submenu test on pages/dashboard.html (desktop 1280)
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'pages/dashboard.html')).href, { waitUntil: 'load' });
+            await page.locator('[data-wk-demo-submenu] > summary').click();
+            await page.locator('[data-wk-demo-group] > summary', { hasText: 'Forms' }).click();
+            await page.locator('[data-wk-demo-group] a', { hasText: 'Input & Textarea' }).click();
+            await page.waitForLoadState('load');
+            const submenuNavOk = await page.evaluate(() => {
+              const submenuOpen = Boolean(document.querySelector('[data-wk-demo-submenu]')?.hasAttribute('open'));
+              const activeLink = document.querySelector('[data-wk-demo-submenu] a.wk-nav-link--active');
+              const groupOpen = Boolean(activeLink?.closest('[data-wk-demo-group]')?.hasAttribute('open'));
+              return location.pathname.includes('demo/forms/input') && submenuOpen && groupOpen && Boolean(activeLink);
             });
-            if (!tab2Active) localFail = true;
-            track(tab2Active, 'Live tabs', 'Landing page .wk-tabs switches panels interactively');
+            if (!submenuNavOk) localFail = true;
+            track(submenuNavOk, 'Demo sidebar submenu nav', 'pages/dashboard.html expands Components -> Forms -> Input & Textarea');
+
+            // Return to index.html for theme panel checks
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
 
             // Theme panel: open from FAB, switch palette/mode/main/secondary, verify bidirectional sync with inline panel
             await page.click('[data-wk-theme-panel-fab]');

@@ -18,8 +18,8 @@ Most back-office tools and CRUD dashboards do not need a client-side router or a
 I wanted something you can drop straight into those templates without adopting a whole JavaScript framework:
 
 - **Two files to start:** Link one stylesheet and one script from `dist/` and you are up and running. If you prefer a bundler, there is also a standard module entry.
-- **Opens straight from disk (`file://`):** Double-clicking an `.html` file locally breaks a surprising number of modern tools. Here, all interactive widgets (`sidebar`, `dropdown`, `modal`, `tabs`, `toast`, `tooltip`) attach to `window.Wakuframe`, and all 34 geometric icons are injected inline so local files never run into external SVG loading blocks.
-- **No extra runtime baggage:** Even the build and automated check scripts only use built-in Node.js modules.
+- **Opens straight from disk (`file://`):** Double-clicking an `.html` file locally breaks a surprising number of modern tools. Here, all interactive widgets (`sidebar`, `dropdown`, `modal`, `tabs`, `toast`, `tooltip`) attach to `window.Wakuframe`, and all bundled geometric icons are injected inline so local files never run into external SVG loading blocks.
+- **No extra runtime baggage:** Even the build scripts only use built-in Node.js modules.
 
 If you want the exact file layout and integration steps, check out the [Quick Start]({{root}}docs/quick-start/index.html) and [Installation Guide]({{root}}docs/installation/index.html).
 
