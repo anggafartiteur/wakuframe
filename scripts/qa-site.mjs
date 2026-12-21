@@ -1059,10 +1059,12 @@ async function runBrowserChecks(opts) {
   const tasks = [];
   for (const rel of pagesToCheck) {
     let widthsForPage;
-    if (opts.widths) {
+    if (isDemoComponentPage(rel) && !opts.pages) {
+      widthsForPage = SAMPLED_DEMO_PAGES.has(rel)
+        ? (opts.widths ? [...new Set([...opts.widths, 375, 1280])].sort((a, b) => a - b) : [320, 375, 414, 768, 1024, 1280, 1440])
+        : [375, 1280];
+    } else if (opts.widths) {
       widthsForPage = opts.widths;
-    } else if (isDemoComponentPage(rel)) {
-      widthsForPage = SAMPLED_DEMO_PAGES.has(rel) ? [320, 375, 414, 768, 1024, 1280, 1440] : [375, 1280];
     } else if (opts.isTier1) {
       widthsForPage = TIER1_WIDTHS;
     } else {

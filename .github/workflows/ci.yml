@@ -41,17 +41,30 @@ jobs:
         run: node scripts/qa-site.mjs --tier0
 
   browsers:
-    name: browsers (${{ matrix.engine }})
+    name: browsers (${{ matrix.label }})
     if: (github.event_name == 'pull_request' && github.base_ref == 'main') || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        engine:
-          - chromium
-          - firefox
-          - webkit
+        include:
+          - label: chromium
+            engine: chromium
+            run_kit: true
+            site_args: --scope=all --widths=320,375,414,768,1024,1440
+          - label: firefox-site
+            engine: firefox
+            run_kit: true
+            site_args: --scope=site --widths=320,375,414,768,1024,1440
+          - label: firefox-demo
+            engine: firefox
+            run_kit: false
+            site_args: --scope=demo
+          - label: webkit
+            engine: webkit
+            run_kit: true
+            site_args: --scope=all --widths=320,375,414,768,1024,1440
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -78,18 +91,19 @@ jobs:
       - name: Install Playwright ${{ matrix.engine }} with OS deps
         run: npx playwright install --with-deps ${{ matrix.engine }}
 
-      - name: Run kit render & touch QA (${{ matrix.engine }})
+      - name: Run kit render & touch QA (${{ matrix.label }})
+        if: matrix.run_kit
         run: node scripts/qa-render.mjs --engines=${{ matrix.engine }} --trace
 
-      - name: Run site multi-viewport & interactive QA (${{ matrix.engine }})
+      - name: Run site multi-viewport & interactive QA (${{ matrix.label }})
         if: success() || failure()
-        run: node scripts/qa-site.mjs --tier1 --engines=${{ matrix.engine }} --widths=320,375,414,768,1024,1440 --trace
+        run: node scripts/qa-site.mjs --tier1 --engines=${{ matrix.engine }} ${{ matrix.site_args }} --trace
 
       - name: Upload failure screenshots, traces, and HTML reports
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: qa-failure-${{ matrix.engine }}
+          name: qa-failure-${{ matrix.label }}
           retention-days: 7
           if-no-files-found: ignore
           path: |
