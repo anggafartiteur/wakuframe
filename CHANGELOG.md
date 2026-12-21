@@ -2,6 +2,13 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.6.6] - 2026-12-21
+
+### Changed
+- **Pop Classic Warning Moves to Orange:** Mapped the Pop Classic `warning` role (light and dark) and semantic default (`--wk-role-warning-*`) to the existing `orange` hue tokens (`#FF9F43` fill, `#111111` on-fill, `#A14F00` light ink, `#FFAA57` dark ink) so `warning` is clearly distinct from the yellow `primary` role. Added `orange` to `CORE_ROLE_HUES` so core-only bundles define `--wk-hue-orange-*`.
+- **Warmer Light Yellow & Orange Inks:** Tuned Pop Classic light yellow ink from `#7A681D` to `#855C00` (`5.76:1` on paper, `5.95:1` on card) and orange ink from `#995F28` to `#A14F00` (`5.59:1` on paper, `5.78:1` on card), regenerating 11-step OKLCH scales and updating the color snapshot to `tests/snapshots/v0.6.6-colors.json`.
+- **Ko-fi Support Button in Site Footer:** Replaced Trakteer links and copy across the site and repository docs with a plain Ko-fi button image in the shared site footer, removed tracking/cookie wording from public pages and `theme-panel` notes, and added `no tracking`, `no cookies`, `third-party scripts`, and `trakteer` to the site QA avoided-terms checks.
+
 ## [0.6.5] - 2026-12-21
 
 ### Added

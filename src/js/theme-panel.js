@@ -31,7 +31,7 @@
       previewBadge2: 'Ready',
       previewAlert: 'Every button, badge, and alert box updates right away.',
       resetBtn: 'Reset',
-      note: 'Saved only in this browser. No cookies or tracking.',
+      note: 'Saved only in this browser.',
       modes: { light: 'Light', dark: 'Dark', system: 'System' },
       hues: {
         blue: 'Blue',
@@ -63,7 +63,7 @@
       previewBadge2: 'Siap',
       previewAlert: 'Semua tombol, lencana, dan kotak info langsung ikut berubah.',
       resetBtn: 'Atur ulang',
-      note: 'Pilihanmu hanya disimpan di browser ini. Tanpa cookie atau pelacakan.',
+      note: 'Pilihanmu hanya disimpan di browser ini.',
       modes: { light: 'Terang', dark: 'Gelap', system: 'Sistem' },
       hues: {
         blue: 'Biru',

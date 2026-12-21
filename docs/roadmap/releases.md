@@ -64,7 +64,7 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 - **Scope:** Remove Indonesian public pages and `id/blog/feed.xml` (keeping 9 `noindex` redirect stubs; kit `STRINGS.id` unchanged), set default mode to `light` and default primary to `yellow` (scoping OS dark-mode media queries to `[data-wk-mode="system"]`), regenerate crops/OG, remove hero chips, swap hero CTAs (`Get started` primary first, `View live demo` secondary second), and render 1 manifest group card per group in section 01 with build-time `featured` validation.
 - **Dependencies:** `0.6.2` manifest-driven demo structure.
 - **Done when:** All 3 browser engines and 4 stacks pass CI, dark OS + no saved choice renders light yellow, avoided-terms scan passes, and live verification matches.
-- **Risks:** `primary` (`#FFD93D`) and `warning` (`#FFD23F`) fills look close side by side in Pop Classic light mode; `#7A681D` yellow ink passes AA (`5.31:1`) with an earthy olive-gold tone — hand-tuning left to the owner.
+- **Risks:** `primary` (`#FFD93D`) and `warning` (`#FFD23F`) fills look close side by side in Pop Classic light mode, and `#7A681D` yellow ink reads slightly olive *(resolved in `0.6.6`: `warning` moved to orange `#FF9F43`, light yellow ink tuned to `#855C00`, light orange ink tuned to `#A14F00`)*.
 
 ### 0.6.4 — Public Claims Cleanup & Landing Page Focused on Customization *(Released)*
 - **Goal:** Remove public testing/count/MIT/clean-room claims and turn the landing page into a live customization studio right beneath the hero.
@@ -72,11 +72,17 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 - **Dependencies:** `0.6.3` light yellow default and English-only site.
 - **Done when:** Tier 0 avoided-terms scan passes with zero hits on non-technical pages, all 3 browser engines and 4 stacks pass CI, and live verification matches at `375x812` and `1280x800`.
 
-### 0.6.5 — Simplified Demo Navigation, `nav-submenu` Component & Landing/Blog Polish *(Ready to tag)*
+### 0.6.5 — Simplified Demo Navigation, `nav-submenu` Component & Landing/Blog Polish *(Released)*
 - **Goal:** Shorten the navigation flow to `Landing` → `Demo hub` → `View live demo`, bring the grouped `Components` menu into the live demo sidebar as an optional CSS component, fix skip-link visibility under reduced motion, and sharpen landing previews.
 - **Scope:** Optional `src/css/components/nav-submenu.css` (`703B` gzip, logical CSS, tokens only), unified `Components` → group → component sidebar in `pages/{dashboard,list,form,showcase}.html` (with demo-deletion comment) and `/demo/<group>/<slug>/`, `.wk-site-skip` focus fix across all demo/site pages, removed `Components` from landing header, renamed hero CTA to `Demo hub`, added `View live demo` on Demo Hub, upgraded `What you get` to 4 large `landingPreview` blocks (`stat-card`, `table`, `input`, `alert`), removed registry status card from `index.html`, and cleaned remaining claims in both blog posts.
 - **Dependencies:** `0.6.4` focused landing page and claims cleanup.
 - **Done when:** Tier 0 + 3-engine CI + 4-stack smoke tests pass, skip links stay hidden before focus and reveal on focus, and live verification matches at `375x812` and `1280x800`.
+
+### 0.6.6 — Color Polish & Ko-fi Footer *(Ready to tag)*
+- **Goal:** Separate Pop Classic `warning` from yellow `primary`, warm up light yellow and orange inks, and switch support links to a plain Ko-fi button in the shared site footer.
+- **Scope:** Remap Pop Classic light/dark `warning` to `orange` (`#FF9F43` / `#111111` / `#A14F00` light, `#FFAA57` dark), add `orange` to `CORE_ROLE_HUES`, tune Pop Classic light `yellow` ink to `#855C00` and `orange` ink to `#A14F00`, regenerate scales and snapshot (`v0.6.6-colors.json`), replace Trakteer references with a plain Ko-fi button image in the shared site footer, remove tracking/cookie wording, and enforce those phrases in `qa-site`.
+- **Dependencies:** `0.6.5` demo navigation and landing polish.
+- **Done when:** Contrast matrix, `v0.6.6` snapshot, Tier 0/1 checks, and 3-engine + 4-stack CI checks pass.
 
 ### 0.7.0 — Typography, Corner Radius & Kit-Wide Preferences *(Planned)*
 - **Goal:** Add font family and corner radius customization on top of the `0.6.x` color system and apply all user choices cleanly across the whole kit.

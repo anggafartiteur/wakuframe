@@ -11,7 +11,7 @@ export const HUE_NAMES = [
   'orange', 'yellow', 'lime', 'green', 'teal', 'cyan'
 ];
 
-export const CORE_ROLE_HUES = ['indigo', 'pink', 'green', 'yellow', 'red', 'cyan'];
+export const CORE_ROLE_HUES = ['indigo', 'pink', 'green', 'orange', 'yellow', 'red', 'cyan'];
 
 export const ROLE_NAMES = ['primary', 'secondary', 'success', 'warning', 'danger', 'info'];
 
@@ -355,7 +355,7 @@ export function generateCoreTokensCss(popPalette) {
     `    --wk-neutral-white: ${white};`,
     `    --wk-neutral-paper: ${paper};`,
     '',
-    '    /* === Core Role Hue Families (6: indigo/pink/green/yellow/red/cyan); full 12 hues live in colors/hues.css === */'
+    '    /* === Core Role Hue Families (7: indigo/pink/green/orange/yellow/red/cyan); full 12 hues live in colors/hues.css === */'
   ];
 
   for (const hue of CORE_ROLE_HUES) {

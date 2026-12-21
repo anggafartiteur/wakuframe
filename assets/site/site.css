@@ -800,6 +800,23 @@
   color: var(--wk-color-ink-muted);
 }
 
+.wk-site-kofi {
+  display: inline-flex;
+  align-items: center;
+}
+
+.wk-site-kofi a {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.wk-site-kofi img {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
 /* === List Spacing Helper for Site Cards === */
 .wk-site-list {
   margin: var(--wk-space-0);

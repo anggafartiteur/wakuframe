@@ -11,7 +11,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 
 const SITE_BASE_URL = 'https://anggafartiteur.github.io/wakuframe';
 const REPO_URL = 'https://github.com/anggafartiteur/wakuframe';
-const TRAKTEER_URL = 'https://trakteer.id/anggafartiteur';
+const KOFI_FOOTER_HTML = '<span class="wk-site-kofi"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>';
 const PUBLISHED_TAG = 'v0.6.5';
 
 function readJson(relPath) {
@@ -248,7 +248,6 @@ function renderLayout(opts) {
     supportNav: 'Support',
     about: 'About',
     rssFeed: 'RSS Feed',
-    support: 'Support on Trakteer',
     footerColProduct: 'Kit & Docs',
     footerColCommunity: 'Community',
     footerColProject: 'Project',
@@ -356,18 +355,9 @@ function renderLayout(opts) {
           <span class="wk-site-nav-mobile-links-label">${escapeHtml(labels.footerMoreLabel)}</span>
           ${mobileExtraHtml}
         </div>
-        <div class="wk-site-nav-mobile-support">
-          <a class="wk-btn wk-btn--primary wk-w-full" href="${TRAKTEER_URL}" target="_blank" rel="noopener noreferrer">
-            ${icon('bell')}
-            <span>${escapeHtml(labels.support)}</span>
-          </a>
-        </div>
       </nav>
 
       <div class="wk-site-header-actions">
-        <a class="wk-btn wk-btn--sm wk-btn--secondary wk-site-header-support" href="${TRAKTEER_URL}" target="_blank" rel="noopener noreferrer">
-          <span>${escapeHtml(labels.support)}</span>
-        </a>
         <button type="button" class="wk-site-menu-btn" data-wk-site-menu-toggle aria-expanded="false" aria-controls="wk-site-nav" aria-label="${escapeHtml(labels.menuOpen)}">
           ${icon('menu')}
         </button>
@@ -410,7 +400,6 @@ function renderLayout(opts) {
             <li><a class="wk-site-footer-link" href="${relRoot}blog/feed.xml">${escapeHtml(labels.rssFeed)}</a></li>
             <li><a class="wk-site-footer-link" href="${escapeHtml(aboutHref)}">${escapeHtml(labels.about)}</a></li>
             <li><a class="wk-site-footer-link" href="${escapeHtml(supportHref)}">${escapeHtml(labels.supportNav)}</a></li>
-            <li><a class="wk-site-footer-link" href="${TRAKTEER_URL}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels.support)}</a></li>
           </ul>
         </div>
 
@@ -427,7 +416,10 @@ function renderLayout(opts) {
 
       <div class="wk-site-footer-bottom">
         <p class="wk-mb-0">&copy; <span data-wk-year>${escapeHtml(cfg.copyrightYear)}</span> <strong data-wk-brand>${escapeHtml(cfg.brandName)}</strong> &middot; ${escapeHtml(labels.footerBy)} &middot; Free and open source</p>
-        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>${escapeHtml(cfg.version)}</span></p>
+        <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-3">
+          ${KOFI_FOOTER_HTML}
+          <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>${escapeHtml(cfg.version)}</span></p>
+        </div>
       </div>
     </div>
   </footer>
@@ -471,7 +463,6 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
         heroDesc: 'Built with plain HTML, CSS, and JavaScript — thick ink borders, flat color blocks, and ready-made layouts, forms, and tables for any backend or static page.',
         heroCtaDemo: 'Demo hub',
         heroCtaStart: 'Get started',
-        heroCtaSupport: 'Support on Trakteer',
         shotLabel: 'pages/dashboard.html · 1024×768',
         shotAlt: 'Above-the-fold preview of the Wakuframe dashboard demo page showing sidebar navigation, stat cards, and layout.',
         shotCaption: 'Live preview of pages/dashboard.html (1024×768 capture).',
@@ -536,9 +527,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
 
         sec8Kicker: '05 · Support the project',
         sec8Title: 'Help keep Wakuframe free and open source',
-        sec8Desc: 'Wakuframe is free and open source. If it saves you time building internal tools or admin panels, a voluntary tip on Trakteer helps fund development time, device polish, and clearer guides.',
-        sec8Note: 'No tracking widgets or third-party scripts — just a plain link to Trakteer. Free and open source.',
-        sec8Btn: 'Support on Trakteer',
+        sec8Desc: 'Wakuframe is free and open source. If it saves you time building internal tools or admin panels, voluntary support helps fund development time, device polish, and clearer guides.',
 
         customizerTrigger: 'Try the colors'
       };
@@ -564,9 +553,6 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
                 ${icon('settings')}
                 <span>${escapeHtml(copyText.customizerTrigger)}</span>
               </button>
-              <a class="wk-btn wk-btn--md wk-btn--ghost" href="${TRAKTEER_URL}" target="_blank" rel="noopener noreferrer">
-                <span>${escapeHtml(copyText.heroCtaSupport)}</span>
-              </a>
             </div>
           </div>
 
@@ -860,16 +846,10 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
             <div class="wk-flex wk-flex-col wk-gap-3">
               <span class="wk-site-kicker">${escapeHtml(copyText.sec8Kicker)}</span>
               <h2>${escapeHtml(copyText.sec8Title)}</h2>
-              <p>${escapeHtml(copyText.sec8Desc)}</p>
-              <p class="wk-text-sm wk-text-muted">${escapeHtml(copyText.sec8Note)}</p>
+              <p class="wk-mb-0">${escapeHtml(copyText.sec8Desc)}</p>
             </div>
             <div class="wk-flex wk-flex-col wk-items-start wk-gap-3">
-              <a class="wk-btn wk-btn--lg wk-btn--primary" href="${TRAKTEER_URL}" target="_blank" rel="noopener noreferrer">
-                ${icon('bell')}
-                <span>${escapeHtml(copyText.sec8Btn)}</span>
-              </a>
               <a class="wk-btn wk-btn--sm wk-btn--secondary" href="${relRoot}support/index.html">Support Details &amp; FAQ</a>
-              <span class="wk-font-mono wk-text-xs wk-text-muted">trakteer.id/anggafartiteur</span>
             </div>
           </div>
         </div>
@@ -1369,7 +1349,6 @@ function renderDocsShellPage(opts) {
     blog: 'Blog',
     about: 'About',
     supportPage: 'Support',
-    support: 'Support on Trakteer',
     sidebarLabel: 'Documentation navigation',
     sidebarClose: 'Close navigation',
     drawerOpen: 'Open navigation',
@@ -1501,12 +1480,6 @@ ${sidebarGroupsHtml}
                 <span class="wk-nav-text">${escapeHtml(labels.supportPage)}</span>
               </a>
             </li>
-            <li>
-              <a href="${TRAKTEER_URL}" class="wk-nav-link" target="_blank" rel="noopener noreferrer">
-                ${icon('bell')}
-                <span class="wk-nav-text">${escapeHtml(labels.support)}</span>
-              </a>
-            </li>
           </ul>
         </div>
       </nav>
@@ -1560,6 +1533,7 @@ ${mainHtml}
             <a class="wk-site-footer-link" href="${relRoot}CHANGELOG.md">${escapeHtml(labels.footerChangelog)}</a>
             <a class="wk-site-footer-link" href="${relRoot}LICENSE">${escapeHtml(labels.footerLicense)}</a>
             <a class="wk-site-footer-link" href="${relRoot}THIRD-PARTY-NOTICES.md">${escapeHtml(labels.footerNotices)}</a>
+            ${KOFI_FOOTER_HTML}
             <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>${escapeHtml(cfg.version)}</span></span>
           </div>
         </div>
@@ -2153,11 +2127,7 @@ function renderSupportPage(cfg, _lang, relRoot) {
   const copyText = {
         kicker: `Voluntary Support · v${cfg.version}`,
         title: 'Support Wakuframe Development',
-        lead: 'Wakuframe is free and open source. If it helps you ship an admin UI faster, voluntary support on Trakteer helps keep the project moving — with zero pressure.',
-        boxKicker: 'Trakteer',
-        boxTitle: 'Support via Trakteer',
-        boxDesc: 'This is a plain link to Trakteer. No tracking widgets, pop-ups, or third-party cookies are loaded here.',
-        boxBtn: 'Support on Trakteer',
+        lead: 'Wakuframe is free and open source. If it helps you ship an admin UI faster, voluntary support helps keep the project moving — with zero pressure.',
         fundsTitle: 'What donations help fund',
         fundsCards: [
           {
@@ -2185,10 +2155,6 @@ function renderSupportPage(cfg, _lang, relRoot) {
           {
             q: 'Are there paid plans or locked components?',
             a: 'No. Every component, theme, icon, and starter template lives in the same public open-source repository.'
-          },
-          {
-            q: 'Why is there no embedded Trakteer widget or supporter counter?',
-            a: 'To keep every page fast, working straight from a local folder, and free of third-party cookies or tracking scripts.'
           },
           {
             q: 'How else can I help without donating?',
@@ -2234,23 +2200,6 @@ function renderSupportPage(cfg, _lang, relRoot) {
           <span class="wk-site-kicker">${escapeHtml(copyText.kicker)}</span>
           <h1>${escapeHtml(copyText.title)}</h1>
           <p class="wk-site-lead">${escapeHtml(copyText.lead)}</p>
-        </div>
-
-        <div class="wk-support-box wk-mb-10">
-          <div class="wk-support-grid">
-            <div class="wk-flex wk-flex-col wk-gap-3">
-              <span class="wk-site-kicker">${escapeHtml(copyText.boxKicker)}</span>
-              <h2>${escapeHtml(copyText.boxTitle)}</h2>
-              <p class="wk-mb-0">${escapeHtml(copyText.boxDesc)}</p>
-            </div>
-            <div class="wk-flex wk-flex-col wk-items-start wk-gap-3">
-              <a class="wk-btn wk-btn--lg wk-btn--primary" href="${TRAKTEER_URL}" target="_blank" rel="noopener noreferrer">
-                ${icon('bell')}
-                <span>${escapeHtml(copyText.boxBtn)}</span>
-              </a>
-              <span class="wk-font-mono wk-text-xs wk-text-muted">https://trakteer.id/anggafartiteur</span>
-            </div>
-          </div>
         </div>
 
         <h2 class="wk-mb-5">${escapeHtml(copyText.fundsTitle)}</h2>
@@ -2833,7 +2782,10 @@ function renderDemoComponentPage(opts) {
       <footer class="wk-footer">
         <div class="wk-footer-inner">
           <span>${escapeHtml(cfg.brandName)} v<span data-wk-site-version>${escapeHtml(cfg.version)}</span> · Free and open source · by Wakuteka</span>
-          <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-3">
+            ${KOFI_FOOTER_HTML}
+            <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </div>
       </footer>
     </div>
@@ -3156,7 +3108,7 @@ async function main() {
       out: 'support/index.html',
       lang: 'en',
       pageTitle: 'Support Wakuframe',
-      description: 'Support Wakuframe via Trakteer — keeping the admin UI kit free and open source.',
+      description: 'Support Wakuframe — keeping the admin UI kit free and open source.',
       canonicalPath: 'support/index.html',
       enHref: 'index.html',
       idHref: '../id/support/index.html',

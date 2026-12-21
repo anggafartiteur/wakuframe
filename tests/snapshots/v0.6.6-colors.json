@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.6.6",
   "surfaces": [
     {
       "palette": "pop",
@@ -111,7 +111,7 @@
       "hue": "orange",
       "fill": "#FF9F43",
       "onFill": "#111111",
-      "ink": "#995F28"
+      "ink": "#A14F00"
     },
     {
       "palette": "pop",
@@ -119,7 +119,7 @@
       "hue": "yellow",
       "fill": "#FFD93D",
       "onFill": "#111111",
-      "ink": "#7A681D"
+      "ink": "#855C00"
     },
     {
       "palette": "pop",
@@ -641,7 +641,7 @@
       "role": "primary",
       "fill": "#FFD93D",
       "onFill": "#111111",
-      "ink": "#7A681D"
+      "ink": "#855C00"
     },
     {
       "palette": "pop",
@@ -663,9 +663,9 @@
       "palette": "pop",
       "mode": "light",
       "role": "warning",
-      "fill": "#FFD23F",
+      "fill": "#FF9F43",
       "onFill": "#111111",
-      "ink": "#7A6314"
+      "ink": "#A14F00"
     },
     {
       "palette": "pop",
@@ -711,9 +711,9 @@
       "palette": "pop",
       "mode": "dark",
       "role": "warning",
-      "fill": "#FFD23F",
+      "fill": "#FF9F43",
       "onFill": "#111111",
-      "ink": "#FFD93D"
+      "ink": "#FFAA57"
     },
     {
       "palette": "pop",
