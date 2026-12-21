@@ -220,3 +220,10 @@
 - **English-only generated component pages:** Like `/docs/`, generated pages under `/demo/<group>/<slug>/index.html` are English-only while the public Demo Hub (`/demo/` and `/id/demo/`) stays bilingual (EN/ID).
 - **Docs deduplication & legacy URLs:** `/docs/components-forms/`, `/docs/components-data/`, and `/docs/components-feedback/` are converted into concise group index pages pointing to `/demo/<group>/<slug>/index.html` (avoiding duplicated previews while preserving old URLs). `pages/showcase.html` becomes a compatibility index with `assets/site/showcase-redirect.js` redirecting legacy hash anchors (`#colors`, `#buttons`, `#tables`, etc.) to their matching demo pages.
 - **Kit core untouched:** All demo-page UI behavior (collapsible menu filter, copy button fallback, preview-only LTR/RTL toggle) lives in `site/js/site.js` and `site/css/site.css` so `dist/wakuframe.min.js` stays at `8177 B` gzip.
+
+## Version 0.6.3: English-Only Public Site (`remove-indonesian`)
+
+### 38. Public Site Becomes English-Only; Kit Localization Unchanged
+- **Supersedes bilingual-site part of Decision #33:** All Indonesian public website pages, `site/content/blog/id/`, `id/blog/feed.xml`, the EN/ID header language switch, `hreflang` tags, and `/id/` entries in `sitemap.xml` are removed. The public site is now English-only to keep copy, docs, and maintenance focused while pre-1.0.
+- **Compatibility redirect stubs:** Nine minimal HTML redirect stubs (`meta refresh`, canonical to the English equivalent, `noindex, follow`, plain link, excluded from `sitemap.xml` and `search-index.js`) remain under `/id/` for removed URLs with English equivalents (`id/index.html`, `id/demo/`, `id/support/`, `id/roadmap/`, `id/about/`, `id/docs/`, `id/blog/`, and the two blog posts). `id/blog/feed.xml` was deleted without a stub. These stubs are removable before `1.0.0`.
+- **Kit-level language support unchanged:** The `STRINGS` dictionary inside `src/js/theme-panel.js` (`en` and `id`) and all `src/`/`dist/` localization groundwork remain intact and tracked separately on the roadmap.

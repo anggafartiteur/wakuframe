@@ -13,7 +13,6 @@ const SUPPORTED_ENGINES = new Set(['chromium', 'firefox', 'webkit']);
 
 const TECHNICAL_PATH_ALLOWLIST = [
   'docs/',
-  'id/docs/',
   'demo/start/',
   'demo/layout/',
   'demo/forms/',
@@ -23,8 +22,6 @@ const TECHNICAL_PATH_ALLOWLIST = [
   'demo/pages/',
   'blog/what-is-wakuframe-and-why/',
   'blog/devlog-building-the-mvp/',
-  'id/blog/what-is-wakuframe-and-why/',
-  'id/blog/devlog-building-the-mvp/',
   'blog/tags/',
   'pages/'
 ];
@@ -156,17 +153,11 @@ function parseCliArgs(argv) {
 function discoverSitePages() {
   const pages = [
     'index.html',
-    'id/index.html',
     'demo/index.html',
-    'id/demo/index.html',
     'blog/index.html',
-    'id/blog/index.html',
     'support/index.html',
-    'id/support/index.html',
     'roadmap/index.html',
-    'id/roadmap/index.html',
     'about/index.html',
-    'id/about/index.html',
     '404.html'
   ];
 
@@ -188,11 +179,7 @@ function discoverSitePages() {
     }
   }
 
-  if (fs.existsSync(path.join(ROOT_DIR, 'id/docs/index.html'))) {
-    pages.push('id/docs/index.html');
-  }
-
-  for (const blogBase of ['blog', 'id/blog']) {
+  for (const blogBase of ['blog']) {
     const blogDir = path.join(ROOT_DIR, blogBase);
     if (fs.existsSync(blogDir)) {
       const subdirs = fs.readdirSync(blogDir, { withFileTypes: true })
@@ -242,27 +229,19 @@ const VIEWPORT_WIDTHS = [320, 375, 768, 1024, 1440];
 const TIER1_WIDTHS = [375, 768, 1280];
 const REPRESENTATIVE_PAGES = new Set([
   'index.html',
-  'id/index.html',
   'demo/index.html',
-  'id/demo/index.html',
   'blog/index.html',
-  'id/blog/index.html',
   'blog/what-is-wakuframe-and-why/index.html',
   'blog/devlog-building-the-mvp/index.html',
-  'id/blog/devlog-building-the-mvp/index.html',
   'blog/tags/story/index.html',
   'support/index.html',
-  'id/support/index.html',
   'roadmap/index.html',
-  'id/roadmap/index.html',
   'about/index.html',
-  'id/about/index.html',
   '404.html',
   'docs/index.html',
   'docs/components-forms/index.html',
   'docs/components-data/index.html',
-  'docs/components-feedback/index.html',
-  'id/docs/index.html'
+  'docs/components-feedback/index.html'
 ]);
 
 let passedCount = 0;
@@ -444,17 +423,16 @@ function runStaticChecks() {
     'assets/site/screenshots/list-crop.jpg',
     'assets/site/screenshots/form-crop.jpg',
     'blog/feed.xml',
-    'id/blog/feed.xml',
     'robots.txt',
     'sitemap.xml'
   ]) {
     assert(fs.existsSync(path.join(ROOT_DIR, assetRel)), 'Assets', `${assetRel} exists`);
   }
+  assert(!fs.existsSync(path.join(ROOT_DIR, 'id/blog/feed.xml')), 'Assets', 'id/blog/feed.xml removed');
 
-  // Verify split RSS 2.0 feeds (/blog/feed.xml for EN, /id/blog/feed.xml for ID)
+  // Verify English RSS 2.0 feed (/blog/feed.xml)
   for (const feedSpec of [
-    { rel: 'blog/feed.xml', lang: 'en', linkSuffix: '/blog/', disallowed: '/id/blog/' },
-    { rel: 'id/blog/feed.xml', lang: 'id', linkSuffix: '/id/blog/', disallowed: null }
+    { rel: 'blog/feed.xml', lang: 'en', linkSuffix: '/blog/', disallowed: '/id/blog/' }
   ]) {
     const feedXml = readUtf8(feedSpec.rel);
     const hasRssHeader = /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<rss version="2\.0"[^>]*>\s*<channel>/i.test(feedXml)
@@ -507,10 +485,10 @@ function runStaticChecks() {
   }
 
   // Verify discovered docs & blog pages count
-  const docsPages = SITE_PAGES.filter((p) => p.startsWith('docs/') || p === 'id/docs/index.html');
-  assert(docsPages.length >= 14, 'Docs discovery', `Discovered ${docsPages.length} docs HTML pages`);
-  const blogPages = SITE_PAGES.filter((p) => p.startsWith('blog/') || p.startsWith('id/blog/'));
-  assert(blogPages.length >= 9, 'Blog discovery', `Discovered ${blogPages.length} blog & tag HTML pages`);
+  const docsPages = SITE_PAGES.filter((p) => p.startsWith('docs/'));
+  assert(docsPages.length >= 13, 'Docs discovery', `Discovered ${docsPages.length} docs HTML pages`);
+  const blogPages = SITE_PAGES.filter((p) => p.startsWith('blog/'));
+  assert(blogPages.length >= 7, 'Blog discovery', `Discovered ${blogPages.length} blog & tag HTML pages`);
 
   // Verify search index content
   const searchIndexSrc = readUtf8('assets/site/search-index.js');
@@ -535,21 +513,40 @@ function runStaticChecks() {
   assert(/Sitemap:\s*https:\/\/anggafartiteur\.github\.io\/wakuframe\/sitemap\.xml/i.test(robotsTxt), 'robots.txt', 'Declares Sitemap URL');
   for (const expectedLoc of [
     'https://anggafartiteur.github.io/wakuframe/',
-    'https://anggafartiteur.github.io/wakuframe/id/',
     'https://anggafartiteur.github.io/wakuframe/demo/',
-    'https://anggafartiteur.github.io/wakuframe/id/demo/',
     'https://anggafartiteur.github.io/wakuframe/blog/',
-    'https://anggafartiteur.github.io/wakuframe/id/blog/',
     'https://anggafartiteur.github.io/wakuframe/support/',
-    'https://anggafartiteur.github.io/wakuframe/id/support/',
     'https://anggafartiteur.github.io/wakuframe/roadmap/',
-    'https://anggafartiteur.github.io/wakuframe/id/roadmap/',
     'https://anggafartiteur.github.io/wakuframe/about/',
-    'https://anggafartiteur.github.io/wakuframe/id/about/',
-    'https://anggafartiteur.github.io/wakuframe/docs/',
-    'https://anggafartiteur.github.io/wakuframe/id/docs/'
+    'https://anggafartiteur.github.io/wakuframe/docs/'
   ]) {
     assert(sitemapXml.includes(`<loc>${expectedLoc}</loc>`), 'sitemap.xml', `Contains ${expectedLoc}`);
+  }
+  assert(!sitemapXml.includes('/id/'), 'sitemap.xml', 'Contains zero /id/ entries');
+  assert(!/hreflang=/i.test(sitemapXml), 'sitemap.xml', 'Contains zero hreflang entries');
+
+  // Verify redirect stubs for removed /id/ pages
+  const ID_REDIRECT_STUBS = [
+    { rel: 'id/index.html', targetRel: '../index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/' },
+    { rel: 'id/demo/index.html', targetRel: '../../demo/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/demo/' },
+    { rel: 'id/support/index.html', targetRel: '../../support/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/support/' },
+    { rel: 'id/roadmap/index.html', targetRel: '../../roadmap/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/roadmap/' },
+    { rel: 'id/about/index.html', targetRel: '../../about/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/about/' },
+    { rel: 'id/docs/index.html', targetRel: '../../docs/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/docs/' },
+    { rel: 'id/blog/index.html', targetRel: '../../blog/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/blog/' },
+    { rel: 'id/blog/devlog-building-the-mvp/index.html', targetRel: '../../../blog/devlog-building-the-mvp/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/' },
+    { rel: 'id/blog/what-is-wakuframe-and-why/index.html', targetRel: '../../../blog/what-is-wakuframe-and-why/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/blog/what-is-wakuframe-and-why/' }
+  ];
+  for (const stub of ID_REDIRECT_STUBS) {
+    const exists = fs.existsSync(path.join(ROOT_DIR, stub.rel));
+    const stubHtml = exists ? readUtf8(stub.rel) : '';
+    const ok = exists
+      && stubHtml.includes('noindex')
+      && stubHtml.includes(`url=${stub.targetRel}`)
+      && stubHtml.includes(`href="${stub.canonical}"`)
+      && stubHtml.includes(`<a href="${stub.targetRel}">`)
+      && fs.existsSync(path.resolve(ROOT_DIR, path.dirname(stub.rel), stub.targetRel));
+    assert(ok, 'ID redirect stub', `${stub.rel} -> ${stub.targetRel}`);
   }
   for (const subPage of [...docsPages, ...blogPages]) {
     const loc = `https://anggafartiteur.github.io/wakuframe/${subPage}`.replace(/\/index\.html$/, '/');
@@ -590,11 +587,9 @@ function runStaticChecks() {
     const hasTwitter = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image'].every((n) =>
       new RegExp(`<meta\\s+name="${n}"\\s+content="[^"]+"`, 'i').test(html)
     );
-    const requiredHreflangs = isDemoComponentPage(rel) ? ['en', 'x-default'] : ['en', 'id', 'x-default'];
-    const hasHreflang = requiredHreflangs.every((hl) =>
-      new RegExp(`<link\\s+rel="alternate"\\s+hreflang="${hl}"\\s+href="https://[^"]+"`, 'i').test(html)
-    );
-    assert(hasTitle && hasDesc && hasCanonical && hasOg && hasTwitter && hasHreflang, rel, 'Title, description, canonical, OG, Twitter, and hreflang tags present');
+    const hasHreflang = /hreflang=/i.test(html);
+    assert(hasTitle && hasDesc && hasCanonical && hasOg && hasTwitter && !hasHreflang, rel, 'Title, description, canonical, OG, and Twitter tags present (0 hreflang)');
+    assert(!/\bhref=["'](?:\.\.?\/)*id(?:\/|$)/i.test(html), rel, 'Contains 0 links pointing to /id/');
 
     // Avoided-terms scan on non-technical pages
     const isTechnicalAllowed = TECHNICAL_PATH_ALLOWLIST.some((prefix) => rel.startsWith(prefix));
@@ -984,7 +979,7 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
       );
     }
 
-    if ((rel === 'demo/index.html' || rel === 'id/demo/index.html') && (width === 320 || width === 375)) {
+    if (rel === 'demo/index.html' && (width === 320 || width === 375)) {
       const g = audit.gallery;
       const isSwipeable = Boolean(g && g.cardCount === 4 && g.scrollWidth > g.clientWidth && !audit.hasOverflow);
       recordCheck(
@@ -1167,13 +1162,8 @@ async function runBrowserChecks(opts) {
             if (!docsPersistOk) localFail = true;
             track(docsPersistOk, 'Cross-page theme persistence', 'Saved theme and floating button apply on docs/colors');
 
-            // Verify Indonesian localization on id/index.html ("Coba warnanya") & opt-out data-wk-theme-panel="off"
-            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'id/index.html')).href, { waitUntil: 'load' });
-            const idFabText = await page.locator('[data-wk-theme-panel-fab]').textContent();
-            const idPanelOk = Boolean(idFabText && idFabText.includes('Coba warnanya'));
-            if (!idPanelOk) localFail = true;
-            track(idPanelOk, 'Theme panel ID locale', `Indonesian floating button shows "${(idFabText || '').trim()}"`);
-
+            // Verify opt-out data-wk-theme-panel="off" on index.html (kit STRINGS.id remains intact in theme-panel.js)
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
             const optOutOk = await page.evaluate(() => {
               document.documentElement.setAttribute('data-wk-theme-panel', 'off');
               window.Wakuframe.initThemePanel();
@@ -1541,7 +1531,7 @@ async function runBrowserChecks(opts) {
       }
 
       // RTL layout verification across key site pages and sampled demo pages at 375 and 1280
-      const baseRtlPages = opts.scope === 'demo' ? [] : ['index.html', 'id/index.html', 'demo/index.html', 'docs/colors/index.html'];
+      const baseRtlPages = opts.scope === 'demo' ? [] : ['index.html', 'demo/index.html', 'docs/colors/index.html'];
       const demoRtlPages = opts.scope === 'site' ? [] : [...SAMPLED_DEMO_PAGES];
       const rtlPages = [...baseRtlPages, ...demoRtlPages]
         .filter((p) => fs.existsSync(path.join(ROOT_DIR, p)) && (!opts.pages || opts.pages.has(p)));

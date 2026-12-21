@@ -22,3 +22,6 @@ This document tracks intentional scope limits, engine notes, and verified testin
 
 6. **Static Demo Actions & Form Submissions:**
    Demo pages (`pages/form.html`, `pages/list.html`, `pages/login.html`) contain no backend persistence; filter forms, record saves, and login actions demonstrate UI states and toast notifications only.
+
+7. **Temporary `/id/` Redirect Stubs (Removable Before `1.0.0`):**
+   The public website is now English-only. Nine minimal `noindex` HTML redirect stubs remain at the former `/id/` paths (landing, demo hub, support, roadmap, about, docs bridge, blog index, and both former blog posts) forwarding to their English equivalents; they can be removed before `1.0.0`. (`id/blog/feed.xml` was removed without a stub.)
