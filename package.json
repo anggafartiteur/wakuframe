@@ -1,6 +1,6 @@
 {
   "name": "wakuframe",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "description": "Neo-brutalist admin UI kit in plain HTML, CSS custom properties, and vanilla JS.",
   "type": "module",
   "license": "MIT",

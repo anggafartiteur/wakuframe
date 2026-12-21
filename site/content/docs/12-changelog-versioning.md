@@ -1,6 +1,6 @@
 ---
 title: Changelog & Versioning
-description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.6.4 releases.
+description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.6.5 releases.
 group: Reference
 order: 12
 slug: changelog-versioning
@@ -10,11 +10,16 @@ slug: changelog-versioning
 
 Wakuframe follows Semantic Versioning (`0.MINOR.PATCH` while pre-1.0) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) formatting in [CHANGELOG.md]({{root}}CHANGELOG.md).
 
-- **Pre-1.0 status (`v0.6.4`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
+- **Pre-1.0 status (`v0.6.5`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
 - **API stability surface:** Within a `0.x` minor series (and across `1.x+` major releases), public `.wk-*` class names, semantic `--wk-*` tokens, `data-wk-*` attribute hooks, `window.Wakuframe` methods, and `wk:*` custom event names are treated as public API and will not be changed without a deprecation notice in `CHANGELOG.md`.
-- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.6.4`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
+- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.6.5`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
 
 ## Release Summary
+
+### `v0.6.5` (2026-12-21)
+
+- **Simplified Demo Navigation & `nav-submenu` Component:** Added optional `dist/components/nav-submenu.min.css` (`703 B` gzip, logical CSS), unified the nested `Components` → group → component sidebar across `pages/{dashboard,list,form,showcase}.html` (with demo-deletion comment) and `/demo/<group>/<slug>/`, removed `Components` from landing header, renamed hero CTA to `Demo hub`, and added `View live demo` on the demo hub.
+- **Skip-Link Fix, Landing Previews & Blog Cleanup:** Fixed `.wk-site-skip` focus reveal under `prefers-reduced-motion: reduce`, replaced undefined `.wk-skip-link` on demo pages, upgraded landing **What you get** to 4 larger `landingPreview` blocks (`stat-card`, `table`, `input`, `alert`), removed the registry status card from `index.html`, and removed remaining testing/count claims from both blog posts.
 
 ### `v0.6.4` (2026-12-21)
 
