@@ -430,10 +430,61 @@
     }
   }
 
+  function formatThemeSnippet(state) {
+    var s = state || (Wakuframe.theme && typeof Wakuframe.theme.get === 'function'
+      ? Wakuframe.theme.get()
+      : { palette: 'pop', mode: 'light', primary: null, secondary: null });
+    var attrs = ['lang="en"'];
+    if (s.palette && s.palette !== 'pop') {
+      attrs.push('data-wk-palette="' + s.palette + '"');
+    }
+    if (s.mode && s.mode !== 'light') {
+      attrs.push('data-wk-mode="' + s.mode + '"');
+    }
+    if (s.primary) {
+      attrs.push('data-wk-primary="' + s.primary + '"');
+    }
+    if (s.secondary) {
+      attrs.push('data-wk-secondary="' + s.secondary + '"');
+    }
+    return '<!-- Load dist/components/theme-init.min.js in <head> and dist/themes/palettes.min.css -->\n<html ' + attrs.join(' ') + '>';
+  }
+
+  function initCopyThemeSettings() {
+    var buttons = document.querySelectorAll('[data-wk-copy-theme-settings]');
+    for (var i = 0; i < buttons.length; i++) {
+      (function (btn) {
+        var timer = null;
+        var labelNode = btn.querySelector('[data-wk-copy-label]') || btn;
+        var defaultLabel = labelNode.textContent;
+        var copiedLabel = btn.getAttribute('data-wk-copied-label') || 'Copied';
+
+        btn.addEventListener('click', function () {
+          var snippet = formatThemeSnippet();
+          btn.setAttribute('data-wk-last-copied', snippet);
+          copyCodeText(snippet, function () {
+            if (timer) {
+              clearTimeout(timer);
+            }
+            labelNode.textContent = copiedLabel;
+            btn.classList.add('wk-copy-btn--copied');
+            timer = setTimeout(function () {
+              labelNode.textContent = defaultLabel;
+              btn.classList.remove('wk-copy-btn--copied');
+              timer = null;
+            }, 1800);
+          });
+        });
+      })(buttons[i]);
+    }
+  }
+
   Wakuframe.setSiteTheme = setSiteTheme;
+  Wakuframe.formatThemeSnippet = formatThemeSnippet;
   Wakuframe.initSite = function () {
     initThemeSwitchers();
     initCopyButtons();
+    initCopyThemeSettings();
     initSiteNav();
     initDocSearch();
     initDemoMenuFilter();

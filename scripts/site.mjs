@@ -478,13 +478,20 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
         shotAlt: 'Above-the-fold preview of the Wakuframe dashboard demo page showing sidebar navigation, stat cards, and layout.',
         shotCaption: 'Live preview of pages/dashboard.html (1024×768 capture).',
 
-        sec2Kicker: '01 · What you get',
-        sec2Title: 'Start with what you need, mix pieces freely, make it yours',
-        sec2Lead: 'Pick a layout shell, add forms or tables, restyle colors with Try the colors, and extend with your own blocks whenever your project grows.',
-        sec2PreviewNote: 'Every live piece below follows the colors you choose in the Try the colors panel.',
+        sec1Kicker: '01 · Make it yours',
+        sec1Title: 'Make it look like yours',
+        sec1Lead: 'Pick a palette, a mode, and your two main colors. The whole page changes at once.',
+        copySettingsBtn: 'Copy settings',
+        makePaletteLink: 'Make your own palette',
+        miniBrand: 'Workspace',
+        miniTitle: 'Overview',
+
+        sec2Kicker: '02 · What you get',
+        sec2Title: 'Ready-made pieces you can mix freely',
+        sec2Lead: 'Drop in forms, choices, tabs, and progress bars — every piece updates with the colors you choose above.',
         sec2BrowseAll: 'Browse everything',
 
-        sec3Kicker: '02 · Why Wakuframe',
+        sec3Kicker: '03 · Why Wakuframe',
         sec3Title: 'Made for server-rendered apps and internal tools',
         sec3Lead: 'Most internal dashboards do not need a heavy front-end stack or complicated tooling. Wakuframe drops straight into the HTML your app already renders.',
         whoCards: [
@@ -505,7 +512,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
           }
         ],
 
-        sec4Kicker: '03 · Get started',
+        sec4Kicker: '04 · Get started',
         sec4Title: 'Ways to add Wakuframe today',
         sec4Lead: 'Use the full download to get started quickly, or load core plus only the pieces you need in production. Pick an option below (' + PUBLISHED_TAG + ' release).',
         installGhTitle: '1. GitHub Release Download',
@@ -528,14 +535,6 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
         installLinkGuide: 'Installation Guide',
         installLinkPlain: 'Plain HTML Starter',
         installLinkCdn: 'CDN & SRI Notes',
-
-        sec6Kicker: '04 · Make it yours',
-        sec6Title: 'Match the colors to your project',
-        sec6Lead: 'Pick from built-in palettes in light or dark mode, choose main and secondary colors, and see every change right across the site and demo pages.',
-        themePreviewTitle: 'Live Color Preview',
-        themePreviewDesc: 'This card, its badges, alert box, and buttons update immediately whenever you switch colors in the color panel.',
-        themePreviewAlertTitle: 'Readable contrast in every palette',
-        themePreviewAlertDesc: 'Text, borders, and surfaces stay crisp across Pop Classic, Candy Pastel, and Acid Mono in both light and dark modes.',
 
         sec8Kicker: '05 · Support the project',
         sec8Title: 'Help keep Wakuframe free and open source',
@@ -589,36 +588,162 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
       </div>
     </section>
 
-    <section class="wk-site-section wk-site-section--subtle" id="components">
+    <section class="wk-site-section wk-site-section--subtle" id="make-it-yours">
+      <div class="wk-container">
+        <div class="wk-site-section-head">
+          <span class="wk-site-kicker">${escapeHtml(copyText.sec1Kicker)}</span>
+          <h2>${escapeHtml(copyText.sec1Title)}</h2>
+          <p class="wk-site-lead">${escapeHtml(copyText.sec1Lead)}</p>
+        </div>
+
+        <div class="wk-landing-studio">
+          <div class="wk-landing-studio-controls">
+            <div data-wk-theme-panel-inline></div>
+            <div class="wk-landing-studio-actions">
+              <button type="button" class="wk-btn wk-btn--sm wk-btn--primary" data-wk-copy-theme-settings data-wk-copied-label="${escapeHtml(copyText.copiedBtn)}">
+                <span data-wk-copy-label>${escapeHtml(copyText.copySettingsBtn)}</span>
+              </button>
+              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="${relRoot}docs/make-your-own-palette/index.html">
+                <span>${escapeHtml(copyText.makePaletteLink)}</span>
+                ${icon('chevron-right')}
+              </a>
+            </div>
+          </div>
+
+          <div class="wk-landing-mini-admin" role="region" aria-label="Live admin layout preview">
+            <div class="wk-landing-mini-nav">
+              <div class="wk-flex wk-items-center wk-gap-2">
+                <span class="wk-brand-mark" aria-hidden="true">${escapeHtml(cfg.brandShort)}</span>
+                <strong class="wk-text-sm">${escapeHtml(copyText.miniBrand)}</strong>
+              </div>
+              <ul class="wk-landing-mini-links" aria-hidden="true">
+                <li class="wk-landing-mini-link wk-landing-mini-link--active">${icon('dashboard')}<span>Dashboard</span></li>
+                <li class="wk-landing-mini-link">${icon('list')}<span>Orders</span></li>
+                <li class="wk-landing-mini-link">${icon('form')}<span>Forms</span></li>
+                <li class="wk-landing-mini-link">${icon('settings')}<span>Settings</span></li>
+              </ul>
+            </div>
+
+            <div class="wk-landing-mini-body">
+              <div class="wk-landing-mini-topbar">
+                <strong class="wk-text-base">${escapeHtml(copyText.miniTitle)}</strong>
+                <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
+                  <span class="wk-badge wk-badge--outline">Live</span>
+                  <button type="button" class="wk-btn wk-btn--sm wk-btn--primary">New item</button>
+                  <button type="button" class="wk-btn wk-btn--sm wk-btn--secondary">Export</button>
+                </div>
+              </div>
+
+              <div class="wk-landing-mini-content">
+                <div class="wk-landing-mini-stats">
+                  <div class="wk-stat-card">
+                    <div class="wk-stat-header">
+                      <span class="wk-stat-label">Orders</span>
+                      <span class="wk-badge wk-badge--primary">Today</span>
+                    </div>
+                    <div class="wk-stat-value">128</div>
+                    <div class="wk-stat-footer">
+                      <span class="wk-stat-delta wk-stat-delta--up">+12%</span>
+                    </div>
+                  </div>
+                  <div class="wk-stat-card">
+                    <div class="wk-stat-header">
+                      <span class="wk-stat-label">Invoices</span>
+                      <span class="wk-badge wk-badge--success">Paid</span>
+                    </div>
+                    <div class="wk-stat-value">42</div>
+                    <div class="wk-stat-footer">
+                      <span class="wk-stat-delta wk-stat-delta--up">On track</span>
+                    </div>
+                  </div>
+                  <div class="wk-stat-card">
+                    <div class="wk-stat-header">
+                      <span class="wk-stat-label">Pending</span>
+                      <span class="wk-badge wk-badge--warning">Queue</span>
+                    </div>
+                    <div class="wk-stat-value">7</div>
+                    <div class="wk-stat-footer">
+                      <span class="wk-stat-delta">Review</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="wk-table-wrap">
+                  <table class="wk-table wk-table--striped wk-table--hover">
+                    <thead>
+                      <tr>
+                        <th scope="col">Order</th>
+                        <th scope="col">Customer</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="wk-font-mono wk-text-xs">#1042</td>
+                        <td>Nadia Park</td>
+                        <td><span class="wk-badge wk-badge--success">Shipped</span></td>
+                        <td><a class="wk-btn wk-btn--sm wk-btn--outline" href="${relRoot}pages/list.html">View</a></td>
+                      </tr>
+                      <tr>
+                        <td class="wk-font-mono wk-text-xs">#1043</td>
+                        <td>Bima Pratama</td>
+                        <td><span class="wk-badge wk-badge--warning">Pending</span></td>
+                        <td><a class="wk-btn wk-btn--sm wk-btn--outline" href="${relRoot}pages/list.html">View</a></td>
+                      </tr>
+                      <tr>
+                        <td class="wk-font-mono wk-text-xs">#1044</td>
+                        <td>Hana Sato</td>
+                        <td><span class="wk-badge wk-badge--info">Review</span></td>
+                        <td><a class="wk-btn wk-btn--sm wk-btn--outline" href="${relRoot}pages/list.html">View</a></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="wk-alert wk-alert--info" role="status">
+                  <span class="wk-alert-icon" aria-hidden="true">${icon('info')}</span>
+                  <div class="wk-alert-body">
+                    <p class="wk-alert-title">Every piece updates together</p>
+                    <p class="wk-alert-desc wk-mb-0">Switch palette, mode, or main colors to restyle the sidebar, buttons, badges, table, and alert at once.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wk-site-section" id="components">
       <div class="wk-container">
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">${escapeHtml(copyText.sec2Kicker)}</span>
           <h2>${escapeHtml(copyText.sec2Title)}</h2>
           <p class="wk-site-lead">${escapeHtml(copyText.sec2Lead)}</p>
-          <p class="wk-text-sm wk-text-muted wk-mb-0">${escapeHtml(copyText.sec2PreviewNote)}</p>
         </div>
 
-        <div class="wk-landing-groups wk-mb-6">
-          ${demoGroups
-            .map((group) => {
-              const groupEntries = demoEntries.filter((e) => e.group === group.id);
-              const featured = groupEntries.find((e) => e.featured === true) || groupEntries[0];
-              if (!featured) return '';
-              const rawHtml = String(featured.variants?.[0]?.html || '');
+        <div class="wk-landing-curated wk-mb-6">
+          ${demoEntries
+            .filter((entry) => entry.landing === true)
+            .map((entry) => {
+              const rawHtml = String(entry.variants?.[0]?.html || '');
               const previewHtml = rawHtml
                 .replace(/\.\.\/\.\.\/\.\.\//g, relRoot)
                 .replace(/#wk-demo-main/g, '#components');
-              const targetHref = `${relRoot}${featured.url}`;
+              const targetHref = `${relRoot}${entry.url}`;
+              const cardTitle = entry.landingTitle || entry.name;
+              const cardDesc = entry.landingDescription || entry.description;
               return `<article class="wk-card wk-landing-group-card">
             <header class="wk-card-header">
-              <h3 class="wk-card-title">${escapeHtml(group.name)}</h3>
+              <h3 class="wk-card-title">${escapeHtml(cardTitle)}</h3>
               <a class="wk-btn wk-btn--sm wk-btn--secondary" href="${escapeHtml(targetHref)}">
                 <span>Open</span>
                 ${icon('chevron-right')}
               </a>
             </header>
             <div class="wk-card-body wk-flex wk-flex-col wk-gap-4">
-              <p class="wk-text-sm wk-text-muted wk-mb-0">${escapeHtml(group.description)}</p>
+              <p class="wk-text-sm wk-text-muted wk-mb-0">${escapeHtml(cardDesc)}</p>
               <div class="wk-landing-preview">
                 ${previewHtml}
               </div>
@@ -637,7 +762,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
       </div>
     </section>
 
-    <section class="wk-site-section" id="why">
+    <section class="wk-site-section wk-site-section--subtle" id="why">
       <div class="wk-container">
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">${escapeHtml(copyText.sec3Kicker)}</span>
@@ -663,7 +788,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
       </div>
     </section>
 
-    <section class="wk-site-section wk-site-section--subtle" id="install">
+    <section class="wk-site-section" id="install">
       <div class="wk-container">
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">${escapeHtml(copyText.sec4Kicker)}</span>
@@ -742,44 +867,6 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
             </div>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section class="wk-site-section" id="themes">
-      <div class="wk-container">
-        <div class="wk-site-section-head">
-          <span class="wk-site-kicker">${escapeHtml(copyText.sec6Kicker)}</span>
-          <h2>${escapeHtml(copyText.sec6Title)}</h2>
-          <p class="wk-site-lead">${escapeHtml(copyText.sec6Lead)}</p>
-        </div>
-
-        <div class="wk-mb-6">
-          <button type="button" class="wk-btn wk-btn--lg wk-btn--primary" data-wk-theme-panel-open aria-haspopup="dialog" aria-controls="wk-theme-panel" aria-expanded="false">
-            ${icon('settings')}
-            <span>${escapeHtml(copyText.customizerTrigger)}</span>
-          </button>
-        </div>
-
-        <article class="wk-card">
-          <header class="wk-card-header">
-            <h3 class="wk-card-title">${escapeHtml(copyText.themePreviewTitle)}</h3>
-            <div class="wk-flex wk-flex-wrap wk-gap-2">
-              <span class="wk-badge wk-badge--primary">Primary</span>
-              <span class="wk-badge wk-badge--accent">Accent</span>
-              <span class="wk-badge wk-badge--success">Success</span>
-            </div>
-          </header>
-          <div class="wk-card-body">
-            <p class="wk-mb-4">${escapeHtml(copyText.themePreviewDesc)}</p>
-            <div class="wk-alert wk-alert--success">
-              <span class="wk-alert-icon">${icon('check-circle')}</span>
-              <div class="wk-alert-body">
-                <h3 class="wk-alert-title">${escapeHtml(copyText.themePreviewAlertTitle)}</h3>
-                <p class="wk-alert-desc">${escapeHtml(copyText.themePreviewAlertDesc)}</p>
-              </div>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
 
