@@ -231,6 +231,7 @@ function renderLayout(opts) {
         menuTitle: 'Menu',
         home: 'Beranda',
         demo: 'Demo',
+        components: 'Komponen',
         docs: 'Panduan',
         blog: 'Blog',
         supportNav: 'Dukungan',
@@ -263,6 +264,7 @@ function renderLayout(opts) {
         menuTitle: 'Menu',
         home: 'Home',
         demo: 'Demo',
+        components: 'Components',
         docs: 'Docs',
         blog: 'Blog',
         supportNav: 'Support',
@@ -290,6 +292,7 @@ function renderLayout(opts) {
 
   const homeHref = isId ? `${relRoot}id/index.html` : `${relRoot}index.html`;
   const demoHref = isId ? `${relRoot}id/demo/index.html` : `${relRoot}demo/index.html`;
+  const componentsHref = `${relRoot}demo/start/overview/index.html`;
   const docsHref = isId ? `${relRoot}id/docs/index.html` : `${relRoot}docs/index.html`;
   const blogHref = isId ? `${relRoot}id/blog/index.html` : `${relRoot}blog/index.html`;
   const supportHref = isId ? `${relRoot}id/support/index.html` : `${relRoot}support/index.html`;
@@ -299,6 +302,7 @@ function renderLayout(opts) {
   const navItems = [
     { key: 'home', label: labels.home, href: homeHref },
     { key: 'demo', label: labels.demo, href: demoHref },
+    { key: 'components', label: labels.components, href: componentsHref },
     { key: 'docs', label: labels.docs, href: docsHref },
     { key: 'blog', label: labels.blog, href: blogHref },
     { key: 'support', label: labels.supportNav, href: supportHref }
@@ -1367,6 +1371,45 @@ function renderDemoHubPage(cfg, lang, relRoot) {
           ${extrasHtml}
         </div>
 
+        <section class="wk-mb-8" aria-labelledby="browse-components-heading">
+          <div class="wk-site-section-head wk-mb-5">
+            <h2 id="browse-components-heading">${isId ? 'Jelajahi komponen' : 'Browse components'}</h2>
+            <p class="wk-site-lead">${isId
+              ? 'Lihat tiap bagian satu per satu dengan pratinjau langsung dan contoh yang siap disalin.'
+              : 'Open each group to inspect live previews and copy-ready HTML one piece at a time.'}</p>
+          </div>
+          <div class="wk-grid wk-grid-cols-3 wk-gap-4">
+            ${(isId
+              ? [
+                  { title: 'Mulai', count: '3', href: 'demo/start/overview/index.html', desc: 'Pilihan warna langsung, ringkasan, dan gaya teks yang enak dibaca.' },
+                  { title: 'Tata letak', count: '7', href: 'demo/layout/shell/index.html', desc: 'Kerangka halaman, menu samping, bilah atas, judul, dan bilah bawah.' },
+                  { title: 'Formulir', count: '5', href: 'demo/forms/button/index.html', desc: 'Tombol, kotak isian, pilihan, kotak centang, dan sakelar.' },
+                  { title: 'Tampilan data', count: '7', href: 'demo/data-display/card/index.html', desc: 'Kartu, angka ringkas, tabel, lencana, avatar, dan layar kosong.' },
+                  { title: 'Umpan balik', count: '7', href: 'demo/feedback/alert/index.html', desc: 'Pesan peringatan, dialog, menu aksi, notifikasi, petunjuk, dan bilah progres.' },
+                  { title: 'Navigasi', count: '3', href: 'demo/navigation/tabs/index.html', desc: 'Tab, nomor halaman, dan jejak posisi.' },
+                  { title: 'Halaman', count: '6', href: 'demo/pages/dashboard/index.html', desc: 'Enam halaman contoh lengkap yang langsung bisa kamu buka.' }
+                ]
+              : [
+                  { title: 'Start', count: '3', href: 'demo/start/overview/index.html', desc: 'Live color choices, quick overview, and readable text styles.' },
+                  { title: 'Layout', count: '7', href: 'demo/layout/shell/index.html', desc: 'Page frame, side menu, top bar, headers, and bottom bar.' },
+                  { title: 'Forms', count: '5', href: 'demo/forms/button/index.html', desc: 'Buttons, text boxes, dropdown selects, checkboxes, and switches.' },
+                  { title: 'Data display', count: '7', href: 'demo/data-display/card/index.html', desc: 'Cards, summary numbers, tables, badges, avatars, and empty states.' },
+                  { title: 'Feedback & overlays', count: '7', href: 'demo/feedback/alert/index.html', desc: 'Alerts, pop-up dialogs, action menus, notices, tips, and progress bars.' },
+                  { title: 'Navigation', count: '3', href: 'demo/navigation/tabs/index.html', desc: 'Tabs, page numbers, and location trails.' },
+                  { title: 'Pages', count: '6', href: 'demo/pages/dashboard/index.html', desc: 'Six ready-made starter screens you can open right away.' }
+                ]
+            ).map((grp) => `<a class="wk-card wk-card--flat" href="${relRoot}${grp.href}">
+              <header class="wk-card-header">
+                <h3 class="wk-card-title">${escapeHtml(grp.title)}</h3>
+                <span class="wk-badge wk-badge--outline">${grp.count}</span>
+              </header>
+              <div class="wk-card-body">
+                <p class="wk-text-sm wk-m-0">${escapeHtml(grp.desc)}</p>
+              </div>
+            </a>`).join('\n            ')}
+          </div>
+        </section>
+
         <article class="wk-card wk-card--accent">
           <header class="wk-card-header">
             <h2 class="wk-card-title">${escapeHtml(copyText.plainTitle)}</h2>
@@ -1727,6 +1770,7 @@ function renderDocsShellPage(opts) {
         brandHref: `${relRoot}id/index.html`,
         home: 'Beranda',
         demo: 'Demo Langsung',
+        components: 'Komponen',
         blog: 'Blog',
         roadmap: 'Peta Jalan',
         about: 'Tentang',
@@ -1751,6 +1795,7 @@ function renderDocsShellPage(opts) {
         brandHref: `${relRoot}index.html`,
         home: 'Home',
         demo: 'Demo Hub',
+        components: 'Components',
         blog: 'Blog',
         roadmap: 'Roadmap',
         about: 'About',
@@ -1870,6 +1915,12 @@ ${sidebarGroupsHtml}
               <a href="${escapeHtml(demoHref)}" class="wk-nav-link">
                 ${icon('dashboard')}
                 <span class="wk-nav-text">${escapeHtml(labels.demo)}</span>
+              </a>
+            </li>
+            <li>
+              <a href="${relRoot}demo/start/overview/index.html" class="wk-nav-link">
+                ${icon('components')}
+                <span class="wk-nav-text">${escapeHtml(labels.components)}</span>
               </a>
             </li>
             <li>
