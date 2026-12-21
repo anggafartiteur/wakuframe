@@ -51,19 +51,9 @@ jobs:
         include:
           - label: chromium
             engine: chromium
-            run_kit: true
             site_args: --scope=all --widths=320,375,414,768,1024,1440
-          - label: firefox-site
-            engine: firefox
-            run_kit: true
-            site_args: --scope=site --widths=320,375,414,768,1024,1440
-          - label: firefox-demo
-            engine: firefox
-            run_kit: false
-            site_args: --scope=demo
           - label: webkit
             engine: webkit
-            run_kit: true
             site_args: --scope=all --widths=320,375,414,768,1024,1440
     steps:
       - name: Checkout repository
@@ -92,7 +82,6 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.engine }}
 
       - name: Run kit render & touch QA (${{ matrix.label }})
-        if: matrix.run_kit
         run: node scripts/qa-render.mjs --engines=${{ matrix.engine }} --trace
 
       - name: Run site multi-viewport & interactive QA (${{ matrix.label }})
@@ -111,6 +100,78 @@ jobs:
             qa/site-screenshots
             qa/traces
             qa/reports
+
+  firefox-shards:
+    name: browsers (firefox-${{ matrix.shard }})
+    if: (github.event_name == 'pull_request' && github.base_ref == 'main') || startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: site
+            run_kit: true
+            site_args: --scope=site --widths=320,375,414,768,1024,1440
+          - shard: demo
+            run_kit: false
+            site_args: --scope=demo
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Read pinned Playwright version
+        id: pw
+        run: echo "version=$(node -p "require('./package.json').devDependencies.playwright")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browser (firefox)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-firefox
+
+      - name: Install Playwright firefox with OS deps
+        run: npx playwright install --with-deps firefox
+
+      - name: Run kit render & touch QA (firefox-${{ matrix.shard }})
+        if: matrix.run_kit
+        run: node scripts/qa-render.mjs --engines=firefox --trace
+
+      - name: Run site multi-viewport & interactive QA (firefox-${{ matrix.shard }})
+        if: success() || failure()
+        run: node scripts/qa-site.mjs --tier1 --engines=firefox ${{ matrix.site_args }} --trace
+
+      - name: Upload failure screenshots, traces, and HTML reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-failure-firefox-${{ matrix.shard }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            qa/screenshots
+            qa/site-screenshots
+            qa/traces
+            qa/reports
+
+  firefox-gate:
+    name: browsers (firefox)
+    needs: [firefox-shards]
+    if: always() && ((github.event_name == 'pull_request' && github.base_ref == 'main') || startsWith(github.ref, 'refs/tags/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require both firefox shards to succeed
+        run: test "${{ needs.firefox-shards.result }}" = "success"
 
   stacks:
     name: stacks (${{ matrix.stack }})
