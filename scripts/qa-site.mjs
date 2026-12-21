@@ -1119,10 +1119,13 @@ async function runBrowserChecks(opts) {
             if (!copyOk) localFail = true;
             track(copyOk, 'Copy button', `Copy button updates label to "${copyLabel}"`);
 
-            await page.click('#tab-btn-2');
+            const tabButtons = page.locator('[data-wk-tabs] [role="tab"]');
+            await tabButtons.nth(1).click();
             const tab2Active = await page.evaluate(() => {
-              const btn = document.getElementById('tab-btn-2');
-              const panel = document.getElementById('tab-panel-2');
+              const tabs = document.querySelectorAll('[data-wk-tabs] [role="tab"]');
+              const btn = tabs[1];
+              const panelId = btn?.getAttribute('aria-controls');
+              const panel = panelId ? document.getElementById(panelId) : null;
               return btn?.getAttribute('aria-selected') === 'true' && Boolean(panel && !panel.hidden);
             });
             if (!tab2Active) localFail = true;

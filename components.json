@@ -7,13 +7,41 @@
     "wk-has-bottom-nav"
   ],
   "groups": [
-    { "id": "start", "name": "Start", "description": "Live color roles, demo overview, and readable type scale." },
-    { "id": "layout", "name": "Layout", "description": "Admin shell, sidebar, topbar, headers, footers, bottom nav, and layout helpers." },
-    { "id": "forms", "name": "Forms", "description": "Buttons, inputs, selects, checkboxes, radios, and switches." },
-    { "id": "data-display", "name": "Data display", "description": "Cards, metrics, responsive tables, badges, avatars, empty states, and chart blocks." },
-    { "id": "feedback", "name": "Feedback and overlays", "description": "Alerts, modals, dropdowns, toasts, tooltips, progress bars, and the color panel." },
-    { "id": "navigation", "name": "Navigation", "description": "Tabs, pagination controls, and breadcrumb trails." },
-    { "id": "pages", "name": "Pages", "description": "Six complete starter pages built strictly from kit classes." }
+    {
+      "id": "start",
+      "name": "Start",
+      "description": "Live color roles, demo overview, and readable type scale."
+    },
+    {
+      "id": "layout",
+      "name": "Layout",
+      "description": "Admin shell, sidebar, topbar, headers, footers, bottom nav, and layout helpers."
+    },
+    {
+      "id": "forms",
+      "name": "Forms",
+      "description": "Buttons, inputs, selects, checkboxes, radios, and switches."
+    },
+    {
+      "id": "data-display",
+      "name": "Data display",
+      "description": "Cards, metrics, responsive tables, badges, avatars, empty states, and chart blocks."
+    },
+    {
+      "id": "feedback",
+      "name": "Feedback and overlays",
+      "description": "Alerts, modals, dropdowns, toasts, tooltips, progress bars, and the color panel."
+    },
+    {
+      "id": "navigation",
+      "name": "Navigation",
+      "description": "Tabs, pagination controls, and breadcrumb trails."
+    },
+    {
+      "id": "pages",
+      "name": "Pages",
+      "description": "Complete starter screens assembled from the pieces in this kit."
+    }
   ],
   "entries": [
     {
@@ -59,12 +87,21 @@
           "html": "<div class=\"wk-swatch-grid\">\n  <div class=\"wk-swatch-card\">\n    <div class=\"wk-swatch wk-swatch--black\">black</div>\n    <div class=\"wk-p-3\"><span class=\"wk-font-mono wk-text-xs\">--wk-role-black</span></div>\n  </div>\n  <div class=\"wk-swatch-card\">\n    <div class=\"wk-swatch wk-swatch--white\">white</div>\n    <div class=\"wk-p-3\"><span class=\"wk-font-mono wk-text-xs\">--wk-role-white</span></div>\n  </div>\n  <div class=\"wk-swatch-card\">\n    <div class=\"wk-swatch wk-swatch--paper\">paper</div>\n    <div class=\"wk-p-3\"><span class=\"wk-font-mono wk-text-xs\">--wk-role-paper</span></div>\n  </div>\n</div>"
         }
       ],
-      "states": ["Light mode", "Dark mode", "System preference", "Pop / Candy / Acid palettes"],
-      "needsJs": { "required": false, "initNote": "Roles switch via CSS custom properties; optional theme-panel.js updates data-wk-palette, data-wk-mode, data-wk-primary, and data-wk-secondary." },
+      "states": [
+        "Light mode",
+        "Dark mode",
+        "System preference",
+        "Pop / Candy / Acid palettes"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Roles switch via CSS custom properties; optional theme-panel.js updates data-wk-palette, data-wk-mode, data-wk-primary, and data-wk-secondary."
+      },
       "a11yNote": "Always pair a role fill with its on-fill color, wrap fills on paper in a thick border, and use ink tokens for text on paper.",
       "mobileNote": "Swatch grid wraps cleanly into readable columns down to 320px.",
       "status": "pre-1.0",
-      "docsHref": "docs/colors/index.html"
+      "docsHref": "docs/colors/index.html",
+      "featured": true
     },
     {
       "id": "overview",
@@ -72,15 +109,27 @@
       "name": "Overview",
       "group": "start",
       "description": "Start exploring every Wakuframe layout part, form control, data display widget, overlay, and starter page from one menu.",
-      "classes": ["wk-container", "wk-surface", "wk-border-thick", "wk-shadow-box"],
+      "classes": [
+        "wk-container",
+        "wk-surface",
+        "wk-border-thick",
+        "wk-shadow-box"
+      ],
       "variants": [
         {
           "label": "Quick component starter card",
           "html": "<article class=\"wk-card\">\n  <header class=\"wk-card-header\">\n    <h3 class=\"wk-card-title\">Welcome to Wakuframe</h3>\n    <span class=\"wk-badge wk-badge--primary\">Pre-1.0</span>\n  </header>\n  <div class=\"wk-card-body\">\n    <p class=\"wk-mb-4\">Use the grouped sidebar menu to inspect live previews, copy HTML snippets directly, toggle preview LTR/RTL direction, and switch palettes with the floating color button.</p>\n    <div class=\"wk-flex wk-flex-wrap wk-gap-2\">\n      <span class=\"wk-badge wk-badge--success\">Tokens only</span>\n      <span class=\"wk-badge wk-badge--info\">Zero inline styles</span>\n      <span class=\"wk-badge wk-badge--warning\">RTL ready</span>\n    </div>\n  </div>\n</article>"
         }
       ],
-      "states": ["Desktop sidebar", "Mobile drawer", "Filter active"],
-      "needsJs": { "required": false, "initNote": "Static shell works without JS; sidebar drawer, dropdowns, modals, tabs, toasts, and tooltips activate automatically with Wakuframe.init()." },
+      "states": [
+        "Desktop sidebar",
+        "Mobile drawer",
+        "Filter active"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Static shell works without JS; sidebar drawer, dropdowns, modals, tabs, toasts, and tooltips activate automatically with Wakuframe.init()."
+      },
       "a11yNote": "Landmarks, keyboard-operable navigation, visible :focus-visible rings, and semantic heading order on every page.",
       "mobileNote": "Sidebar collapses into an off-canvas drawer below 960px with 44x44px touch targets.",
       "status": "pre-1.0"
@@ -92,9 +141,23 @@
       "group": "start",
       "description": "System sans and monospace type scale, font weights, leading tokens, and uppercase utility helpers.",
       "classes": [
-        "wk-font-sans", "wk-font-mono", "wk-font-normal", "wk-font-medium", "wk-font-bold", "wk-font-black",
-        "wk-text-xs", "wk-text-sm", "wk-text-base", "wk-text-lg", "wk-text-xl", "wk-text-2xl", "wk-text-3xl", "wk-text-4xl",
-        "wk-leading-tight", "wk-leading-normal", "wk-uppercase"
+        "wk-font-sans",
+        "wk-font-mono",
+        "wk-font-normal",
+        "wk-font-medium",
+        "wk-font-bold",
+        "wk-font-black",
+        "wk-text-xs",
+        "wk-text-sm",
+        "wk-text-base",
+        "wk-text-lg",
+        "wk-text-xl",
+        "wk-text-2xl",
+        "wk-text-3xl",
+        "wk-text-4xl",
+        "wk-leading-tight",
+        "wk-leading-normal",
+        "wk-uppercase"
       ],
       "variants": [
         {
@@ -102,8 +165,15 @@
           "html": "<div class=\"wk-flex wk-flex-col wk-gap-3\">\n  <p class=\"wk-text-4xl wk-font-black wk-leading-tight wk-m-0\">Display 4XL (36px)</p>\n  <p class=\"wk-text-3xl wk-font-black wk-leading-tight wk-m-0\">Heading 3XL (30px)</p>\n  <p class=\"wk-text-2xl wk-font-bold wk-leading-tight wk-m-0\">Heading 2XL (24px)</p>\n  <p class=\"wk-text-xl wk-font-bold wk-m-0\">Section XL (20px)</p>\n  <p class=\"wk-text-base wk-leading-normal wk-m-0\">Base body text (16px) — readable first with high contrast against paper and card surfaces.</p>\n  <p class=\"wk-text-sm wk-text-muted wk-m-0\">Small helper text (14px) for table captions, descriptions, and form hints.</p>\n  <p class=\"wk-font-mono wk-text-xs wk-font-bold wk-uppercase wk-m-0\">Monospace XS label (12px)</p>\n</div>"
         }
       ],
-      "states": ["Sans stack", "Monospace stack", "Normal / Medium / Bold / Black"],
-      "needsJs": { "required": false, "initNote": "Pure CSS utility classes backed by --wk-text-* and --wk-font-* tokens." },
+      "states": [
+        "Sans stack",
+        "Monospace stack",
+        "Normal / Medium / Bold / Black"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS utility classes backed by --wk-text-* and --wk-font-* tokens."
+      },
       "a11yNote": "Body text defaults to 16px and respects browser zoom cleanly without fixed pixel container clipping.",
       "mobileNote": "Page titles step down from 3XL to 2XL on phones under 640px so long headings fit 320px.",
       "status": "pre-1.0"
@@ -114,15 +184,30 @@
       "name": "Shell",
       "group": "layout",
       "description": "Outer flex frame pairing a sticky or off-canvas sidebar with the main content column.",
-      "classes": ["wk-shell", "wk-shell--collapsed", "wk-main", "wk-content", "wk-body-locked", "wk-auth-shell", "wk-auth-card"],
+      "classes": [
+        "wk-shell",
+        "wk-shell--collapsed",
+        "wk-main",
+        "wk-content",
+        "wk-body-locked",
+        "wk-auth-shell",
+        "wk-auth-card"
+      ],
       "variants": [
         {
           "label": "Standalone auth card shell",
           "html": "<div class=\"wk-surface-subtle wk-p-6 wk-border\">\n  <div class=\"wk-auth-card\">\n    <h3 class=\"wk-card-title wk-mb-2\">Sign in</h3>\n    <p class=\"wk-text-sm wk-text-muted wk-mb-4\">Centered card pattern used by login and error pages.</p>\n    <button type=\"button\" class=\"wk-btn wk-btn--primary wk-w-full\">Continue</button>\n  </div>\n</div>"
         }
       ],
-      "states": ["Default desktop", "Collapsed sidebar (.wk-shell--collapsed)", "Mobile drawer open (.wk-body-locked)"],
-      "needsJs": { "required": true, "initNote": "Wakuframe.initSidebar() toggles .wk-shell--collapsed on desktop and .wk-body-locked when the mobile drawer opens." },
+      "states": [
+        "Default desktop",
+        "Collapsed sidebar (.wk-shell--collapsed)",
+        "Mobile drawer open (.wk-body-locked)"
+      ],
+      "needsJs": {
+        "required": true,
+        "initNote": "Wakuframe.initSidebar() toggles .wk-shell--collapsed on desktop and .wk-body-locked when the mobile drawer opens."
+      },
       "a11yNote": "Wrap primary content inside <main class=\"wk-content\"> and keep navigation inside <aside class=\"wk-sidebar\">.",
       "mobileNote": "Uses logical inline dimensions and zero horizontal page overflow from 320px up.",
       "status": "pre-1.0"
@@ -134,9 +219,24 @@
       "group": "layout",
       "description": "Collapsible grouped navigation rail on desktop that turns into a slide-in drawer below 960px.",
       "classes": [
-        "wk-sidebar", "wk-sidebar--open", "wk-sidebar-brand", "wk-brand-link", "wk-brand-mark", "wk-brand-text",
-        "wk-brand-name", "wk-brand-version", "wk-sidebar-close", "wk-sidebar-nav", "wk-nav-group", "wk-nav-label",
-        "wk-nav-list", "wk-nav-link", "wk-nav-link--active", "wk-nav-text", "wk-sidebar-backdrop", "wk-sidebar-backdrop--open"
+        "wk-sidebar",
+        "wk-sidebar--open",
+        "wk-sidebar-brand",
+        "wk-brand-link",
+        "wk-brand-mark",
+        "wk-brand-text",
+        "wk-brand-name",
+        "wk-brand-version",
+        "wk-sidebar-close",
+        "wk-sidebar-nav",
+        "wk-nav-group",
+        "wk-nav-label",
+        "wk-nav-list",
+        "wk-nav-link",
+        "wk-nav-link--active",
+        "wk-nav-text",
+        "wk-sidebar-backdrop",
+        "wk-sidebar-backdrop--open"
       ],
       "variants": [
         {
@@ -144,8 +244,17 @@
           "html": "<nav class=\"wk-surface wk-border wk-p-3\" aria-label=\"Sample sidebar group\">\n  <div class=\"wk-nav-group\">\n    <span class=\"wk-nav-label\">Workspace</span>\n    <ul class=\"wk-nav-list\">\n      <li>\n        <a href=\"#wk-demo-main\" class=\"wk-nav-link wk-nav-link--active\" aria-current=\"page\">\n          <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-dashboard\"></use></svg>\n          <span class=\"wk-nav-text\">Dashboard</span>\n        </a>\n      </li>\n      <li>\n        <a href=\"#wk-demo-main\" class=\"wk-nav-link\">\n          <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-list\"></use></svg>\n          <span class=\"wk-nav-text\">Records</span>\n        </a>\n      </li>\n    </ul>\n  </div>\n</nav>"
         }
       ],
-      "states": ["Default", "Active (.wk-nav-link--active)", "Hover", "Desktop collapsed", "Mobile open"],
-      "needsJs": { "required": true, "initNote": "Bind [data-wk-sidebar-toggle], [data-wk-sidebar-close], [data-wk-sidebar-backdrop], and [data-wk-sidebar-collapse] via Wakuframe.initSidebar()." },
+      "states": [
+        "Default",
+        "Active (.wk-nav-link--active)",
+        "Hover",
+        "Desktop collapsed",
+        "Mobile open"
+      ],
+      "needsJs": {
+        "required": true,
+        "initNote": "Bind [data-wk-sidebar-toggle], [data-wk-sidebar-close], [data-wk-sidebar-backdrop], and [data-wk-sidebar-collapse] via Wakuframe.initSidebar()."
+      },
       "a11yNote": "Marks current route with aria-current=\"page\", traps Escape dismissal, and restores focus to the opener button on close.",
       "mobileNote": "Slides from inline-start (left in LTR, right in RTL), locks background scroll, and enforces >=44px link height.",
       "status": "pre-1.0"
@@ -157,8 +266,16 @@
       "group": "layout",
       "description": "Sticky header bar housing mobile menu toggle, collapse button, search input, and action icons.",
       "classes": [
-        "wk-topbar", "wk-topbar-left", "wk-topbar-actions", "wk-topbar-menu-btn", "wk-topbar-collapse-btn",
-        "wk-topbar-icon-btn", "wk-topbar-search", "wk-topbar-search-icon", "wk-topbar-search-input", "wk-topbar-user-label"
+        "wk-topbar",
+        "wk-topbar-left",
+        "wk-topbar-actions",
+        "wk-topbar-menu-btn",
+        "wk-topbar-collapse-btn",
+        "wk-topbar-icon-btn",
+        "wk-topbar-search",
+        "wk-topbar-search-icon",
+        "wk-topbar-search-input",
+        "wk-topbar-user-label"
       ],
       "variants": [
         {
@@ -166,8 +283,15 @@
           "html": "<header class=\"wk-topbar wk-border\">\n  <div class=\"wk-topbar-left\">\n    <button type=\"button\" class=\"wk-topbar-icon-btn\" aria-label=\"Open navigation\">\n      <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-menu\"></use></svg>\n    </button>\n    <div class=\"wk-topbar-search\">\n      <svg class=\"wk-icon wk-topbar-search-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-search\"></use></svg>\n      <input type=\"search\" class=\"wk-topbar-search-input\" placeholder=\"Search records...\" aria-label=\"Search records\">\n    </div>\n  </div>\n  <div class=\"wk-topbar-actions\">\n    <button type=\"button\" class=\"wk-topbar-icon-btn\" aria-label=\"Notifications\">\n      <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-bell\"></use></svg>\n    </button>\n  </div>\n</header>"
         }
       ],
-      "states": ["Sticky top", "Input focus", "Button active press"],
-      "needsJs": { "required": false, "initNote": "Menu/collapse buttons connect to Wakuframe.initSidebar() when paired with a sidebar." },
+      "states": [
+        "Sticky top",
+        "Input focus",
+        "Button active press"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Menu/collapse buttons connect to Wakuframe.initSidebar() when paired with a sidebar."
+      },
       "a11yNote": "Provide accessible aria-label values on every icon-only button and the search input.",
       "mobileNote": "Includes safe-area-inset padding and >=44x44px buttons with 16px search font size on mobile.",
       "status": "pre-1.0"
@@ -178,18 +302,33 @@
       "name": "Page header",
       "group": "layout",
       "description": "Content header pairing breadcrumb, page title, subtitle, and primary action buttons.",
-      "classes": ["wk-page-header", "wk-page-header-main", "wk-breadcrumb-list", "wk-page-title", "wk-page-subtitle", "wk-page-actions", "wk-page-action-link"],
+      "classes": [
+        "wk-page-header",
+        "wk-page-header-main",
+        "wk-breadcrumb-list",
+        "wk-page-title",
+        "wk-page-subtitle",
+        "wk-page-actions",
+        "wk-page-action-link"
+      ],
       "variants": [
         {
           "label": "Title, subtitle, and action",
           "html": "<div class=\"wk-page-header wk-surface wk-border wk-p-4\">\n  <div class=\"wk-page-header-main\">\n    <h3 class=\"wk-page-title\">Orders</h3>\n    <p class=\"wk-page-subtitle\">Review recent customer shipments and statuses.</p>\n  </div>\n  <div class=\"wk-page-actions\">\n    <a href=\"#wk-demo-main\" class=\"wk-page-action-link\">\n      <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-plus\"></use></svg>\n      <span>New Order</span>\n    </a>\n  </div>\n</div>"
         }
       ],
-      "states": ["Default", "Action hover / press"],
-      "needsJs": { "required": false, "initNote": "Pure CSS flex layout; wraps gracefully when actions exceed line width." },
+      "states": [
+        "Default",
+        "Action hover / press"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS flex layout; wraps gracefully when actions exceed line width."
+      },
       "a11yNote": "Use one <h1> per page for .wk-page-title in real pages.",
       "mobileNote": "Stacks title and actions cleanly below 640px with 44px minimum button height.",
-      "status": "pre-1.0"
+      "status": "pre-1.0",
+      "featured": true
     },
     {
       "id": "footer",
@@ -197,15 +336,23 @@
       "name": "Footer",
       "group": "layout",
       "description": "Bottom bar for copyright, version info, and secondary links with safe-area bottom spacing.",
-      "classes": ["wk-footer", "wk-footer-inner"],
+      "classes": [
+        "wk-footer",
+        "wk-footer-inner"
+      ],
       "variants": [
         {
           "label": "Standard footer bar",
           "html": "<footer class=\"wk-footer wk-border\">\n  <div class=\"wk-footer-inner\">\n    <span>Wakuframe Admin UI</span>\n    <span class=\"wk-font-mono wk-text-xs\">MIT License</span>\n  </div>\n</footer>"
         }
       ],
-      "states": ["Default"],
-      "needsJs": { "required": false, "initNote": "Static semantic footer markup." },
+      "states": [
+        "Default"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Static semantic footer markup."
+      },
       "a11yNote": "Uses landmark <footer> with readable muted ink contrast.",
       "mobileNote": "Wraps items with safe-area-inset-bottom clearance.",
       "status": "pre-1.0"
@@ -216,15 +363,28 @@
       "name": "Bottom navigation",
       "group": "layout",
       "description": "Optional fixed bottom navigation bar for phone screens under 960px.",
-      "classes": ["wk-bottom-nav", "wk-bottom-nav--preview", "wk-bottom-nav-list", "wk-bottom-nav-item", "wk-bottom-nav-item--active"],
+      "classes": [
+        "wk-bottom-nav",
+        "wk-bottom-nav--preview",
+        "wk-bottom-nav-list",
+        "wk-bottom-nav-item",
+        "wk-bottom-nav-item--active"
+      ],
       "variants": [
         {
           "label": "Inline preview bar",
           "html": "<nav class=\"wk-bottom-nav wk-bottom-nav--preview\" aria-label=\"Bottom navigation sample\">\n  <ul class=\"wk-bottom-nav-list\">\n    <li>\n      <a href=\"#wk-demo-main\" class=\"wk-bottom-nav-item wk-bottom-nav-item--active\" aria-current=\"page\">\n        <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-home\"></use></svg>\n        <span>Home</span>\n      </a>\n    </li>\n    <li>\n      <a href=\"#wk-demo-main\" class=\"wk-bottom-nav-item\">\n        <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-list\"></use></svg>\n        <span>List</span>\n      </a>\n    </li>\n    <li>\n      <a href=\"#wk-demo-main\" class=\"wk-bottom-nav-item\">\n        <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-form\"></use></svg>\n        <span>Form</span>\n      </a>\n    </li>\n  </ul>\n</nav>"
         }
       ],
-      "states": ["Default", "Active (.wk-bottom-nav-item--active)", "Preview mode (.wk-bottom-nav--preview)"],
-      "needsJs": { "required": false, "initNote": "Optional standalone module dist/components/bottom-nav.min.css. Add .wk-has-bottom-nav on <body> when using the fixed bar." },
+      "states": [
+        "Default",
+        "Active (.wk-bottom-nav-item--active)",
+        "Preview mode (.wk-bottom-nav--preview)"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Optional standalone module dist/components/bottom-nav.min.css. Add .wk-has-bottom-nav on <body> when using the fixed bar."
+      },
       "a11yNote": "Mark the active route with aria-current=\"page\" and keep short 1-word labels with icons.",
       "mobileNote": "Automatically clears env(safe-area-inset-bottom) and lifts the floating theme-panel button above the bar.",
       "status": "pre-1.0"
@@ -236,16 +396,68 @@
       "group": "layout",
       "description": "Token-backed spacing, flex, grid, border, shadow, surface, text, display, and RTL-flip helper classes.",
       "classes": [
-        "wk-backdrop", "wk-bg-accent", "wk-bg-primary", "wk-block", "wk-border", "wk-brand-badge", "wk-flex-1", "wk-flex-col",
-        "wk-flex-wrap", "wk-gap-1", "wk-gap-2", "wk-gap-3", "wk-gap-4", "wk-gap-5", "wk-gap-6", "wk-gap-8",
-        "wk-grid", "wk-grid-cols-1", "wk-grid-cols-2", "wk-grid-cols-3", "wk-grid-cols-4", "wk-h-topbar", "wk-hidden",
-        "wk-icon-grid", "wk-icon-tile", "wk-inline-block", "wk-inline-flex", "wk-items-center", "wk-items-start",
-        "wk-justify-between", "wk-justify-center", "wk-justify-end", "wk-pill", "wk-rtl-flip", "wk-shadow-lg",
-        "wk-shadow-md", "wk-shadow-none", "wk-shadow-sm", "wk-showcase-header", "wk-surface-muted", "wk-surface-subtle",
-        "wk-text-center", "wk-text-danger", "wk-text-info", "wk-text-inverse", "wk-text-left", "wk-text-muted",
-        "wk-text-primary", "wk-text-right", "wk-text-secondary", "wk-text-success", "wk-text-warning",
-        "wk-w-full", "wk-w-sidebar", "wk-w-sidebar-collapsed",
-        "wk-z-base", "wk-z-drawer", "wk-z-dropdown", "wk-z-modal", "wk-z-sticky", "wk-z-toast", "wk-z-tooltip"
+        "wk-backdrop",
+        "wk-bg-accent",
+        "wk-bg-primary",
+        "wk-block",
+        "wk-border",
+        "wk-brand-badge",
+        "wk-flex-1",
+        "wk-flex-col",
+        "wk-flex-wrap",
+        "wk-gap-1",
+        "wk-gap-2",
+        "wk-gap-3",
+        "wk-gap-4",
+        "wk-gap-5",
+        "wk-gap-6",
+        "wk-gap-8",
+        "wk-grid",
+        "wk-grid-cols-1",
+        "wk-grid-cols-2",
+        "wk-grid-cols-3",
+        "wk-grid-cols-4",
+        "wk-h-topbar",
+        "wk-hidden",
+        "wk-icon-grid",
+        "wk-icon-tile",
+        "wk-inline-block",
+        "wk-inline-flex",
+        "wk-items-center",
+        "wk-items-start",
+        "wk-justify-between",
+        "wk-justify-center",
+        "wk-justify-end",
+        "wk-pill",
+        "wk-rtl-flip",
+        "wk-shadow-lg",
+        "wk-shadow-md",
+        "wk-shadow-none",
+        "wk-shadow-sm",
+        "wk-showcase-header",
+        "wk-surface-muted",
+        "wk-surface-subtle",
+        "wk-text-center",
+        "wk-text-danger",
+        "wk-text-info",
+        "wk-text-inverse",
+        "wk-text-left",
+        "wk-text-muted",
+        "wk-text-primary",
+        "wk-text-right",
+        "wk-text-secondary",
+        "wk-text-success",
+        "wk-text-warning",
+        "wk-w-full",
+        "wk-w-sidebar",
+        "wk-w-sidebar-collapsed",
+        "wk-z-base",
+        "wk-z-drawer",
+        "wk-z-dropdown",
+        "wk-z-modal",
+        "wk-z-sticky",
+        "wk-z-toast",
+        "wk-z-tooltip"
       ],
       "variants": [
         {
@@ -257,8 +469,14 @@
           "html": "<div class=\"wk-flex wk-items-center wk-gap-3\">\n  <span class=\"wk-badge wk-badge--outline\"><svg class=\"wk-icon wk-rtl-flip\" aria-hidden=\"true\"><use href=\"#wk-icon-chevron-left\"></use></svg> Back</span>\n  <span class=\"wk-badge wk-badge--outline\">Next <svg class=\"wk-icon wk-rtl-flip\" aria-hidden=\"true\"><use href=\"#wk-icon-chevron-right\"></use></svg></span>\n</div>"
         }
       ],
-      "states": ["LTR / RTL logical spacing", "Responsive grid collapse"],
-      "needsJs": { "required": false, "initNote": "Part of wakuframe-core.min.css." },
+      "states": [
+        "LTR / RTL logical spacing",
+        "Responsive grid collapse"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Part of wakuframe-core.min.css."
+      },
       "a11yNote": "Never rely on .wk-hidden for screen-reader-only text; reserve hidden for non-visible state.",
       "mobileNote": "Multi-column grids (.wk-grid-cols-2/3/4) stack cleanly on small phone viewports.",
       "status": "pre-1.0"
@@ -270,8 +488,19 @@
       "group": "forms",
       "description": "High-contrast pressable buttons with semantic roles, sizes, icon-only squares, and wrapping button groups.",
       "classes": [
-        "wk-btn", "wk-btn--primary", "wk-btn--secondary", "wk-btn--accent", "wk-btn--success", "wk-btn--warning",
-        "wk-btn--danger", "wk-btn--ghost", "wk-btn--sm", "wk-btn--md", "wk-btn--lg", "wk-btn--icon", "wk-btn--disabled",
+        "wk-btn",
+        "wk-btn--primary",
+        "wk-btn--secondary",
+        "wk-btn--accent",
+        "wk-btn--success",
+        "wk-btn--warning",
+        "wk-btn--danger",
+        "wk-btn--ghost",
+        "wk-btn--sm",
+        "wk-btn--md",
+        "wk-btn--lg",
+        "wk-btn--icon",
+        "wk-btn--disabled",
         "wk-btn-group"
       ],
       "variants": [
@@ -288,11 +517,21 @@
           "html": "<div class=\"wk-btn-group\" role=\"group\" aria-label=\"View mode\">\n  <button type=\"button\" class=\"wk-btn wk-btn--primary\">Day</button>\n  <button type=\"button\" class=\"wk-btn wk-btn--secondary\">Week</button>\n  <button type=\"button\" class=\"wk-btn wk-btn--secondary\">Month</button>\n</div>"
         }
       ],
-      "states": ["Default", "Hover", "Active press", "Focus-visible", "Disabled"],
-      "needsJs": { "required": false, "initNote": "Pure CSS in dist/components/forms.min.css." },
+      "states": [
+        "Default",
+        "Hover",
+        "Active press",
+        "Focus-visible",
+        "Disabled"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS in dist/components/forms.min.css."
+      },
       "a11yNote": "Always set type=\"button\" on non-submit buttons and aria-label on .wk-btn--icon controls.",
       "mobileNote": "All sizes maintain >=44px touch target height and .wk-btn-group wraps cleanly below 480px.",
-      "status": "pre-1.0"
+      "status": "pre-1.0",
+      "featured": true
     },
     {
       "id": "input",
@@ -301,9 +540,20 @@
       "group": "forms",
       "description": "Text inputs, input groups with addons, textareas, help text, and valid/invalid validation states.",
       "classes": [
-        "wk-form", "wk-field", "wk-field--valid", "wk-field--invalid", "wk-label", "wk-label--required",
-        "wk-input", "wk-input-group", "wk-input-addon", "wk-textarea", "wk-help", "wk-feedback",
-        "wk-feedback--valid", "wk-feedback--invalid"
+        "wk-form",
+        "wk-field",
+        "wk-field--valid",
+        "wk-field--invalid",
+        "wk-label",
+        "wk-label--required",
+        "wk-input",
+        "wk-input-group",
+        "wk-input-addon",
+        "wk-textarea",
+        "wk-help",
+        "wk-feedback",
+        "wk-feedback--valid",
+        "wk-feedback--invalid"
       ],
       "variants": [
         {
@@ -315,8 +565,18 @@
           "html": "<div class=\"wk-grid wk-grid-cols-2 wk-gap-4\">\n  <div class=\"wk-field wk-field--valid\">\n    <label class=\"wk-label\" for=\"wk-demo-in-ok\">Domain</label>\n    <input id=\"wk-demo-in-ok\" class=\"wk-input\" type=\"text\" value=\"app.example.org\" aria-describedby=\"wk-demo-in-ok-msg\">\n    <span id=\"wk-demo-in-ok-msg\" class=\"wk-feedback wk-feedback--valid\">Available for deployment.</span>\n  </div>\n  <div class=\"wk-field wk-field--invalid\">\n    <label class=\"wk-label\" for=\"wk-demo-in-err\">Webhook URL</label>\n    <input id=\"wk-demo-in-err\" class=\"wk-input\" type=\"url\" value=\"not-a-url\" aria-invalid=\"true\" aria-describedby=\"wk-demo-in-err-msg\">\n    <span id=\"wk-demo-in-err-msg\" class=\"wk-feedback wk-feedback--invalid\">Enter a valid https:// URL.</span>\n  </div>\n</div>"
         }
       ],
-      "states": ["Default", "Focus-visible", "Valid", "Invalid", "Readonly", "Disabled"],
-      "needsJs": { "required": false, "initNote": "Pure CSS in dist/components/forms.min.css." },
+      "states": [
+        "Default",
+        "Focus-visible",
+        "Valid",
+        "Invalid",
+        "Readonly",
+        "Disabled"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS in dist/components/forms.min.css."
+      },
       "a11yNote": "Pair every input with a visible <label for>, aria-describedby for help/errors, and aria-invalid=\"true\" on invalid inputs.",
       "mobileNote": "Inputs use 16px font size on mobile to avoid automatic iOS zoom.",
       "status": "pre-1.0"
@@ -327,7 +587,9 @@
       "name": "Select",
       "group": "forms",
       "description": "Styled native dropdown select with crisp border, logical caret placement, and RTL support.",
-      "classes": ["wk-select"],
+      "classes": [
+        "wk-select"
+      ],
       "variants": [
         {
           "label": "Standard select",
@@ -338,8 +600,16 @@
           "html": "<div class=\"wk-field\">\n  <label class=\"wk-label\" for=\"wk-demo-sel-dis\">Locked plan</label>\n  <select id=\"wk-demo-sel-dis\" class=\"wk-select\" disabled>\n    <option>Community (MIT)</option>\n  </select>\n</div>"
         }
       ],
-      "states": ["Default", "Focus-visible", "Disabled", "RTL caret mirrored"],
-      "needsJs": { "required": false, "initNote": "Native <select> element styled via dist/components/forms.min.css." },
+      "states": [
+        "Default",
+        "Focus-visible",
+        "Disabled",
+        "RTL caret mirrored"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Native <select> element styled via dist/components/forms.min.css."
+      },
       "a11yNote": "Native select preserves full screen-reader, keyboard, and mobile wheel/picker support.",
       "mobileNote": "Minimum 44px height and 16px text on phones; caret shifts to inline-end in RTL.",
       "status": "pre-1.0"
@@ -350,7 +620,13 @@
       "name": "Checkbox & Radio",
       "group": "forms",
       "description": "Square neo-brutalist checkboxes and round radios inside large touch-friendly label hit areas.",
-      "classes": ["wk-check", "wk-check--disabled", "wk-check-group", "wk-checkbox", "wk-radio"],
+      "classes": [
+        "wk-check",
+        "wk-check--disabled",
+        "wk-check-group",
+        "wk-checkbox",
+        "wk-radio"
+      ],
       "variants": [
         {
           "label": "Checkboxes",
@@ -361,8 +637,16 @@
           "html": "<fieldset class=\"wk-check-group\">\n  <legend class=\"wk-label\">Access role</legend>\n  <label class=\"wk-check\" for=\"wk-demo-rad-1\">\n    <input id=\"wk-demo-rad-1\" class=\"wk-radio\" type=\"radio\" name=\"wk-demo-role\" checked>\n    <span>Reader</span>\n  </label>\n  <label class=\"wk-check\" for=\"wk-demo-rad-2\">\n    <input id=\"wk-demo-rad-2\" class=\"wk-radio\" type=\"radio\" name=\"wk-demo-role\">\n    <span>Editor</span>\n  </label>\n</fieldset>"
         }
       ],
-      "states": ["Unchecked", "Checked", "Focus-visible", "Disabled"],
-      "needsJs": { "required": false, "initNote": "Pure CSS custom appearance in dist/components/forms.min.css." },
+      "states": [
+        "Unchecked",
+        "Checked",
+        "Focus-visible",
+        "Disabled"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS custom appearance in dist/components/forms.min.css."
+      },
       "a11yNote": "Group related radios inside <fieldset> with a <legend> for proper screen-reader announcements.",
       "mobileNote": "Each .wk-check label gives >=44px vertical touch target height.",
       "status": "pre-1.0"
@@ -373,15 +657,29 @@
       "name": "Switch",
       "group": "forms",
       "description": "High-contrast toggle switch built on a native checkbox with smooth RTL-aware thumb travel.",
-      "classes": ["wk-switch", "wk-switch-input", "wk-switch-track", "wk-switch-label"],
+      "classes": [
+        "wk-switch",
+        "wk-switch-input",
+        "wk-switch-track",
+        "wk-switch-label"
+      ],
       "variants": [
         {
           "label": "On, off, and disabled switches",
           "html": "<div class=\"wk-check-group\">\n  <label class=\"wk-switch\" for=\"wk-demo-sw-1\">\n    <input id=\"wk-demo-sw-1\" class=\"wk-switch-input\" type=\"checkbox\" role=\"switch\" checked>\n    <span class=\"wk-switch-track\" aria-hidden=\"true\"></span>\n    <span class=\"wk-switch-label\">Automatic backups</span>\n  </label>\n  <label class=\"wk-switch\" for=\"wk-demo-sw-2\">\n    <input id=\"wk-demo-sw-2\" class=\"wk-switch-input\" type=\"checkbox\" role=\"switch\">\n    <span class=\"wk-switch-track\" aria-hidden=\"true\"></span>\n    <span class=\"wk-switch-label\">Maintenance mode</span>\n  </label>\n  <label class=\"wk-switch wk-check--disabled\" for=\"wk-demo-sw-3\">\n    <input id=\"wk-demo-sw-3\" class=\"wk-switch-input\" type=\"checkbox\" role=\"switch\" disabled>\n    <span class=\"wk-switch-track\" aria-hidden=\"true\"></span>\n    <span class=\"wk-switch-label\">Read-only flag</span>\n  </label>\n</div>"
         }
       ],
-      "states": ["Off", "On", "Focus-visible", "Disabled", "RTL flipped travel"],
-      "needsJs": { "required": false, "initNote": "Pure CSS in dist/components/forms.min.css." },
+      "states": [
+        "Off",
+        "On",
+        "Focus-visible",
+        "Disabled",
+        "RTL flipped travel"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS in dist/components/forms.min.css."
+      },
       "a11yNote": "Include role=\"switch\" on the checkbox input so assistive tech announces on/off state.",
       "mobileNote": "Full label row acts as a >=44px tap target.",
       "status": "pre-1.0"
@@ -392,15 +690,31 @@
       "name": "Card",
       "group": "data-display",
       "description": "Thick-bordered content container with optional header, body, actions, footer, flat, and accent variants.",
-      "classes": ["wk-card", "wk-card--accent", "wk-card--flat", "wk-card-header", "wk-card-title", "wk-card-actions", "wk-card-body", "wk-card-footer"],
+      "classes": [
+        "wk-card",
+        "wk-card--accent",
+        "wk-card--flat",
+        "wk-card-header",
+        "wk-card-title",
+        "wk-card-actions",
+        "wk-card-body",
+        "wk-card-footer"
+      ],
       "variants": [
         {
           "label": "Standard, flat, and accent cards",
           "html": "<div class=\"wk-grid wk-grid-cols-3 wk-gap-4\">\n  <article class=\"wk-card\">\n    <header class=\"wk-card-header\">\n      <h3 class=\"wk-card-title\">Standard</h3>\n      <span class=\"wk-badge wk-badge--outline\">Default</span>\n    </header>\n    <div class=\"wk-card-body\"><p class=\"wk-m-0\">Border and hard offset shadow.</p></div>\n    <footer class=\"wk-card-footer\"><span class=\"wk-text-xs wk-text-muted\">Updated today</span></footer>\n  </article>\n  <article class=\"wk-card wk-card--flat\">\n    <header class=\"wk-card-header\">\n      <h3 class=\"wk-card-title\">Flat</h3>\n    </header>\n    <div class=\"wk-card-body\"><p class=\"wk-m-0\">No offset shadow for nested panels.</p></div>\n  </article>\n  <article class=\"wk-card wk-card--accent\">\n    <header class=\"wk-card-header\">\n      <h3 class=\"wk-card-title\">Accent</h3>\n      <div class=\"wk-card-actions\">\n        <span class=\"wk-badge wk-badge--primary\">Featured</span>\n      </div>\n    </header>\n    <div class=\"wk-card-body\"><p class=\"wk-m-0\">Emphasized header bar using theme role colors.</p></div>\n  </article>\n</div>"
         }
       ],
-      "states": ["Default", "Flat (.wk-card--flat)", "Accent (.wk-card--accent)"],
-      "needsJs": { "required": false, "initNote": "Pure CSS in dist/components/data-display.min.css." },
+      "states": [
+        "Default",
+        "Flat (.wk-card--flat)",
+        "Accent (.wk-card--accent)"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS in dist/components/data-display.min.css."
+      },
       "a11yNote": "Use semantic <article>, <header>, and <footer> elements with a logical heading level inside .wk-card-title.",
       "mobileNote": "Card headers wrap cleanly when badges or actions share a narrow 320px row.",
       "status": "pre-1.0"
@@ -411,18 +725,35 @@
       "name": "Stat card",
       "group": "data-display",
       "description": "KPI summary block displaying label, icon tile, big figure, and up/down delta indicator.",
-      "classes": ["wk-stat-card", "wk-stat-header", "wk-stat-label", "wk-stat-icon", "wk-stat-value", "wk-stat-footer", "wk-stat-delta", "wk-stat-delta--up", "wk-stat-delta--down"],
+      "classes": [
+        "wk-stat-card",
+        "wk-stat-header",
+        "wk-stat-label",
+        "wk-stat-icon",
+        "wk-stat-value",
+        "wk-stat-footer",
+        "wk-stat-delta",
+        "wk-stat-delta--up",
+        "wk-stat-delta--down"
+      ],
       "variants": [
         {
           "label": "KPI pair",
           "html": "<div class=\"wk-grid wk-grid-cols-2 wk-gap-4\">\n  <div class=\"wk-stat-card\">\n    <div class=\"wk-stat-header\">\n      <span class=\"wk-stat-label\">Active Users</span>\n      <span class=\"wk-stat-icon\" aria-hidden=\"true\"><svg class=\"wk-icon\"><use href=\"#wk-icon-user\"></use></svg></span>\n    </div>\n    <div class=\"wk-stat-value\">1,482</div>\n    <div class=\"wk-stat-footer\"><span class=\"wk-stat-delta wk-stat-delta--up\">+12.4% this month</span></div>\n  </div>\n  <div class=\"wk-stat-card\">\n    <div class=\"wk-stat-header\">\n      <span class=\"wk-stat-label\">Error Rate</span>\n      <span class=\"wk-stat-icon\" aria-hidden=\"true\"><svg class=\"wk-icon\"><use href=\"#wk-icon-alert-triangle\"></use></svg></span>\n    </div>\n    <div class=\"wk-stat-value\">0.18%</div>\n    <div class=\"wk-stat-footer\"><span class=\"wk-stat-delta wk-stat-delta--down\">-0.05% vs last week</span></div>\n  </div>\n</div>"
         }
       ],
-      "states": ["Positive delta", "Negative delta"],
-      "needsJs": { "required": false, "initNote": "Pure CSS in dist/components/data-display.min.css." },
+      "states": [
+        "Positive delta",
+        "Negative delta"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS in dist/components/data-display.min.css."
+      },
       "a11yNote": "Include directional text (+/-) alongside delta colors so meaning is not color-only.",
       "mobileNote": "KPI values wrap gracefully in single-column mobile grids.",
-      "status": "pre-1.0"
+      "status": "pre-1.0",
+      "featured": true
     },
     {
       "id": "table",
@@ -431,9 +762,18 @@
       "group": "data-display",
       "description": "Responsive data tables with striped rows, hover highlight, sortable-style headers, row actions, and stacked mobile cards.",
       "classes": [
-        "wk-table-wrap", "wk-table", "wk-table--striped", "wk-table--hover", "wk-table--stack",
-        "wk-table-sort", "wk-table-sort--active", "wk-table-cell-numeric", "wk-table-actions",
-        "wk-table-action-btn", "wk-table-action-btn--primary", "wk-table-action-btn--danger"
+        "wk-table-wrap",
+        "wk-table",
+        "wk-table--striped",
+        "wk-table--hover",
+        "wk-table--stack",
+        "wk-table-sort",
+        "wk-table-sort--active",
+        "wk-table-cell-numeric",
+        "wk-table-actions",
+        "wk-table-action-btn",
+        "wk-table-action-btn--primary",
+        "wk-table-action-btn--danger"
       ],
       "variants": [
         {
@@ -445,8 +785,17 @@
           "html": "<table class=\"wk-table wk-table--stack\">\n  <thead>\n    <tr>\n      <th scope=\"col\">Project</th>\n      <th scope=\"col\">Owner</th>\n      <th scope=\"col\">Status</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td data-label=\"Project\">Core UI</td>\n      <td data-label=\"Owner\">Farid</td>\n      <td data-label=\"Status\"><span class=\"wk-badge wk-badge--success\">Active</span></td>\n    </tr>\n    <tr>\n      <td data-label=\"Project\">Docs Site</td>\n      <td data-label=\"Owner\">Wakuteka</td>\n      <td data-label=\"Status\"><span class=\"wk-badge wk-badge--info\">Updated</span></td>\n    </tr>\n  </tbody>\n</table>"
         }
       ],
-      "states": ["Striped", "Hover", "Active sort column", "Horizontal scroll", "Stacked mobile cards"],
-      "needsJs": { "required": false, "initNote": "Styling only in dist/components/data-display.min.css; connect row sorting to your app logic." },
+      "states": [
+        "Striped",
+        "Hover",
+        "Active sort column",
+        "Horizontal scroll",
+        "Stacked mobile cards"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Styling only in dist/components/data-display.min.css; connect row sorting to your app logic."
+      },
       "a11yNote": "Use scope=\"col\" on header cells, buttons inside .wk-table-sort, and aria-label on icon-only row actions.",
       "mobileNote": "Choose .wk-table-wrap for horizontal scroll or .wk-table--stack with data-label attributes below 640px.",
       "status": "pre-1.0"
@@ -458,8 +807,15 @@
       "group": "data-display",
       "description": "Compact status pills for states, counts, and semantic role labels.",
       "classes": [
-        "wk-badge", "wk-badge--primary", "wk-badge--accent", "wk-badge--success", "wk-badge--warning",
-        "wk-badge--danger", "wk-badge--info", "wk-badge--neutral", "wk-badge--outline"
+        "wk-badge",
+        "wk-badge--primary",
+        "wk-badge--accent",
+        "wk-badge--success",
+        "wk-badge--warning",
+        "wk-badge--danger",
+        "wk-badge--info",
+        "wk-badge--neutral",
+        "wk-badge--outline"
       ],
       "variants": [
         {
@@ -467,8 +823,15 @@
           "html": "<div class=\"wk-flex wk-flex-wrap wk-gap-2\">\n  <span class=\"wk-badge wk-badge--primary\">Primary</span>\n  <span class=\"wk-badge wk-badge--accent\">Accent</span>\n  <span class=\"wk-badge wk-badge--success\">Success</span>\n  <span class=\"wk-badge wk-badge--warning\">Warning</span>\n  <span class=\"wk-badge wk-badge--danger\">Danger</span>\n  <span class=\"wk-badge wk-badge--info\">Info</span>\n  <span class=\"wk-badge wk-badge--neutral\">Neutral</span>\n  <span class=\"wk-badge wk-badge--outline\">Outline</span>\n</div>"
         }
       ],
-      "states": ["Default", "Role colors", "Outline"],
-      "needsJs": { "required": false, "initNote": "Pure CSS in dist/components/data-display.min.css." },
+      "states": [
+        "Default",
+        "Role colors",
+        "Outline"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS in dist/components/data-display.min.css."
+      },
       "a11yNote": "Pair color with concise status text so badges remain clear without color vision.",
       "mobileNote": "Wraps effortlessly inside flex rows and table cells.",
       "status": "pre-1.0"
@@ -479,7 +842,16 @@
       "name": "Avatar",
       "group": "data-display",
       "description": "Initials avatars in small, medium, and large sizes with overlapping group stacks.",
-      "classes": ["wk-avatar", "wk-avatar--sm", "wk-avatar--md", "wk-avatar--lg", "wk-avatar--primary", "wk-avatar--accent", "wk-avatar--subtle", "wk-avatar-group"],
+      "classes": [
+        "wk-avatar",
+        "wk-avatar--sm",
+        "wk-avatar--md",
+        "wk-avatar--lg",
+        "wk-avatar--primary",
+        "wk-avatar--accent",
+        "wk-avatar--subtle",
+        "wk-avatar-group"
+      ],
       "variants": [
         {
           "label": "Sizes and color variants",
@@ -490,8 +862,15 @@
           "html": "<div class=\"wk-avatar-group\" aria-label=\"Project team\">\n  <span class=\"wk-avatar wk-avatar--primary\">AF</span>\n  <span class=\"wk-avatar wk-avatar--accent\">WK</span>\n  <span class=\"wk-avatar wk-avatar--subtle\">+4</span>\n</div>"
         }
       ],
-      "states": ["SM / MD / LG", "Primary / Accent / Subtle", "Grouped overlap"],
-      "needsJs": { "required": false, "initNote": "Pure CSS in dist/components/data-display.min.css." },
+      "states": [
+        "SM / MD / LG",
+        "Primary / Accent / Subtle",
+        "Grouped overlap"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS in dist/components/data-display.min.css."
+      },
       "a11yNote": "Add aria-label with the person's full name when initials are shown alone.",
       "mobileNote": "Uses logical negative inline margins in .wk-avatar-group so RTL overlaps reverse cleanly.",
       "status": "pre-1.0"
@@ -502,15 +881,26 @@
       "name": "Empty state",
       "group": "data-display",
       "description": "Centered placeholder for zero-result tables, empty folders, or first-run screens.",
-      "classes": ["wk-empty", "wk-empty-icon", "wk-empty-title", "wk-empty-desc", "wk-empty-actions"],
+      "classes": [
+        "wk-empty",
+        "wk-empty-icon",
+        "wk-empty-title",
+        "wk-empty-desc",
+        "wk-empty-actions"
+      ],
       "variants": [
         {
           "label": "No records placeholder",
           "html": "<div class=\"wk-empty\">\n  <div class=\"wk-empty-icon\" aria-hidden=\"true\">\n    <svg class=\"wk-icon\"><use href=\"#wk-icon-folder\"></use></svg>\n  </div>\n  <h3 class=\"wk-empty-title\">No records found</h3>\n  <p class=\"wk-empty-desc\">Adjust your filters or create a new item to get started.</p>\n  <div class=\"wk-empty-actions\">\n    <button type=\"button\" class=\"wk-btn wk-btn--primary\">\n      <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-plus\"></use></svg>\n      <span>Create item</span>\n    </button>\n  </div>\n</div>"
         }
       ],
-      "states": ["Default"],
-      "needsJs": { "required": false, "initNote": "Pure CSS in dist/components/data-display.min.css." },
+      "states": [
+        "Default"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS in dist/components/data-display.min.css."
+      },
       "a11yNote": "Mark decorative icons aria-hidden=\"true\" and provide a clear next action button.",
       "mobileNote": "Actions wrap vertically when buttons exceed 320px width.",
       "status": "pre-1.0"
@@ -522,9 +912,21 @@
       "group": "data-display",
       "description": "Styled CSS-only bar chart placeholder block for dashboards before integrating an external chart library.",
       "classes": [
-        "wk-chart-placeholder", "wk-chart-header", "wk-chart-bars", "wk-chart-bar", "wk-chart-bar--accent", "wk-chart-bar--info",
-        "wk-chart-bar--h-30", "wk-chart-bar--h-45", "wk-chart-bar--h-55", "wk-chart-bar--h-60",
-        "wk-chart-bar--h-75", "wk-chart-bar--h-80", "wk-chart-bar--h-90", "wk-chart-axis", "wk-chart-label"
+        "wk-chart-placeholder",
+        "wk-chart-header",
+        "wk-chart-bars",
+        "wk-chart-bar",
+        "wk-chart-bar--accent",
+        "wk-chart-bar--info",
+        "wk-chart-bar--h-30",
+        "wk-chart-bar--h-45",
+        "wk-chart-bar--h-55",
+        "wk-chart-bar--h-60",
+        "wk-chart-bar--h-75",
+        "wk-chart-bar--h-80",
+        "wk-chart-bar--h-90",
+        "wk-chart-axis",
+        "wk-chart-label"
       ],
       "variants": [
         {
@@ -532,8 +934,14 @@
           "html": "<div class=\"wk-chart-placeholder\" role=\"img\" aria-label=\"Placeholder weekly activity bar chart\">\n  <div class=\"wk-chart-header\">\n    <strong>Weekly activity (placeholder)</strong>\n    <span class=\"wk-badge wk-badge--outline\">CSS-only</span>\n  </div>\n  <div class=\"wk-chart-bars\">\n    <div class=\"wk-chart-bar wk-chart-bar--h-45\"></div>\n    <div class=\"wk-chart-bar wk-chart-bar--accent wk-chart-bar--h-75\"></div>\n    <div class=\"wk-chart-bar wk-chart-bar--h-60\"></div>\n    <div class=\"wk-chart-bar wk-chart-bar--info wk-chart-bar--h-90\"></div>\n    <div class=\"wk-chart-bar wk-chart-bar--h-55\"></div>\n  </div>\n  <div class=\"wk-chart-axis\">\n    <span class=\"wk-chart-label\">Mon</span>\n    <span class=\"wk-chart-label\">Tue</span>\n    <span class=\"wk-chart-label\">Wed</span>\n    <span class=\"wk-chart-label\">Thu</span>\n    <span class=\"wk-chart-label\">Fri</span>\n  </div>\n</div>"
         }
       ],
-      "states": ["Default", "Height modifiers (30%–90%)"],
-      "needsJs": { "required": false, "initNote": "Zero runtime charting code; external chart integrations are planned for v0.12.0." },
+      "states": [
+        "Default",
+        "Height modifiers (30%–90%)"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Zero runtime charting code; external chart integrations are planned for v0.12.0."
+      },
       "a11yNote": "Provide role=\"img\" and a descriptive aria-label on decorative placeholder charts.",
       "mobileNote": "Bars flex proportionally inside any container width down to 320px.",
       "status": "pre-1.0"
@@ -544,18 +952,39 @@
       "name": "Alert",
       "group": "feedback",
       "description": "Contextual feedback banners for info, success, warning, and danger messages with optional dismiss button.",
-      "classes": ["wk-alert", "wk-alert--info", "wk-alert--success", "wk-alert--warning", "wk-alert--danger", "wk-alert-icon", "wk-alert-body", "wk-alert-title", "wk-alert-desc", "wk-alert-close"],
+      "classes": [
+        "wk-alert",
+        "wk-alert--info",
+        "wk-alert--success",
+        "wk-alert--warning",
+        "wk-alert--danger",
+        "wk-alert-icon",
+        "wk-alert-body",
+        "wk-alert-title",
+        "wk-alert-desc",
+        "wk-alert-close"
+      ],
       "variants": [
         {
           "label": "Semantic alert variants",
           "html": "<div class=\"wk-flex wk-flex-col wk-gap-3\">\n  <div class=\"wk-alert wk-alert--info\" role=\"status\">\n    <span class=\"wk-alert-icon\" aria-hidden=\"true\"><svg class=\"wk-icon\"><use href=\"#wk-icon-info\"></use></svg></span>\n    <div class=\"wk-alert-body\">\n      <h3 class=\"wk-alert-title\">Update available</h3>\n      <p class=\"wk-alert-desc\">A newer pre-1.0 build is ready to test.</p>\n    </div>\n  </div>\n  <div class=\"wk-alert wk-alert--success\" role=\"status\">\n    <span class=\"wk-alert-icon\" aria-hidden=\"true\"><svg class=\"wk-icon\"><use href=\"#wk-icon-check-circle\"></use></svg></span>\n    <div class=\"wk-alert-body\">\n      <h3 class=\"wk-alert-title\">Saved</h3>\n      <p class=\"wk-alert-desc\">Your configuration changes are active.</p>\n    </div>\n  </div>\n  <div class=\"wk-alert wk-alert--warning\" role=\"alert\">\n    <span class=\"wk-alert-icon\" aria-hidden=\"true\"><svg class=\"wk-icon\"><use href=\"#wk-icon-alert-triangle\"></use></svg></span>\n    <div class=\"wk-alert-body\">\n      <h3 class=\"wk-alert-title\">Low disk space</h3>\n      <p class=\"wk-alert-desc\">Archive old logs before importing more data.</p>\n    </div>\n  </div>\n  <div class=\"wk-alert wk-alert--danger\" role=\"alert\">\n    <span class=\"wk-alert-icon\" aria-hidden=\"true\"><svg class=\"wk-icon\"><use href=\"#wk-icon-x-circle\"></use></svg></span>\n    <div class=\"wk-alert-body\">\n      <h3 class=\"wk-alert-title\">Sync failed</h3>\n      <p class=\"wk-alert-desc\">Check credentials and retry the connection.</p>\n    </div>\n    <button type=\"button\" class=\"wk-alert-close\" data-wk-alert-close aria-label=\"Dismiss alert\">\n      <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-x\"></use></svg>\n    </button>\n  </div>\n</div>"
         }
       ],
-      "states": ["Info", "Success", "Warning", "Danger", "Dismissible"],
-      "needsJs": { "required": true, "initNote": "Static alerts need no JS; [data-wk-alert-close] removal is wired by Wakuframe.init()." },
+      "states": [
+        "Info",
+        "Success",
+        "Warning",
+        "Danger",
+        "Dismissible"
+      ],
+      "needsJs": {
+        "required": true,
+        "initNote": "Static alerts need no JS; [data-wk-alert-close] removal is wired by Wakuframe.init()."
+      },
       "a11yNote": "Use role=\"status\" for passive notices and role=\"alert\" for urgent warnings or errors.",
       "mobileNote": "Close button meets 44x44px hit area.",
-      "status": "pre-1.0"
+      "status": "pre-1.0",
+      "featured": true
     },
     {
       "id": "modal",
@@ -563,15 +992,34 @@
       "name": "Modal",
       "group": "feedback",
       "description": "Focus-trapped dialog overlay in standard, small, and large widths with Escape and backdrop close.",
-      "classes": ["wk-modal", "wk-modal--open", "wk-modal-dialog", "wk-modal-dialog--sm", "wk-modal-dialog--lg", "wk-modal-header", "wk-modal-header--subtle", "wk-modal-title", "wk-modal-close", "wk-modal-body", "wk-modal-footer"],
+      "classes": [
+        "wk-modal",
+        "wk-modal--open",
+        "wk-modal-dialog",
+        "wk-modal-dialog--sm",
+        "wk-modal-dialog--lg",
+        "wk-modal-header",
+        "wk-modal-header--subtle",
+        "wk-modal-title",
+        "wk-modal-close",
+        "wk-modal-body",
+        "wk-modal-footer"
+      ],
       "variants": [
         {
           "label": "Standard modal trigger and dialog",
           "html": "<div>\n  <button type=\"button\" class=\"wk-btn wk-btn--primary\" data-wk-modal-open=\"wk-demo-modal-standard\">Open standard modal</button>\n  <div id=\"wk-demo-modal-standard\" class=\"wk-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"wk-demo-modal-standard-title\" aria-hidden=\"true\">\n    <div class=\"wk-modal-dialog\">\n      <header class=\"wk-modal-header\">\n        <h3 id=\"wk-demo-modal-standard-title\" class=\"wk-modal-title\">Confirm update</h3>\n        <button type=\"button\" class=\"wk-modal-close\" data-wk-modal-close aria-label=\"Close modal\">\n          <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-x\"></use></svg>\n        </button>\n      </header>\n      <div class=\"wk-modal-body\">\n        <p class=\"wk-m-0\">Apply these settings across all active workspaces? You can press Escape or tap outside to cancel.</p>\n      </div>\n      <footer class=\"wk-modal-footer\">\n        <button type=\"button\" class=\"wk-btn wk-btn--secondary\" data-wk-modal-close>Cancel</button>\n        <button type=\"button\" class=\"wk-btn wk-btn--primary\" data-wk-modal-close>Apply</button>\n      </footer>\n    </div>\n  </div>\n</div>"
         }
       ],
-      "states": ["Closed", "Open (.wk-modal--open)", "Small / Standard / Large"],
-      "needsJs": { "required": true, "initNote": "Load dist/components/modal.min.js (or wakuframe.min.js); triggers use [data-wk-modal-open=\"<id>\"] and [data-wk-modal-close]." },
+      "states": [
+        "Closed",
+        "Open (.wk-modal--open)",
+        "Small / Standard / Large"
+      ],
+      "needsJs": {
+        "required": true,
+        "initNote": "Load dist/components/modal.min.js (or wakuframe.min.js); triggers use [data-wk-modal-open=\"<id>\"] and [data-wk-modal-close]."
+      },
       "a11yNote": "Traps focus inside the open dialog, closes on Escape, and restores focus to the trigger button.",
       "mobileNote": "Fills viewport safely with internal scroll and >=44px close/footer controls.",
       "status": "pre-1.0"
@@ -582,15 +1030,32 @@
       "name": "Dropdown",
       "group": "feedback",
       "description": "Keyboard-operable action menu with automatic viewport collision flipping and RTL positioning.",
-      "classes": ["wk-dropdown", "wk-dropdown--open", "wk-dropdown-menu", "wk-dropdown-menu--right", "wk-dropdown-menu--flipped", "wk-dropdown-item", "wk-dropdown-item--danger", "wk-dropdown-divider"],
+      "classes": [
+        "wk-dropdown",
+        "wk-dropdown--open",
+        "wk-dropdown-menu",
+        "wk-dropdown-menu--right",
+        "wk-dropdown-menu--flipped",
+        "wk-dropdown-item",
+        "wk-dropdown-item--danger",
+        "wk-dropdown-divider"
+      ],
       "variants": [
         {
           "label": "Action dropdown menu",
           "html": "<div class=\"wk-dropdown\" data-wk-dropdown>\n  <button type=\"button\" class=\"wk-btn wk-btn--secondary\" data-wk-dropdown-toggle aria-haspopup=\"menu\" aria-expanded=\"false\">\n    <span>Actions</span>\n    <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-chevron-down\"></use></svg>\n  </button>\n  <div class=\"wk-dropdown-menu\" role=\"menu\" data-wk-dropdown-menu>\n    <button type=\"button\" class=\"wk-dropdown-item\" role=\"menuitem\">View details</button>\n    <button type=\"button\" class=\"wk-dropdown-item\" role=\"menuitem\">Duplicate</button>\n    <div class=\"wk-dropdown-divider\" role=\"separator\"></div>\n    <button type=\"button\" class=\"wk-dropdown-item wk-dropdown-item--danger\" role=\"menuitem\">Delete</button>\n  </div>\n</div>"
         }
       ],
-      "states": ["Closed", "Open (.wk-dropdown--open)", "Auto-flipped (.wk-dropdown-menu--flipped)", "Danger item"],
-      "needsJs": { "required": true, "initNote": "Load dist/components/dropdown.min.js (or wakuframe.min.js) with [data-wk-dropdown], [data-wk-dropdown-toggle], and [data-wk-dropdown-menu]." },
+      "states": [
+        "Closed",
+        "Open (.wk-dropdown--open)",
+        "Auto-flipped (.wk-dropdown-menu--flipped)",
+        "Danger item"
+      ],
+      "needsJs": {
+        "required": true,
+        "initNote": "Load dist/components/dropdown.min.js (or wakuframe.min.js) with [data-wk-dropdown], [data-wk-dropdown-toggle], and [data-wk-dropdown-menu]."
+      },
       "a11yNote": "Supports ArrowUp/ArrowDown, Home/End, Escape dismissal, outside click close, and aria-expanded state.",
       "mobileNote": "Every .wk-dropdown-item meets >=44px tap height and flips inward if near the viewport edge.",
       "status": "pre-1.0"
@@ -601,7 +1066,19 @@
       "name": "Toast",
       "group": "feedback",
       "description": "Transient stacked notifications triggered declaratively or via Wakuframe.toast().",
-      "classes": ["wk-toast-stack", "wk-toast-preview", "wk-toast", "wk-toast--info", "wk-toast--success", "wk-toast--warning", "wk-toast--danger", "wk-toast-header", "wk-toast-title", "wk-toast-body", "wk-toast-close"],
+      "classes": [
+        "wk-toast-stack",
+        "wk-toast-preview",
+        "wk-toast",
+        "wk-toast--info",
+        "wk-toast--success",
+        "wk-toast--warning",
+        "wk-toast--danger",
+        "wk-toast-header",
+        "wk-toast-title",
+        "wk-toast-body",
+        "wk-toast-close"
+      ],
       "variants": [
         {
           "label": "Interactive trigger buttons",
@@ -612,8 +1089,17 @@
           "html": "<div class=\"wk-toast-preview\">\n  <div class=\"wk-toast wk-toast--info\" role=\"status\">\n    <div class=\"wk-toast-header\">\n      <span class=\"wk-toast-title\">Export queued</span>\n      <button type=\"button\" class=\"wk-toast-close\" aria-label=\"Close notification\">\n        <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-x\"></use></svg>\n      </button>\n    </div>\n    <div class=\"wk-toast-body\">Your CSV archive will be ready shortly.</div>\n  </div>\n</div>"
         }
       ],
-      "states": ["Info", "Success", "Warning", "Danger", "Live stack"],
-      "needsJs": { "required": true, "initNote": "Load dist/components/toast.min.js; call Wakuframe.toast({ title, message, variant }) or add [data-wk-toast-trigger] attributes." },
+      "states": [
+        "Info",
+        "Success",
+        "Warning",
+        "Danger",
+        "Live stack"
+      ],
+      "needsJs": {
+        "required": true,
+        "initNote": "Load dist/components/toast.min.js; call Wakuframe.toast({ title, message, variant }) or add [data-wk-toast-trigger] attributes."
+      },
       "a11yNote": "Uses role=\"status\"/aria-live=\"polite\" (or alert/assertive for danger) and a labelled close button.",
       "mobileNote": "Toast stack anchors cleanly with safe-area padding and clears bottom navigation.",
       "status": "pre-1.0"
@@ -624,15 +1110,31 @@
       "name": "Tooltip",
       "group": "feedback",
       "description": "Zero-dependency CSS hover/focus tooltips with lightweight tap toggle for touch screens.",
-      "classes": ["wk-tooltip", "wk-tooltip--top", "wk-tooltip--bottom", "wk-tooltip--left", "wk-tooltip--right", "wk-tooltip--open"],
+      "classes": [
+        "wk-tooltip",
+        "wk-tooltip--top",
+        "wk-tooltip--bottom",
+        "wk-tooltip--left",
+        "wk-tooltip--right",
+        "wk-tooltip--open"
+      ],
       "variants": [
         {
           "label": "Directional tooltips",
           "html": "<div class=\"wk-flex wk-flex-wrap wk-gap-3\">\n  <button type=\"button\" class=\"wk-btn wk-btn--secondary wk-tooltip wk-tooltip--top\" data-wk-tooltip=\"Appears above\">Top</button>\n  <button type=\"button\" class=\"wk-btn wk-btn--secondary wk-tooltip wk-tooltip--bottom\" data-wk-tooltip=\"Appears below\">Bottom</button>\n  <button type=\"button\" class=\"wk-btn wk-btn--secondary wk-tooltip wk-tooltip--left\" data-wk-tooltip=\"Inline start side\">Start</button>\n  <button type=\"button\" class=\"wk-btn wk-btn--secondary wk-tooltip wk-tooltip--right\" data-wk-tooltip=\"Inline end side\">End</button>\n</div>"
         }
       ],
-      "states": ["Top", "Bottom", "Start/Left", "End/Right", "Tap open (.wk-tooltip--open)"],
-      "needsJs": { "required": false, "initNote": "Hover/focus works with CSS alone; Wakuframe.initTooltips() adds tap toggle and Escape/outside dismissal on touch devices." },
+      "states": [
+        "Top",
+        "Bottom",
+        "Start/Left",
+        "End/Right",
+        "Tap open (.wk-tooltip--open)"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Hover/focus works with CSS alone; Wakuframe.initTooltips() adds tap toggle and Escape/outside dismissal on touch devices."
+      },
       "a11yNote": "Keep tooltip copy short and supplementary; never hide essential labels inside tooltips.",
       "mobileNote": "Below 640px, side tooltips automatically reposition above the trigger so they stay on screen.",
       "status": "pre-1.0"
@@ -644,11 +1146,23 @@
       "group": "feedback",
       "description": "Crisp bordered progress bars with size presets, percentage widths, and role colors.",
       "classes": [
-        "wk-progress", "wk-progress--sm", "wk-progress--lg", "wk-progress-bar",
-        "wk-progress-bar--primary", "wk-progress-bar--accent", "wk-progress-bar--success",
-        "wk-progress-bar--warning", "wk-progress-bar--danger", "wk-progress-bar--info",
-        "wk-progress-bar--25", "wk-progress-bar--40", "wk-progress-bar--50",
-        "wk-progress-bar--65", "wk-progress-bar--75", "wk-progress-bar--90", "wk-progress-bar--100"
+        "wk-progress",
+        "wk-progress--sm",
+        "wk-progress--lg",
+        "wk-progress-bar",
+        "wk-progress-bar--primary",
+        "wk-progress-bar--accent",
+        "wk-progress-bar--success",
+        "wk-progress-bar--warning",
+        "wk-progress-bar--danger",
+        "wk-progress-bar--info",
+        "wk-progress-bar--25",
+        "wk-progress-bar--40",
+        "wk-progress-bar--50",
+        "wk-progress-bar--65",
+        "wk-progress-bar--75",
+        "wk-progress-bar--90",
+        "wk-progress-bar--100"
       ],
       "variants": [
         {
@@ -656,8 +1170,15 @@
           "html": "<div class=\"wk-flex wk-flex-col wk-gap-4\">\n  <div class=\"wk-progress wk-progress--sm\" role=\"progressbar\" aria-valuenow=\"40\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Upload progress\">\n    <div class=\"wk-progress-bar wk-progress-bar--info wk-progress-bar--40\"></div>\n  </div>\n  <div class=\"wk-progress\" role=\"progressbar\" aria-valuenow=\"65\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Build progress\">\n    <div class=\"wk-progress-bar wk-progress-bar--primary wk-progress-bar--65\"></div>\n  </div>\n  <div class=\"wk-progress wk-progress--lg\" role=\"progressbar\" aria-valuenow=\"90\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Storage used\">\n    <div class=\"wk-progress-bar wk-progress-bar--success wk-progress-bar--90\">90%</div>\n  </div>\n</div>"
         }
       ],
-      "states": ["SM / Default / LG", "Role fills", "Preset steps (25%–100%)"],
-      "needsJs": { "required": false, "initNote": "Pure CSS in dist/components/data-display.min.css." },
+      "states": [
+        "SM / Default / LG",
+        "Role fills",
+        "Preset steps (25%–100%)"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS in dist/components/data-display.min.css."
+      },
       "a11yNote": "Include role=\"progressbar\", aria-valuenow, aria-valuemin, aria-valuemax, and aria-label.",
       "mobileNote": "Spans 100% container width cleanly on narrow screens.",
       "status": "pre-1.0"
@@ -669,17 +1190,43 @@
       "group": "feedback",
       "description": "Opt-in floating palette, light/dark mode, and main/secondary accent picker backed by localStorage.",
       "classes": [
-        "wk-theme-panel", "wk-theme-panel-fab", "wk-theme-panel-fab-icon", "wk-theme-panel-backdrop",
-        "wk-theme-panel-head", "wk-theme-panel-title", "wk-theme-panel-close", "wk-theme-panel-group",
-        "wk-theme-panel-label", "wk-theme-panel-palettes", "wk-theme-panel-palette", "wk-theme-panel-chips",
-        "wk-theme-panel-chip", "wk-theme-panel-chip--paper", "wk-theme-panel-chip--primary", "wk-theme-panel-chip--secondary",
-        "wk-theme-panel-modes", "wk-theme-panel-mode", "wk-theme-panel-swatches", "wk-theme-panel-swatch",
-        "wk-theme-panel-swatch-mark", "wk-theme-panel-swatch--blue", "wk-theme-panel-swatch--azure",
-        "wk-theme-panel-swatch--indigo", "wk-theme-panel-swatch--purple", "wk-theme-panel-swatch--pink",
-        "wk-theme-panel-swatch--red", "wk-theme-panel-swatch--orange", "wk-theme-panel-swatch--yellow",
-        "wk-theme-panel-swatch--lime", "wk-theme-panel-swatch--green", "wk-theme-panel-swatch--teal",
-        "wk-theme-panel-swatch--cyan", "wk-theme-panel-preview", "wk-theme-panel-preview-row",
-        "wk-theme-panel-foot", "wk-theme-panel-note"
+        "wk-theme-panel",
+        "wk-theme-panel-fab",
+        "wk-theme-panel-fab-icon",
+        "wk-theme-panel-backdrop",
+        "wk-theme-panel-head",
+        "wk-theme-panel-title",
+        "wk-theme-panel-close",
+        "wk-theme-panel-group",
+        "wk-theme-panel-label",
+        "wk-theme-panel-palettes",
+        "wk-theme-panel-palette",
+        "wk-theme-panel-chips",
+        "wk-theme-panel-chip",
+        "wk-theme-panel-chip--paper",
+        "wk-theme-panel-chip--primary",
+        "wk-theme-panel-chip--secondary",
+        "wk-theme-panel-modes",
+        "wk-theme-panel-mode",
+        "wk-theme-panel-swatches",
+        "wk-theme-panel-swatch",
+        "wk-theme-panel-swatch-mark",
+        "wk-theme-panel-swatch--blue",
+        "wk-theme-panel-swatch--azure",
+        "wk-theme-panel-swatch--indigo",
+        "wk-theme-panel-swatch--purple",
+        "wk-theme-panel-swatch--pink",
+        "wk-theme-panel-swatch--red",
+        "wk-theme-panel-swatch--orange",
+        "wk-theme-panel-swatch--yellow",
+        "wk-theme-panel-swatch--lime",
+        "wk-theme-panel-swatch--green",
+        "wk-theme-panel-swatch--teal",
+        "wk-theme-panel-swatch--cyan",
+        "wk-theme-panel-preview",
+        "wk-theme-panel-preview-row",
+        "wk-theme-panel-foot",
+        "wk-theme-panel-note"
       ],
       "variants": [
         {
@@ -687,8 +1234,16 @@
           "html": "<div class=\"wk-flex wk-flex-wrap wk-items-center wk-gap-3\">\n  <button type=\"button\" class=\"wk-btn wk-btn--primary\" data-wk-theme-panel-open aria-haspopup=\"dialog\" aria-controls=\"wk-theme-panel\" aria-expanded=\"false\">\n    <svg class=\"wk-icon\" aria-hidden=\"true\"><use href=\"#wk-icon-settings\"></use></svg>\n    <span>Try the colors</span>\n  </button>\n  <span class=\"wk-text-sm wk-text-muted\">Saves only in your browser. Set data-wk-theme-panel=\"off\" on &lt;html&gt; or &lt;body&gt; to disable.</span>\n</div>"
         }
       ],
-      "states": ["Closed (FAB visible)", "Open drawer/panel", "EN / ID strings", "Disabled via opt-out"],
-      "needsJs": { "required": true, "initNote": "Load theme-init.min.js in <head>, then theme.min.js and theme-panel.min.js (plus theme-panel.min.css which bundles hues.css)." },
+      "states": [
+        "Closed (FAB visible)",
+        "Open drawer/panel",
+        "EN / ID strings",
+        "Disabled via opt-out"
+      ],
+      "needsJs": {
+        "required": true,
+        "initNote": "Load theme-init.min.js in <head>, then theme.min.js and theme-panel.min.js (plus theme-panel.min.css which bundles hues.css)."
+      },
       "a11yNote": "Uses radiogroup semantics, aria-label color names, Escape close, focus restore, and >=44px controls.",
       "mobileNote": "Opens as a bottom drawer on phones and clears fixed bottom navigation and safe areas.",
       "status": "pre-1.0"
@@ -699,18 +1254,33 @@
       "name": "Tabs",
       "group": "navigation",
       "description": "Keyboard-accessible tabbed panels supporting ArrowLeft/ArrowRight navigation in both LTR and RTL.",
-      "classes": ["wk-tabs", "wk-tab-list", "wk-tab", "wk-tab--active", "wk-tab-panel"],
+      "classes": [
+        "wk-tabs",
+        "wk-tab-list",
+        "wk-tab",
+        "wk-tab--active",
+        "wk-tab-panel"
+      ],
       "variants": [
         {
           "label": "Interactive tablist",
           "html": "<div class=\"wk-tabs\" data-wk-tabs>\n  <div class=\"wk-tab-list\" role=\"tablist\" aria-label=\"Account sections\">\n    <button type=\"button\" class=\"wk-tab wk-tab--active\" role=\"tab\" id=\"wk-demo-tab-overview\" aria-selected=\"true\" aria-controls=\"wk-demo-panel-overview\">Overview</button>\n    <button type=\"button\" class=\"wk-tab\" role=\"tab\" id=\"wk-demo-tab-audit\" aria-selected=\"false\" aria-controls=\"wk-demo-panel-audit\" tabindex=\"-1\">Audit</button>\n    <button type=\"button\" class=\"wk-tab\" role=\"tab\" id=\"wk-demo-tab-webhooks\" aria-selected=\"false\" aria-controls=\"wk-demo-panel-webhooks\" tabindex=\"-1\">Webhooks</button>\n  </div>\n  <div class=\"wk-tab-panel\" role=\"tabpanel\" id=\"wk-demo-panel-overview\" aria-labelledby=\"wk-demo-tab-overview\">\n    <p class=\"wk-m-0\">Summary activity and active members for this workspace.</p>\n  </div>\n  <div class=\"wk-tab-panel\" role=\"tabpanel\" id=\"wk-demo-panel-audit\" aria-labelledby=\"wk-demo-tab-audit\" hidden>\n    <p class=\"wk-m-0\">Recent sign-ins, config changes, and role updates.</p>\n  </div>\n  <div class=\"wk-tab-panel\" role=\"tabpanel\" id=\"wk-demo-panel-webhooks\" aria-labelledby=\"wk-demo-tab-webhooks\" hidden>\n    <p class=\"wk-m-0\">Configured endpoints and recent delivery codes.</p>\n  </div>\n</div>"
         }
       ],
-      "states": ["Active (.wk-tab--active)", "Inactive", "Hidden panel", "RTL arrow swap"],
-      "needsJs": { "required": true, "initNote": "Load dist/components/tabs.min.js (or wakuframe.min.js); containers use [data-wk-tabs]." },
+      "states": [
+        "Active (.wk-tab--active)",
+        "Inactive",
+        "Hidden panel",
+        "RTL arrow swap"
+      ],
+      "needsJs": {
+        "required": true,
+        "initNote": "Load dist/components/tabs.min.js (or wakuframe.min.js); containers use [data-wk-tabs]."
+      },
       "a11yNote": "Roving tabindex with ArrowLeft/ArrowRight (mirrored under dir=\"rtl\"), Home, End, and aria-controls links.",
       "mobileNote": "Tab strip scrolls horizontally inside .wk-tab-list with >=44px tab height.",
-      "status": "pre-1.0"
+      "status": "pre-1.0",
+      "featured": true
     },
     {
       "id": "pagination",
@@ -718,15 +1288,28 @@
       "name": "Pagination",
       "group": "navigation",
       "description": "Square neo-brutalist page links with active, disabled, and RTL-flipped chevron controls.",
-      "classes": ["wk-pagination", "wk-page-item", "wk-page-link", "wk-page-link--active", "wk-page-link--disabled"],
+      "classes": [
+        "wk-pagination",
+        "wk-page-item",
+        "wk-page-link",
+        "wk-page-link--active",
+        "wk-page-link--disabled"
+      ],
       "variants": [
         {
           "label": "Standard pagination bar",
           "html": "<nav aria-label=\"Records pagination\">\n  <ul class=\"wk-pagination\">\n    <li class=\"wk-page-item\">\n      <a href=\"#wk-demo-main\" class=\"wk-page-link wk-page-link--disabled\" aria-disabled=\"true\" aria-label=\"Previous page\">\n        <svg class=\"wk-icon wk-rtl-flip\" aria-hidden=\"true\"><use href=\"#wk-icon-chevron-left\"></use></svg>\n      </a>\n    </li>\n    <li class=\"wk-page-item\"><a href=\"#wk-demo-main\" class=\"wk-page-link wk-page-link--active\" aria-current=\"page\">1</a></li>\n    <li class=\"wk-page-item\"><a href=\"#wk-demo-main\" class=\"wk-page-link\">2</a></li>\n    <li class=\"wk-page-item\"><a href=\"#wk-demo-main\" class=\"wk-page-link\">3</a></li>\n    <li class=\"wk-page-item\">\n      <a href=\"#wk-demo-main\" class=\"wk-page-link\" aria-label=\"Next page\">\n        <svg class=\"wk-icon wk-rtl-flip\" aria-hidden=\"true\"><use href=\"#wk-icon-chevron-right\"></use></svg>\n      </a>\n    </li>\n  </ul>\n</nav>"
         }
       ],
-      "states": ["Default", "Active (.wk-page-link--active)", "Disabled (.wk-page-link--disabled)"],
-      "needsJs": { "required": false, "initNote": "Pure CSS in dist/components/data-display.min.css." },
+      "states": [
+        "Default",
+        "Active (.wk-page-link--active)",
+        "Disabled (.wk-page-link--disabled)"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS in dist/components/data-display.min.css."
+      },
       "a11yNote": "Wrap inside <nav aria-label>, mark active page with aria-current=\"page\", and add .wk-rtl-flip on arrows.",
       "mobileNote": "Each .wk-page-link is >=44x44px and wraps cleanly on 320px viewports.",
       "status": "pre-1.0"
@@ -737,15 +1320,26 @@
       "name": "Breadcrumb",
       "group": "navigation",
       "description": "Compact location trail supporting slash or chevron separators.",
-      "classes": ["wk-breadcrumb", "wk-breadcrumb--chevron", "wk-breadcrumb-item", "wk-breadcrumb-current"],
+      "classes": [
+        "wk-breadcrumb",
+        "wk-breadcrumb--chevron",
+        "wk-breadcrumb-item",
+        "wk-breadcrumb-current"
+      ],
       "variants": [
         {
           "label": "Default breadcrumb trail",
           "html": "<nav aria-label=\"Breadcrumb\">\n  <ol class=\"wk-breadcrumb\">\n    <li class=\"wk-breadcrumb-item\"><a href=\"#wk-demo-main\">Home</a></li>\n    <li class=\"wk-breadcrumb-item\"><a href=\"#wk-demo-main\">Settings</a></li>\n    <li class=\"wk-breadcrumb-item wk-breadcrumb-current\" aria-current=\"page\">Colors</li>\n  </ol>\n</nav>"
         }
       ],
-      "states": ["Default slash separator", "Chevron separator (.wk-breadcrumb--chevron)"],
-      "needsJs": { "required": false, "initNote": "Pure CSS in dist/components/data-display.min.css." },
+      "states": [
+        "Default slash separator",
+        "Chevron separator (.wk-breadcrumb--chevron)"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure CSS in dist/components/data-display.min.css."
+      },
       "a11yNote": "Use <nav aria-label=\"Breadcrumb\"> and aria-current=\"page\" on the final item.",
       "mobileNote": "Wraps cleanly onto multiple lines on narrow phone screens.",
       "status": "pre-1.0"
@@ -763,12 +1357,19 @@
           "html": "<article class=\"wk-card\">\n  <header class=\"wk-card-header\">\n    <h3 class=\"wk-card-title\">Dashboard starter</h3>\n    <span class=\"wk-badge wk-badge--success\">Full page</span>\n  </header>\n  <div class=\"wk-card-body\">\n    <p class=\"wk-mb-4\">Includes the full responsive admin shell, KPI stat cards, bar chart placeholder, recent orders table, and mobile bottom navigation.</p>\n    <a class=\"wk-btn wk-btn--primary\" href=\"../../../pages/dashboard.html\">Open pages/dashboard.html</a>\n  </div>\n</article>"
         }
       ],
-      "states": ["Desktop sidebar", "Mobile drawer + bottom nav"],
-      "needsJs": { "required": true, "initNote": "Uses full dist/wakuframe.min.js plus optional theme-panel." },
+      "states": [
+        "Desktop sidebar",
+        "Mobile drawer + bottom nav"
+      ],
+      "needsJs": {
+        "required": true,
+        "initNote": "Uses full dist/wakuframe.min.js plus optional theme-panel."
+      },
       "a11yNote": "Semantic landmarks, skip link, keyboard drawer, and accessible chart placeholder.",
       "mobileNote": "Verified at 320px–1440px in Chromium, Firefox, and WebKit CI.",
       "status": "pre-1.0",
-      "fullPageHref": "pages/dashboard.html"
+      "fullPageHref": "pages/dashboard.html",
+      "featured": true
     },
     {
       "id": "list",
@@ -783,8 +1384,15 @@
           "html": "<article class=\"wk-card\">\n  <header class=\"wk-card-header\">\n    <h3 class=\"wk-card-title\">List starter</h3>\n    <span class=\"wk-badge wk-badge--success\">Full page</span>\n  </header>\n  <div class=\"wk-card-body\">\n    <p class=\"wk-mb-4\">Demonstrates filter controls, responsive table wrappers, row action buttons, and pagination links.</p>\n    <a class=\"wk-btn wk-btn--primary\" href=\"../../../pages/list.html\">Open pages/list.html</a>\n  </div>\n</article>"
         }
       ],
-      "states": ["Filters", "Table rows", "Pagination"],
-      "needsJs": { "required": true, "initNote": "Uses full dist/wakuframe.min.js plus optional theme-panel." },
+      "states": [
+        "Filters",
+        "Table rows",
+        "Pagination"
+      ],
+      "needsJs": {
+        "required": true,
+        "initNote": "Uses full dist/wakuframe.min.js plus optional theme-panel."
+      },
       "a11yNote": "Proper table scopes, labelled filters, and icon-button aria-labels.",
       "mobileNote": "Filter controls wrap cleanly and tables scroll horizontally inside .wk-table-wrap.",
       "status": "pre-1.0",
@@ -803,8 +1411,15 @@
           "html": "<article class=\"wk-card\">\n  <header class=\"wk-card-header\">\n    <h3 class=\"wk-card-title\">Form starter</h3>\n    <span class=\"wk-badge wk-badge--success\">Full page</span>\n  </header>\n  <div class=\"wk-card-body\">\n    <p class=\"wk-mb-4\">Shows create/edit sections, required labels, help text, valid/invalid feedback, radios, checkboxes, and switches.</p>\n    <a class=\"wk-btn wk-btn--primary\" href=\"../../../pages/form.html\">Open pages/form.html</a>\n  </div>\n</article>"
         }
       ],
-      "states": ["Valid", "Invalid", "Disabled"],
-      "needsJs": { "required": true, "initNote": "Uses full dist/wakuframe.min.js plus optional theme-panel." },
+      "states": [
+        "Valid",
+        "Invalid",
+        "Disabled"
+      ],
+      "needsJs": {
+        "required": true,
+        "initNote": "Uses full dist/wakuframe.min.js plus optional theme-panel."
+      },
       "a11yNote": "Every control has an explicit <label for> and descriptive aria-describedby message.",
       "mobileNote": "All inputs render >=16px font size on mobile to prevent iOS zoom.",
       "status": "pre-1.0",
@@ -823,8 +1438,14 @@
           "html": "<article class=\"wk-card\">\n  <header class=\"wk-card-header\">\n    <h3 class=\"wk-card-title\">Login starter</h3>\n    <span class=\"wk-badge wk-badge--success\">Full page</span>\n  </header>\n  <div class=\"wk-card-body\">\n    <p class=\"wk-mb-4\">Minimal sign-in screen using .wk-auth-shell and .wk-auth-card.</p>\n    <a class=\"wk-btn wk-btn--primary\" href=\"../../../pages/login.html\">Open pages/login.html</a>\n  </div>\n</article>"
         }
       ],
-      "states": ["Default", "Focus-visible"],
-      "needsJs": { "required": false, "initNote": "Static HTML form; optional theme-panel included." },
+      "states": [
+        "Default",
+        "Focus-visible"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Static HTML form; optional theme-panel included."
+      },
       "a11yNote": "Single <h1> heading, semantic form labels, and strong color contrast.",
       "mobileNote": "Centers comfortably with safe padding from 320px phones upward.",
       "status": "pre-1.0",
@@ -843,8 +1464,13 @@
           "html": "<article class=\"wk-card\">\n  <header class=\"wk-card-header\">\n    <h3 class=\"wk-card-title\">404 starter</h3>\n    <span class=\"wk-badge wk-badge--warning\">Error page</span>\n  </header>\n  <div class=\"wk-card-body\">\n    <p class=\"wk-mb-4\">Simple not-found screen matching the neo-brutalist auth shell.</p>\n    <a class=\"wk-btn wk-btn--primary\" href=\"../../../pages/404.html\">Open pages/404.html</a>\n  </div>\n</article>"
         }
       ],
-      "states": ["Default"],
-      "needsJs": { "required": false, "initNote": "Pure HTML and CSS; optional theme-panel included." },
+      "states": [
+        "Default"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Pure HTML and CSS; optional theme-panel included."
+      },
       "a11yNote": "Clear heading and primary return link with visible focus ring.",
       "mobileNote": "Fits cleanly above the fold on 320x568 and 375x812 phones.",
       "status": "pre-1.0",
@@ -863,8 +1489,14 @@
           "html": "<article class=\"wk-card\">\n  <header class=\"wk-card-header\">\n    <h3 class=\"wk-card-title\">Showcase index</h3>\n    <span class=\"wk-badge wk-badge--outline\">Legacy URL</span>\n  </header>\n  <div class=\"wk-card-body\">\n    <p class=\"wk-mb-4\">Links to every generated page under /demo/&lt;group&gt;/&lt;slug&gt;/ and redirects legacy #anchors automatically.</p>\n    <a class=\"wk-btn wk-btn--primary\" href=\"../../../pages/showcase.html\">Open pages/showcase.html</a>\n  </div>\n</article>"
         }
       ],
-      "states": ["Index", "Legacy anchor redirect"],
-      "needsJs": { "required": false, "initNote": "Optional assets/site/showcase-redirect.js handles old hash anchors." },
+      "states": [
+        "Index",
+        "Legacy anchor redirect"
+      ],
+      "needsJs": {
+        "required": false,
+        "initNote": "Optional assets/site/showcase-redirect.js handles old hash anchors."
+      },
       "a11yNote": "Preserves old bookmarks and links cleanly to accessible single-component pages.",
       "mobileNote": "Responsive link grid down to 320px.",
       "status": "pre-1.0",
