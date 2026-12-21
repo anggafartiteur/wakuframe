@@ -596,6 +596,13 @@ export interface WakuframeEventMap {
   'wk:theme-change': CustomEvent<ThemeState>;
 }
 
+export interface WakuframeThemePanelApi {
+  strings: Record<string, Record<string, unknown>>;
+  open: () => void;
+  close: () => void;
+  mount: (container: Element) => void;
+}
+
 export interface WakuframeApi {
   config: WakuframeConfig;
   iconNames: string[];
@@ -620,6 +627,7 @@ export interface WakuframeApi {
   init: (root?: WakuframeRoot) => void;
   destroy: (root?: WakuframeRoot) => void;
   theme?: WakuframeThemeApi;
+  themePanel?: WakuframeThemePanelApi;
 }
 
 export declare const config: WakuframeConfig;

@@ -579,7 +579,10 @@
       },
       "a11yNote": "Pair every input with a visible <label for>, aria-describedby for help/errors, and aria-invalid=\"true\" on invalid inputs.",
       "mobileNote": "Inputs use 16px font size on mobile to avoid automatic iOS zoom.",
-      "status": "pre-1.0"
+      "status": "pre-1.0",
+      "landing": true,
+      "landingTitle": "Text fields & messages",
+      "landingDescription": "Clean inputs with helper notes, prefixes, and clear success or error feedback."
     },
     {
       "id": "select",
@@ -649,7 +652,10 @@
       },
       "a11yNote": "Group related radios inside <fieldset> with a <legend> for proper screen-reader announcements.",
       "mobileNote": "Each .wk-check label gives >=44px vertical touch target height.",
-      "status": "pre-1.0"
+      "status": "pre-1.0",
+      "landing": true,
+      "landingTitle": "Checkboxes & radios",
+      "landingDescription": "Bold choices that stay easy to spot and comfortable to tap on phones."
     },
     {
       "id": "switch",
@@ -1181,7 +1187,10 @@
       },
       "a11yNote": "Include role=\"progressbar\", aria-valuenow, aria-valuemin, aria-valuemax, and aria-label.",
       "mobileNote": "Spans 100% container width cleanly on narrow screens.",
-      "status": "pre-1.0"
+      "status": "pre-1.0",
+      "landing": true,
+      "landingTitle": "Progress bars",
+      "landingDescription": "Simple bars for uploads, setup steps, or task completion."
     },
     {
       "id": "theme-panel",
@@ -1226,7 +1235,8 @@
         "wk-theme-panel-preview",
         "wk-theme-panel-preview-row",
         "wk-theme-panel-foot",
-        "wk-theme-panel-note"
+        "wk-theme-panel-note",
+        "wk-theme-panel-inline"
       ],
       "variants": [
         {
@@ -1280,7 +1290,10 @@
       "a11yNote": "Roving tabindex with ArrowLeft/ArrowRight (mirrored under dir=\"rtl\"), Home, End, and aria-controls links.",
       "mobileNote": "Tab strip scrolls horizontally inside .wk-tab-list with >=44px tab height.",
       "status": "pre-1.0",
-      "featured": true
+      "featured": true,
+      "landing": true,
+      "landingTitle": "Tabbed sections",
+      "landingDescription": "Switch between views inside a card without leaving the page."
     },
     {
       "id": "pagination",

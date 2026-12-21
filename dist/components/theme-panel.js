@@ -84,6 +84,7 @@
 
   var boundEvents = false;
   var lastTrigger = null;
+  var inlineCounter = 0;
 
   function isPanelDisabled() {
     if (typeof document === 'undefined') {
@@ -125,7 +126,7 @@
     }
   }
 
-  function buildPanelMarkup() {
+  function buildControlsMarkup(idPrefix, includePreview) {
     var t = getStrings();
     var paletteButtons = PALETTES.map(function (p) {
       return '<button type="button" class="wk-theme-panel-palette" role="radio" aria-checked="false" data-wk-palette-choice="' + p.id + '">' +
@@ -154,49 +155,65 @@
       }).join('');
     }
 
+    var pId = idPrefix + '-palette-lbl';
+    var mId = idPrefix + '-mode-lbl';
+    var mainId = idPrefix + '-main-lbl';
+    var secId = idPrefix + '-sec-lbl';
+
+    var markup =
+      '<div class="wk-theme-panel-group">' +
+        '<span class="wk-theme-panel-label" id="' + pId + '">' + escapeText(t.paletteLabel) + '</span>' +
+        '<div class="wk-theme-panel-palettes" role="radiogroup" aria-labelledby="' + pId + '">' + paletteButtons + '</div>' +
+      '</div>' +
+      '<div class="wk-theme-panel-group">' +
+        '<span class="wk-theme-panel-label" id="' + mId + '">' + escapeText(t.modeLabel) + '</span>' +
+        '<div class="wk-theme-panel-modes" role="radiogroup" aria-labelledby="' + mId + '">' + modeButtons + '</div>' +
+      '</div>' +
+      '<div class="wk-theme-panel-group">' +
+        '<span class="wk-theme-panel-label" id="' + mainId + '">' + escapeText(t.mainLabel) + '</span>' +
+        '<div class="wk-theme-panel-swatches" role="radiogroup" aria-labelledby="' + mainId + '">' + buildSwatches('data-wk-primary-choice') + '</div>' +
+      '</div>' +
+      '<div class="wk-theme-panel-group">' +
+        '<span class="wk-theme-panel-label" id="' + secId + '">' + escapeText(t.secondaryLabel) + '</span>' +
+        '<div class="wk-theme-panel-swatches" role="radiogroup" aria-labelledby="' + secId + '">' + buildSwatches('data-wk-secondary-choice') + '</div>' +
+      '</div>';
+
+    if (includePreview) {
+      markup += '<div class="wk-theme-panel-preview">' +
+        '<span class="wk-theme-panel-label">' + escapeText(t.previewLabel) + '</span>' +
+        '<div class="wk-theme-panel-preview-row">' +
+          '<button type="button" class="wk-btn wk-btn--sm wk-btn--primary">' + escapeText(t.previewBtn1) + '</button>' +
+          '<button type="button" class="wk-btn wk-btn--sm wk-btn--accent">' + escapeText(t.previewBtn2) + '</button>' +
+          '<span class="wk-badge wk-badge--success">' + escapeText(t.previewBadge1) + '</span>' +
+          '<span class="wk-badge wk-badge--info">' + escapeText(t.previewBadge2) + '</span>' +
+        '</div>' +
+        '<div class="wk-alert wk-alert--info">' +
+          '<span class="wk-alert-icon" aria-hidden="true">' +
+            '<svg class="wk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>' +
+          '</span>' +
+          '<div class="wk-alert-body"><p class="wk-alert-desc wk-mb-0">' + escapeText(t.previewAlert) + '</p></div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    return markup +
+      '<div class="wk-theme-panel-foot">' +
+        '<p class="wk-theme-panel-note">' + escapeText(t.note) + '</p>' +
+        '<button type="button" class="wk-btn wk-btn--sm wk-btn--secondary" data-wk-theme-panel-reset>' + escapeText(t.resetBtn) + '</button>' +
+      '</div>';
+  }
+
+  function buildPanelMarkup() {
+    var t = getStrings();
     return '<div class="wk-theme-panel-backdrop" data-wk-theme-panel-backdrop hidden></div>' +
-      '<div id="wk-theme-panel" class="wk-theme-panel" role="dialog" aria-modal="true" aria-labelledby="wk-theme-panel-title" hidden>' +
+      '<div id="wk-theme-panel" class="wk-theme-panel" data-wk-theme-panel-root role="dialog" aria-modal="true" aria-labelledby="wk-theme-panel-title" hidden>' +
         '<div class="wk-theme-panel-head">' +
           '<h2 id="wk-theme-panel-title" class="wk-theme-panel-title">' + escapeText(t.title) + '</h2>' +
           '<button type="button" class="wk-theme-panel-close" data-wk-theme-panel-close aria-label="' + escapeText(t.closeLabel) + '">' +
             '<svg class="wk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
           '</button>' +
         '</div>' +
-        '<div class="wk-theme-panel-group">' +
-          '<span class="wk-theme-panel-label" id="wk-tp-palette-lbl">' + escapeText(t.paletteLabel) + '</span>' +
-          '<div class="wk-theme-panel-palettes" role="radiogroup" aria-labelledby="wk-tp-palette-lbl">' + paletteButtons + '</div>' +
-        '</div>' +
-        '<div class="wk-theme-panel-group">' +
-          '<span class="wk-theme-panel-label" id="wk-tp-mode-lbl">' + escapeText(t.modeLabel) + '</span>' +
-          '<div class="wk-theme-panel-modes" role="radiogroup" aria-labelledby="wk-tp-mode-lbl">' + modeButtons + '</div>' +
-        '</div>' +
-        '<div class="wk-theme-panel-group">' +
-          '<span class="wk-theme-panel-label" id="wk-tp-main-lbl">' + escapeText(t.mainLabel) + '</span>' +
-          '<div class="wk-theme-panel-swatches" role="radiogroup" aria-labelledby="wk-tp-main-lbl">' + buildSwatches('data-wk-primary-choice') + '</div>' +
-        '</div>' +
-        '<div class="wk-theme-panel-group">' +
-          '<span class="wk-theme-panel-label" id="wk-tp-sec-lbl">' + escapeText(t.secondaryLabel) + '</span>' +
-          '<div class="wk-theme-panel-swatches" role="radiogroup" aria-labelledby="wk-tp-sec-lbl">' + buildSwatches('data-wk-secondary-choice') + '</div>' +
-        '</div>' +
-        '<div class="wk-theme-panel-preview">' +
-          '<span class="wk-theme-panel-label">' + escapeText(t.previewLabel) + '</span>' +
-          '<div class="wk-theme-panel-preview-row">' +
-            '<button type="button" class="wk-btn wk-btn--sm wk-btn--primary">' + escapeText(t.previewBtn1) + '</button>' +
-            '<button type="button" class="wk-btn wk-btn--sm wk-btn--accent">' + escapeText(t.previewBtn2) + '</button>' +
-            '<span class="wk-badge wk-badge--success">' + escapeText(t.previewBadge1) + '</span>' +
-            '<span class="wk-badge wk-badge--info">' + escapeText(t.previewBadge2) + '</span>' +
-          '</div>' +
-          '<div class="wk-alert wk-alert--info">' +
-            '<span class="wk-alert-icon" aria-hidden="true">' +
-              '<svg class="wk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>' +
-            '</span>' +
-            '<div class="wk-alert-body"><p class="wk-alert-desc wk-mb-0">' + escapeText(t.previewAlert) + '</p></div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="wk-theme-panel-foot">' +
-          '<p class="wk-theme-panel-note">' + escapeText(t.note) + '</p>' +
-          '<button type="button" class="wk-btn wk-btn--sm wk-btn--secondary" data-wk-theme-panel-reset>' + escapeText(t.resetBtn) + '</button>' +
-        '</div>' +
+        buildControlsMarkup('wk-tp', true) +
       '</div>';
   }
 
@@ -216,17 +233,23 @@
   }
 
   function syncUi(state) {
-    var panel = typeof document !== 'undefined' ? document.getElementById('wk-theme-panel') : null;
-    if (!panel) {
+    if (typeof document === 'undefined') {
+      return;
+    }
+    var roots = document.querySelectorAll('[data-wk-theme-panel-root]');
+    if (!roots.length) {
       return;
     }
     var s = state || (Wakuframe.theme ? Wakuframe.theme.get() : { palette: 'pop', mode: 'light', primary: null, secondary: null });
     var displayPrimary = s.primary || (s.palette === 'pop' ? 'yellow' : null);
     var displaySecondary = s.secondary || (s.palette === 'pop' ? 'pink' : null);
-    updateGroupChecks(panel, '[data-wk-palette-choice]', s.palette);
-    updateGroupChecks(panel, '[data-wk-mode-choice]', s.mode);
-    updateGroupChecks(panel, '[data-wk-primary-choice]', displayPrimary);
-    updateGroupChecks(panel, '[data-wk-secondary-choice]', displaySecondary);
+    for (var i = 0; i < roots.length; i++) {
+      var el = roots[i];
+      updateGroupChecks(el, '[data-wk-palette-choice]', s.palette);
+      updateGroupChecks(el, '[data-wk-mode-choice]', s.mode);
+      updateGroupChecks(el, '[data-wk-primary-choice]', displayPrimary);
+      updateGroupChecks(el, '[data-wk-secondary-choice]', displaySecondary);
+    }
   }
 
   function setOpen(open, restoreFocus) {
@@ -305,7 +328,7 @@
       return;
     }
 
-    var radio = target.closest('#wk-theme-panel [role="radio"]');
+    var radio = target.closest('[data-wk-theme-panel-root] [role="radio"]');
     if (radio) {
       applyChoice(radio);
       return;
@@ -320,18 +343,22 @@
   }
 
   function handleDocumentKeydown(event) {
-    var panel = typeof document !== 'undefined' ? document.getElementById('wk-theme-panel') : null;
-    if (!panel || panel.hidden) {
+    if (typeof document === 'undefined') {
       return;
     }
-    if (event.key === 'Escape' || event.key === 'Esc') {
+    var panel = document.getElementById('wk-theme-panel');
+    if ((event.key === 'Escape' || event.key === 'Esc') && panel && !panel.hidden) {
       event.preventDefault();
       setOpen(false, true);
       return;
     }
     var target = event.target;
-    var radio = target && typeof target.closest === 'function' ? target.closest('#wk-theme-panel [role="radio"]') : null;
+    var radio = target && typeof target.closest === 'function' ? target.closest('[data-wk-theme-panel-root] [role="radio"]') : null;
     if (!radio) {
+      return;
+    }
+    var rootEl = radio.closest('[data-wk-theme-panel-root]');
+    if (rootEl && rootEl.id === 'wk-theme-panel' && rootEl.hidden) {
       return;
     }
     var group = radio.closest('[role="radiogroup"]');
@@ -370,6 +397,32 @@
     syncUi(event && event.detail);
   }
 
+  function bindEvents() {
+    if (!boundEvents && typeof document !== 'undefined') {
+      document.addEventListener('click', handleDocumentClick);
+      document.addEventListener('keydown', handleDocumentKeydown);
+      document.addEventListener('wk:theme-change', handleThemeChange);
+      boundEvents = true;
+    }
+  }
+
+  function mountInlinePanel(container) {
+    if (!container || typeof container.setAttribute !== 'function' || isPanelDisabled()) {
+      return;
+    }
+    if (container.getAttribute('data-wk-theme-panel-mounted') === 'true') {
+      syncUi();
+      return;
+    }
+    inlineCounter += 1;
+    container.classList.add('wk-theme-panel-inline');
+    container.setAttribute('data-wk-theme-panel-root', '');
+    container.setAttribute('data-wk-theme-panel-mounted', 'true');
+    container.innerHTML = buildControlsMarkup('wk-tp-inline-' + inlineCounter, false);
+    bindEvents();
+    syncUi();
+  }
+
   function destroyThemePanel() {
     if (typeof document === 'undefined') {
       return;
@@ -380,6 +433,13 @@
     if (fab && fab.parentNode) fab.parentNode.removeChild(fab);
     if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
     if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+
+    var inlines = document.querySelectorAll('[data-wk-theme-panel-inline]');
+    for (var i = 0; i < inlines.length; i++) {
+      inlines[i].innerHTML = '';
+      inlines[i].removeAttribute('data-wk-theme-panel-root');
+      inlines[i].removeAttribute('data-wk-theme-panel-mounted');
+    }
 
     if (boundEvents) {
       document.removeEventListener('click', handleDocumentClick);
@@ -431,13 +491,12 @@
       }
     }
 
-    if (!boundEvents) {
-      document.addEventListener('click', handleDocumentClick);
-      document.addEventListener('keydown', handleDocumentKeydown);
-      document.addEventListener('wk:theme-change', handleThemeChange);
-      boundEvents = true;
+    var inlines = document.querySelectorAll('[data-wk-theme-panel-inline]');
+    for (var i = 0; i < inlines.length; i++) {
+      mountInlinePanel(inlines[i]);
     }
 
+    bindEvents();
     syncUi();
   }
 
@@ -446,7 +505,8 @@
   Wakuframe.themePanel = {
     strings: STRINGS,
     open: function () { setOpen(true, false); },
-    close: function () { setOpen(false, false); }
+    close: function () { setOpen(false, false); },
+    mount: mountInlinePanel
   };
 
   if (typeof Wakuframe.register === 'function') {

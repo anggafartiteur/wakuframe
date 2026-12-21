@@ -627,6 +627,28 @@ function runStaticChecks() {
         'Hero badge',
         'Displays v<version> · Updated <Mon D, YYYY> linking to changelog'
       );
+      const sectionOrder = [...html.matchAll(/<section\b[^>]*>/gi)].map((m) => {
+        const idMatch = m[0].match(/\bid="([^"]+)"/i);
+        return idMatch ? idMatch[1] : (m[0].includes('wk-hero') ? 'hero' : 'unknown');
+      });
+      const expectedOrder = ['hero', 'make-it-yours', 'components', 'why', 'install', 'support'];
+      assert(
+        JSON.stringify(sectionOrder) === JSON.stringify(expectedOrder),
+        'Landing section order',
+        `Expected ${expectedOrder.join(' -> ')}, got ${sectionOrder.join(' -> ')}`
+      );
+      const compSectionMatch = html.match(/<section\b[^>]*id="components"[^>]*>([\s\S]*?)<\/section>/i);
+      const curatedCardCount = compSectionMatch ? (compSectionMatch[1].match(/<article class="wk-card wk-landing-group-card">/g) || []).length : 0;
+      assert(
+        curatedCardCount === 4,
+        'Landing curated examples',
+        `#components shows ${curatedCardCount} curated cards (expected 4)`
+      );
+      assert(
+        html.includes('data-wk-theme-panel-inline') && html.includes('data-wk-copy-theme-settings'),
+        'Landing inline customizer',
+        'Includes inline theme panel mount and Copy settings button'
+      );
     }
 
     // Avoided-terms scan on non-technical pages
@@ -1169,12 +1191,41 @@ async function runBrowserChecks(opts) {
             if (!tab2Active) localFail = true;
             track(tab2Active, 'Live tabs', 'Landing page .wk-tabs switches panels interactively');
 
-            // Theme panel: open from FAB, switch palette/mode/main/secondary, persist across reload & docs/colors
+            // Theme panel: open from FAB, switch palette/mode/main/secondary, verify bidirectional sync with inline panel
             await page.click('[data-wk-theme-panel-fab]');
-            await page.click('[data-wk-palette-choice="candy"]');
-            await page.click('[data-wk-mode-choice="dark"]');
-            await page.click('[data-wk-primary-choice="orange"]');
-            await page.click('[data-wk-secondary-choice="teal"]');
+            await page.click('#wk-theme-panel [data-wk-palette-choice="candy"]');
+            await page.click('#wk-theme-panel [data-wk-mode-choice="dark"]');
+            await page.click('#wk-theme-panel [data-wk-primary-choice="orange"]');
+            await page.click('#wk-theme-panel [data-wk-secondary-choice="teal"]');
+            const syncFromFloating = await page.evaluate(() => {
+              const inline = document.querySelector('[data-wk-theme-panel-inline]');
+              return Boolean(
+                inline &&
+                inline.querySelector('[data-wk-palette-choice="candy"]')?.getAttribute('aria-checked') === 'true' &&
+                inline.querySelector('[data-wk-mode-choice="dark"]')?.getAttribute('aria-checked') === 'true' &&
+                inline.querySelector('[data-wk-primary-choice="orange"]')?.getAttribute('aria-checked') === 'true' &&
+                inline.querySelector('[data-wk-secondary-choice="teal"]')?.getAttribute('aria-checked') === 'true'
+              );
+            });
+            if (!syncFromFloating) localFail = true;
+            track(syncFromFloating, 'Theme panel sync (floating -> inline)', 'Inline controls mirror floating panel choices');
+
+            // Copy settings snippet for custom state (candy/dark/orange/teal)
+            await page.click('[data-wk-theme-panel-close]');
+            await page.click('[data-wk-copy-theme-settings]');
+            const customSnippet = await page.getAttribute('[data-wk-copy-theme-settings]', 'data-wk-last-copied');
+            const customSnippetOk = Boolean(
+              customSnippet &&
+              customSnippet.includes('theme-init.min.js') &&
+              customSnippet.includes('palettes.min.css') &&
+              customSnippet.includes('data-wk-palette="candy"') &&
+              customSnippet.includes('data-wk-mode="dark"') &&
+              customSnippet.includes('data-wk-primary="orange"') &&
+              customSnippet.includes('data-wk-secondary="teal"')
+            );
+            if (!customSnippetOk) localFail = true;
+            track(customSnippetOk, 'Copy settings (custom)', 'Produces non-default attributes for candy/dark/orange/teal');
+
             await page.reload({ waitUntil: 'load' });
             const persistedLanding = await page.evaluate(() => ({
               palette: document.documentElement.getAttribute('data-wk-palette'),
@@ -1189,6 +1240,57 @@ async function runBrowserChecks(opts) {
               persistedLanding.secondary === 'teal';
             if (!persistOk) localFail = true;
             track(persistOk, 'Theme panel persistence', 'Palette, mode, main, and secondary persist across reload');
+
+            // Inline -> floating sync + single-override & default snippets
+            await page.click('[data-wk-theme-panel-inline] [data-wk-palette-choice="acid"]');
+            const syncFromInline = await page.evaluate(() =>
+              document.querySelector('#wk-theme-panel [data-wk-palette-choice="acid"]')?.getAttribute('aria-checked') === 'true'
+            );
+            if (!syncFromInline) localFail = true;
+            track(syncFromInline, 'Theme panel sync (inline -> floating)', 'Floating panel mirrors inline panel choices');
+
+            await page.evaluate(() => window.Wakuframe.theme.reset());
+            await page.click('[data-wk-copy-theme-settings]');
+            const defaultSnippet = await page.getAttribute('[data-wk-copy-theme-settings]', 'data-wk-last-copied');
+            const defaultSnippetOk = Boolean(
+              defaultSnippet &&
+              defaultSnippet.includes('<html lang="en">') &&
+              !defaultSnippet.includes('data-wk-palette=') &&
+              !defaultSnippet.includes('data-wk-mode=') &&
+              !defaultSnippet.includes('data-wk-primary=') &&
+              !defaultSnippet.includes('data-wk-secondary=')
+            );
+            if (!defaultSnippetOk) localFail = true;
+            track(defaultSnippetOk, 'Copy settings (default)', 'Omits default attributes for pop/light');
+
+            await page.click('[data-wk-theme-panel-inline] [data-wk-mode-choice="dark"]');
+            await page.click('[data-wk-copy-theme-settings]');
+            const singleSnippet = await page.getAttribute('[data-wk-copy-theme-settings]', 'data-wk-last-copied');
+            const singleSnippetOk = Boolean(
+              singleSnippet &&
+              singleSnippet.includes('data-wk-mode="dark"') &&
+              !singleSnippet.includes('data-wk-palette=') &&
+              !singleSnippet.includes('data-wk-primary=') &&
+              !singleSnippet.includes('data-wk-secondary=')
+            );
+            if (!singleSnippetOk) localFail = true;
+            track(singleSnippetOk, 'Copy settings (single override)', 'Includes only data-wk-mode="dark"');
+
+            // Inline keyboard operation while floating dialog stays hidden
+            await page.evaluate(() => window.Wakuframe.theme.reset());
+            await page.locator('[data-wk-theme-panel-inline] [data-wk-palette-choice="pop"]').focus();
+            await page.keyboard.press('ArrowRight');
+            const inlineKbState = await page.evaluate(() => ({
+              palette: document.documentElement.getAttribute('data-wk-palette'),
+              dialogHidden: Boolean(document.getElementById('wk-theme-panel')?.hidden)
+            }));
+            const inlineKbOk = inlineKbState.palette === 'candy' && inlineKbState.dialogHidden;
+            if (!inlineKbOk) localFail = true;
+            track(inlineKbOk, 'Inline theme panel keyboard', 'ArrowRight switches palette with floating dialog closed');
+
+            // Re-apply custom state before navigating to docs/colors for cross-page check
+            await page.click('[data-wk-theme-panel-inline] [data-wk-palette-choice="candy"]');
+            await page.click('[data-wk-theme-panel-inline] [data-wk-mode-choice="dark"]');
 
             await page.goto(pathToFileURL(path.join(ROOT_DIR, 'docs/colors/index.html')).href, { waitUntil: 'load' });
             const docsPersisted = await page.evaluate(() => ({
@@ -1244,7 +1346,7 @@ async function runBrowserChecks(opts) {
             await page.evaluate(() => window.Wakuframe.theme.reset());
             await page.locator('[data-wk-theme-panel-open]').first().focus();
             await page.keyboard.press('Enter');
-            await page.locator('[data-wk-palette-choice="pop"]').focus();
+            await page.locator('#wk-theme-panel [data-wk-palette-choice="pop"]').focus();
             await page.keyboard.press('ArrowRight');
             const kbSelectedPalette = await page.evaluate(() => document.documentElement.getAttribute('data-wk-palette'));
             await page.keyboard.press('Escape');
@@ -1341,7 +1443,7 @@ async function runBrowserChecks(opts) {
             // Switch to dark/blue, then Reset must return to pop/light/yellow even with emulated dark OS
             await page.evaluate(() => window.Wakuframe.theme.set({ palette: 'acid', mode: 'dark', primary: 'blue' }));
             await page.click('[data-wk-theme-panel-fab]');
-            await page.click('[data-wk-theme-panel-reset]');
+            await page.click('#wk-theme-panel [data-wk-theme-panel-reset]');
             await page.waitForFunction(() => getComputedStyle(document.body).backgroundColor === 'rgb(255, 251, 240)');
             const afterReset = await page.evaluate(() => {
               const probe = document.createElement('button');
@@ -1400,7 +1502,7 @@ async function runBrowserChecks(opts) {
               mode: document.documentElement.getAttribute('data-wk-mode')
             }));
             await page.click('[data-wk-theme-panel-fab]');
-            await page.click('[data-wk-palette-choice="candy"]');
+            await page.click('#wk-theme-panel [data-wk-palette-choice="candy"]');
             const switched = await page.evaluate(() => document.documentElement.getAttribute('data-wk-palette'));
             const storageOk = consoleErrors.length === 0 && initAttr.palette === 'pop' && initAttr.mode === 'light' && switched === 'candy';
             if (!storageOk) localFail = true;

@@ -136,6 +136,18 @@ export function checkManifestCoverage(options = {}) {
     }
   }
 
+  const landingEntries = entries.filter((e) => e.landing === true);
+  if (landingEntries.length !== 4) {
+    errors.push(`components.json must have exactly 4 entries with "landing": true (found ${landingEntries.length})`);
+  } else {
+    for (const entry of landingEntries) {
+      const html = entry?.variants?.[0]?.html;
+      if (typeof html !== 'string' || !html.trim()) {
+        errors.push(`Landing entry "${entry.id}" is missing non-empty variants[0].html`);
+      }
+    }
+  }
+
   return {
     ok: errors.length === 0,
     entries: entries.length,
