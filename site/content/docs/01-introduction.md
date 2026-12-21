@@ -8,7 +8,7 @@ slug: ""
 
 ## Overview
 
-Wakuframe (`v0.6.2`) is a neo-brutalist admin UI kit built with plain HTML, layered CSS custom properties, and lightweight vanilla JavaScript. It is designed for internal dashboards, admin consoles, and server-rendered web applications that want crisp geometric framing without adopting a JavaScript framework or runtime bundler.
+Wakuframe (`v0.6.3`) is a neo-brutalist admin UI kit built with plain HTML, layered CSS custom properties, and lightweight vanilla JavaScript. It is designed for internal dashboards, admin consoles, and server-rendered web applications that want crisp geometric framing without adopting a JavaScript framework or runtime bundler.
 
 Key characteristics:
 
@@ -28,14 +28,14 @@ Most operational admin interfaces are built behind server-rendered backends (PHP
 
 ## Pre-1.0 Status
 
-> **Pre-1.0 Notice (`v0.6.2`):** Wakuframe is currently in active pre-1.0 development. Within the `0.6.x` series, class names, semantic tokens, and JavaScript hooks remain consistent, while breaking refinements may still occur before `v1.0.0`.
+> **Pre-1.0 Notice (`v0.6.3`):** Wakuframe is currently in active pre-1.0 development. Within the `0.6.x` series, class names, semantic tokens, and JavaScript hooks remain consistent, while breaking refinements may still occur before `v1.0.0`.
 
 Before deploying to production, review the verified testing scope and known boundaries:
 
 - **Verified browser engines (CI automated):** GitHub Actions CI verifies Chromium, Firefox, and WebKit across `320px`, `375px`, `414px`, `768px`, `1024px`, and `1440px` viewports plus `375x812` touch emulation (`39` kit checks and `278` site checks per engine).
 - **Verified real stacks (CI automated):** GitHub Actions CI runs end-to-end Chromium smoke checks across **Laravel**, **Vite**, **Django**, and **Static** (`v0.4.0` release zip over HTTP and `file://`). Remaining starters (`CodeIgniter 4`, `Next.js`, `Flask`, `FastAPI`, `Rails`, `Go`, `Java`, `.NET`, `Elixir`, `Hugo/Jekyll`) remain unverified.
 - **Real mobile devices:** Checked on real phones (`Samsung Galaxy Flip 5` and `iPhone 17 Pro`) and worked; broader coverage across other phones and OS versions remains unverified. See [docs/REAL-DEVICE-CHECKLIST.md]({{root}}docs/REAL-DEVICE-CHECKLIST.md).
-- **Package registries:** Public `npm`, `Packagist`, and `PyPI` registry releases are **coming soon (not yet published)**. Today, install via GitHub Releases (`v0.6.2`), the pinned jsDelivr GitHub path (`@v0.6.2`), or copying `dist/`.
+- **Package registries:** Public `npm`, `Packagist`, and `PyPI` registry releases are **coming soon (not yet published)**. Today, install via GitHub Releases (`v0.6.3`), the pinned jsDelivr GitHub path (`@v0.6.3`), or copying `dist/`.
 
 ## Clean-Room Promise
 
