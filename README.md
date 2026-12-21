@@ -1,6 +1,6 @@
 # Wakuframe
 
-**Wakuframe** (`v0.6.2`) is a clean-room, zero-dependency **neo-brutalist admin UI kit** built with plain semantic HTML, `@layer`-ordered CSS custom properties, and progressive IIFE/ESM JavaScript. It works directly over `file://`, behind PHP/Python/Ruby/Go/Java/.NET backends, or inside modern bundlers like Vite.
+**Wakuframe** (`v0.6.3`) is a clean-room, zero-dependency **neo-brutalist admin UI kit** built with plain semantic HTML, `@layer`-ordered CSS custom properties, and progressive IIFE/ESM JavaScript. It works directly over `file://`, behind PHP/Python/Ruby/Go/Java/.NET backends, or inside modern bundlers like Vite.
 
 - **Crisp Neo-Brutalist Visuals & Dual-Mode Palettes:** `2px`/`3px` ink borders, `0px` corners, hard-offset shadows, JSON-driven 11-step OKLCH color scales + `scripts/palette.mjs` custom palette builder, and three Light/Dark/System palettes (`Pop Classic`, `Candy Pastel`, `Acid Mono`) plus legacy `default`, `dark`, and `mint` themes verified for `>= 4.5:1` WCAG AA contrast.
 - **Cross-Browser, RTL & Real-Stack Verified:** Automated CI verifies Chromium, Firefox, and WebKit (`320px`–`1440px`, `375px` touch, and `dir="rtl"` logical layout) plus real **Laravel**, **Vite**, **Django**, and **Static** stacks (`tests/stacks/`). Checked on real phones (`Samsung Galaxy Flip 5` and `iPhone 17 Pro`) and worked; broader device coverage remains unverified ([docs/REAL-DEVICE-CHECKLIST.md](docs/REAL-DEVICE-CHECKLIST.md)).

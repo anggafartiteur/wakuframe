@@ -2,6 +2,13 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.6.3] - 2026-12-21
+
+### Changed
+- **Default Look Is Now Light Mode With a Yellow Main Color:** Changed the default state when no choice is saved from system-follow/blue to **Pop Classic, light mode, yellow main color (`#FFD93D`)**, and pink secondary. Visitors whose OS is set to dark mode now see light mode by default, while `System` stays selectable in the panel and saved preferences keep working. (*Breaking default change* for anyone who relied on automatic dark-mode following without `data-wk-mode="system"`. Candy Pastel and Acid Mono keep their own default main colors when selected without overriding primary.)
+- **English-Only Public Website:** Removed Indonesian site pages, blog posts, `id/blog/feed.xml`, the EN/ID switcher, and `hreflang` tags; kept 9 minimal `noindex` redirect stubs under `/id/` pointing to their English equivalents (removable before `1.0.0`). Kit-level language strings inside `src/js/theme-panel.js` remain unchanged.
+- **Reworked Landing Hero & Open-Ended Section 01:** Removed the hero chips, swapped hero buttons so **Get started** comes first as the primary (yellow) button and **View live demo** second, removed fixed stat counts from section 01, and rendered one live group card per `components.json` group (with build-time validation of group descriptions and `featured` entries) plus a **Browse everything** link.
+
 ## [0.6.2] - 2026-12-21
 
 ### Added

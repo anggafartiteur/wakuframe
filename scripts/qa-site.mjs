@@ -904,7 +904,7 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
         }
       }
 
-      const expectedVer = '0.6.2';
+      const expectedVer = '0.6.3';
       return {
         innerWidth,
         scrollWidth,

@@ -48,7 +48,7 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 - **Done when:** Color snapshot matches `0.6.0`, custom-palette warnings never exit non-zero, `theme-panel` works across pages and `375px` touch without overlap, physical CSS scan + RTL Playwright pass across all 3 engines, and size budgets pass CI.
 - **Risks:** Breaking `--wk-color-*` names before `0.8.0` publish or breaking existing users of `default`/`dark`/`mint`; preserve token aliases and legacy theme files cleanly.
 
-### 0.6.2 — Structured Manifest-Driven Live Component Demo *(Ready to tag)*
+### 0.6.2 — Structured Manifest-Driven Live Component Demo *(Released)*
 - **Goal:** Replace the single long showcase with one page per component and entry driven from a single `components.json` manifest with an enforced build-time coverage gate.
 - **Scope:**
   - Single `components.json` manifest owning every component's id, name, group, one-line description, CSS classes, single-source preview/code HTML variants, states, `needsJs` flag & init note, accessibility note, mobile note, and status
@@ -58,6 +58,17 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 - **Dependencies:** `0.6.1` modular colors, universal `theme-panel`, and logical RTL shell.
 - **Done when:** All manifest pages pass Tier 0 & 3-engine CI checks (full `375`/`1280` + sampled `320`–`1440` & RTL), fake component-root test fails the build, old URLs resolve cleanly, and `git status` stays clean after fresh LF builds.
 - **Risks:** CI runtime growth in Firefox with ~38 new demo pages; monitor Firefox duration and shard `site` vs `demo` if it exceeds ~4 minutes.
+
+### 0.6.3 — English-Only Site, Light Yellow Default & Landing Rework *(Ready to tag)*
+- **Goal:** Focus the public site on English, switch the default look to Pop Classic light mode with yellow primary, and drive landing section 01 directly from `components.json`.
+- **Scope:** Remove Indonesian public pages and `id/blog/feed.xml` (keeping 9 `noindex` redirect stubs; kit `STRINGS.id` unchanged), set default mode to `light` and default primary to `yellow` (scoping OS dark-mode media queries to `[data-wk-mode="system"]`), regenerate crops/OG, remove hero chips, swap hero CTAs (`Get started` primary first, `View live demo` secondary second), and render 1 manifest group card per group in section 01 with build-time `featured` validation.
+- **Dependencies:** `0.6.2` manifest-driven demo structure.
+- **Done when:** All 3 browser engines and 4 stacks pass CI, dark OS + no saved choice renders light yellow, avoided-terms scan passes, and live verification matches.
+- **Risks:** `primary` (`#FFD93D`) and `warning` (`#FFD23F`) fills look close side by side in Pop Classic light mode; `#7A681D` yellow ink passes AA (`5.31:1`) with an earthy olive-gold tone — hand-tuning left to the owner.
+
+### 0.6.4 — Public Claims Cleanup *(Planned)*
+- **Goal:** Review and align public-facing claims with the owner's brief (to be written).
+- **Scope:** To be specified by the owner.
 
 ### 0.7.0 — Typography, Corner Radius & Kit-Wide Preferences *(Planned)*
 - **Goal:** Add font family and corner radius customization on top of the `0.6.x` color system and apply all user choices cleanly across the whole kit.
