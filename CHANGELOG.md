@@ -2,6 +2,20 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.6.2] - 2026-12-21
+
+### Added
+- **Manifest-Driven Live Component Demo (`components.json`):** Replaced the single long showcase with 38 dedicated pages under `/demo/<group>/<slug>/` inside Wakuframe's own admin shell, complete with a collapsible grouped sidebar, offline menu filter, mobile drawer, preview-only LTR/RTL toggle, copyable single-source code snippets, prev/next links, and `Colors` at the top of the menu.
+- **Component Coverage Gate:** Added an automatic build and QA check (`scripts/lib/manifest-coverage.mjs`) that fails the build if any component-root CSS class is missing from `components.json` (`45/45` roots, `223/223` classes covered).
+- **Demo Hub Group Directory & `Components` Nav:** Added a `"Components"` / `"Komponen"` top navigation link and a plain-language 7-group directory on the English and Indonesian demo hubs.
+
+### Changed
+- **Legacy Showcase & Docs Deduplication:** Converted `pages/showcase.html` into a compatibility index linking to all 38 pages with hash-anchor redirects, and trimmed duplicated previews from the three component docs pages into group index links.
+- **LF Line Endings & Sharded Firefox CI:** Enforced LF line endings via `.gitattributes` and build scripts (keeping `dist/` byte-identical and `git status` clean after builds) and sharded Firefox browser CI into parallel `firefox-site` and `firefox-demo` jobs behind a `browsers (firefox)` gate.
+
+### Fixed
+- **1024px Indonesian Header Overflow:** Tightened navigation link inline padding below `1140px` so the added `"Komponen"` nav item fits cleanly at `1024px` without horizontal overflow.
+
 ## [0.6.1] - 2026-12-16
 
 ### Added
