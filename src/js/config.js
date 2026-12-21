@@ -8,6 +8,7 @@
   "brandShort": "WK",
   "tagline": "Neo-Brutalist Admin UI Kit",
   "version": "0.6.3",
+  "releaseDate": "2026-12-21",
   "copyrightYear": "2026"
 };
 

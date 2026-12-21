@@ -1,27 +1,22 @@
 # Real-Device 10-Minute Checklist
 
-Use this quick checklist on physical mobile hardware. Wakuframe passes automated Chromium, Firefox, and WebKit checks in CI, and this checklist covers what only real touch hardware can confirm (rubber-band scrolling, notch safe-area spacing, keyboard pop-ups, and touch responsiveness).
-
-## Recorded Checks
-
-- Checked on real phones (**Samsung Galaxy Flip 5** and **iPhone 17 Pro**) and worked. Broader coverage across additional phones, tablets, and OS versions remains unverified.
+Use this quick checklist on physical mobile hardware. This checklist covers what only real touch hardware can confirm (rubber-band scrolling, notch safe-area spacing, keyboard pop-ups, and touch responsiveness).
 
 ## Before You Start
 
 Open the live pages (no login needed):
-1. Landing (EN): `https://anggafartiteur.github.io/wakuframe/`
-2. Landing (ID): `https://anggafartiteur.github.io/wakuframe/id/`
-3. Demo Hub: `https://anggafartiteur.github.io/wakuframe/demo/`
-4. Dashboard Demo: `https://anggafartiteur.github.io/wakuframe/pages/dashboard.html`
-5. Showcase Demo: `https://anggafartiteur.github.io/wakuframe/pages/showcase.html`
-6. Form Demo: `https://anggafartiteur.github.io/wakuframe/pages/form.html`
+1. Landing: `https://anggafartiteur.github.io/wakuframe/`
+2. Demo Hub: `https://anggafartiteur.github.io/wakuframe/demo/`
+3. Dashboard Demo: `https://anggafartiteur.github.io/wakuframe/pages/dashboard.html`
+4. Showcase Demo: `https://anggafartiteur.github.io/wakuframe/pages/showcase.html`
+5. Form Demo: `https://anggafartiteur.github.io/wakuframe/pages/form.html`
 
 ---
 
 ## Checks (About 10 Minutes Total)
 
 ### 1. Scroll & Screen Fit (~2 min)
-- On the EN and ID landing pages, swipe vertically up and down and try nudging left/right with your thumb.
+- On the landing page, swipe vertically up and down and try nudging left/right with your thumb.
   - **Pass looks like:** Page stays locked vertically with zero sideways wobble.
 - On the Demo Hub (`/demo/`), swipe left/right on the 4-card gallery row.
   - **Pass looks like:** Cards snap smoothly one by one without scrolling the whole page sideways.

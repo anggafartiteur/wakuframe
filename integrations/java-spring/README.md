@@ -2,8 +2,6 @@
 
 Integration starter for **Wakuframe v0.2.0** in Spring Boot 3.x with Thymeleaf templates and static resource / WebJar-style packaging.
 
-> **Environment Note:** A Java / Maven / Spring Boot runtime smoke test was **not** executed in this build environment. Verify `mvn package` and Thymeleaf rendering in your target JDK (`>= 17`) environment.
-
 ---
 
 ## 1. Static Resource Packaging Options

@@ -67,7 +67,18 @@ const AVOIDED_TERM_PATTERNS = [
   { name: 'build step', regex: /build\s+step/i },
   { name: 'specificity', regex: /\bspecificity\b/i },
   { name: 'single-page', regex: /single-page/i },
-  { name: 're-initialize', regex: /re-initializ(?:e|ing|ation)/i }
+  { name: 're-initialize', regex: /re-initializ(?:e|ing|ation)/i },
+  { name: 'MIT', regex: /\bMIT\b/ },
+  { name: 'pre-1.0', regex: /pre-1\.0/i },
+  { name: 'tested', regex: /\btested\b/i },
+  { name: 'verified', regex: /\bverified\b/i },
+  { name: 'checked in', regex: /checked in/i },
+  { name: 'real phone', regex: /real phone/i },
+  { name: 'iPhone', regex: /\biPhone\b/i },
+  { name: 'Android', regex: /\bAndroid\b/i },
+  { name: 'original implementation', regex: /original implementation/i },
+  { name: 'not tested', regex: /not tested/i },
+  { name: 'numeric asset count', regex: /\b\d+\s+(?:starter\s+|demo\s+|built-in\s+|color\s+|semantic\s+|named\s+|geometric\s+|svg\s+|inline\s+)*?(?:components?|pages?|themes?|palettes?|icons?|hues?|colors?)\b/i }
 ];
 
 const RETIRED_BLOG_TAGS = {
@@ -156,7 +167,6 @@ function discoverSitePages() {
     'demo/index.html',
     'blog/index.html',
     'support/index.html',
-    'roadmap/index.html',
     'about/index.html',
     '404.html'
   ];
@@ -235,7 +245,6 @@ const REPRESENTATIVE_PAGES = new Set([
   'blog/devlog-building-the-mvp/index.html',
   'blog/tags/story/index.html',
   'support/index.html',
-  'roadmap/index.html',
   'about/index.html',
   '404.html',
   'docs/index.html',
@@ -516,21 +525,40 @@ function runStaticChecks() {
     'https://anggafartiteur.github.io/wakuframe/demo/',
     'https://anggafartiteur.github.io/wakuframe/blog/',
     'https://anggafartiteur.github.io/wakuframe/support/',
-    'https://anggafartiteur.github.io/wakuframe/roadmap/',
     'https://anggafartiteur.github.io/wakuframe/about/',
     'https://anggafartiteur.github.io/wakuframe/docs/'
   ]) {
     assert(sitemapXml.includes(`<loc>${expectedLoc}</loc>`), 'sitemap.xml', `Contains ${expectedLoc}`);
   }
+  assert(!sitemapXml.includes('/roadmap/'), 'sitemap.xml', 'Contains zero /roadmap/ entries');
   assert(!sitemapXml.includes('/id/'), 'sitemap.xml', 'Contains zero /id/ entries');
   assert(!/hreflang=/i.test(sitemapXml), 'sitemap.xml', 'Contains zero hreflang entries');
+
+  // Verify redirect stub for removed /roadmap/ page
+  {
+    const stubRel = 'roadmap/index.html';
+    const stubHtml = fs.existsSync(path.join(ROOT_DIR, stubRel)) ? readUtf8(stubRel) : '';
+    const ok = stubHtml.includes('noindex')
+      && stubHtml.includes('url=../blog/index.html')
+      && stubHtml.includes('href="https://anggafartiteur.github.io/wakuframe/blog/"')
+      && stubHtml.includes('<a href="../blog/index.html">')
+      && fs.existsSync(path.join(ROOT_DIR, 'blog/index.html'));
+    assert(ok, 'Roadmap redirect stub', 'roadmap/index.html -> ../blog/index.html');
+  }
+
+  // Verify search index excludes roadmap
+  assert(
+    !parsedIndex.some((entry) => String(entry.url || '').includes('roadmap')),
+    'Search index',
+    'Excludes removed roadmap page'
+  );
 
   // Verify redirect stubs for removed /id/ pages
   const ID_REDIRECT_STUBS = [
     { rel: 'id/index.html', targetRel: '../index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/' },
     { rel: 'id/demo/index.html', targetRel: '../../demo/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/demo/' },
     { rel: 'id/support/index.html', targetRel: '../../support/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/support/' },
-    { rel: 'id/roadmap/index.html', targetRel: '../../roadmap/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/roadmap/' },
+    { rel: 'id/roadmap/index.html', targetRel: '../../blog/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/blog/' },
     { rel: 'id/about/index.html', targetRel: '../../about/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/about/' },
     { rel: 'id/docs/index.html', targetRel: '../../docs/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/docs/' },
     { rel: 'id/blog/index.html', targetRel: '../../blog/index.html', canonical: 'https://anggafartiteur.github.io/wakuframe/blog/' },
@@ -590,6 +618,16 @@ function runStaticChecks() {
     const hasHreflang = /hreflang=/i.test(html);
     assert(hasTitle && hasDesc && hasCanonical && hasOg && hasTwitter && !hasHreflang, rel, 'Title, description, canonical, OG, and Twitter tags present (0 hreflang)');
     assert(!/\bhref=["'](?:\.\.?\/)*id(?:\/|$)/i.test(html), rel, 'Contains 0 links pointing to /id/');
+    assert(!/\bhref=["'](?:\.\.?\/)*roadmap(?:\/|$)/i.test(html), rel, 'Contains 0 links pointing to /roadmap/');
+    assert(!/>\s*Known Issues\s*<\/a>/i.test(html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] || ''), rel, 'Footer contains 0 Known Issues links');
+
+    if (rel === 'index.html') {
+      assert(
+        /<a class="wk-site-kicker" href="docs\/changelog-versioning\/index\.html">v\d+\.\d+\.\d+ · Updated [A-Z][a-z]{2} \d{1,2}, \d{4}<\/a>/.test(html),
+        'Hero badge',
+        'Displays v<version> · Updated <Mon D, YYYY> linking to changelog'
+      );
+    }
 
     // Avoided-terms scan on non-technical pages
     const isTechnicalAllowed = TECHNICAL_PATH_ALLOWLIST.some((prefix) => rel.startsWith(prefix));

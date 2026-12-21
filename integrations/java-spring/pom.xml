@@ -17,7 +17,7 @@
   <packaging>jar</packaging>
 
   <name>Wakuframe Spring Boot Starter</name>
-  <description>Clean-room neo-brutalist admin UI kit integration for Spring Boot and Thymeleaf.</description>
+  <description>Neo-brutalist admin UI kit integration for Spring Boot and Thymeleaf.</description>
 
   <licenses>
     <license>

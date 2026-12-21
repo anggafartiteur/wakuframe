@@ -191,12 +191,6 @@
               </a>
             </li>
             <li>
-              <a href="../../roadmap/index.html" class="wk-nav-link">
-                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-clock"></use></svg>
-                <span class="wk-nav-text">Roadmap</span>
-              </a>
-            </li>
-            <li>
               <a href="../../about/index.html" class="wk-nav-link">
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
                 <span class="wk-nav-text">About</span>
@@ -288,7 +282,7 @@
 <ul>
 <li><strong>Modular Size Budgets (<code>budgets.json</code>):</strong> Added <code>dist/wakuframe-core.{js,min.js}</code>, enforced per-component and theme gzip limits in <code>scripts/build.mjs</code> &amp; <code>scripts/qa.mjs</code>, and added standalone CSS/JS isolation checks while keeping full <code>dist/wakuframe.*</code> bundles compatible.</li>
 <li><strong>CI Real-Stack Smoke Tests (<code>tests/stacks/</code>):</strong> Verified real <strong>Laravel</strong>, <strong>Vite</strong>, <strong>Django</strong>, and <strong>Static</strong> (<code>v0.4.0</code> release zip over HTTP &amp; <code>file://</code>) apps in GitHub Actions Chromium checks (<code>375px</code> &amp; <code>1280px</code>, persisted theme switch, dynamic fragment <code>Wakuframe.init()</code>).</li>
-<li><strong>Validated Roadmap &amp; Real-Phone Checks:</strong> Published <a href="../../docs/ROADMAP.md">docs/ROADMAP.md</a> with recorded owner decisions and real-phone verification notes (<code>Samsung Galaxy Flip 5</code> and <code>iPhone 17 Pro</code>).</li>
+<li><strong>Validated Roadmap &amp; Real-Phone Checklist:</strong> Published <a href="../../docs/ROADMAP.md">docs/ROADMAP.md</a> and <a href="../../docs/REAL-DEVICE-CHECKLIST.md">docs/REAL-DEVICE-CHECKLIST.md</a>.</li>
 </ul>
 <h3 id="v0-4-0-2026-12-15"><code>v0.4.0</code> (2026-12-15) <a class="wk-doc-anchor" href="#v0-4-0-2026-12-15" aria-label="Link to section: v0.4.0 (2026-12-15)">#</a></h3>
 <blockquote>
@@ -319,7 +313,7 @@
 </ul>
 <h3 id="v0-1-0-2026-12-13"><code>v0.1.0</code> (2026-12-13) <a class="wk-doc-anchor" href="#v0-1-0-2026-12-13" aria-label="Link to section: v0.1.0 (2026-12-13)">#</a></h3>
 <ul>
-<li>Initial clean-room MVP of Wakuframe neo-brutalist admin UI kit.</li>
+<li>Initial MVP of Wakuframe neo-brutalist admin UI kit.</li>
 <li>Core tokens, base reset, responsive <code>.wk-shell</code> layout, form/data-display/feedback components, and utilities.</li>
 <li>Zero-dependency <code>file://</code>-compatible IIFE modules (<code>config.js</code>, <code>icons.js</code> with 34 SVG symbols, <code>sidebar.js</code>, <code>dropdown.js</code>, <code>modal.js</code>, <code>tabs.js</code>, <code>toast.js</code>, <code>index.js</code>).</li>
 <li>Six standalone demo pages (<code>pages/dashboard.html</code>, <code>list.html</code>, <code>form.html</code>, <code>showcase.html</code>, <code>login.html</code>, <code>404.html</code>).</li>
@@ -350,13 +344,12 @@
 
       <footer class="wk-footer">
         <div class="wk-footer-inner">
-          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; MIT License</p>
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; Free and open source</p>
           <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
-            <a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a>
             <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
-            <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
+            <a class="wk-site-footer-link" href="../../LICENSE">License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span></span>
           </div>
         </div>
       </footer>

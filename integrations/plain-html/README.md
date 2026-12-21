@@ -22,4 +22,4 @@ Open `integrations/plain-html/index.html` directly in any browser (`file:///.../
 ## Why `file://` Works Out of the Box
 
 - `wakuframe.min.js` uses an IIFE attaching to `window.Wakuframe` (no ES `import`/`export` or `<script type="module">` CORS issues on `file://`).
-- `Wakuframe.initIcons()` injects the clean-room `#wk-icon-sprite` SVG `<symbol>` definitions directly into the document DOM, so `<svg class="wk-icon"><use href="#wk-icon-dashboard"></use></svg>` renders without external SVG requests.
+- `Wakuframe.initIcons()` injects the `#wk-icon-sprite` SVG `<symbol>` definitions directly into the document DOM, so `<svg class="wk-icon"><use href="#wk-icon-dashboard"></use></svg>` renders without external SVG requests.

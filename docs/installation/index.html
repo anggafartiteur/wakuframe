@@ -6,16 +6,16 @@
   <script src="../../dist/components/theme-init.min.js"></script>
   <meta name="wk-page-title" content="Installation">
   <title>Installation — Wakuframe Docs</title>
-  <meta name="description" content="Ecosystem installation matrix, bundle contents, and honest verification boundaries synced with docs/INSTALLATION.md.">
+  <meta name="description" content="Installation guides for CDN, release download, Plain HTML, Laravel, Vite, and Django.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/installation/">
   <meta property="og:title" content="Installation — Wakuframe Docs">
-  <meta property="og:description" content="Ecosystem installation matrix, bundle contents, and honest verification boundaries synced with docs/INSTALLATION.md.">
+  <meta property="og:description" content="Installation guides for CDN, release download, Plain HTML, Laravel, Vite, and Django.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/installation/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Installation — Wakuframe Docs">
-  <meta name="twitter:description" content="Ecosystem installation matrix, bundle contents, and honest verification boundaries synced with docs/INSTALLATION.md.">
+  <meta name="twitter:description" content="Installation guides for CDN, release download, Plain HTML, Laravel, Vite, and Django.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" type="application/rss+xml" title="Wakuframe Blog" href="../../blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
@@ -191,12 +191,6 @@
               </a>
             </li>
             <li>
-              <a href="../../roadmap/index.html" class="wk-nav-link">
-                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-clock"></use></svg>
-                <span class="wk-nav-text">Roadmap</span>
-              </a>
-            </li>
-            <li>
               <a href="../../about/index.html" class="wk-nav-link">
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
                 <span class="wk-nav-text">About</span>
@@ -267,7 +261,7 @@
               </ol>
             </nav>
             <h1 class="wk-page-title">Installation</h1>
-            <p class="wk-page-subtitle">Ecosystem installation matrix, bundle contents, and honest verification boundaries synced with docs/INSTALLATION.md.</p>
+            <p class="wk-page-subtitle">Installation guides for CDN, release download, Plain HTML, Laravel, Vite, and Django.</p>
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Getting Started</span>
@@ -276,43 +270,32 @@
         </div>
 
         <article class="wk-doc-prose">
-<h2 id="ecosystem-decision-matrix">Ecosystem Decision Matrix <a class="wk-doc-anchor" href="#ecosystem-decision-matrix" aria-label="Link to section: Ecosystem Decision Matrix">#</a></h2>
-<p>Wakuframe ships as prebuilt CSS and JavaScript bundles (<code>dist/</code>) with zero runtime dependencies. Every starter under <code>integrations/</code> consumes the exact same compiled <code>dist/</code> assets with zero CSS or JS forks. Use the full bundle (<code>wakuframe.min.{css,js}</code>) to get started quickly, and switch to <code>wakuframe-core.min.{css,js}</code> + needed <code>dist/components/*</code> files for leaner production builds.</p>
+<h2 id="featured-setup-paths">Featured Setup Paths <a class="wk-doc-anchor" href="#featured-setup-paths" aria-label="Link to section: Featured Setup Paths">#</a></h2>
+<p>Wakuframe ships as prebuilt CSS and JavaScript bundles (<code>dist/</code>) with zero runtime dependencies. Use the full bundle (<code>wakuframe.min.{css,js}</code>) to get started quickly, and switch to <code>wakuframe-core.min.{css,js}</code> + needed <code>dist/components/*</code> files for leaner production builds.</p>
 <div class="wk-table-wrap">
   <table class="wk-table wk-table--striped">
-    <thead><tr><th scope="col">Ecosystem</th><th scope="col">Tier</th><th scope="col">Install Method Today</th><th scope="col">Verification Status</th></tr></thead>
+    <thead><tr><th scope="col">Setup Path</th><th scope="col">Install Method Today</th><th scope="col">Guide / Files</th></tr></thead>
     <tbody>
-<tr><td>Plain HTML / Static (<code>file://</code>)</td><td>Tier 1</td><td>Copy <code>dist/</code> from latest published GitHub Release (<code>v0.6.3</code>)</td><td><strong>Verified in CI</strong> (<code>2026-12-15</code>, <a href="https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171" target="_blank" rel="noopener noreferrer">run 49512719171</a>) — Verified release zip layout and shell, form, table, interactive controls, and fragment re-init over HTTP &amp; <code>file://</code>.</td></tr>
-<tr><td>CDN (jsDelivr via GitHub)</td><td>Tier 1</td><td><code>cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.3/dist/...</code> (latest published tag)</td><td>Verified starter HTML &amp; live HTTP <code>200</code> (<code>cdn.jsdelivr.net/npm</code> coming soon)</td></tr>
-<tr><td>npm (Package Manager)</td><td>Tier 1</td><td>Coming soon — not yet published (local tarball and <code>github:anggafartiteur/wakuframe#v0.6.3</code> tested)</td><td><strong>Verified via Vite CI smoke test</strong> (<code>2026-12-15</code>, <a href="https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171" target="_blank" rel="noopener noreferrer">run 49512719171</a>) &amp; local <code>npm pack</code>; registry publish coming soon</td></tr>
-<tr><td>Vite (Node / JS)</td><td>Tier 1</td><td><code>github:anggafartiteur/wakuframe#v0.6.3</code> or copied <code>dist/</code> (<code>npm</code> coming soon)</td><td><strong>Verified in CI</strong> (<code>2026-12-15</code>, <a href="https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171" target="_blank" rel="noopener noreferrer">run 49512719171</a>) — Imported <code>core.css</code> + components + theme, ran <code>vite build</code> &amp; <code>vite preview</code> smoke checks.</td></tr>
-<tr><td>Next.js, Nuxt, SvelteKit, Astro, Express</td><td>Tier 1</td><td>Local tarball or copied <code>dist/</code> (npm package coming soon)</td><td>Starter, not verified (<code>Next.js</code> optional CI stretch skipped)</td></tr>
-<tr><td>PHP / Laravel</td><td>Tier 1</td><td>Copy <code>dist/</code> or <code>wakuframe-publish</code> / Composer path repo (<code>Packagist</code> coming soon)</td><td><strong>Verified in CI</strong> (<code>2026-12-15</code>, <a href="https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171" target="_blank" rel="noopener noreferrer">run 49512719171</a>) — Installed fresh Laravel app, published assets with <code>wakuframe-publish</code>, served Blade shell/form/table routes &amp; fragment re-init.</td></tr>
-<tr><td>PHP / CodeIgniter 3 &amp; 4</td><td>Tier 1</td><td>Copy <code>dist/</code> or Composer path repo (<code>Packagist</code> coming soon)</td><td>Starter, not verified (<code>CodeIgniter 4</code> optional CI stretch skipped; PHP CLI render verified only)</td></tr>
-<tr><td>Python / Django</td><td>Tier 2</td><td><code>STATICFILES_DIRS</code> + <code>collectstatic</code> or copy <code>dist/</code> (<code>pip install</code> coming soon)</td><td><strong>Verified in CI</strong> (<code>2026-12-15</code>, <a href="https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171" target="_blank" rel="noopener noreferrer">run 49512719171</a>) — Ran <code>collectstatic</code>, served Django shell/form/table templates, and passed all interactive &amp; fragment checks.</td></tr>
-<tr><td>Python (Flask / FastAPI)</td><td>Tier 2</td><td>Copy <code>dist/</code> into <code>static/wakuframe/</code> (<code>pip install</code> coming soon)</td><td>Starter, not verified (not run in CI)</td></tr>
-<tr><td>Ruby on Rails</td><td>Tier 2</td><td>Copy <code>dist/</code> + <code>wakuframe_turbo.js</code></td><td>Starter, not verified (not run in CI)</td></tr>
-<tr><td>Go (<code>embed.FS</code> + <code>html/template</code>)</td><td>Tier 2</td><td>Copy <code>dist/</code> to <code>static/wakuframe/</code> + <code>//go:embed</code></td><td>Starter, not verified (not run in CI)</td></tr>
-<tr><td>Java / Spring Boot (Thymeleaf)</td><td>Tier 2</td><td><code>static/wakuframe/</code> or WebJar <code>META-INF/resources</code></td><td>Starter, not verified (not run in CI)</td></tr>
-<tr><td>.NET (ASP.NET Core Razor / Blazor)</td><td>Tier 2</td><td>Razor Class Library (<code>wwwroot/wakuframe/</code>)</td><td>Starter, not verified (not run in CI)</td></tr>
-<tr><td>Elixir / Phoenix (LiveView)</td><td>Tier 2</td><td><code>priv/static/assets/wakuframe/</code> + <code>WakuframeHook</code></td><td>Starter, not verified (not run in CI)</td></tr>
-<tr><td>SSG (Hugo / Jekyll)</td><td>Tier 2</td><td>Copy <code>dist/</code> to <code>static/wakuframe/</code> or <code>assets/wakuframe/</code></td><td>Starter, not verified (not run in CI)</td></tr>
-<tr><td>Any Other Stack</td><td>Tier 3</td><td>Copy <code>dist/</code> into public webroot or load via GitHub jsDelivr</td><td>Stack-agnostic HTML/CSS/JS</td></tr>
+<tr><td><strong>CDN (jsDelivr via GitHub)</strong></td><td><code>cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.3/dist/...</code> (latest published tag)</td><td><a href="../../integrations/cdn/README.md">integrations/cdn/README.md</a></td></tr>
+<tr><td><strong>Release Download</strong></td><td>Download the archive from <a href="https://github.com/anggafartiteur/wakuframe/releases/tag/v0.6.3" target="_blank" rel="noopener noreferrer">GitHub Releases</a> and copy <code>dist/</code></td><td><a href="../../docs/quick-start/index.html">Quick Start</a></td></tr>
+<tr><td><strong>Plain HTML</strong></td><td>Copy <code>dist/wakuframe.min.css</code> and <code>dist/wakuframe.min.js</code> into your project folder</td><td><a href="../../integrations/plain-html/README.md">integrations/plain-html/README.md</a></td></tr>
+<tr><td><strong>Laravel (PHP)</strong></td><td>Copy <code>dist/</code> into <code>public/vendor/wakuframe/</code> or use <code>wakuframe-publish</code> (<code>Packagist</code> coming soon)</td><td><a href="../../integrations/php/laravel/README.md">integrations/php/laravel/README.md</a></td></tr>
+<tr><td><strong>Vite (JavaScript)</strong></td><td>Install <code>github:anggafartiteur/wakuframe#v0.6.3</code> or copy <code>dist/</code> (<code>npm</code> coming soon)</td><td><a href="../../integrations/node-frameworks/vite/README.md">integrations/node-frameworks/vite/README.md</a></td></tr>
+<tr><td><strong>Django (Python)</strong></td><td>Point <code>STATICFILES_DIRS</code> to <code>dist/</code> and run <code>collectstatic</code> (<code>PyPI</code> coming soon)</td><td><a href="../../integrations/python/README.md">integrations/python/README.md</a></td></tr>
     </tbody>
   </table>
 </div>
-<p>For raw Markdown reference files in the repository, see <a href="../../docs/INSTALLATION.md">docs/INSTALLATION.md</a> and <a href="../../tests/stacks/README.md">tests/stacks/README.md</a>.</p>
 <h2 id="what-is-inside-dist">What Is Inside <code>dist/</code> <a class="wk-doc-anchor" href="#what-is-inside-dist" aria-label="Link to section: What Is Inside dist/">#</a></h2>
 <p>Running <code>node scripts/build.mjs</code> compiles all source stylesheets and scripts into <code>dist/</code> and checks every output against <a href="../../budgets.json">budgets.json</a>:</p>
 <ul>
 <li><strong>Full bundles (informational ceiling):</strong> <code>dist/wakuframe.css</code>, <code>dist/wakuframe.min.css</code>, <code>dist/wakuframe.js</code>, <code>dist/wakuframe.min.js</code>.</li>
 <li><strong>ESM &amp; TypeScript:</strong> <code>dist/wakuframe.esm.js</code> and <code>dist/wakuframe.d.ts</code> for bundler workflows.</li>
 <li><strong>Core-only production base:</strong> <code>dist/wakuframe-core.css</code>, <code>dist/wakuframe-core.min.css</code>, <code>dist/wakuframe-core.js</code>, <code>dist/wakuframe-core.min.js</code>.</li>
-<li><strong>Standalone component CSS/JS:</strong> <code>dist/components/forms.min.css</code>, <code>dist/components/data-display.min.css</code>, <code>dist/components/feedback.min.css</code>, <code>dist/components/bottom-nav.min.css</code>, and individual JS modules (<code>config.js</code>, <code>icons.js</code>, <code>sidebar.js</code>, <code>dropdown.js</code>, <code>modal.js</code>, <code>tabs.js</code>, <code>toast.js</code>, <code>index.js</code>).</li>
-<li><strong>Compiled theme overrides:</strong> <code>dist/themes/default.min.css</code>, <code>dist/themes/dark.min.css</code>, <code>dist/themes/mint.min.css</code>.</li>
+<li><strong>Standalone component CSS/JS:</strong> <code>dist/components/forms.min.css</code>, <code>dist/components/data-display.min.css</code>, <code>dist/components/feedback.min.css</code>, <code>dist/components/bottom-nav.min.css</code>, <code>dist/components/theme-panel.min.css</code>, and individual JS modules (<code>config.js</code>, <code>icons.js</code>, <code>sidebar.js</code>, <code>dropdown.js</code>, <code>modal.js</code>, <code>tabs.js</code>, <code>toast.js</code>, <code>theme-init.js</code>, <code>theme.js</code>, <code>theme-panel.js</code>, <code>index.js</code>).</li>
+<li><strong>Compiled palettes &amp; themes:</strong> <code>dist/themes/palettes.min.css</code>, <code>dist/themes/pop.min.css</code>, <code>dist/themes/candy.min.css</code>, <code>dist/themes/acid.min.css</code>, and legacy <code>default.min.css</code>, <code>dark.min.css</code>, <code>mint.min.css</code>.</li>
 </ul>
-<h2 id="local-tarball-bundler-setup-pre-publish">Local Tarball &amp; Bundler Setup (Pre-Publish) <a class="wk-doc-anchor" href="#local-tarball-bundler-setup-pre-publish" aria-label="Link to section: Local Tarball &amp; Bundler Setup (Pre-Publish)">#</a></h2>
-<p>Until <code>wakuframe</code> is published to npm, generate a local tarball from a cloned repository:</p>
+<h2 id="vite-local-tarball-setup">Vite &amp; Local Tarball Setup <a class="wk-doc-anchor" href="#vite-local-tarball-setup" aria-label="Link to section: Vite &amp; Local Tarball Setup">#</a></h2>
+<p>Until <code>wakuframe</code> is published to npm, install directly from the GitHub tag (<code>github:anggafartiteur/wakuframe#v0.6.3</code>) or generate a local tarball from a cloned repository:</p>
 <div class="wk-code-block">
   <div class="wk-code-header">
     <span class="wk-code-title">SH</span>
@@ -322,10 +305,9 @@
   </div>
   <pre class="wk-code-pre"><code>git clone https://github.com/anggafartiteur/wakuframe.git
 cd wakuframe
-npm pack
-# Produces wakuframe-0.4.0.tgz</code></pre>
+npm pack</code></pre>
 </div>
-<p>In a Vite or TypeScript project consuming that tarball:</p>
+<p>In a Vite or TypeScript project:</p>
 <div class="wk-code-block">
   <div class="wk-code-header">
     <span class="wk-code-title">TS</span>
@@ -335,12 +317,12 @@ npm pack
   </div>
   <pre class="wk-code-pre"><code>import &quot;wakuframe/css/min&quot;;
 // Optional theme override:
-// import &quot;wakuframe/themes/dark.min.css&quot;;
+// import &quot;wakuframe/themes/palettes.min.css&quot;;
 
 import Wakuframe, { init, destroy, register, toast } from &quot;wakuframe&quot;;</code></pre>
 </div>
-<h2 id="php-laravel-codeigniter-notes">PHP / Laravel / CodeIgniter Notes <a class="wk-doc-anchor" href="#php-laravel-codeigniter-notes" aria-label="Link to section: PHP / Laravel / CodeIgniter Notes">#</a></h2>
-<p>The PHP adapter under <a href="../../integrations/php/README.md">integrations/php/README.md</a> provides <code>Wakuframe\Assets</code>, a <code>vendor/bin/wakuframe-publish</code> asset copier, Blade layout views, and CodeIgniter 4 helpers.</p>
+<h2 id="laravel-php-notes">Laravel (PHP) Notes <a class="wk-doc-anchor" href="#laravel-php-notes" aria-label="Link to section: Laravel (PHP) Notes">#</a></h2>
+<p>The PHP adapter under <a href="../../integrations/php/README.md">integrations/php/README.md</a> provides <code>Wakuframe\Assets</code>, a <code>vendor/bin/wakuframe-publish</code> asset copier, and Blade layout views.</p>
 <p>If you prefer zero Composer setup, copy <code>dist/*</code> into <code>public/assets/wakuframe/</code> and reference them with relative or base-path helper URLs:</p>
 <div class="wk-code-block">
   <div class="wk-code-header">
@@ -352,8 +334,10 @@ import Wakuframe, { init, destroy, register, toast } from &quot;wakuframe&quot;;
   <pre class="wk-code-pre"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/wakuframe/wakuframe.min.css&quot;&gt;
 &lt;script src=&quot;assets/wakuframe/wakuframe.min.js&quot; defer&gt;&lt;/script&gt;</code></pre>
 </div>
-<h2 id="tier-2-spa-lifecycle-starters">Tier 2 &amp; SPA Lifecycle Starters <a class="wk-doc-anchor" href="#tier-2-spa-lifecycle-starters" aria-label="Link to section: Tier 2 &amp; SPA Lifecycle Starters">#</a></h2>
-<p>All Tier 2 starters (<code>integrations/python/</code>, <code>integrations/rails/</code>, <code>integrations/go/</code>, <code>integrations/java-spring/</code>, <code>integrations/dotnet/</code>, <code>integrations/elixir-phoenix/</code>, <code>integrations/ssg-hugo-jekyll/</code>) and Node SPA wrappers (<code>integrations/node-frameworks/</code>) follow the same DOM lifecycle pattern when fragments swap without a full page reload:</p>
+<h2 id="django-python-notes">Django (Python) Notes <a class="wk-doc-anchor" href="#django-python-notes" aria-label="Link to section: Django (Python) Notes">#</a></h2>
+<p>Point <code>STATICFILES_DIRS</code> at your copied <code>dist/</code> folder, run <code>collectstatic</code>, and load the stylesheet and script with <code>{% static %}</code> in your base template. See <a href="../../integrations/python/README.md">integrations/python/README.md</a> for the template setup.</p>
+<h2 id="dynamic-fragment-lifecycle">Dynamic Fragment Lifecycle <a class="wk-doc-anchor" href="#dynamic-fragment-lifecycle" aria-label="Link to section: Dynamic Fragment Lifecycle">#</a></h2>
+<p>When your app replaces HTML fragments without a full page reload, call:</p>
 <div class="wk-code-block">
   <div class="wk-code-header">
     <span class="wk-code-title">JS</span>
@@ -393,13 +377,12 @@ window.Wakuframe.init(container);</code></pre>
 
       <footer class="wk-footer">
         <div class="wk-footer-inner">
-          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; MIT License</p>
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; Free and open source</p>
           <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
-            <a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a>
             <a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a>
-            <a class="wk-site-footer-link" href="../../LICENSE">MIT License</a>
+            <a class="wk-site-footer-link" href="../../LICENSE">License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span></span>
           </div>
         </div>
       </footer>

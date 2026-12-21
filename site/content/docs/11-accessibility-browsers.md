@@ -1,29 +1,22 @@
 ---
 title: Accessibility & Browsers
-description: Honest browser verification status, WCAG AA contrast verification, keyboard interaction matrix, touch targets, and gzip performance budgets.
+description: Browser support, WCAG AA contrast, keyboard interaction matrix, touch targets, and payload budgets.
 group: Reference
 order: 11
 slug: accessibility-browsers
 ---
 
-## Browser Verification Matrix
+## Browser support
 
-Wakuframe documents only what has actually been executed and observed in automated QA:
-
-| Engine / Browser | Status | Scope & Notes |
-| --- | --- | --- |
-| Chromium (Chrome / Edge engine) | **Verified (CI)** | Automated kit render & touch checks (`pages/*.html`) plus site renders, interactive widgets, and theme persistence/customizer checks across `320px`–`1440px` (`0` overflow, `0` failed requests). |
-| Firefox (Gecko engine) | **Verified (CI)** | Automated kit & site checks across `320px`–`1440px` including theme persistence, OS `prefers-color-scheme`, and customizer controls (`isMobile` option omitted on Firefox touch contexts; `hasTouch: true` active). |
-| WebKit (Safari engine) | **Verified (CI)** | Automated kit & site checks across `320px`–`1440px` including theme persistence, OS `prefers-color-scheme`, and outside-tap dismissal. |
-| Real phones (`Samsung Galaxy Flip 5`, `iPhone 17 Pro`) | **Checked (2 devices)** | Checked on `Samsung Galaxy Flip 5` and `iPhone 17 Pro` and worked; broader coverage across other phones, tablets, and OS versions remains unverified. See [docs/REAL-DEVICE-CHECKLIST.md]({{root}}docs/REAL-DEVICE-CHECKLIST.md). |
+Wakuframe is built for current versions of Chrome, Firefox, and Safari (WebKit-based browsers).
 
 For current scope limits, see [KNOWN-ISSUES.md]({{root}}KNOWN-ISSUES.md).
 
-## WCAG AA Contrast Verification (`>= 4.5:1`)
+## WCAG AA Contrast (`>= 4.5:1`)
 
-`scripts/qa.mjs` and `scripts/lib/color-matrix.mjs` programmatically verify WCAG AA contrast (`>= 4.5:1` for text/ink and `>= 3.0:1` for dark-mode borders and hard shadows) across legacy themes (`default`, `dark`, `mint`) and all `3` dual-mode palettes (`pop`, `candy`, `acid` x `light` / `dark` x `12` hues = `72` hue states + `36` default role states):
+`scripts/qa.mjs` and `scripts/lib/color-matrix.mjs` enforce WCAG AA contrast (`>= 4.5:1` for text/ink and `>= 3.0:1` for dark-mode borders and hard shadows) across legacy themes (`default`, `dark`, `mint`) and all `3` dual-mode palettes (`pop`, `candy`, `acid` x `light` / `dark` x `12` hues = `72` hue states + `36` default role states):
 
-| Suite / Palette | States Checked | Minimum Observed Text / Fill Ratio | Threshold |
+| Suite / Palette | States | Minimum Text / Fill Ratio | Threshold |
 | --- | --- | --- | --- |
 | Core (`tokens-semantic.css`) | 26 semantic pairs | `5.11:1` | `>= 4.5:1` |
 | `pop`, `candy`, `acid` Matrix (`light` & `dark`) | 72 hue states + 36 role states + 6 border/shadow sets | `5.11:1` on-fill, `5.01:1` ink, `3.85:1` dark shadow | `>= 4.5:1` (`>= 3.0:1` borders/shadows) |

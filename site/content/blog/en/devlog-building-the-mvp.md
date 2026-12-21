@@ -1,13 +1,13 @@
 ---
 title: "Devlog: Building the MVP Through v0.2.0"
 date: "2026-12-14"
-summary: "Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch fixes, 3 themes, and what still needs testing."
+summary: "Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, bundled icons, mobile touch fixes, and themes."
 tags: [devlog, mobile, story]
 lang: en
 slug: devlog-building-the-mvp
 ---
 
-This is the less polished behind-the-scenes story of getting Wakuframe through `v0.1.0` and `v0.2.0` — what worked, what broke in funny ways, and what I still have not tested yet. Everything here tracks back to [DECISIONS.md]({{root}}DECISIONS.md) and [KNOWN-ISSUES.md]({{root}}KNOWN-ISSUES.md).
+This is the less polished behind-the-scenes story of getting Wakuframe through `v0.1.0` and `v0.2.0` — what worked, what broke in funny ways, and what I am still smoothing out. Everything here tracks back to [DECISIONS.md]({{root}}DECISIONS.md) and [KNOWN-ISSUES.md]({{root}}KNOWN-ISSUES.md).
 
 ## Putting the core pieces together
 
@@ -33,20 +33,11 @@ Another fun surprise happened when publishing the static site from the `main` br
 
 Adding an empty `.nojekyll` file at the repository root told GitHub Pages to serve the prebuilt static HTML as-is instead of trying to parse template snippets inside documentation files. Simple fix once you spot it, mildly confusing for five minutes before that.
 
-## What is verified today
+## What is still rough
 
-- **Automated static & mocked-DOM checks:** Color token discipline, high-contrast checks across all 3 themes, HTML ID and link integrity across the 6 demo pages, and strict compressed size budgets (`<= 12 KB` CSS and `<= 8 KB` JS).
-- **Headless Chromium rendering:** All 6 demo pages (`pages/*.html`) and `integrations/plain-html/index.html` pass from `320px` to `1440px` with zero console errors and zero horizontal overflow, plus `375x812` touch checks.
-- **Packaging smoke checks:** Installing a packed tarball into a clean Vite project builds fine, and PHP CLI/`composer validate`/`php -l` checks pass.
+A few known edges are still open:
 
-More detail on browser and accessibility numbers lives in [Accessibility & Browsers]({{root}}docs/accessibility-browsers/index.html).
-
-## What is still rough or untested
-
-I would rather be blunt about the gaps than pretend everything is production-tested:
-
-- **Firefox and Safari/WebKit:** Those browser engines are not installed in the current build environment, so only Chromium has actually rendered these pages so far.
-- **Other backend runtimes:** Python, Rails, Go, Java, .NET, Elixir/Phoenix, and Hugo/Jekyll starters in `integrations/` have not been executed live here, and full Next.js, Nuxt, SvelteKit, Astro, Express, or Laravel/CodeIgniter servers were not booted end-to-end. Public npm, Packagist, and PyPI packages are also not published yet.
+- **Package registries:** Public npm, Packagist, and PyPI packages are not published yet.
 - **Known UI edges:** Pure-CSS tooltips do not auto-flip at viewport edges, `.wk-table-sort` gives you accessible sort buttons while leaving actual row sorting to your app or backend, and demo forms only simulate UI feedback without saving data.
 
 All of those boundaries stay tracked in [KNOWN-ISSUES.md]({{root}}KNOWN-ISSUES.md) as work continues toward `1.0`.

@@ -6,16 +6,16 @@
   <script src="../../dist/components/theme-init.min.js"></script>
   <meta name="wk-page-title" content="What Is Wakuframe and Why Build Another Admin UI Kit?">
   <title>What Is Wakuframe and Why Build Another Admin UI Kit? — Wakuframe</title>
-  <meta name="description" content="Why I built a lightweight neo-brutalist admin UI kit with plain HTML, CSS, and a little JavaScript — and what pre-1.0 means right now.">
+  <meta name="description" content="Why I built a lightweight neo-brutalist admin UI kit with plain HTML, CSS, and a little JavaScript.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/blog/what-is-wakuframe-and-why/">
   <meta property="og:title" content="What Is Wakuframe and Why Build Another Admin UI Kit? — Wakuframe">
-  <meta property="og:description" content="Why I built a lightweight neo-brutalist admin UI kit with plain HTML, CSS, and a little JavaScript — and what pre-1.0 means right now.">
+  <meta property="og:description" content="Why I built a lightweight neo-brutalist admin UI kit with plain HTML, CSS, and a little JavaScript.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/blog/what-is-wakuframe-and-why/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What Is Wakuframe and Why Build Another Admin UI Kit? — Wakuframe">
-  <meta name="twitter:description" content="Why I built a lightweight neo-brutalist admin UI kit with plain HTML, CSS, and a little JavaScript — and what pre-1.0 means right now.">
+  <meta name="twitter:description" content="Why I built a lightweight neo-brutalist admin UI kit with plain HTML, CSS, and a little JavaScript.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" type="application/rss+xml" title="Wakuframe Blog" href="../../blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
@@ -55,10 +55,9 @@
         </ul>
         <div class="wk-site-nav-mobile-links">
           <span class="wk-site-nav-mobile-links-label">Project Pages</span>
-          <a class="wk-site-nav-link" href="../../roadmap/index.html">Roadmap</a>
           <a class="wk-site-nav-link" href="../../about/index.html">About</a>
           <a class="wk-site-nav-link" href="../../CHANGELOG.md">Changelog</a>
-          <a class="wk-site-nav-link" href="../../LICENSE">MIT License</a>
+          <a class="wk-site-nav-link" href="../../LICENSE">License</a>
         </div>
         <div class="wk-site-nav-mobile-support">
           <a class="wk-btn wk-btn--primary wk-w-full" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">
@@ -97,7 +96,7 @@
             <span class="wk-badge wk-badge--outline">v0.6.3</span>
           </div>
           <h1>What Is Wakuframe and Why Build Another Admin UI Kit?</h1>
-          <p class="wk-site-lead">Why I built a lightweight neo-brutalist admin UI kit with plain HTML, CSS, and a little JavaScript — and what pre-1.0 means right now.</p>
+          <p class="wk-site-lead">Why I built a lightweight neo-brutalist admin UI kit with plain HTML, CSS, and a little JavaScript.</p>
           <div class="wk-blog-tags">
             <a class="wk-blog-tag" href="../../blog/tags/story/index.html">#story</a>
           <a class="wk-blog-tag" href="../../blog/tags/looks/index.html">#looks</a>
@@ -128,12 +127,12 @@
 <h2 id="why-the-neo-brutalist-look">Why the neo-brutalist look? <a class="wk-doc-anchor" href="#why-the-neo-brutalist-look" aria-label="Link to section: Why the neo-brutalist look?">#</a></h2>
 <p>Honestly, I also just like chunky borders. Beyond taste, though, neo-brutalist styling actually works great for dense admin screens.</p>
 <p>Thick borders, flat high-contrast surfaces, and hard offset shadows make it obvious where the navigation ends, where the filter bar sits, and which alert needs attention. You do not have to squint at faint grey lines on a slightly different grey background.</p>
-<p>Every color pair across the built-in <code>default</code>, <code>dark</code>, and <code>mint</code> themes is checked for high contrast, keyboard focus outlines stay loud and visible, and every class uses the <code>wk-</code> prefix so it does not clash with your existing CSS. The exact theme variables and layer setup live in the <a href="../../docs/tokens-theming/index.html">Tokens &amp; Theming docs</a>.</p>
+<p>Every color pair across the built-in <code>default</code>, <code>dark</code>, and <code>mint</code> themes aims for strong contrast, keyboard focus outlines stay loud and visible, and every class uses the <code>wk-</code> prefix so it does not clash with your existing CSS. The exact theme variables and layer setup live in the <a href="../../docs/tokens-theming/index.html">Tokens &amp; Theming docs</a>.</p>
 <h2 id="pre-1-0-status-and-honest-limits">Pre-1.0 status and honest limits <a class="wk-doc-anchor" href="#pre-1-0-status-and-honest-limits" aria-label="Link to section: Pre-1.0 status and honest limits">#</a></h2>
 <p>Wakuframe is still pre-1.0, so I want to be upfront about where things stand:</p>
 <ol>
 <li><strong>Things can still shift before <code>v1.0.0</code>:</strong> Class names, CSS variables, and JavaScript helpers are documented, but I am still polishing rough edges before locking <code>1.0.0</code>.</li>
-<li><strong>Testing has real boundaries:</strong> Headless Chromium renders (<code>320px</code> to <code>1440px</code>) and <code>375px</code> touch checks pass, along with <code>plain-html</code>, Vite tarball smoke builds, and PHP CLI checks. Firefox, Safari/WebKit, and server runtimes beyond Node and PHP have not been verified in this environment yet. You can read the full list in <a href="../../KNOWN-ISSUES.md">KNOWN-ISSUES.md</a>.</li>
+<li><strong>Known boundaries:</strong> You can read the current scope limits and known quirks in <a href="../../KNOWN-ISSUES.md">KNOWN-ISSUES.md</a>.</li>
 </ol>
 <p>If you want to poke around right now, open the <a href="../../demo/index.html">Live Demo Hub</a> or head to the <a href="../../docs/index.html">Documentation</a>.</p>
 
@@ -170,7 +169,7 @@
               <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.6.3</span></div>
             </div>
           </div>
-          <p class="wk-text-sm wk-text-muted">A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source under the MIT License.</p>
+          <p class="wk-text-sm wk-text-muted">A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source.</p>
         </div>
 
         <div>
@@ -180,7 +179,6 @@
             <li><a class="wk-site-footer-link" href="../../pages/showcase.html">Component Showcase</a></li>
             <li><a class="wk-site-footer-link" href="../../docs/index.html">Documentation</a></li>
             <li><a class="wk-site-footer-link" href="../../docs/installation/index.html">Installation Guide</a></li>
-            <li><a class="wk-site-footer-link" href="../../roadmap/index.html">Roadmap</a></li>
           </ul>
         </div>
 
@@ -199,17 +197,16 @@
           <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">Project</h2>
           <ul class="wk-site-footer-list">
             <li><a class="wk-site-footer-link" href="https://github.com/anggafartiteur/wakuframe" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-            <li><a class="wk-site-footer-link" href="../../KNOWN-ISSUES.md">Known Issues</a></li>
             <li><a class="wk-site-footer-link" href="../../CHANGELOG.md">Changelog</a></li>
-            <li><a class="wk-site-footer-link" href="../../LICENSE">MIT License</a></li>
+            <li><a class="wk-site-footer-link" href="../../LICENSE">License</a></li>
             <li><a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a></li>
           </ul>
         </div>
       </div>
 
       <div class="wk-site-footer-bottom">
-        <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; by Wakuteka &middot; MIT License</p>
-        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span> (pre-1.0)</p>
+        <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; by Wakuteka &middot; Free and open source</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span></p>
       </div>
     </div>
   </footer>

@@ -6,16 +6,16 @@
   <script src="../dist/components/theme-init.min.js"></script>
   <meta name="wk-page-title" content="Introduction">
   <title>Introduction — Wakuframe Docs</title>
-  <meta name="description" content="What Wakuframe is, why it exists, its pre-1.0 status, and its clean-room engineering guarantee.">
+  <meta name="description" content="What Wakuframe is, why it exists, and its pre-1.0 status.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/">
   <meta property="og:title" content="Introduction — Wakuframe Docs">
-  <meta property="og:description" content="What Wakuframe is, why it exists, its pre-1.0 status, and its clean-room engineering guarantee.">
+  <meta property="og:description" content="What Wakuframe is, why it exists, and its pre-1.0 status.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Introduction — Wakuframe Docs">
-  <meta name="twitter:description" content="What Wakuframe is, why it exists, its pre-1.0 status, and its clean-room engineering guarantee.">
+  <meta name="twitter:description" content="What Wakuframe is, why it exists, and its pre-1.0 status.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" type="application/rss+xml" title="Wakuframe Blog" href="../blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="../assets/site/favicon.svg">
@@ -191,12 +191,6 @@
               </a>
             </li>
             <li>
-              <a href="../roadmap/index.html" class="wk-nav-link">
-                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-clock"></use></svg>
-                <span class="wk-nav-text">Roadmap</span>
-              </a>
-            </li>
-            <li>
               <a href="../about/index.html" class="wk-nav-link">
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-info"></use></svg>
                 <span class="wk-nav-text">About</span>
@@ -266,7 +260,7 @@
               </ol>
             </nav>
             <h1 class="wk-page-title">Introduction</h1>
-            <p class="wk-page-subtitle">What Wakuframe is, why it exists, its pre-1.0 status, and its clean-room engineering guarantee.</p>
+            <p class="wk-page-subtitle">What Wakuframe is, why it exists, and its pre-1.0 status.</p>
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Getting Started</span>
@@ -283,38 +277,30 @@
 <li><strong>Works over <code>file://</code> and HTTP:</strong> Browser scripts ship as IIFE modules attaching to <code>window.Wakuframe</code>, and all 34 geometric icons are injected inline as an SVG <code>&lt;symbol&gt;</code> sprite with zero external network requests.</li>
 <li><strong>Explicit CSS <code>@layer</code> cascade:</strong> Predictable override order (<code>tokens, base, layout, components, utilities, overrides</code>) without <code>!important</code> specificity fights.</li>
 <li><strong>Two-tier design tokens:</strong> Raw <code>--wk-raw-*</code> palette/scale values and semantic <code>--wk-*</code> roles power built-in <code>default</code>, <code>dark</code>, and <code>mint</code> themes.</li>
-<li><strong>Mobile-first touch hardening:</strong> <code>&gt;= 44x44px</code> interactive touch targets (<code>--wk-touch-target</code>), <code>16px</code> mobile form inputs, safe-area inset support, and zero horizontal overflow verified in headless Chromium from <code>320px</code> to <code>1440px</code>.</li>
+<li><strong>Mobile-first touch hardening:</strong> <code>&gt;= 44x44px</code> interactive touch targets (<code>--wk-touch-target</code>), <code>16px</code> mobile form inputs, safe-area inset support, and responsive layouts from <code>320px</code> to <code>1440px</code>.</li>
 </ul>
 <h2 id="philosophy">Philosophy <a class="wk-doc-anchor" href="#philosophy" aria-label="Link to section: Philosophy">#</a></h2>
 <p>Most operational admin interfaces are built behind server-rendered backends (PHP, Python, Go, Ruby, Java, .NET) or as lightweight static tools. Wakuframe focuses on:</p>
 <ol>
 <li><strong>Copy-paste clarity:</strong> Semantic <code>wk-</code> HTML classes that read clearly in server templates (<code>Blade</code>, <code>Twig</code>, <code>Jinja2</code>, <code>ERB</code>, <code>Razor</code>, <code>HEEx</code>, <code>html/template</code>) or plain <code>.html</code> files.</li>
-<li><strong>Neo-brutalist contrast:</strong> Zero-radius borders (<code>--wk-radius: 0px</code>), solid <code>2px</code>/<code>3px</code> borders, hard-offset shadows (<code>--wk-shadow-sm</code> / <code>md</code> / <code>lg</code> without blur), and programmatically checked WCAG AA (<code>&gt;= 4.5:1</code>) color pairs.</li>
+<li><strong>Neo-brutalist contrast:</strong> Zero-radius borders (<code>--wk-radius: 0px</code>), solid <code>2px</code>/<code>3px</code> borders, hard-offset shadows (<code>--wk-shadow-sm</code> / <code>md</code> / <code>lg</code> without blur), and WCAG AA (<code>&gt;= 4.5:1</code>) color pairs.</li>
 <li><strong>Extend without editing core:</strong> Themes override semantic tokens under <code>@layer overrides</code>, custom components live in <code>@layer components</code>, and JavaScript extensions register through <code>Wakuframe.register()</code>.</li>
 </ol>
 <h2 id="pre-1-0-status">Pre-1.0 Status <a class="wk-doc-anchor" href="#pre-1-0-status" aria-label="Link to section: Pre-1.0 Status">#</a></h2>
 <blockquote>
 <p><strong>Pre-1.0 Notice (<code>v0.6.3</code>):</strong> Wakuframe is currently in active pre-1.0 development. Within the <code>0.6.x</code> series, class names, semantic tokens, and JavaScript hooks remain consistent, while breaking refinements may still occur before <code>v1.0.0</code>.</p>
 </blockquote>
-<p>Before deploying to production, review the verified testing scope and known boundaries:</p>
+<p>Public <code>npm</code>, <code>Packagist</code>, and <code>PyPI</code> registry releases are <strong>coming soon (not yet published)</strong>. Today, install via GitHub Releases (<code>v0.6.3</code>), the pinned jsDelivr GitHub path (<code>@v0.6.3</code>), or by copying <code>dist/</code>.</p>
+<h2 id="namespace-license">Namespace &amp; License <a class="wk-doc-anchor" href="#namespace-license" aria-label="Link to section: Namespace &amp; License">#</a></h2>
 <ul>
-<li><strong>Verified browser engines (CI automated):</strong> GitHub Actions CI verifies Chromium, Firefox, and WebKit across <code>320px</code>, <code>375px</code>, <code>414px</code>, <code>768px</code>, <code>1024px</code>, and <code>1440px</code> viewports plus <code>375x812</code> touch emulation (<code>39</code> kit checks and <code>278</code> site checks per engine).</li>
-<li><strong>Verified real stacks (CI automated):</strong> GitHub Actions CI runs end-to-end Chromium smoke checks across <strong>Laravel</strong>, <strong>Vite</strong>, <strong>Django</strong>, and <strong>Static</strong> (<code>v0.4.0</code> release zip over HTTP and <code>file://</code>). Remaining starters (<code>CodeIgniter 4</code>, <code>Next.js</code>, <code>Flask</code>, <code>FastAPI</code>, <code>Rails</code>, <code>Go</code>, <code>Java</code>, <code>.NET</code>, <code>Elixir</code>, <code>Hugo/Jekyll</code>) remain unverified.</li>
-<li><strong>Real mobile devices:</strong> Checked on real phones (<code>Samsung Galaxy Flip 5</code> and <code>iPhone 17 Pro</code>) and worked; broader coverage across other phones and OS versions remains unverified. See <a href="../docs/REAL-DEVICE-CHECKLIST.md">docs/REAL-DEVICE-CHECKLIST.md</a>.</li>
-<li><strong>Package registries:</strong> Public <code>npm</code>, <code>Packagist</code>, and <code>PyPI</code> registry releases are <strong>coming soon (not yet published)</strong>. Today, install via GitHub Releases (<code>v0.6.3</code>), the pinned jsDelivr GitHub path (<code>@v0.6.3</code>), or copying <code>dist/</code>.</li>
-</ul>
-<h2 id="clean-room-promise">Clean-Room Promise <a class="wk-doc-anchor" href="#clean-room-promise" aria-label="Link to section: Clean-Room Promise">#</a></h2>
-<p>Every stylesheet (<code>src/css/</code>), JavaScript module (<code>src/js/</code>), HTML template (<code>pages/</code>), and SVG icon (<code>src/js/icons.js</code>) is authored from scratch in a clean-room environment:</p>
-<ul>
-<li>Zero CSS, JavaScript, HTML markup, or class names are copied, pasted, or adapted from Tabler, Brutopia, Bootstrap, Tailwind, or external UI kits.</li>
 <li>All public identifiers use the <code>wk-</code>, <code>--wk-</code>, <code>data-wk-</code>, and <code>wk:*</code> namespaces.</li>
-<li>All 34 geometric <code>24x24</code> SVG icons are original project-owned symbols.</li>
+<li>All 34 geometric <code>24x24</code> SVG icons are bundled inline as project-owned symbols.</li>
 <li>Wakuframe is free and open-source under the MIT License.</li>
 </ul>
 <h2 id="next-steps">Next Steps <a class="wk-doc-anchor" href="#next-steps" aria-label="Link to section: Next Steps">#</a></h2>
 <ul>
 <li>Follow the <a href="../docs/quick-start/index.html">Quick Start</a> guide to run Wakuframe in a plain HTML file or via jsDelivr.</li>
-<li>Check the <a href="../docs/installation/index.html">Installation Matrix</a> for framework-specific starters and verification status.</li>
+<li>Check the <a href="../docs/installation/index.html">Installation Guide</a> for supported setup paths.</li>
 <li>Browse live interactive previews in <a href="../docs/components-forms/index.html">Forms &amp; Buttons</a>, <a href="../docs/components-data/index.html">Data Display</a>, and <a href="../docs/components-feedback/index.html">Feedback &amp; Overlays</a>.</li>
 </ul>
 
@@ -339,13 +325,12 @@
 
       <footer class="wk-footer">
         <div class="wk-footer-inner">
-          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; MIT License</p>
+          <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; Free and open source</p>
           <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-4">
-            <a class="wk-site-footer-link" href="../KNOWN-ISSUES.md">Known Issues</a>
             <a class="wk-site-footer-link" href="../CHANGELOG.md">Changelog</a>
-            <a class="wk-site-footer-link" href="../LICENSE">MIT License</a>
+            <a class="wk-site-footer-link" href="../LICENSE">License</a>
             <a class="wk-site-footer-link" href="../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span> (pre-1.0)</span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span></span>
           </div>
         </div>
       </footer>

@@ -6,24 +6,24 @@ Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runti
 
 ## Ecosystem Decision Matrix
 
-| Ecosystem | Tier | Recommended Install Method | Starter / Guide Link | Verification Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Plain HTML / Static (`file://`)** | Tier 1 | Download from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.6.3) (latest published tag `v0.6.3`) and copy `dist/wakuframe.min.css` + `dist/wakuframe.min.js` | [`integrations/plain-html/README.md`](../integrations/plain-html/README.md) · [`tests/stacks/static/`](../tests/stacks/static/README.md) | **Verified in CI** (`2026-12-15`, [run 49512719171](https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171)) — Verified release zip layout and rendered shell, form, table, drawer, modal, tabs, persisted dark theme switch, and dynamic fragment re-init over HTTP and `file://`. |
-| **CDN (jsDelivr via GitHub)** | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.3/dist/...` (latest published tag) with `sha384` SRI integrity | [`integrations/cdn/README.md`](../integrations/cdn/README.md) | **Verified starter & live HTTP 200** (`v0.6.3` CDN assets live; `cdn.jsdelivr.net/npm` coming soon) |
-| **npm (Package Manager)** | Tier 1 | **Coming soon** (not yet published to npm; local tarball and `github:anggafartiteur/wakuframe#v0.6.3` tested) | [`integrations/npm/README.md`](../integrations/npm/README.md) | **Verified via Vite CI smoke test** (`2026-12-15`, [run 49512719171](https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171)) & local `npm pack`; registry publish coming soon |
-| **Vite (Node / JS)** | Tier 1 | Install `github:anggafartiteur/wakuframe#v0.6.3` (npm coming soon), import `wakuframe/core.css` + components + theme | [`integrations/node-frameworks/vite/README.md`](../integrations/node-frameworks/vite/README.md) · [`tests/stacks/vite/`](../tests/stacks/vite/README.md) | **Verified in CI** (`2026-12-15`, [run 49512719171](https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171)) — Built production assets with `vite build`, and passed all interactive & dynamic fragment checks on `vite preview`. |
-| **Next.js, Nuxt, SvelteKit, Astro, Express** | Tier 1 | Copy `dist/` or install local tarball (`npm` coming soon) | [`integrations/node-frameworks/README.md`](../integrations/node-frameworks/README.md) | **Starter, not verified** (`Next.js` optional CI stretch skipped; starters not booted in CI) |
-| **PHP / Laravel** | Tier 1 | Copy `dist/` or use `wakuframe-publish` / Composer path repo (Packagist coming soon) | [`integrations/php/laravel/README.md`](../integrations/php/laravel/README.md) · [`tests/stacks/laravel/`](../tests/stacks/laravel/README.md) | **Verified in CI** (`2026-12-15`, [run 49512719171](https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171)) — Created a fresh Laravel app, published assets with `wakuframe-publish`, served Blade shell/form/table routes, and passed all interactive & re-init checks. |
-| **PHP / CodeIgniter 3 & 4** | Tier 1 | Copy `dist/` or use Composer path repo + CI view helper | [`integrations/php/codeigniter/README.md`](../integrations/php/codeigniter/README.md) | **Starter, not verified** (`CodeIgniter 4` optional CI stretch skipped; PHP CLI render verified only) |
-| **Python / Django** | Tier 2 | Point `STATICFILES_DIRS` to `dist/`, run `collectstatic`, or local `pip install` (`PyPI` coming soon) | [`integrations/python/README.md`](../integrations/python/README.md) · [`tests/stacks/django/`](../tests/stacks/django/README.md) | **Verified in CI** (`2026-12-15`, [run 49512719171](https://github.com/anggafartiteur/wakuframe/actions/runs/49512719171)) — Ran `collectstatic`, served Django shell/form/table templates, and passed all interactive & dynamic fragment checks. |
-| **Python (Flask / FastAPI)** | Tier 2 | Copy `dist/` into `static/wakuframe/` | [`integrations/python/README.md`](../integrations/python/README.md) | **Starter, not verified** (not run in CI) |
-| **Ruby on Rails** | Tier 2 | Propshaft / Sprockets / Importmap + `wakuframe_turbo.js` | [`integrations/rails/`](../integrations/rails/README.md) | **Starter, not verified** (not run in CI) |
-| **Go (`embed.FS` + `html/template`)** | Tier 2 | Copy `dist/` to `static/wakuframe/` + `//go:embed` | [`integrations/go/`](../integrations/go/README.md) | **Starter, not verified** (not run in CI) |
-| **Java / Spring Boot (Thymeleaf)** | Tier 2 | `static/wakuframe/` or WebJar `META-INF/resources` | [`integrations/java-spring/`](../integrations/java-spring/README.md) | **Starter, not verified** (not run in CI) |
-| **.NET (ASP.NET Core Razor / Blazor)** | Tier 2 | Razor Class Library (`wwwroot/wakuframe/`) + `_WakuframeLayout.cshtml` | [`integrations/dotnet/`](../integrations/dotnet/README.md) | **Starter, not verified** (not run in CI) |
-| **Elixir / Phoenix (LiveView)** | Tier 2 | `priv/static/assets/wakuframe/` + `WakuframeHook` | [`integrations/elixir-phoenix/`](../integrations/elixir-phoenix/README.md) | **Starter, not verified** (not run in CI) |
-| **SSG (Hugo / Jekyll)** | Tier 2 | Copy `dist/` to `static/wakuframe/` or `assets/wakuframe/` | [`integrations/ssg-hugo-jekyll/`](../integrations/ssg-hugo-jekyll/README.md) | **Starter, not verified** (not run in CI) |
-| **Any Other Stack** (Rust, Perl, ColdFusion, etc.) | Tier 3 | Copy `dist/` into public webroot or load via CDN | [Tier 3 Universal Fallback](#tier-3-any-other-stack) + [`docs/EXTENDING.md`](EXTENDING.md) | Stack-agnostic HTML/CSS/JS |
+| Ecosystem | Tier | Recommended Install Method | Starter / Guide Link |
+| :--- | :--- | :--- | :--- |
+| **Plain HTML / Static (`file://`)** | Tier 1 | Download from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.6.3) (latest published tag `v0.6.3`) and copy `dist/wakuframe.min.css` + `dist/wakuframe.min.js` | [`integrations/plain-html/README.md`](../integrations/plain-html/README.md) · [`tests/stacks/static/`](../tests/stacks/static/README.md) |
+| **CDN (jsDelivr via GitHub)** | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.6.3/dist/...` (latest published tag) with `sha384` SRI integrity | [`integrations/cdn/README.md`](../integrations/cdn/README.md) |
+| **npm (Package Manager)** | Tier 1 | **Coming soon** (not yet published to npm; local tarball and `github:anggafartiteur/wakuframe#v0.6.3` available) | [`integrations/npm/README.md`](../integrations/npm/README.md) |
+| **Vite (Node / JS)** | Tier 1 | Install `github:anggafartiteur/wakuframe#v0.6.3` (npm coming soon), import `wakuframe/core.css` + components + theme | [`integrations/node-frameworks/vite/README.md`](../integrations/node-frameworks/vite/README.md) · [`tests/stacks/vite/`](../tests/stacks/vite/README.md) |
+| **Next.js, Nuxt, SvelteKit, Astro, Express** | Tier 1 | Copy `dist/` or install local tarball (`npm` coming soon) | [`integrations/node-frameworks/README.md`](../integrations/node-frameworks/README.md) |
+| **PHP / Laravel** | Tier 1 | Copy `dist/` or use `wakuframe-publish` / Composer path repo (Packagist coming soon) | [`integrations/php/laravel/README.md`](../integrations/php/laravel/README.md) · [`tests/stacks/laravel/`](../tests/stacks/laravel/README.md) |
+| **PHP / CodeIgniter 3 & 4** | Tier 1 | Copy `dist/` or use Composer path repo + CI view helper | [`integrations/php/codeigniter/README.md`](../integrations/php/codeigniter/README.md) |
+| **Python / Django** | Tier 2 | Point `STATICFILES_DIRS` to `dist/`, run `collectstatic`, or local `pip install` (`PyPI` coming soon) | [`integrations/python/README.md`](../integrations/python/README.md) · [`tests/stacks/django/`](../tests/stacks/django/README.md) |
+| **Python (Flask / FastAPI)** | Tier 2 | Copy `dist/` into `static/wakuframe/` | [`integrations/python/README.md`](../integrations/python/README.md) |
+| **Ruby on Rails** | Tier 2 | Propshaft / Sprockets / Importmap + `wakuframe_turbo.js` | [`integrations/rails/`](../integrations/rails/README.md) |
+| **Go (`embed.FS` + `html/template`)** | Tier 2 | Copy `dist/` to `static/wakuframe/` + `//go:embed` | [`integrations/go/`](../integrations/go/README.md) |
+| **Java / Spring Boot (Thymeleaf)** | Tier 2 | `static/wakuframe/` or WebJar `META-INF/resources` | [`integrations/java-spring/`](../integrations/java-spring/README.md) |
+| **.NET (ASP.NET Core Razor / Blazor)** | Tier 2 | Razor Class Library (`wwwroot/wakuframe/`) + `_WakuframeLayout.cshtml` | [`integrations/dotnet/`](../integrations/dotnet/README.md) |
+| **Elixir / Phoenix (LiveView)** | Tier 2 | `priv/static/assets/wakuframe/` + `WakuframeHook` | [`integrations/elixir-phoenix/`](../integrations/elixir-phoenix/README.md) |
+| **SSG (Hugo / Jekyll)** | Tier 2 | Copy `dist/` to `static/wakuframe/` or `assets/wakuframe/` | [`integrations/ssg-hugo-jekyll/`](../integrations/ssg-hugo-jekyll/README.md) |
+| **Any Other Stack** (Rust, Perl, ColdFusion, etc.) | Tier 3 | Copy `dist/` into public webroot or load via CDN | [Tier 3 Universal Fallback](#tier-3-any-other-stack) + [`docs/EXTENDING.md`](EXTENDING.md) |
 
 ---
 
@@ -117,8 +117,6 @@ See [`integrations/node-frameworks/README.md`](../integrations/node-frameworks/R
 ---
 
 ## Tier 2 Integration Starters
-
-> All Tier 2 starters are **Not verified (runtime unavailable in build environment)** — run each ecosystem's build/test command in its native runtime before shipping to production.
 
 - **Python (Django / Flask / FastAPI):** [`integrations/python/README.md`](../integrations/python/README.md) — PEP 621 `pyproject.toml`, `get_static_dir()`, Django `wakuframe_tags`, Flask/FastAPI Jinja2 factories, `htmx`/`Turbo` hooks.
 - **Ruby on Rails:** [`integrations/rails/README.md`](../integrations/rails/README.md) — Propshaft/Sprockets/Importmap setup, `wakuframe.html.erb`, `wakuframe_turbo.js` (`turbo:load`, `turbo:frame-load`, `turbo:before-cache`).

@@ -55,10 +55,9 @@
         </ul>
         <div class="wk-site-nav-mobile-links">
           <span class="wk-site-nav-mobile-links-label">Project Pages</span>
-          <a class="wk-site-nav-link" href="roadmap/index.html">Roadmap</a>
           <a class="wk-site-nav-link" href="about/index.html">About</a>
           <a class="wk-site-nav-link" href="CHANGELOG.md">Changelog</a>
-          <a class="wk-site-nav-link" href="LICENSE">MIT License</a>
+          <a class="wk-site-nav-link" href="LICENSE">License</a>
         </div>
         <div class="wk-site-nav-mobile-support">
           <a class="wk-btn wk-btn--primary wk-w-full" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">
@@ -85,7 +84,7 @@
       <div class="wk-container">
         <div class="wk-hero-grid">
           <div class="wk-hero-copy">
-            <span class="wk-site-kicker">Pre-1.0 (v0.6.3) · Free &amp; Open Source</span>
+            <a class="wk-site-kicker" href="docs/changelog-versioning/index.html">v0.6.3 · Updated Dec 21, 2026</a>
             <h1 class="wk-hero-title">Bold, high-contrast neo-brutalist admin UI ready to drop in.</h1>
             <p class="wk-hero-desc">Built with plain HTML, CSS, and JavaScript — thick ink borders, flat color blocks, and ready-made layouts, forms, and tables for any backend or static page.</p>
             <div class="wk-hero-actions">
@@ -270,7 +269,7 @@
     <span class="wk-alert-icon" aria-hidden="true"><svg class="wk-icon"><use href="#wk-icon-info"></use></svg></span>
     <div class="wk-alert-body">
       <h3 class="wk-alert-title">Update available</h3>
-      <p class="wk-alert-desc">A newer pre-1.0 build is ready to test.</p>
+      <p class="wk-alert-desc">A newer build is ready to try.</p>
     </div>
   </div>
   <div class="wk-alert wk-alert--success" role="status">
@@ -381,7 +380,7 @@
               <span class="wk-badge wk-badge--outline">Backend Friendly</span>
             </header>
             <div class="wk-card-body">
-              <p>Link two static files in your PHP (Laravel, CodeIgniter), Python (Django, Flask, FastAPI), Go, Rails, Java, or .NET templates and start building.</p>
+              <p>Link two static files in any backend template or plain HTML page and start building.</p>
             </div>
           </article>
           <article class="wk-card">
@@ -411,7 +410,7 @@
         <div class="wk-site-section-head">
           <span class="wk-site-kicker">03 · Get started</span>
           <h2>Ways to add Wakuframe today</h2>
-          <p class="wk-site-lead">Use the full download to get started quickly, or load core plus only the pieces you need in production. Pick a working option below (v0.6.3 release).</p>
+          <p class="wk-site-lead">Use the full download to get started quickly, or load core plus only the pieces you need in production. Pick an option below (v0.6.3 release).</p>
         </div>
 
         <div class="wk-grid wk-grid-cols-2 wk-gap-6 wk-mb-6">
@@ -488,7 +487,7 @@
           <article class="wk-card">
             <header class="wk-card-header">
               <h3 class="wk-card-title">Package Registry Status (Not Yet Published)</h3>
-              <span class="wk-badge wk-badge--warning">Pre-1.0</span>
+              <span class="wk-badge wk-badge--warning">Coming Soon</span>
             </header>
             <div class="wk-card-body">
               <p class="wk-mb-3">Do not run registry install commands yet — the following packages are coming soon and not yet published:</p>
@@ -503,66 +502,12 @@
       </div>
     </section>
 
-    <section class="wk-site-section" id="accessibility">
+    <section class="wk-site-section" id="themes">
       <div class="wk-container">
         <div class="wk-site-section-head">
-          <span class="wk-site-kicker">04 · Mobile &amp; accessibility</span>
-          <h2>Checked in Chrome, Firefox, and Safari engine — honest about limits</h2>
-          <p class="wk-site-lead">Controls stay easy to tap on phones, tables collapse neatly on narrow screens, and text contrast stays readable across all three themes.</p>
-        </div>
-
-        <div class="wk-grid wk-grid-cols-2 wk-gap-6">
-          <article class="wk-card">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">Checked in 3 browser engines</h3>
-              <span class="wk-badge wk-badge--success">Chrome · Firefox · WebKit</span>
-            </header>
-            <div class="wk-card-body">
-              <ul class="wk-site-list">
-                <li>Checked automatically in Chrome, Firefox, and Safari’s engine (WebKit) with zero sideways scrolling from 320px phones to wide desktops.</li>
-                <li>Comfortable tap targets, 16px mobile inputs, drawer navigation, dropdowns, and tooltips verified in all three engines.</li>
-                <li>Clear keyboard focus rings and high-contrast colors checked across all three themes.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="wk-card wk-card--accent">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">Checked on 2 real phones; broader coverage unverified</h3>
-              <span class="wk-badge wk-badge--warning">Scope</span>
-            </header>
-            <div class="wk-card-body">
-              <p class="wk-mb-4">Checked on real phones (Samsung Galaxy Flip 5 and iPhone 17 Pro) and worked; other phone models and OS versions remain untested.</p>
-              <div class="wk-flex wk-flex-wrap wk-gap-3">
-                <a class="wk-btn wk-btn--secondary" href="KNOWN-ISSUES.md">Read Known Issues</a>
-                <a class="wk-btn wk-btn--secondary" href="docs/REAL-DEVICE-CHECKLIST.md">Real-Device Checklist</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <details class="wk-tech-details">
-          <summary>Technical details</summary>
-          <div class="wk-tech-details-body">
-            <ul class="wk-site-list">
-              <li>Automated CI checks run scripts/qa.mjs, scripts/qa-render.mjs, and scripts/qa-site.mjs across Chromium, Firefox, and WebKit at 320px, 375px, 414px, 768px, 1024px, and 1440px.</li>
-              <li>Live CI stack smoke suite verifies Laravel, Vite, Django, and Static (HTTP &amp; file://) including dynamic fragment re-initialization.</li>
-              <li>Programmatic WCAG AA contrast &gt;= 4.5:1 verified across default, dark, and mint themes; hardware check notes (Samsung Galaxy Flip 5 and iPhone 17 Pro) and engine details live in KNOWN-ISSUES.md.</li>
-            </ul>
-            <div>
-              <a class="wk-btn wk-btn--sm wk-btn--secondary" href="docs/accessibility-browsers/index.html">Read accessibility &amp; browser docs</a>
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section class="wk-site-section wk-site-section--subtle" id="themes">
-      <div class="wk-container">
-        <div class="wk-site-section-head">
-          <span class="wk-site-kicker">05 · Make it yours</span>
+          <span class="wk-site-kicker">04 · Make it yours</span>
           <h2>Match the colors to your project</h2>
-          <p class="wk-site-lead">Pick from 3 palettes in light or dark mode, choose main and secondary colors, and see every change right across the site and demo pages.</p>
+          <p class="wk-site-lead">Pick from built-in palettes in light or dark mode, choose main and secondary colors, and see every change right across the site and demo pages.</p>
         </div>
 
         <div class="wk-mb-6">
@@ -595,60 +540,15 @@
       </div>
     </section>
 
-    <section class="wk-site-section" id="roadmap">
-      <div class="wk-container">
-        <div class="wk-site-section-head">
-          <span class="wk-site-kicker">06 · Status &amp; roadmap</span>
-          <h2>Pre-1.0 status and upcoming milestones</h2>
-          <p class="wk-site-lead">Wakuframe is currently at v0.6.3 (pre-1.0). Class names, theme variables, and JavaScript helpers may still change before v1.0.0.</p>
-        </div>
-
-        <div class="wk-grid wk-grid-cols-3 wk-gap-5 wk-mb-6">
-          <article class="wk-card">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">3 color palettes, light/dark modes &amp; live customizer</h3>
-              <span class="wk-badge wk-badge--primary">Done · v0.6.0</span>
-            </header>
-            <div class="wk-card-body">
-              <p>Pop Classic, Candy Pastel, and Acid Mono palettes with light, dark, and system switching.</p>
-            </div>
-          </article>
-          <article class="wk-card">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">11-step scales, custom palettes, RTL &amp; site-wide picker</h3>
-              <span class="wk-badge wk-badge--primary">Done · v0.6.1</span>
-            </header>
-            <div class="wk-card-body">
-              <p>Single-source palette JSON, custom palette tool, right-to-left support, and a floating picker on every page.</p>
-            </div>
-          </article>
-          <article class="wk-card">
-            <header class="wk-card-header">
-              <h3 class="wk-card-title">Grouped component demos, custom fonts &amp; corner rounding</h3>
-              <span class="wk-badge wk-badge--primary">Next · v0.6.2–0.7.0</span>
-            </header>
-            <div class="wk-card-body">
-              <p>Clean group-by-group component pages plus font family and corner radius choices across the kit.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="wk-flex wk-flex-wrap wk-gap-3">
-          <a class="wk-btn wk-btn--primary" href="roadmap/index.html">View Full Roadmap</a>
-          <a class="wk-btn wk-btn--secondary" href="CHANGELOG.md">Read CHANGELOG.md</a>
-        </div>
-      </div>
-    </section>
-
     <section class="wk-site-section wk-site-section--subtle" id="support">
       <div class="wk-container">
         <div class="wk-support-box">
           <div class="wk-support-grid">
             <div class="wk-flex wk-flex-col wk-gap-3">
-              <span class="wk-site-kicker">07 · Support the project</span>
+              <span class="wk-site-kicker">05 · Support the project</span>
               <h2>Help keep Wakuframe free and open source</h2>
-              <p>Wakuframe is free and open source. If it saves you time building internal tools or admin panels, a voluntary tip on Trakteer helps fund development time, real-device testing, and clearer guides.</p>
-              <p class="wk-text-sm wk-text-muted">No tracking widgets or third-party scripts — just a plain link to Trakteer. Free and open source under the MIT License.</p>
+              <p>Wakuframe is free and open source. If it saves you time building internal tools or admin panels, a voluntary tip on Trakteer helps fund development time, device polish, and clearer guides.</p>
+              <p class="wk-text-sm wk-text-muted">No tracking widgets or third-party scripts — just a plain link to Trakteer. Free and open source.</p>
             </div>
             <div class="wk-flex wk-flex-col wk-items-start wk-gap-3">
               <a class="wk-btn wk-btn--lg wk-btn--primary" href="https://trakteer.id/anggafartiteur" target="_blank" rel="noopener noreferrer">
@@ -676,7 +576,7 @@
               <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.6.3</span></div>
             </div>
           </div>
-          <p class="wk-text-sm wk-text-muted">A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source under the MIT License.</p>
+          <p class="wk-text-sm wk-text-muted">A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source.</p>
         </div>
 
         <div>
@@ -686,7 +586,6 @@
             <li><a class="wk-site-footer-link" href="pages/showcase.html">Component Showcase</a></li>
             <li><a class="wk-site-footer-link" href="docs/index.html">Documentation</a></li>
             <li><a class="wk-site-footer-link" href="docs/installation/index.html">Installation Guide</a></li>
-            <li><a class="wk-site-footer-link" href="roadmap/index.html">Roadmap</a></li>
           </ul>
         </div>
 
@@ -705,17 +604,16 @@
           <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">Project</h2>
           <ul class="wk-site-footer-list">
             <li><a class="wk-site-footer-link" href="https://github.com/anggafartiteur/wakuframe" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-            <li><a class="wk-site-footer-link" href="KNOWN-ISSUES.md">Known Issues</a></li>
             <li><a class="wk-site-footer-link" href="CHANGELOG.md">Changelog</a></li>
-            <li><a class="wk-site-footer-link" href="LICENSE">MIT License</a></li>
+            <li><a class="wk-site-footer-link" href="LICENSE">License</a></li>
             <li><a class="wk-site-footer-link" href="THIRD-PARTY-NOTICES.md">Third-Party Notices</a></li>
           </ul>
         </div>
       </div>
 
       <div class="wk-site-footer-bottom">
-        <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; by Wakuteka &middot; MIT License</p>
-        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span> (pre-1.0)</p>
+        <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; by Wakuteka &middot; Free and open source</p>
+        <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.3</span></p>
       </div>
     </div>
   </footer>

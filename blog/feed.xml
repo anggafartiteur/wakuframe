@@ -3,16 +3,16 @@
   <channel>
     <title>Wakuframe Blog</title>
     <link>https://anggafartiteur.github.io/wakuframe/blog/</link>
-    <description>Notes and devlogs I write while building Wakuframe — a free, open-source admin UI kit (still pre-1.0, v0.6.3).</description>
+    <description>Notes and devlogs I write while building Wakuframe — a free, open-source admin UI kit (v0.6.3).</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 03:42:44 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 03:50:39 GMT</lastBuildDate>
     <atom:link href="https://anggafartiteur.github.io/wakuframe/blog/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Devlog: Building the MVP Through v0.2.0</title>
       <link>https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/</link>
       <guid isPermaLink="true">https://anggafartiteur.github.io/wakuframe/blog/devlog-building-the-mvp/</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, 34 icons, mobile touch fixes, 3 themes, and what still needs testing.</description>
+      <description>Notes from building Wakuframe v0.1.0 and v0.2.0 — responsive layout, bundled icons, mobile touch fixes, and themes.</description>
       <category>devlog</category>
       <category>mobile</category>
       <category>story</category>
@@ -22,7 +22,7 @@
       <link>https://anggafartiteur.github.io/wakuframe/blog/what-is-wakuframe-and-why/</link>
       <guid isPermaLink="true">https://anggafartiteur.github.io/wakuframe/blog/what-is-wakuframe-and-why/</guid>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Why I built a lightweight neo-brutalist admin UI kit with plain HTML, CSS, and a little JavaScript — and what pre-1.0 means right now.</description>
+      <description>Why I built a lightweight neo-brutalist admin UI kit with plain HTML, CSS, and a little JavaScript.</description>
       <category>story</category>
       <category>looks</category>
       <category>release</category>

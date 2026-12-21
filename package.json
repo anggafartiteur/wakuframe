@@ -1,7 +1,7 @@
 {
   "name": "wakuframe",
   "version": "0.6.3",
-  "description": "Clean-room neo-brutalist admin UI kit in plain HTML, CSS custom properties, and vanilla JS.",
+  "description": "Neo-brutalist admin UI kit in plain HTML, CSS custom properties, and vanilla JS.",
   "type": "module",
   "license": "MIT",
   "main": "./dist/wakuframe.js",
