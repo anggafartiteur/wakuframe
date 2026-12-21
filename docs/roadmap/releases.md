@@ -48,7 +48,7 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 - **Done when:** Color snapshot matches `0.6.0`, custom-palette warnings never exit non-zero, `theme-panel` works across pages and `375px` touch without overlap, physical CSS scan + RTL Playwright pass across all 3 engines, and size budgets pass CI.
 - **Risks:** Breaking `--wk-color-*` names before `0.8.0` publish or breaking existing users of `default`/`dark`/`mint`; preserve token aliases and legacy theme files cleanly.
 
-### 0.6.2 — Structured Manifest-Driven Live Component Demo *(Planned)*
+### 0.6.2 — Structured Manifest-Driven Live Component Demo *(Ready to tag)*
 - **Goal:** Replace the single long showcase with one page per component and entry driven from a single `components.json` manifest with an enforced build-time coverage gate.
 - **Scope:**
   - Single `components.json` manifest owning every component's id, name, group, one-line description, CSS classes, single-source preview/code HTML variants, states, `needsJs` flag & init note, accessibility note, mobile note, and status
