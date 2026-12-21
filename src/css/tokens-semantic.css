@@ -17,9 +17,9 @@
     --wk-role-success-on-fill: var(--wk-hue-green-on-fill);
     --wk-role-success-ink: var(--wk-hue-green-ink);
 
-    --wk-role-warning-fill: var(--wk-hue-yellow-fill);
-    --wk-role-warning-on-fill: var(--wk-hue-yellow-on-fill);
-    --wk-role-warning-ink: var(--wk-hue-yellow-ink);
+    --wk-role-warning-fill: var(--wk-hue-orange-fill);
+    --wk-role-warning-on-fill: var(--wk-hue-orange-on-fill);
+    --wk-role-warning-ink: var(--wk-hue-orange-ink);
 
     --wk-role-danger-fill: var(--wk-hue-red-fill);
     --wk-role-danger-on-fill: var(--wk-hue-red-on-fill);

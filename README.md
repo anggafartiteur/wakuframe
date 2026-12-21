@@ -1,6 +1,6 @@
 # Wakuframe
 
-**Wakuframe** (`v0.6.5`) is a zero-dependency **neo-brutalist admin UI kit** built with plain semantic HTML, `@layer`-ordered CSS custom properties, and progressive IIFE/ESM JavaScript. It works directly from local files, behind any server-rendered backend, or inside modern bundlers like Vite.
+**Wakuframe** (`v0.6.6`) is a zero-dependency **neo-brutalist admin UI kit** built with plain semantic HTML, `@layer`-ordered CSS custom properties, and progressive IIFE/ESM JavaScript. It works directly from local files, behind any server-rendered backend, or inside modern bundlers like Vite.
 
 - **Crisp Neo-Brutalist Visuals & Dual-Mode Palettes:** `2px`/`3px` ink borders, `0px` corners, hard-offset shadows, JSON-driven OKLCH color scales + `scripts/palette.mjs` custom palette builder, and Light/Dark/System palettes (`Pop Classic`, `Candy Pastel`, `Acid Mono`) plus legacy `default`, `dark`, and `mint` themes.
 - **Modular Layout & Mobile Support:** Responsive sidebar shell, comfortable touch targets, `16px` mobile inputs, right-to-left (`dir="rtl"`) logical layout, and standalone starter layouts under `integrations/`.

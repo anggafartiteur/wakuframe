@@ -445,8 +445,8 @@ function checkWcagContrast() {
       : matrix.failures.slice(0, 5).join('; ')
   );
 
-  // [4c] Snapshot parity vs v0.6.0 + 11-step scales + custom palette CLI tests
-  const snapshot = JSON.parse(readUtf8('tests/snapshots/v0.6.0-colors.json'));
+  // [4c] Snapshot parity vs v0.6.6 + 11-step scales + custom palette CLI tests
+  const snapshot = JSON.parse(readUtf8('tests/snapshots/v0.6.6-colors.json'));
   const snapDiffs = [];
   for (const s of snapshot.surfaces) {
     const cur = matrix.surfaceChecks.find((x) => x.palette === s.palette && x.mode === s.mode);
@@ -468,9 +468,9 @@ function checkWcagContrast() {
   }
   assert(
     snapDiffs.length === 0,
-    'Color snapshot v0.6.0',
+    'Color snapshot v0.6.6',
     snapDiffs.length === 0
-      ? 'All shipped surfaces, 72 hue states, and 36 role states match tests/snapshots/v0.6.0-colors.json 100%'
+      ? 'All shipped surfaces, 72 hue states, and 36 role states match tests/snapshots/v0.6.6-colors.json 100%'
       : `Snapshot mismatch: ${snapDiffs.slice(0, 5).join('; ')}`
   );
 
