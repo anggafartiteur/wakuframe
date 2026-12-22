@@ -188,6 +188,23 @@
   display: inline-flex;
 }
 
+.wk-site-kofi {
+  display: inline-flex;
+  align-items: center;
+}
+
+.wk-site-kofi a {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.wk-site-kofi img {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
 .wk-site-menu-btn {
   display: none;
   align-items: center;
@@ -798,23 +815,6 @@
   gap: var(--wk-space-3);
   font-size: var(--wk-text-sm);
   color: var(--wk-color-ink-muted);
-}
-
-.wk-site-kofi {
-  display: inline-flex;
-  align-items: center;
-}
-
-.wk-site-kofi a {
-  display: inline-flex;
-  align-items: center;
-  line-height: 0;
-}
-
-.wk-site-kofi img {
-  display: block;
-  height: 36px;
-  width: auto;
 }
 
 /* === List Spacing Helper for Site Cards === */
