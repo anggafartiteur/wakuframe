@@ -15,7 +15,7 @@ const KOFI_URL = 'https://ko-fi.com/W8M52CTRUB';
 const TRAKTEER_URL = 'https://trakteer.id/anggafartiteur';
 const KOFI_FOOTER_HTML = '<span class="wk-site-kofi"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>';
 const KOFI_HEADER_HTML = '<span class="wk-site-kofi wk-site-header-support"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>';
-const PUBLISHED_TAG = 'v0.6.5';
+const PUBLISHED_TAG = 'v0.6.6';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(ROOT_DIR, relPath), 'utf8'));
