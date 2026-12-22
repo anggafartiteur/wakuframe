@@ -82,15 +82,13 @@ const AVOIDED_TERM_PATTERNS = [
   { name: 'no tracking', regex: /no tracking/i },
   { name: 'no cookies', regex: /no cookies/i },
   { name: 'third-party scripts', regex: /third-party scripts/i },
-  { name: 'trakteer', regex: /trakteer/i },
   { name: 'numeric asset count', regex: /\b\d+\s+(?:starter\s+|demo\s+|built-in\s+|color\s+|semantic\s+|named\s+|geometric\s+|svg\s+|inline\s+)*?(?:components?|pages?|themes?|palettes?|icons?|hues?|colors?)\b/i }
 ];
 
 const GLOBAL_REMOVED_TERM_PATTERNS = [
   { name: 'no tracking', regex: /no tracking/i },
   { name: 'no cookies', regex: /no cookies/i },
-  { name: 'third-party scripts', regex: /third-party scripts/i },
-  { name: 'trakteer', regex: /trakteer/i }
+  { name: 'third-party scripts', regex: /third-party scripts/i }
 ];
 
 const RETIRED_BLOG_TAGS = {
@@ -701,7 +699,8 @@ function runStaticChecks() {
       auditAvoidedTermsForPage(rel, html);
     }
 
-    // Global scan for removed claims & Trakteer across all generated pages (except historical changelog)
+    // Global scan for removed claims across all generated pages (except historical changelog),
+    // and ensure Trakteer appears only inside <footer> (optional second-choice support link).
     if (rel !== 'docs/changelog-versioning/index.html') {
       const strippedGlobal = stripTechDetailsAndScripts(html);
       const textGlobal = decodeBasicEntities(strippedGlobal.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
@@ -709,7 +708,13 @@ function runStaticChecks() {
       assert(
         rawUrlHits.length === 0,
         'Removed terms scan',
-        rawUrlHits.length === 0 ? `${rel} has 0 removed terms/trakteer refs` : `${rel} contains removed term(s): ${rawUrlHits.join(', ')}`
+        rawUrlHits.length === 0 ? `${rel} has 0 removed terms` : `${rel} contains removed term(s): ${rawUrlHits.join(', ')}`
+      );
+      const outsideFooter = strippedGlobal.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi, '');
+      assert(
+        !/trakteer/i.test(outsideFooter),
+        'Trakteer footer-only',
+        !/trakteer/i.test(outsideFooter) ? `${rel} has 0 Trakteer refs outside <footer>` : `${rel} mentions Trakteer outside <footer>`
       );
     }
 
