@@ -19,7 +19,7 @@ Wakuframe follows Semantic Versioning (`0.MINOR.PATCH` while pre-1.0) and [Keep 
 ### `v0.6.6` (2026-12-21)
 
 - **Pop Classic Warning & Light Inks:** Moved Pop Classic `warning` (light and dark) from yellow to the existing `orange` hue tokens (`#FF9F43` fill, `#A14F00` light ink, `#FFAA57` dark ink) and tuned light yellow ink from `#7A681D` to `#855C00` (warmer amber-brown, `5.76:1` on paper) with regenerated OKLCH scales and color snapshot.
-- **Ko-fi Footer & Copy Cleanup:** Replaced Trakteer references with a plain Ko-fi button image in the shared site footer, removed tracking/cookies statements from public pages and `theme-panel`, and added those phrases to the site QA scan.
+- **Ko-fi Support & Footer-Only Trakteer:** Switched primary support placements (header, mobile drawer, hero, landing support section, docs sidebar, support page, and footers) to a plain Ko-fi ("Buy Me a Coffee") button image, kept Trakteer as an optional second-choice link in the shared site footer only, removed tracking/cookies wording from public pages and `theme-panel`, and added QA checks enforcing those rules.
 
 ### `v0.6.5` (2026-12-21)
 

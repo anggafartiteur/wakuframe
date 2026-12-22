@@ -11,7 +11,10 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 
 const SITE_BASE_URL = 'https://anggafartiteur.github.io/wakuframe';
 const REPO_URL = 'https://github.com/anggafartiteur/wakuframe';
+const KOFI_URL = 'https://ko-fi.com/W8M52CTRUB';
+const TRAKTEER_URL = 'https://trakteer.id/anggafartiteur';
 const KOFI_FOOTER_HTML = '<span class="wk-site-kofi"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>';
+const KOFI_HEADER_HTML = '<span class="wk-site-kofi wk-site-header-support"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>';
 const PUBLISHED_TAG = 'v0.6.5';
 
 function readJson(relPath) {
@@ -355,9 +358,13 @@ function renderLayout(opts) {
           <span class="wk-site-nav-mobile-links-label">${escapeHtml(labels.footerMoreLabel)}</span>
           ${mobileExtraHtml}
         </div>
+        <div class="wk-site-nav-mobile-support">
+          ${KOFI_FOOTER_HTML}
+        </div>
       </nav>
 
       <div class="wk-site-header-actions">
+        ${KOFI_HEADER_HTML}
         <button type="button" class="wk-site-menu-btn" data-wk-site-menu-toggle aria-expanded="false" aria-controls="wk-site-nav" aria-label="${escapeHtml(labels.menuOpen)}">
           ${icon('menu')}
         </button>
@@ -400,6 +407,7 @@ function renderLayout(opts) {
             <li><a class="wk-site-footer-link" href="${relRoot}blog/feed.xml">${escapeHtml(labels.rssFeed)}</a></li>
             <li><a class="wk-site-footer-link" href="${escapeHtml(aboutHref)}">${escapeHtml(labels.about)}</a></li>
             <li><a class="wk-site-footer-link" href="${escapeHtml(supportHref)}">${escapeHtml(labels.supportNav)}</a></li>
+            <li><a class="wk-site-footer-link" href="${TRAKTEER_URL}" target="_blank" rel="noopener noreferrer">Support on Trakteer</a></li>
           </ul>
         </div>
 
@@ -527,7 +535,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
 
         sec8Kicker: '05 · Support the project',
         sec8Title: 'Help keep Wakuframe free and open source',
-        sec8Desc: 'Wakuframe is free and open source. If it saves you time building internal tools or admin panels, voluntary support helps fund development time, device polish, and clearer guides.',
+        sec8Desc: 'Wakuframe is free and open source. If it saves you time building internal tools or admin panels, voluntary support on Ko-fi helps fund development time, device polish, and clearer guides.',
 
         customizerTrigger: 'Try the colors'
       };
@@ -553,6 +561,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
                 ${icon('settings')}
                 <span>${escapeHtml(copyText.customizerTrigger)}</span>
               </button>
+              ${KOFI_FOOTER_HTML}
             </div>
           </div>
 
@@ -849,7 +858,9 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
               <p class="wk-mb-0">${escapeHtml(copyText.sec8Desc)}</p>
             </div>
             <div class="wk-flex wk-flex-col wk-items-start wk-gap-3">
+              ${KOFI_FOOTER_HTML}
               <a class="wk-btn wk-btn--sm wk-btn--secondary" href="${relRoot}support/index.html">Support Details &amp; FAQ</a>
+              <span class="wk-font-mono wk-text-xs wk-text-muted">ko-fi.com/W8M52CTRUB</span>
             </div>
           </div>
         </div>
@@ -1478,6 +1489,12 @@ ${sidebarGroupsHtml}
               <a href="${escapeHtml(supportHref)}" class="wk-nav-link">
                 ${icon('check-circle')}
                 <span class="wk-nav-text">${escapeHtml(labels.supportPage)}</span>
+              </a>
+            </li>
+            <li>
+              <a href="${KOFI_URL}" class="wk-nav-link" target="_blank" rel="noopener noreferrer">
+                ${icon('bell')}
+                <span class="wk-nav-text">Buy Me a Coffee</span>
               </a>
             </li>
           </ul>
@@ -2127,7 +2144,7 @@ function renderSupportPage(cfg, _lang, relRoot) {
   const copyText = {
         kicker: `Voluntary Support · v${cfg.version}`,
         title: 'Support Wakuframe Development',
-        lead: 'Wakuframe is free and open source. If it helps you ship an admin UI faster, voluntary support helps keep the project moving — with zero pressure.',
+        lead: 'Wakuframe is free and open source. If it helps you ship an admin UI faster, voluntary support on Ko-fi helps keep the project moving — with zero pressure.',
         fundsTitle: 'What donations help fund',
         fundsCards: [
           {
@@ -2200,6 +2217,20 @@ function renderSupportPage(cfg, _lang, relRoot) {
           <span class="wk-site-kicker">${escapeHtml(copyText.kicker)}</span>
           <h1>${escapeHtml(copyText.title)}</h1>
           <p class="wk-site-lead">${escapeHtml(copyText.lead)}</p>
+        </div>
+
+        <div class="wk-support-box wk-mb-10">
+          <div class="wk-support-grid">
+            <div class="wk-flex wk-flex-col wk-gap-3">
+              <span class="wk-site-kicker">Ko-fi</span>
+              <h2>Support via Ko-fi</h2>
+              <p class="wk-mb-0">Buy me a coffee on Ko-fi to help fund ongoing development, device polish, and guides.</p>
+            </div>
+            <div class="wk-flex wk-flex-col wk-items-start wk-gap-3">
+              ${KOFI_FOOTER_HTML}
+              <span class="wk-font-mono wk-text-xs wk-text-muted">https://ko-fi.com/W8M52CTRUB</span>
+            </div>
+          </div>
         </div>
 
         <h2 class="wk-mb-5">${escapeHtml(copyText.fundsTitle)}</h2>
@@ -3108,7 +3139,7 @@ async function main() {
       out: 'support/index.html',
       lang: 'en',
       pageTitle: 'Support Wakuframe',
-      description: 'Support Wakuframe — keeping the admin UI kit free and open source.',
+      description: 'Support Wakuframe on Ko-fi — keeping the admin UI kit free and open source.',
       canonicalPath: 'support/index.html',
       enHref: 'index.html',
       idHref: '../id/support/index.html',
