@@ -427,6 +427,7 @@
 }
 
 .wk-site-shot {
+  --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
   margin: var(--wk-space-0);
   background-color: var(--wk-color-surface);
   border: var(--wk-border-width-thick) solid var(--wk-color-border);
@@ -636,6 +637,7 @@
 
 /* === Code Blocks & Copy Button === */
 .wk-code-block {
+  --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
   background-color: var(--wk-color-surface);
   border: var(--wk-border-width-thick) solid var(--wk-color-border);
   border-radius: var(--wk-radius);
@@ -1532,6 +1534,7 @@
 }
 
 .wk-landing-mini-admin {
+  --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   background-color: var(--wk-color-bg);

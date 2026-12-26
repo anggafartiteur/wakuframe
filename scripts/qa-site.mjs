@@ -930,12 +930,18 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
     const consoleErrors = [];
     const pageErrors = [];
     const failedRequests = [];
+    const defaultFontRequests = [];
 
     page.on('console', (msg) => {
       if (msg.type() === 'error') consoleErrors.push(msg.text());
     });
     page.on('pageerror', (err) => {
       pageErrors.push(err.message || String(err));
+    });
+    page.on('request', (req) => {
+      if (/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//i.test(req.url())) {
+        defaultFontRequests.push(req.url());
+      }
     });
     page.on('requestfailed', (req) => {
       failedRequests.push(`${req.url()} (${req.failure()?.errorText || 'failed'})`);
@@ -1126,6 +1132,7 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
     if (consoleErrors.length) defects.push(`console errors: ${consoleErrors.join('; ')}`);
     if (pageErrors.length) defects.push(`page errors: ${pageErrors.join('; ')}`);
     if (failedRequests.length) defects.push(`failed requests: ${failedRequests.join('; ')}`);
+    if (defaultFontRequests.length) defects.push(`unexpected Google Fonts requests on default load: ${defaultFontRequests.join('; ')}`);
     if (audit.hasOverflow) defects.push(`horizontal overflow (${audit.scrollWidth} > ${audit.innerWidth})`);
     if (audit.headerOverlaps.length) defects.push(audit.headerOverlaps.join('; '));
     if (audit.brokenImgs.length) defects.push(`broken images: ${audit.brokenImgs.join(', ')}`);
@@ -1732,6 +1739,74 @@ async function runBrowserChecks(opts) {
             const badPrefOk = !badPrefState.font && !badPrefState.radius && !badPrefState.hasLink && badPrefState.state.font === 'system' && badPrefState.state.radius === '0' && fontRequests.length === 0;
             if (!badPrefOk) localFail = true;
             track(badPrefOk, 'Invalid stored prefs fallback', 'Rejects unknown font/radius safely with 0 font requests');
+
+            // 5b. Existing matching font stylesheet link is not duplicated and survives reset()
+            fontRequests.length = 0;
+            await page.evaluate((url) => {
+              window.Wakuframe.theme.reset();
+              const existing = document.createElement('link');
+              existing.rel = 'stylesheet';
+              existing.href = url;
+              existing.setAttribute('data-user-font-link', 'true');
+              document.head.appendChild(existing);
+              window.Wakuframe.theme.set({ font: 'space-grotesk' });
+            }, expectedUrl);
+            const dedupDuring = await page.evaluate((url) => {
+              const allMatching = Array.from(document.querySelectorAll('link[rel~="stylesheet"]')).filter((l) => l.getAttribute('href') === url);
+              return {
+                injected: Boolean(document.getElementById('wk-font-stylesheet')),
+                matchingCount: allMatching.length,
+                userStillThere: Boolean(document.querySelector('link[data-user-font-link="true"]'))
+              };
+            }, expectedUrl);
+            await page.evaluate(() => window.Wakuframe.theme.reset());
+            const dedupAfterReset = await page.evaluate((url) => {
+              const userLink = document.querySelector('link[data-user-font-link="true"]');
+              const remaining = userLink && userLink.getAttribute('href') === url;
+              if (userLink) userLink.remove();
+              return {
+                injected: Boolean(document.getElementById('wk-font-stylesheet')),
+                userSurvived: Boolean(remaining)
+              };
+            }, expectedUrl);
+            const dedupOk = !dedupDuring.injected && dedupDuring.matchingCount === 1 && dedupDuring.userStillThere && !dedupAfterReset.injected && dedupAfterReset.userSurvived;
+            if (!dedupOk) localFail = true;
+            track(dedupOk, 'Existing font link not duplicated', 'Does not inject duplicate #wk-font-stylesheet and reset() leaves user link intact');
+
+            // 5c. Subtree --wk-radius-inner recalculates when --wk-radius is overridden locally
+            const subtreeRadiusInfo = await page.evaluate(() => {
+              window.Wakuframe.theme.reset();
+              const card = document.createElement('div');
+              card.className = 'wk-card';
+              card.setAttribute('style', '--wk-radius: 12px');
+              const header = document.createElement('div');
+              header.className = 'wk-card-header';
+              card.appendChild(header);
+              document.body.appendChild(card);
+              const headerRadius = getComputedStyle(header).borderTopLeftRadius;
+              const innerVar = getComputedStyle(card).getPropertyValue('--wk-radius-inner').trim();
+              card.remove();
+              return { headerRadius, innerVar };
+            });
+            const subtreeOk = subtreeRadiusInfo.headerRadius === '10px';
+            if (!subtreeOk) localFail = true;
+            track(subtreeOk, 'Subtree --wk-radius-inner recalculates', `Card header border-radius = ${subtreeRadiusInfo.headerRadius} (expected 10px, var=${subtreeRadiusInfo.innerVar})`);
+
+            // 5d. Checkbox radius capped at 4px when data-wk-radius="12" (distinct from radio)
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'demo/forms/checkbox-radio/index.html')).href, { waitUntil: 'load' });
+            const checkRadInfo = await page.evaluate(() => {
+              window.Wakuframe.theme.set({ radius: '12' });
+              const cb = document.querySelector('.wk-checkbox');
+              const rd = document.querySelector('.wk-radio');
+              return {
+                checkboxRadius: cb ? getComputedStyle(cb).borderTopLeftRadius : 'missing',
+                radioRadius: rd ? getComputedStyle(rd).borderTopLeftRadius : 'missing'
+              };
+            });
+            const checkRadOk = checkRadInfo.checkboxRadius === '4px' && (checkRadInfo.radioRadius === '50%' || parseFloat(checkRadInfo.radioRadius) >= 10);
+            if (!checkRadOk) localFail = true;
+            track(checkRadOk, 'Checkbox radius capped at 12px', `checkbox=${checkRadInfo.checkboxRadius}, radio=${checkRadInfo.radioRadius}`);
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
 
             // 6. Overflow check at 375px & 1280px with 12px radius + space-grotesk / jetbrains-mono in LTR & RTL
             for (const presetFont of ['space-grotesk', 'jetbrains-mono']) {

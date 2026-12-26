@@ -138,6 +138,7 @@
 }
 
 .wk-modal-dialog {
+  --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
   width: 100%;
   max-width: 520px;
   max-height: calc(100vh - var(--wk-space-8));
@@ -242,6 +243,7 @@
 }
 
 .wk-dropdown-menu {
+  --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
   display: none;
   position: absolute;
   inset-block-start: calc(100% + var(--wk-space-1));

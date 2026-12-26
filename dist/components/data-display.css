@@ -5,6 +5,7 @@
 @layer components {
 /* === 1. Card === */
 .wk-card {
+  --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
   display: flex;
   flex-direction: column;
   background-color: var(--wk-color-surface);
@@ -315,7 +316,7 @@
   background-color: var(--wk-color-surface-subtle);
   color: var(--wk-color-ink);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: 0px; /* always its own square shape */
+  border-radius: var(--wk-radius);
   box-shadow: var(--wk-shadow-sm);
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-xs);
@@ -392,7 +393,7 @@
   background-color: var(--wk-color-surface);
   color: var(--wk-color-ink);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: 0px; /* always its own square shape */
+  border-radius: var(--wk-radius);
   box-shadow: var(--wk-shadow-sm);
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-sm);
@@ -706,6 +707,7 @@
 
 /* === 9. Progress Bar === */
 .wk-progress {
+  --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
   display: flex;
   align-items: stretch;
   width: 100%;
