@@ -40,7 +40,7 @@
       "dist/components/toast.min.js": 2240,
       "dist/components/index.min.js": 1344,
       "dist/components/theme-init.min.js": 640,
-      "dist/components/theme.min.js": 2048,
+      "dist/components/theme.min.js": 2432,
       "dist/components/theme-panel.min.js": 4800
     }
   },

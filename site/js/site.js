@@ -437,7 +437,7 @@
   function formatThemeSnippet(state) {
     var s = state || (Wakuframe.theme && typeof Wakuframe.theme.get === 'function'
       ? Wakuframe.theme.get()
-      : { palette: 'pop', mode: 'light', primary: null, secondary: null });
+      : { palette: 'pop', mode: 'light', primary: null, secondary: null, font: 'system', radius: '0' });
     var attrs = ['lang="en"'];
     if (s.palette && s.palette !== 'pop') {
       attrs.push('data-wk-palette="' + s.palette + '"');
@@ -451,7 +451,18 @@
     if (s.secondary) {
       attrs.push('data-wk-secondary="' + s.secondary + '"');
     }
-    return '<!-- Load dist/components/theme-init.min.js in <head> and dist/themes/palettes.min.css -->\n<html ' + attrs.join(' ') + '>';
+    if (s.font && s.font !== 'system') {
+      attrs.push('data-wk-font="' + s.font + '"');
+    }
+    if (s.radius && s.radius !== '0') {
+      attrs.push('data-wk-radius="' + s.radius + '"');
+    }
+    var snippet = '<!-- Load dist/components/theme-init.min.js in <head> and dist/themes/palettes.min.css -->\n<html ' + attrs.join(' ') + '>';
+    var fontUrls = Wakuframe.theme && Wakuframe.theme.FONT_URLS;
+    if (s.font && s.font !== 'system' && fontUrls && Object.prototype.hasOwnProperty.call(fontUrls, s.font)) {
+      snippet += '\n<!-- Font loaded from Google Fonts -->\n<link rel="stylesheet" href="' + fontUrls[s.font] + '">';
+    }
+    return snippet;
   }
 
   function initCopyThemeSettings() {

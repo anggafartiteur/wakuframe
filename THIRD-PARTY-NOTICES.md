@@ -20,4 +20,11 @@ This file lists dependencies and assets used by Wakuframe.
 
 ## Typography
 
-- Font stacks (`--wk-font-sans` and `--wk-font-mono` in `src/css/tokens.css`) reference local operating system fonts (`system-ui`, `-apple-system`, `"Segoe UI"`, `Roboto`, `ui-monospace`, etc.). No external font files or third-party font CDNs are bundled or requested.
+- Default font stacks (`--wk-font-sans` and `--wk-font-mono` in `src/css/tokens-core.css`) reference local operating system fonts (`system-ui`, `-apple-system`, `"Segoe UI"`, `Roboto`, `ui-monospace`, etc.). No font files are bundled in `dist/`.
+- **Optional On-Demand Webfont Presets (`data-wk-font`, loaded from Google Fonts only when explicitly selected unless `<html data-wk-font-load="off">` is set):**
+  - **Space Grotesk** — SIL Open Font License 1.1 (`https://github.com/floriankarsten/space-grotesk/blob/master/OFL.txt`)
+  - **Plus Jakarta Sans** — SIL Open Font License 1.1 (`https://github.com/tokotype/PlusJakartaSans/blob/master/OFL.txt`)
+  - **Outfit** — SIL Open Font License 1.1 (`https://github.com/Outfitio/Outfit-Fonts/blob/main/OFL.txt`)
+  - **Bricolage Grotesque** — SIL Open Font License 1.1 (`https://github.com/ateliertriay/bricolage/blob/main/OFL.txt`)
+  - **IBM Plex Sans** — SIL Open Font License 1.1 (`https://github.com/IBM/plex/blob/master/LICENSE.txt`)
+  - **JetBrains Mono** — SIL Open Font License 1.1 (`https://github.com/JetBrains/JetBrainsMono/blob/master/OFL.txt`)

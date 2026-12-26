@@ -1025,7 +1025,7 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
         }
       }
 
-      const expectedVer = '0.6.6';
+      const expectedVer = '0.7.0';
       return {
         innerWidth,
         scrollWidth,
@@ -1605,6 +1605,152 @@ async function runBrowserChecks(opts) {
           } catch (err) {
             localFail = true;
             track(false, 'Blocked storage fallback', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
+          } finally {
+            await context.close();
+          }
+        }
+
+        // v0.7.0: Font & radius presets, stubbed Google Fonts routing, opt-out, old-shape & invalid prefs, RTL @ 12px
+        {
+          const context = await browser.newContext({
+            viewport: { width: 1280, height: 800 },
+            reducedMotion: 'reduce'
+          });
+          let localFail = false;
+          const fontRequests = [];
+          await context.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//i, async (route) => {
+            fontRequests.push(route.request().url());
+            await route.fulfill({ status: 200, contentType: 'text/css', body: '' });
+          });
+          try {
+            const page = await context.newPage();
+            // 1. Default load makes 0 font requests
+            await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
+            const defState = await page.evaluate(() => ({
+              state: window.Wakuframe.theme.get(),
+              link: Boolean(document.getElementById('wk-font-stylesheet')),
+              radius: getComputedStyle(document.documentElement).getPropertyValue('--wk-radius').trim()
+            }));
+            const defOk = fontRequests.length === 0 && !defState.link && defState.state.font === 'system' && defState.state.radius === '0' && defState.radius === '0px';
+            if (!defOk) localFail = true;
+            track(defOk, 'Default font & radius load', 'Makes 0 Google Fonts requests and defaults to system / 0px');
+
+            // 2. Selecting space-grotesk + 12px injects 1 exact allowlisted URL, updates radius, Copy settings, persists, and Reset removes it
+            await page.click('[data-wk-theme-panel-inline] [data-wk-font-choice="space-grotesk"]');
+            await page.click('[data-wk-theme-panel-inline] [data-wk-radius-choice="12"]');
+            await page.waitForTimeout(100);
+            const expectedUrl = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap';
+            const selInfo = await page.evaluate(() => {
+              const links = document.querySelectorAll('#wk-font-stylesheet');
+              return {
+                count: links.length,
+                href: links[0]?.getAttribute('href') || '',
+                fontAttr: document.documentElement.getAttribute('data-wk-font'),
+                radAttr: document.documentElement.getAttribute('data-wk-radius'),
+                radCss: getComputedStyle(document.documentElement).getPropertyValue('--wk-radius').trim()
+              };
+            });
+            const selOk = selInfo.count === 1 && selInfo.href === expectedUrl && selInfo.fontAttr === 'space-grotesk' && selInfo.radAttr === '12' && selInfo.radCss === '12px' && fontRequests.includes(expectedUrl);
+            if (!selOk) localFail = true;
+            track(selOk, 'Font & radius selection', 'Injects 1 allowlisted Google Fonts link and sets --wk-radius: 12px');
+
+            await page.click('[data-wk-copy-theme-settings]');
+            const frSnippet = await page.getAttribute('[data-wk-copy-theme-settings]', 'data-wk-last-copied');
+            const frSnippetOk = Boolean(
+              frSnippet &&
+              frSnippet.includes('data-wk-font="space-grotesk"') &&
+              frSnippet.includes('data-wk-radius="12"') &&
+              frSnippet.includes('<!-- Font loaded from Google Fonts -->') &&
+              frSnippet.includes(expectedUrl)
+            );
+            if (!frSnippetOk) localFail = true;
+            track(frSnippetOk, 'Copy settings (font + radius)', 'Emits non-default attrs, comment, and Google Fonts <link>');
+
+            await page.reload({ waitUntil: 'load' });
+            const persistedFR = await page.evaluate(() => ({
+              font: document.documentElement.getAttribute('data-wk-font'),
+              radius: document.documentElement.getAttribute('data-wk-radius'),
+              hasLink: Boolean(document.getElementById('wk-font-stylesheet'))
+            }));
+            const frPersistOk = persistedFR.font === 'space-grotesk' && persistedFR.radius === '12' && persistedFR.hasLink;
+            if (!frPersistOk) localFail = true;
+            track(frPersistOk, 'Font & radius persistence', 'Font, radius, and injected link persist across reload');
+
+            // Reset removes injected link and restores system / 0
+            await page.evaluate(() => window.Wakuframe.theme.reset());
+            const afterReset = await page.evaluate(() => ({
+              font: document.documentElement.getAttribute('data-wk-font'),
+              radius: document.documentElement.getAttribute('data-wk-radius'),
+              hasLink: Boolean(document.getElementById('wk-font-stylesheet')),
+              state: window.Wakuframe.theme.get()
+            }));
+            const resetFROk = !afterReset.font && !afterReset.radius && !afterReset.hasLink && afterReset.state.font === 'system' && afterReset.state.radius === '0';
+            if (!resetFROk) localFail = true;
+            track(resetFROk, 'Reset removes font link', 'Restores system / 0 and removes #wk-font-stylesheet');
+
+            // 3. Opt-out via <html data-wk-font-load="off">
+            fontRequests.length = 0;
+            await page.evaluate(() => {
+              document.documentElement.setAttribute('data-wk-font-load', 'off');
+              window.Wakuframe.theme.set({ font: 'ibm-plex', radius: '8' });
+            });
+            const optOutInfo = await page.evaluate(() => ({
+              font: document.documentElement.getAttribute('data-wk-font'),
+              hasLink: Boolean(document.getElementById('wk-font-stylesheet'))
+            }));
+            const optOutFontOk = optOutInfo.font === 'ibm-plex' && !optOutInfo.hasLink && fontRequests.length === 0;
+            if (!optOutFontOk) localFail = true;
+            track(optOutFontOk, 'Font load opt-out', 'data-wk-font-load="off" sets attr while skipping injection & requests');
+            await page.evaluate(() => {
+              document.documentElement.removeAttribute('data-wk-font-load');
+              window.Wakuframe.theme.reset();
+            });
+
+            // 4. Backward compatibility: old-shape wk-theme-prefs (no font/radius)
+            fontRequests.length = 0;
+            await page.evaluate(() => {
+              localStorage.setItem('wk-theme-prefs', JSON.stringify({ palette: 'candy', mode: 'dark', primary: 'orange', secondary: 'teal' }));
+            });
+            await page.reload({ waitUntil: 'load' });
+            const oldPrefState = await page.evaluate(() => window.Wakuframe.theme.get());
+            const oldPrefOk = oldPrefState.palette === 'candy' && oldPrefState.mode === 'dark' && oldPrefState.primary === 'orange' && oldPrefState.secondary === 'teal' && oldPrefState.font === 'system' && oldPrefState.radius === '0' && fontRequests.length === 0;
+            if (!oldPrefOk) localFail = true;
+            track(oldPrefOk, 'Backward-compat wk-theme-prefs', 'Old prefs load with font=system and radius=0 (0 font requests)');
+
+            // 5. Invalid stored font/radius fall back safely with 0 font requests
+            fontRequests.length = 0;
+            await page.evaluate(() => {
+              localStorage.setItem('wk-theme-prefs', JSON.stringify({ palette: 'pop', mode: 'light', font: 'https://evil.test/x.css', radius: '999' }));
+            });
+            await page.reload({ waitUntil: 'load' });
+            const badPrefState = await page.evaluate(() => ({
+              font: document.documentElement.getAttribute('data-wk-font'),
+              radius: document.documentElement.getAttribute('data-wk-radius'),
+              hasLink: Boolean(document.getElementById('wk-font-stylesheet')),
+              state: window.Wakuframe.theme.get()
+            }));
+            const badPrefOk = !badPrefState.font && !badPrefState.radius && !badPrefState.hasLink && badPrefState.state.font === 'system' && badPrefState.state.radius === '0' && fontRequests.length === 0;
+            if (!badPrefOk) localFail = true;
+            track(badPrefOk, 'Invalid stored prefs fallback', 'Rejects unknown font/radius safely with 0 font requests');
+
+            // 6. Overflow check at 375px & 1280px with 12px radius + space-grotesk / jetbrains-mono in LTR & RTL
+            for (const presetFont of ['space-grotesk', 'jetbrains-mono']) {
+              for (const dir of ['ltr', 'rtl']) {
+                for (const w of [375, 1280]) {
+                  await page.setViewportSize({ width: w, height: 812 });
+                  await page.evaluate(({ f, d }) => {
+                    document.documentElement.setAttribute('dir', d);
+                    window.Wakuframe.theme.set({ font: f, radius: '12' });
+                  }, { f: presetFont, d: dir });
+                  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+                  if (overflow) localFail = true;
+                  track(!overflow, `Font/radius overflow (${presetFont} ${dir} @ ${w}px)`, '0 horizontal overflow at 12px radius');
+                }
+              }
+            }
+          } catch (err) {
+            localFail = true;
+            track(false, 'v0.7.0 font & radius suite', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
           } finally {
             await context.close();
           }

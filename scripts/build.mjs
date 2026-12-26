@@ -555,11 +555,23 @@ export type ThemeHue =
   | 'teal'
   | 'cyan';
 
+export type ThemeFont =
+  | 'system'
+  | 'space-grotesk'
+  | 'plus-jakarta'
+  | 'outfit'
+  | 'bricolage'
+  | 'ibm-plex'
+  | 'jetbrains-mono';
+export type ThemeRadius = '0' | '4' | '8' | '12';
+
 export interface ThemeOptions {
   palette?: ThemePalette;
   mode?: ThemeMode;
   primary?: ThemeHue | null;
   secondary?: ThemeHue | null;
+  font?: ThemeFont;
+  radius?: ThemeRadius | number;
 }
 
 export interface ThemeState {
@@ -568,12 +580,17 @@ export interface ThemeState {
   resolvedMode: 'light' | 'dark';
   primary: ThemeHue | null;
   secondary: ThemeHue | null;
+  font: ThemeFont;
+  radius: ThemeRadius;
 }
 
 export interface WakuframeThemeApi {
   readonly PALETTES: ThemePalette[];
   readonly MODES: ThemeMode[];
   readonly HUES: ThemeHue[];
+  readonly FONTS: ThemeFont[];
+  readonly RADII: ThemeRadius[];
+  readonly FONT_URLS: Record<string, string>;
   get: () => ThemeState;
   set: (options: ThemeOptions) => ThemeState;
   reset: () => ThemeState;
