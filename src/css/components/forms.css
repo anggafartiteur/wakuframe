@@ -207,7 +207,7 @@
 .wk-btn-group > .wk-btn {
   position: relative;
   z-index: var(--wk-z-base);
-  border-radius: 0;
+  border-radius: 0px;
 }
 
 .wk-btn-group > .wk-btn:first-child {
@@ -407,7 +407,7 @@
 }
 
 .wk-input-group > * {
-  border-radius: 0;
+  border-radius: 0px;
 }
 
 .wk-input-group > *:first-child {
@@ -496,7 +496,7 @@
 }
 
 .wk-checkbox {
-  border-radius: var(--wk-radius);
+  border-radius: min(var(--wk-radius), 4px);
 }
 
 .wk-radio {

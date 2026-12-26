@@ -772,6 +772,10 @@
     --wk-radius: 12px;
   }
 
+  [data-wk-radius] {
+    --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
+  }
+
   /* === Font Family Presets (default/system uses --wk-raw-font-sans) === */
   :root[data-wk-font="space-grotesk"] {
     --wk-font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
@@ -1827,7 +1831,7 @@ textarea {
 .wk-btn-group > .wk-btn {
   position: relative;
   z-index: var(--wk-z-base);
-  border-radius: 0;
+  border-radius: 0px;
 }
 
 .wk-btn-group > .wk-btn:first-child {
@@ -2027,7 +2031,7 @@ textarea {
 }
 
 .wk-input-group > * {
-  border-radius: 0;
+  border-radius: 0px;
 }
 
 .wk-input-group > *:first-child {
@@ -2116,7 +2120,7 @@ textarea {
 }
 
 .wk-checkbox {
-  border-radius: var(--wk-radius);
+  border-radius: min(var(--wk-radius), 4px);
 }
 
 .wk-radio {
@@ -2320,6 +2324,7 @@ textarea {
 @layer components {
 /* === 1. Card === */
 .wk-card {
+  --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
   display: flex;
   flex-direction: column;
   background-color: var(--wk-color-surface);
@@ -2630,7 +2635,7 @@ textarea {
   background-color: var(--wk-color-surface-subtle);
   color: var(--wk-color-ink);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: 0px; /* always its own square shape */
+  border-radius: var(--wk-radius);
   box-shadow: var(--wk-shadow-sm);
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-xs);
@@ -2707,7 +2712,7 @@ textarea {
   background-color: var(--wk-color-surface);
   color: var(--wk-color-ink);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: 0px; /* always its own square shape */
+  border-radius: var(--wk-radius);
   box-shadow: var(--wk-shadow-sm);
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-sm);
@@ -3021,6 +3026,7 @@ textarea {
 
 /* === 9. Progress Bar === */
 .wk-progress {
+  --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
   display: flex;
   align-items: stretch;
   width: 100%;
@@ -3399,6 +3405,7 @@ textarea {
 }
 
 .wk-modal-dialog {
+  --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
   width: 100%;
   max-width: 520px;
   max-height: calc(100vh - var(--wk-space-8));
@@ -3503,6 +3510,7 @@ textarea {
 }
 
 .wk-dropdown-menu {
+  --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
   display: none;
   position: absolute;
   inset-block-start: calc(100% + var(--wk-space-1));

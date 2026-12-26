@@ -266,6 +266,10 @@
     --wk-radius: 12px;
   }
 
+  [data-wk-radius] {
+    --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
+  }
+
   /* === Font Family Presets (default/system uses --wk-raw-font-sans) === */
   :root[data-wk-font="space-grotesk"] {
     --wk-font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
