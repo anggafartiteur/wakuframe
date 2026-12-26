@@ -150,6 +150,10 @@ window.WAKUFRAME_SEARCH_INDEX = [
         "text": "Tier 2: Semantic Tokens (--wk-*)"
       },
       {
+        "id": "font-family-corner-radius-presets-v0-7-0",
+        "text": "Font Family & Corner Radius Presets (v0.7.0)"
+      },
+      {
         "id": "color-usage-rules-fill-on-fill-ink",
         "text": "Color Usage Rules (fill, on-fill, ink)"
       },
@@ -414,7 +418,7 @@ window.WAKUFRAME_SEARCH_INDEX = [
   },
   {
     "title": "Changelog & Versioning",
-    "description": "Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.6.6 releases.",
+    "description": "Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.0 releases.",
     "group": "Reference",
     "url": "docs/changelog-versioning/index.html",
     "headings": [
@@ -425,6 +429,10 @@ window.WAKUFRAME_SEARCH_INDEX = [
       {
         "id": "release-summary",
         "text": "Release Summary"
+      },
+      {
+        "id": "v0-7-0-2026-12-26",
+        "text": "v0.7.0 (2026-12-26)"
       },
       {
         "id": "v0-6-6-2026-12-21",

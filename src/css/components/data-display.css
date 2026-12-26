@@ -30,6 +30,8 @@
   padding: var(--wk-space-4) var(--wk-space-5);
   background-color: var(--wk-color-surface-subtle);
   border-bottom: var(--wk-border-width) solid var(--wk-color-border);
+  border-start-start-radius: var(--wk-radius-inner);
+  border-start-end-radius: var(--wk-radius-inner);
 }
 
 .wk-card--accent .wk-card-header {
@@ -59,6 +61,8 @@
   padding: var(--wk-space-3) var(--wk-space-5);
   background-color: var(--wk-color-surface-subtle);
   border-top: var(--wk-border-width) solid var(--wk-color-border);
+  border-end-start-radius: var(--wk-radius-inner);
+  border-end-end-radius: var(--wk-radius-inner);
 }
 
 .wk-card--accent .wk-card-footer {
@@ -309,7 +313,7 @@
   background-color: var(--wk-color-surface-subtle);
   color: var(--wk-color-ink);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: var(--wk-radius);
+  border-radius: 0px; /* always its own square shape */
   box-shadow: var(--wk-shadow-sm);
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-xs);
@@ -386,7 +390,7 @@
   background-color: var(--wk-color-surface);
   color: var(--wk-color-ink);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: var(--wk-radius);
+  border-radius: 0px; /* always its own square shape */
   box-shadow: var(--wk-shadow-sm);
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-sm);
@@ -576,7 +580,7 @@
   background-color: var(--wk-color-surface-subtle);
   color: var(--wk-color-ink);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: var(--wk-radius);
+  border-radius: 0px; /* always its own square shape */
   box-shadow: var(--wk-shadow-sm);
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-sm);
@@ -727,6 +731,7 @@
   background-color: var(--wk-color-primary);
   color: var(--wk-color-primary-ink);
   border-inline-end: var(--wk-border-width) solid var(--wk-color-border);
+  border-radius: var(--wk-radius-inner);
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-xs);
   font-weight: var(--wk-font-black);

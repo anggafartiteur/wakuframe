@@ -12,8 +12,8 @@ const _wkRoot = typeof window !== 'undefined' ? window : globalThis;
   "brandName": "Wakuframe",
   "brandShort": "WK",
   "tagline": "Neo-Brutalist Admin UI Kit",
-  "version": "0.6.6",
-  "releaseDate": "2026-12-21",
+  "version": "0.7.0",
+  "releaseDate": "2026-12-26",
   "copyrightYear": "2026"
 };
 

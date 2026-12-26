@@ -2,6 +2,16 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.7.0] - 2026-12-26
+
+### Added
+- **Font Family Presets (`data-wk-font`):** Added `System` default plus 6 optional curated fonts (`Space Grotesk`, `Plus Jakarta Sans`, `Outfit`, `Bricolage Grotesque`, `IBM Plex Sans`, `JetBrains Mono`) wired through `--wk-font-sans` / `--wk-font-mono` tokens and loaded on demand from Google Fonts strictly via an internal allowlist (`<html data-wk-font-load="off">` opts out for self-hosting).
+- **Corner Radius Presets (`data-wk-radius`) & Nested Radii:** Added `0px` (default), `4px`, `8px`, and `12px` presets plus derived `--wk-radius-inner` for nested card/modal headers & footers, progress bars, dropdown items, button/input groups, and site containers, while keeping radios, switches, avatars, and shot dots at their fixed shapes.
+- **Unified Preferences & Updated Copy Settings:** Extended `theme-init.js`, `Wakuframe.theme`, `theme-panel` (floating & inline), and `Copy settings` with `font` and `radius` persistence (backward compatible with older `wk-theme-prefs` values; invalid values fall back to `system` / `0`). Updated `dist/wakuframe.d.ts` and `THIRD-PARTY-NOTICES.md`.
+
+### Changed
+- **Budget Update (`dist/components/theme.min.js`):** Adjusted enforced budget from `2048 B` to `2432 B` gzip (`+121 B` headroom over `2311 B`) to accommodate the allowlisted Google Fonts loader and font/radius preferences (recorded in `DECISIONS.md`).
+
 ## [0.6.6] - 2026-12-21
 
 ### Changed

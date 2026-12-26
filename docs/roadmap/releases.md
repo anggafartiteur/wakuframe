@@ -78,18 +78,24 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 - **Dependencies:** `0.6.4` focused landing page and claims cleanup.
 - **Done when:** Tier 0 + 3-engine CI + 4-stack smoke tests pass, skip links stay hidden before focus and reveal on focus, and live verification matches at `375x812` and `1280x800`.
 
-### 0.6.6 — Color Polish & Ko-fi Footer *(Ready to tag)*
-- **Goal:** Separate Pop Classic `warning` from yellow `primary`, warm up light yellow and orange inks, and switch support links to a plain Ko-fi button in the shared site footer.
-- **Scope:** Remap Pop Classic light/dark `warning` to `orange` (`#FF9F43` / `#111111` / `#A14F00` light, `#FFAA57` dark), add `orange` to `CORE_ROLE_HUES`, tune Pop Classic light `yellow` ink to `#855C00` and `orange` ink to `#A14F00`, regenerate scales and snapshot (`v0.6.6-colors.json`), replace Trakteer references with a plain Ko-fi button image in the shared site footer, remove tracking/cookie wording, and enforce those phrases in `qa-site`.
+### 0.6.6 — Color Polish & Ko-fi Support *(Released)*
+- **Goal:** Separate Pop Classic `warning` from yellow `primary`, warm up light yellow and orange inks, and switch primary support placements to Ko-fi ("Buy Me a Coffee") with Trakteer kept in the shared site footer only.
+- **Scope:** Remap Pop Classic light/dark `warning` to `orange` (`#FF9F43` / `#111111` / `#A14F00` light, `#FFAA57` dark), add `orange` to `CORE_ROLE_HUES`, tune Pop Classic light `yellow` ink to `#855C00` and `orange` ink to `#A14F00`, regenerate scales and snapshot (`v0.6.6-colors.json`), switch primary support placements to plain Ko-fi button images with Trakteer in the shared site footer only, remove tracking/cookie wording, and enforce those checks in `qa-site`.
 - **Dependencies:** `0.6.5` demo navigation and landing polish.
 - **Done when:** Contrast matrix, `v0.6.6` snapshot, Tier 0/1 checks, and 3-engine + 4-stack CI checks pass.
 
-### 0.7.0 — Typography, Corner Radius & Kit-Wide Preferences *(Planned)*
-- **Goal:** Add font family and corner radius customization on top of the `0.6.x` color system and apply all user choices cleanly across the whole kit.
-- **Scope:** Font family presets, corner radius scale choices (`0` sharp default through subtle rounded options), unified preference persistence across pages and demo templates, and expanded customizer controls.
+### 0.7.0 — Typography, Corner Radius & Kit-Wide Preferences *(Ready to tag)*
+- **Goal:** Add selectable font family and corner radius presets on top of the `0.6.x` color system with zero requests on default load and unified persistence across the kit.
+- **Scope:** `System` default + 6 curated fonts (`Space Grotesk`, `Plus Jakarta Sans`, `Outfit`, `Bricolage Grotesque`, `IBM Plex Sans`, `JetBrains Mono`) via an allowlisted on-demand Google Fonts loader (`<html data-wk-font-load="off">` opt-out), 4 corner radius presets (`0px`, `4px`, `8px`, `12px`) + `--wk-radius-inner` nested-corner token, unified `wk-theme-prefs` persistence (backward compatible with old prefs), expanded floating & inline customizer panels, and updated `Copy settings`.
 - **Dependencies:** `0.6.0` theme engine, `0.6.1` color scales & `theme-panel`, and `0.6.2` manifest demo structure.
-- **Done when:** All components and demo pages pass contrast and `320–1440px` layout checks across palette, light/dark, font, and corner-radius combinations.
-- **Risks:** Radius or font metric shifts causing wrapping/overflow at `320px`; re-run full three-browser CI across presets.
+- **Done when:** All components and demo pages pass `320–1440px` LTR/RTL layout checks across presets, stubbed font-load tests pass, and enforced budgets + 3-engine CI pass.
+- **Risks:** Radius or font metric shifts causing wrapping/overflow at `320px`; verified across presets and engines in CI.
+
+### 0.7.1 — Custom Color Palette Overhaul *(Planned)*
+- **Goal:** Replace or expand the `0.7.x` palettes with a new owner-authored color palette set.
+- **Scope:** Owner-specified palette definitions, ink/fill tuning, strict AA contrast matrix updates, and regenerated scales/docs.
+- **Dependencies:** `0.7.0` typography, radius, and preference persistence.
+- **Done when:** Palette build, contrast matrix, snapshot tests, and 3-engine CI pass.
 
 ### 0.8.0 — First Public Package Release (npm, Packagist, PyPI)
 - **Goal:** Publish signed, clean `wakuframe` packages to npm, Packagist, and PyPI verified against `0.5.0` runtime smoke setups.

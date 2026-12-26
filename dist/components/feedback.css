@@ -170,6 +170,8 @@
   background-color: var(--wk-color-primary);
   color: var(--wk-color-primary-ink);
   border-bottom: var(--wk-border-width-thick) solid var(--wk-color-border);
+  border-start-start-radius: var(--wk-radius-inner);
+  border-start-end-radius: var(--wk-radius-inner);
 }
 
 .wk-modal-header--subtle {
@@ -231,6 +233,8 @@
   padding: var(--wk-space-4) var(--wk-space-5);
   background-color: var(--wk-color-surface-subtle);
   border-top: var(--wk-border-width) solid var(--wk-color-border);
+  border-end-start-radius: var(--wk-radius-inner);
+  border-end-end-radius: var(--wk-radius-inner);
 }
 
 /* === Dropdowns === */
@@ -284,7 +288,7 @@
   background-color: transparent;
   color: var(--wk-color-ink);
   border: var(--wk-border-width) solid transparent;
-  border-radius: var(--wk-radius);
+  border-radius: var(--wk-radius-inner);
   font-size: var(--wk-text-sm);
   font-weight: var(--wk-font-bold);
   line-height: var(--wk-leading-normal);

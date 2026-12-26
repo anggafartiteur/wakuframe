@@ -227,3 +227,12 @@
 - **Supersedes bilingual-site part of Decision #33:** All Indonesian public website pages, `site/content/blog/id/`, `id/blog/feed.xml`, the EN/ID header language switch, `hreflang` tags, and `/id/` entries in `sitemap.xml` are removed. The public site is now English-only to keep copy, docs, and maintenance focused while pre-1.0.
 - **Compatibility redirect stubs:** Nine minimal HTML redirect stubs (`meta refresh`, canonical to the English equivalent, `noindex, follow`, plain link, excluded from `sitemap.xml` and `search-index.js`) remain under `/id/` for removed URLs with English equivalents (`id/index.html`, `id/demo/`, `id/support/`, `id/roadmap/`, `id/about/`, `id/docs/`, `id/blog/`, and the two blog posts). `id/blog/feed.xml` was deleted without a stub. These stubs are removable before `1.0.0`.
 - **Kit-level language support unchanged:** The `STRINGS` dictionary inside `src/js/theme-panel.js` (`en` and `id`) and all `src/`/`dist/` localization groundwork remain intact and tracked separately on the roadmap.
+
+---
+
+## v0.7.0 — Typography, Corner Radius & `theme.min.js` Budget
+
+- **Defaults unchanged:** `font = 'system'` and `radius = '0'` remain the zero-request defaults. Default page load makes zero Google Fonts requests.
+- **Strict allowlists:** Both `theme-init.js` and `theme.js` enforce fixed allowlists for `font` (`system` + 6 curated fonts) and `radius` (`0`, `4`, `8`, `12`). Google Fonts URLs are built strictly from a hardcoded map (`FONT_URLS`) inside `theme.js`; storage strings are never interpolated into URLs.
+- **Enforced budget adjustment:** After compacting `theme-init.js` (`577 B / 640 B`, OK) and `theme-panel.js` (`4729 B / 4800 B`, OK), `dist/components/theme.min.js` measured `2311 B` gzip vs the old `2048 B` limit (`+263 B` delta from the 6 allowlisted Google Fonts URLs, `FONTS`/`RADII` validation, backward-compatible storage handling, `syncFont`, and `<html data-wk-font-load="off">` opt-out). Raised `dist/components/theme.min.js` in `budgets.json` to the smallest 128 B step above `2311 B`: **`2432 B`** (`+121 B` headroom). Left `theme-init.min.js`, `theme-panel.min.js`, and `pageWeight.softCeilingBytes` (`49152 B`) unchanged.
+- **Roadmap:** `0.7.1` is reserved for the owner's custom color palette overhaul.
