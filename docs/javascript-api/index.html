@@ -34,7 +34,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-site-version>0.6.6</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.7.0</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -265,7 +265,7 @@
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">JavaScript &amp; Extending</span>
-            <span class="wk-badge wk-badge--outline">v0.6.6</span>
+            <span class="wk-badge wk-badge--outline">v0.7.0</span>
           </div>
         </div>
 
@@ -289,13 +289,15 @@
 <li><code>Wakuframe.toast({ title, message, variant, duration })</code> — mounts a toast (<code>variant</code>: <code>&#39;info&#39; | &#39;success&#39; | &#39;warning&#39; | &#39;danger&#39;</code>, default <code>duration: 4000</code>, pass <code>0</code> for persistent toast) and returns the <code>.wk-toast</code> element.</li>
 </ul>
 <h3 id="wakuframe-theme-dist-components-theme-min-js"><code>Wakuframe.theme</code> (<code>dist/components/theme.min.js</code>) <a class="wk-doc-anchor" href="#wakuframe-theme-dist-components-theme-min-js" aria-label="Link to section: Wakuframe.theme (dist/components/theme.min.js)">#</a></h3>
-<p>Optional runtime helper (<code>1496 B</code> gzip) for managing dual-mode palettes and hue overrides:</p>
+<p>Optional runtime helper for managing dual-mode palettes, hue overrides, fonts, and corner radii:</p>
 <ul>
-<li><code>Wakuframe.theme.get()</code> — returns <code>{ palette, mode, resolvedMode, primary, secondary }</code>.</li>
-<li><code>Wakuframe.theme.set({ palette, mode, primary, secondary })</code> — updates <code>&lt;html&gt;</code> attributes, saves <code>{ palette, mode, primary, secondary }</code> inside <code>try/catch</code> to <code>localStorage</code>, and dispatches <code>wk:theme-change</code>.</li>
-<li><code>Wakuframe.theme.reset()</code> — clears saved preference and restores <code>palette: &#39;pop&#39;</code>, <code>mode: &#39;light&#39;</code>, <code>primary: null</code>, <code>secondary: null</code> (defaulting Pop Classic to <code>yellow</code> primary and <code>pink</code> secondary; Candy Pastel and Acid Mono keep their own role defaults when selected without an explicit hue override).</li>
-<li>Pair with synchronous <code>dist/components/theme-init.min.js</code> (<code>508 B</code> gzip) in <code>&lt;head&gt;</code> to prevent flash of wrong theme before first paint.</li>
+<li><code>Wakuframe.theme.get()</code> — returns <code>{ palette, mode, resolvedMode, primary, secondary, font, radius }</code>.</li>
+<li><code>Wakuframe.theme.set({ palette, mode, primary, secondary, font, radius })</code> — updates <code>&lt;html&gt;</code> attributes, saves preferences inside <code>try/catch</code> to <code>localStorage</code> (<code>wk-theme-prefs</code>), injects or removes the allowlisted Google Fonts stylesheet when <code>font</code> changes, and dispatches <code>wk:theme-change</code>.</li>
+<li><code>Wakuframe.theme.reset()</code> — clears saved preference, removes any injected font stylesheet, and restores <code>palette: &#39;pop&#39;</code>, <code>mode: &#39;light&#39;</code>, <code>primary: null</code>, <code>secondary: null</code>, <code>font: &#39;system&#39;</code>, <code>radius: &#39;0&#39;</code> (defaulting Pop Classic to <code>yellow</code> primary and <code>pink</code> secondary; Candy Pastel and Acid Mono keep their own role defaults when selected without an explicit hue override).</li>
+<li><code>Wakuframe.theme.FONTS</code>, <code>Wakuframe.theme.RADII</code>, <code>Wakuframe.theme.FONT_URLS</code> — allowlisted preset arrays and exact Google Fonts CSS URLs.</li>
+<li>Pair with synchronous <code>dist/components/theme-init.min.js</code> (<code>577 B</code> gzip) in <code>&lt;head&gt;</code> to apply saved choices before first paint. Old stored prefs without <code>font</code>/<code>radius</code> fall back safely to <code>&#39;system&#39;</code> and <code>&#39;0&#39;</code>, and invalid values are ignored.</li>
 </ul>
+<p><strong>Self-hosting fonts (<code>data-wk-font-load=&quot;off&quot;</code>):</strong> When a non-<code>system</code> font is selected, <code>theme.js</code> injects <code>&lt;link id=&quot;wk-font-stylesheet&quot; rel=&quot;stylesheet&quot;&gt;</code> from Google Fonts using its internal allowlist (<code>display=swap</code>). If you self-host the font files, add <code>data-wk-font-load=&quot;off&quot;</code> to <code>&lt;html&gt;</code>: <code>Wakuframe.theme.set({ font })</code> will still update <code>data-wk-font</code> and persist the choice, while skipping the external stylesheet injection.</p>
 <h2 id="data-wk-attribute-reference"><code>data-wk-*</code> Attribute Reference <a class="wk-doc-anchor" href="#data-wk-attribute-reference" aria-label="Link to section: data-wk-* Attribute Reference">#</a></h2>
 <div class="wk-table-wrap">
   <table class="wk-table wk-table--striped">
@@ -303,6 +305,8 @@
     <tbody>
 <tr><td><code>data-wk-palette</code>, <code>data-wk-mode</code></td><td>Placed on <code>&lt;html&gt;</code> (<code>pop | candy | acid</code> and <code>light | dark | system</code>)</td></tr>
 <tr><td><code>data-wk-primary</code>, <code>data-wk-secondary</code></td><td>Optional hue name (<code>blue</code>..<code>cyan</code>) overriding primary/secondary roles</td></tr>
+<tr><td><code>data-wk-font</code>, <code>data-wk-radius</code></td><td>Optional font preset (<code>space-grotesk</code>..<code>jetbrains-mono</code>) and radius (<code>0 | 4 | 8 | 12</code>)</td></tr>
+<tr><td><code>data-wk-font-load=&quot;off&quot;</code></td><td>Placed on <code>&lt;html&gt;</code> to skip automatic Google Fonts <code>&lt;link&gt;</code> injection</td></tr>
 <tr><td><code>data-wk-palette-set</code>, <code>data-wk-mode-set</code>, <code>data-wk-theme-reset</code></td><td>Declarative button triggers handled by <code>dist/components/theme.min.js</code></td></tr>
 <tr><td><code>data-wk-theme</code></td><td>Legacy theme selector (<code>default</code>, <code>dark</code>, <code>mint</code>)</td></tr>
 <tr><td><code>data-wk-brand</code>, <code>data-wk-brand-short</code>, <code>data-wk-tagline</code>, <code>data-wk-version</code>, <code>data-wk-year</code></td><td>Hydrated from <code>Wakuframe.config</code></td></tr>
@@ -398,7 +402,7 @@ window.Wakuframe.destroy(containerElement);</code></pre>
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit this page on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.6.6) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.7.0) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
@@ -421,7 +425,7 @@ window.Wakuframe.destroy(containerElement);</code></pre>
             <a class="wk-site-footer-link" href="../../LICENSE">License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
             <span class="wk-site-kofi"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.6</span></span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.7.0</span></span>
           </div>
         </div>
       </footer>

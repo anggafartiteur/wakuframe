@@ -191,6 +191,7 @@
     --wk-border-width: var(--wk-raw-border-width);
     --wk-border-width-thick: var(--wk-raw-border-width-thick);
     --wk-radius: var(--wk-raw-radius);
+    --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
 
     /* === Hard Offset Shadows (No Blur) === */
     --wk-shadow-none: 0 0 0 0 var(--wk-color-shadow);
@@ -246,6 +247,49 @@
     --wk-topbar-height: var(--wk-raw-topbar-height);
     --wk-container-max: var(--wk-raw-container-max);
     --wk-touch-target: var(--wk-raw-touch-target);
+  }
+
+  /* === Corner Radius Presets (allowlist: 0, 4, 8, 12) === */
+  :root[data-wk-radius="0"] {
+    --wk-radius: 0px;
+  }
+
+  :root[data-wk-radius="4"] {
+    --wk-radius: 4px;
+  }
+
+  :root[data-wk-radius="8"] {
+    --wk-radius: 8px;
+  }
+
+  :root[data-wk-radius="12"] {
+    --wk-radius: 12px;
+  }
+
+  /* === Font Family Presets (default/system uses --wk-raw-font-sans) === */
+  :root[data-wk-font="space-grotesk"] {
+    --wk-font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  }
+
+  :root[data-wk-font="plus-jakarta"] {
+    --wk-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  :root[data-wk-font="outfit"] {
+    --wk-font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  }
+
+  :root[data-wk-font="bricolage"] {
+    --wk-font-sans: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  }
+
+  :root[data-wk-font="ibm-plex"] {
+    --wk-font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  }
+
+  :root[data-wk-font="jetbrains-mono"] {
+    --wk-font-sans: "JetBrains Mono", ui-monospace, monospace;
+    --wk-font-mono: "JetBrains Mono", ui-monospace, monospace;
   }
 }
 

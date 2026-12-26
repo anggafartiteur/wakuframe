@@ -209,6 +209,17 @@
 .wk-btn-group > .wk-btn {
   position: relative;
   z-index: var(--wk-z-base);
+  border-radius: 0;
+}
+
+.wk-btn-group > .wk-btn:first-child {
+  border-start-start-radius: var(--wk-radius);
+  border-end-start-radius: var(--wk-radius);
+}
+
+.wk-btn-group > .wk-btn:last-child {
+  border-start-end-radius: var(--wk-radius);
+  border-end-end-radius: var(--wk-radius);
 }
 
 .wk-btn-group > .wk-btn:not(:disabled):not(.wk-btn--disabled):not(.wk-btn--ghost) {
@@ -244,6 +255,10 @@
 
   .wk-btn-group > .wk-btn + .wk-btn {
     margin-inline-start: var(--wk-space-0);
+  }
+
+  .wk-btn-group > .wk-btn {
+    border-radius: var(--wk-radius);
   }
 }
 
@@ -391,6 +406,20 @@
   min-width: 0;
   position: relative;
   z-index: var(--wk-z-base);
+}
+
+.wk-input-group > * {
+  border-radius: 0;
+}
+
+.wk-input-group > *:first-child {
+  border-start-start-radius: var(--wk-radius);
+  border-end-start-radius: var(--wk-radius);
+}
+
+.wk-input-group > *:last-child {
+  border-start-end-radius: var(--wk-radius);
+  border-end-end-radius: var(--wk-radius);
 }
 
 .wk-input-group > * + * {
@@ -558,7 +587,7 @@
   height: 1.5rem;
   background-color: var(--wk-color-surface-subtle);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: var(--wk-radius);
+  border-radius: 0px; /* always its own switch shape */
   box-shadow: var(--wk-shadow-sm);
   transition: background-color 120ms ease, box-shadow 120ms ease;
 }
@@ -572,7 +601,7 @@
   height: calc(100% - 4px);
   background-color: var(--wk-color-surface);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: var(--wk-radius);
+  border-radius: 0px; /* always its own thumb shape */
   transition: transform 120ms ease, background-color 120ms ease;
 }
 

@@ -65,8 +65,9 @@ Every `0.x` release is done only when all of the following pass:
 | **0.6.3** | English-only public site (with 9 temporary `/id/` redirect stubs; kit localization unchanged), default look switched to light mode with yellow primary (`System` stays selectable), and reworked landing hero + manifest-driven section 01 | Released |
 | **0.6.4** | Public claims cleanup (count/testing/MIT/clean-room copy, `/roadmap/` redirect stub, changelog date badge, plain Browser support docs) and landing page focused on customization (inline theme studio + live admin preview + `Copy settings` + 4 curated examples) | Released |
 | **0.6.5** | Simplified demo navigation (`Landing` → `Demo hub` → `View live demo`), optional `nav-submenu` component for nested sidebar `Components` menu, fixed `.wk-site-skip` focus reveal, stronger landing **What you get** previews, registry block removed from landing, blog claims cleaned | Released |
-| **0.6.6** | Color polish: Pop Classic `warning` moved to orange, warmer light yellow (`#855C00`) and orange (`#A14F00`) inks, and Ko-fi support button in the shared site footer | Ready to tag |
-| **0.7.0** | Font family selection, corner radius presets, and applying typography/radius/color choices across the whole kit | Planned |
+| **0.6.6** | Color polish: Pop Classic `warning` moved to orange, warmer light yellow (`#855C00`) and orange (`#A14F00`) inks, Ko-fi ("Buy Me a Coffee") primary support placements, and footer-only Trakteer link | Released |
+| **0.7.0** | Typography (`System` default + 6 curated fonts with allowlisted on-demand loading & `data-wk-font-load="off"` opt-out), corner radius presets (`0`/`4`/`8`/`12px` + `--wk-radius-inner`), and unified `wk-theme-prefs` persistence | Ready to tag |
+| **0.7.1** | Custom color palette overhaul (owner-authored palette replacing/expanding the `0.7.x` palettes) | Planned |
 | **0.8.0** | First public package releases on npm, Packagist, and PyPI with verified publish workflows | Planned |
 
 ### Phase 3 — Core & Form Components

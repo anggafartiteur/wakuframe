@@ -2,253 +2,168 @@
   'use strict';
 
   var Wakuframe = root.Wakuframe = root.Wakuframe || {};
-
-  var STORAGE_KEY = 'wk-theme-prefs';
+  var KEY = 'wk-theme-prefs';
+  var LINK_ID = 'wk-font-stylesheet';
   var PALETTES = ['pop', 'candy', 'acid'];
   var MODES = ['light', 'dark', 'system'];
-  var HUES = [
-    'blue', 'azure', 'indigo', 'purple', 'pink', 'red',
-    'orange', 'yellow', 'lime', 'green', 'teal', 'cyan'
+  var HUES = ['blue', 'azure', 'indigo', 'purple', 'pink', 'red', 'orange', 'yellow', 'lime', 'green', 'teal', 'cyan'];
+  var FONTS = ['system', 'space-grotesk', 'plus-jakarta', 'outfit', 'bricolage', 'ibm-plex', 'jetbrains-mono'];
+  var RADII = ['0', '4', '8', '12'];
+  var GF = 'https://fonts.googleapis.com/css2?family=';
+  var DS = '&display=swap';
+  var FONT_SPECS = [
+    ['space-grotesk', 'Space+Grotesk:wght@400;500;700'],
+    ['plus-jakarta', 'Plus+Jakarta+Sans:wght@400;500;700;800'],
+    ['outfit', 'Outfit:wght@400;500;700;800'],
+    ['bricolage', 'Bricolage+Grotesque:wght@400;500;700;800'],
+    ['ibm-plex', 'IBM+Plex+Sans:wght@400;500;700'],
+    ['jetbrains-mono', 'JetBrains+Mono:wght@400;500;700;800']
   ];
-
-  function inList(list, val) {
-    return typeof val === 'string' && list.indexOf(val) !== -1;
+  var FONT_URLS = {};
+  for (var fi = 0; fi < FONT_SPECS.length; fi++) {
+    FONT_URLS[FONT_SPECS[fi][0]] = GF + FONT_SPECS[fi][1] + DS;
   }
 
-  function resolveSystemDark() {
-    try {
-      return typeof root.matchMedia === 'function' && root.matchMedia('(prefers-color-scheme: dark)').matches;
-    } catch (e) {
-      return false;
-    }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function inList(l, v) { return typeof v === 'string' && l.indexOf(v) !== -1; }
+  function sysDark() {
+    try { return typeof root.matchMedia === 'function' && root.matchMedia('(prefers-color-scheme: dark)').matches; }
+    catch (e) { return false; }
   }
-
-  function readStorage() {
-    try {
-      var raw = typeof root.localStorage !== 'undefined' ? root.localStorage.getItem(STORAGE_KEY) : null;
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      return null;
-    }
+  function readStore() {
+    try { var r = typeof root.localStorage !== 'undefined' ? root.localStorage.getItem(KEY) : null; return r ? JSON.parse(r) : null; }
+    catch (e) { return null; }
   }
-
-  function writeStorage(state) {
-    try {
-      if (typeof root.localStorage === 'undefined') {
-        return;
-      }
-      root.localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        palette: state.palette,
-        mode: state.mode,
-        primary: state.primary,
-        secondary: state.secondary
-      }));
-    } catch (e) {
-      /* Ignore storage quota or SecurityError in private contexts. */
-    }
-  }
-
-  function removeStorage() {
+  function writeStore(s) {
     try {
       if (typeof root.localStorage !== 'undefined') {
-        root.localStorage.removeItem(STORAGE_KEY);
+        root.localStorage.setItem(KEY, JSON.stringify({ palette: s.palette, mode: s.mode, primary: s.primary, secondary: s.secondary, font: s.font, radius: s.radius }));
       }
-    } catch (e) {
-      /* Ignore storage restrictions. */
-    }
+    } catch (e) {}
+  }
+  function clearStore() {
+    try { if (typeof root.localStorage !== 'undefined') root.localStorage.removeItem(KEY); } catch (e) {}
+  }
+  function setAttr(el, k, v) { if (v) el.setAttribute('data-wk-' + k, v); else el.removeAttribute('data-wk-' + k); }
+
+  function syncFont(font) {
+    if (typeof document === 'undefined' || !document.head) return;
+    var el = document.documentElement;
+    var cur = document.getElementById(LINK_ID);
+    var off = el && el.getAttribute('data-wk-font-load') === 'off';
+    var url = (!off && has(FONT_URLS, font)) ? FONT_URLS[font] : '';
+    if (!url) { if (cur && cur.parentNode) cur.parentNode.removeChild(cur); return; }
+    if (cur) { if (cur.getAttribute('href') !== url) cur.setAttribute('href', url); return; }
+    var lk = document.createElement('link');
+    lk.id = LINK_ID;
+    lk.rel = 'stylesheet';
+    lk.href = url;
+    document.head.appendChild(lk);
+  }
+
+  function makeState(p, m, pr, se, fn, rd) {
+    return { palette: p, mode: m, resolvedMode: m === 'system' ? (sysDark() ? 'dark' : 'light') : m, primary: pr, secondary: se, font: fn, radius: rd };
   }
 
   function getState() {
-    var docEl = typeof document !== 'undefined' ? document.documentElement : null;
-    var attrPalette = docEl ? docEl.getAttribute('data-wk-palette') : null;
-    var attrMode = docEl ? docEl.getAttribute('data-wk-mode') : null;
-    var attrPrimary = docEl ? docEl.getAttribute('data-wk-primary') : null;
-    var attrSecondary = docEl ? docEl.getAttribute('data-wk-secondary') : null;
-    var saved = (!attrPalette && !attrMode) ? readStorage() : null;
-
-    var palette = inList(PALETTES, attrPalette)
-      ? attrPalette
-      : (saved && inList(PALETTES, saved.palette) ? saved.palette : 'pop');
-    var mode = inList(MODES, attrMode)
-      ? attrMode
-      : (saved && inList(MODES, saved.mode) ? saved.mode : 'light');
-    var primary = inList(HUES, attrPrimary)
-      ? attrPrimary
-      : (saved && inList(HUES, saved.primary) ? saved.primary : null);
-    var secondary = inList(HUES, attrSecondary)
-      ? attrSecondary
-      : (saved && inList(HUES, saved.secondary) ? saved.secondary : null);
-
-    return {
-      palette: palette,
-      mode: mode,
-      resolvedMode: mode === 'system' ? (resolveSystemDark() ? 'dark' : 'light') : mode,
-      primary: primary,
-      secondary: secondary
-    };
+    var el = typeof document !== 'undefined' ? document.documentElement : null;
+    var ap = el && el.getAttribute('data-wk-palette');
+    var am = el && el.getAttribute('data-wk-mode');
+    var s = (!ap && !am) ? readStore() : null;
+    function pick(list, attr, sv, fb) {
+      var av = el && el.getAttribute('data-wk-' + attr);
+      return inList(list, av) ? av : (s && inList(list, sv) ? sv : fb);
+    }
+    var sr = s && s.radius != null ? String(s.radius) : null;
+    return makeState(
+      pick(PALETTES, 'palette', s && s.palette, 'pop'),
+      pick(MODES, 'mode', s && s.mode, 'light'),
+      pick(HUES, 'primary', s && s.primary, null),
+      pick(HUES, 'secondary', s && s.secondary, null),
+      pick(FONTS, 'font', s && s.font, 'system'),
+      pick(RADII, 'radius', sr, '0')
+    );
   }
 
-  function emitChange(state) {
-    if (typeof document === 'undefined' || typeof CustomEvent !== 'function') {
-      return;
-    }
-    try {
-      document.dispatchEvent(new CustomEvent('wk:theme-change', { detail: state }));
-    } catch (e) {
-      /* Safe fallback in restricted DOM mocks. */
+  function emit(s) {
+    if (typeof document !== 'undefined' && typeof CustomEvent === 'function') {
+      try { document.dispatchEvent(new CustomEvent('wk:theme-change', { detail: s })); } catch (e) {}
     }
   }
 
-  function applyAttributes(state) {
-    if (typeof document === 'undefined' || !document.documentElement) {
-      return;
-    }
-    var docEl = document.documentElement;
-    docEl.setAttribute('data-wk-palette', state.palette);
-    docEl.setAttribute('data-wk-mode', state.mode);
-    if (state.primary) {
-      docEl.setAttribute('data-wk-primary', state.primary);
-    } else {
-      docEl.removeAttribute('data-wk-primary');
-    }
-    if (state.secondary) {
-      docEl.setAttribute('data-wk-secondary', state.secondary);
-    } else {
-      docEl.removeAttribute('data-wk-secondary');
-    }
+  function apply(s) {
+    if (typeof document === 'undefined' || !document.documentElement) return;
+    var el = document.documentElement;
+    setAttr(el, 'palette', s.palette);
+    setAttr(el, 'mode', s.mode);
+    setAttr(el, 'primary', s.primary);
+    setAttr(el, 'secondary', s.secondary);
+    setAttr(el, 'font', s.font && s.font !== 'system' ? s.font : '');
+    setAttr(el, 'radius', s.radius && s.radius !== '0' ? s.radius : '');
+    syncFont(s.font);
   }
 
-  function setState(options) {
-    var opts = options && typeof options === 'object' ? options : {};
-    var current = getState();
-
-    var palette = Object.prototype.hasOwnProperty.call(opts, 'palette') && inList(PALETTES, opts.palette)
-      ? opts.palette
-      : current.palette;
-    var mode = Object.prototype.hasOwnProperty.call(opts, 'mode') && inList(MODES, opts.mode)
-      ? opts.mode
-      : current.mode;
-
-    var primary = current.primary;
-    if (Object.prototype.hasOwnProperty.call(opts, 'primary')) {
-      primary = inList(HUES, opts.primary) ? opts.primary : null;
-    }
-
-    var secondary = current.secondary;
-    if (Object.prototype.hasOwnProperty.call(opts, 'secondary')) {
-      secondary = inList(HUES, opts.secondary) ? opts.secondary : null;
-    }
-
-    var next = {
-      palette: palette,
-      mode: mode,
-      resolvedMode: mode === 'system' ? (resolveSystemDark() ? 'dark' : 'light') : mode,
-      primary: primary,
-      secondary: secondary
-    };
-
-    applyAttributes(next);
-    writeStorage(next);
-    emitChange(next);
+  function setState(opts) {
+    var o = opts && typeof opts === 'object' ? opts : {};
+    var c = getState();
+    var r = has(o, 'radius') ? (o.radius != null ? String(o.radius) : '') : null;
+    var next = makeState(
+      has(o, 'palette') && inList(PALETTES, o.palette) ? o.palette : c.palette,
+      has(o, 'mode') && inList(MODES, o.mode) ? o.mode : c.mode,
+      has(o, 'primary') ? (inList(HUES, o.primary) ? o.primary : null) : c.primary,
+      has(o, 'secondary') ? (inList(HUES, o.secondary) ? o.secondary : null) : c.secondary,
+      has(o, 'font') ? (inList(FONTS, o.font) ? o.font : 'system') : c.font,
+      has(o, 'radius') ? (inList(RADII, r) ? r : '0') : c.radius
+    );
+    apply(next);
+    writeStore(next);
+    emit(next);
     return next;
   }
 
   function resetState() {
-    var next = {
-      palette: 'pop',
-      mode: 'light',
-      resolvedMode: 'light',
-      primary: null,
-      secondary: null
-    };
-    removeStorage();
-    applyAttributes(next);
-    emitChange(next);
+    var next = makeState('pop', 'light', null, null, 'system', '0');
+    clearStore();
+    apply(next);
+    emit(next);
     return next;
   }
 
-  var mediaBound = false;
-  var mediaQuery = null;
-  var clickBound = false;
-
-  function handleMediaChange() {
-    var current = getState();
-    if (current.mode === 'system') {
-      emitChange(current);
-    }
-  }
-
-  function handleActionClick(event) {
-    var target = event.target;
-    var btn = target && typeof target.closest === 'function'
-      ? target.closest('[data-wk-palette-set], [data-wk-mode-set], [data-wk-theme-reset]')
+  var mediaBound = false, mq = null, clickBound = false;
+  function onMedia() { var c = getState(); if (c.mode === 'system') emit(c); }
+  function onClick(ev) {
+    var b = ev.target && typeof ev.target.closest === 'function'
+      ? ev.target.closest('[data-wk-palette-set], [data-wk-mode-set], [data-wk-theme-reset]')
       : null;
-    if (!btn) {
-      return;
-    }
-    if (btn.hasAttribute('data-wk-theme-reset')) {
-      resetState();
-      return;
-    }
-    var opts = {};
-    if (btn.hasAttribute('data-wk-palette-set')) {
-      opts.palette = btn.getAttribute('data-wk-palette-set');
-    }
-    if (btn.hasAttribute('data-wk-mode-set')) {
-      opts.mode = btn.getAttribute('data-wk-mode-set');
-    }
-    setState(opts);
+    if (!b) return;
+    if (b.hasAttribute('data-wk-theme-reset')) { resetState(); return; }
+    var o = {};
+    if (b.hasAttribute('data-wk-palette-set')) o.palette = b.getAttribute('data-wk-palette-set');
+    if (b.hasAttribute('data-wk-mode-set')) o.mode = b.getAttribute('data-wk-mode-set');
+    setState(o);
   }
 
   function initTheme() {
-    applyAttributes(getState());
-    if (!clickBound && typeof document !== 'undefined') {
-      document.addEventListener('click', handleActionClick);
-      clickBound = true;
-    }
+    apply(getState());
+    if (!clickBound && typeof document !== 'undefined') { document.addEventListener('click', onClick); clickBound = true; }
     if (!mediaBound && typeof root.matchMedia === 'function') {
-      mediaQuery = root.matchMedia('(prefers-color-scheme: dark)');
-      if (mediaQuery && typeof mediaQuery.addEventListener === 'function') {
-        mediaQuery.addEventListener('change', handleMediaChange);
-        mediaBound = true;
-      } else if (mediaQuery && typeof mediaQuery.addListener === 'function') {
-        mediaQuery.addListener(handleMediaChange);
-        mediaBound = true;
-      }
+      mq = root.matchMedia('(prefers-color-scheme: dark)');
+      if (mq && mq.addEventListener) { mq.addEventListener('change', onMedia); mediaBound = true; }
+      else if (mq && mq.addListener) { mq.addListener(onMedia); mediaBound = true; }
     }
   }
 
   function destroyTheme() {
-    if (clickBound && typeof document !== 'undefined') {
-      document.removeEventListener('click', handleActionClick);
-      clickBound = false;
-    }
-    if (mediaBound && mediaQuery) {
-      if (typeof mediaQuery.removeEventListener === 'function') {
-        mediaQuery.removeEventListener('change', handleMediaChange);
-      } else if (typeof mediaQuery.removeListener === 'function') {
-        mediaQuery.removeListener(handleMediaChange);
-      }
+    if (clickBound && typeof document !== 'undefined') { document.removeEventListener('click', onClick); clickBound = false; }
+    if (mediaBound && mq) {
+      if (mq.removeEventListener) mq.removeEventListener('change', onMedia);
+      else if (mq.removeListener) mq.removeListener(onMedia);
       mediaBound = false;
-      mediaQuery = null;
+      mq = null;
     }
   }
 
-  Wakuframe.theme = {
-    PALETTES: PALETTES.slice(),
-    MODES: MODES.slice(),
-    HUES: HUES.slice(),
-    get: getState,
-    set: setState,
-    reset: resetState
-  };
-
-  if (typeof Wakuframe.register === 'function') {
-    Wakuframe.register('theme', {
-      init: initTheme,
-      destroy: destroyTheme
-    });
-  } else {
-    initTheme();
-  }
+  Wakuframe.theme = { PALETTES: PALETTES.slice(), MODES: MODES.slice(), HUES: HUES.slice(), FONTS: FONTS.slice(), RADII: RADII.slice(), FONT_URLS: FONT_URLS, get: getState, set: setState, reset: resetState };
+  if (typeof Wakuframe.register === 'function') Wakuframe.register('theme', { init: initTheme, destroy: destroyTheme });
+  else initTheme();
 })(window);

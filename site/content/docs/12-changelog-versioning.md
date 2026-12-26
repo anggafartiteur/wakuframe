@@ -1,6 +1,6 @@
 ---
 title: Changelog & Versioning
-description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.6.6 releases.
+description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.0 releases.
 group: Reference
 order: 12
 slug: changelog-versioning
@@ -10,11 +10,15 @@ slug: changelog-versioning
 
 Wakuframe follows Semantic Versioning (`0.MINOR.PATCH` while pre-1.0) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) formatting in [CHANGELOG.md]({{root}}CHANGELOG.md).
 
-- **Pre-1.0 status (`v0.6.6`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
+- **Pre-1.0 status (`v0.7.0`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
 - **API stability surface:** Within a `0.x` minor series (and across `1.x+` major releases), public `.wk-*` class names, semantic `--wk-*` tokens, `data-wk-*` attribute hooks, `window.Wakuframe` methods, and `wk:*` custom event names are treated as public API and will not be changed without a deprecation notice in `CHANGELOG.md`.
-- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.6.6`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
+- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.7.0`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
 
 ## Release Summary
+
+### `v0.7.0` (2026-12-26)
+
+- **Typography & Corner Radius Presets:** Added `System` default plus 6 curated fonts (`data-wk-font`, allowlisted on-demand Google Fonts loader with `data-wk-font-load="off"` opt-out), 4 corner radius presets (`0`/`4`/`8`/`12px`) with `--wk-radius-inner`, unified `wk-theme-prefs` persistence (backward compatible with older prefs), updated `theme-panel` & `Copy settings`, and raised `theme.min.js` budget (`2048 B` → `2432 B`).
 
 ### `v0.6.6` (2026-12-21)
 

@@ -48,6 +48,31 @@ All layout, component, and utility stylesheets consume semantic tokens exclusive
 | `--wk-space-0` .. `--wk-space-12` | Spacing scale (`0` to `3rem`) |
 | `--wk-touch-target` | Minimum `44px` (`2.75rem`) interactive target size |
 
+### Font Family & Corner Radius Presets (`v0.7.0`)
+
+Set `data-wk-font` and `data-wk-radius` on `<html>` (or pick them inside the **Try the colors** panel). Default values are `system` (zero font requests) and `0` (`0px` sharp corners).
+
+| Attribute Value | CSS Variable Effect | Google Fonts Weights Loaded On Demand |
+| --- | --- | --- |
+| `data-wk-font="system"` *(default)* | Uses local OS stack (`--wk-raw-font-sans`) | None |
+| `data-wk-font="space-grotesk"` | `"Space Grotesk", system-ui, -apple-system, sans-serif` | `400;500;700` |
+| `data-wk-font="plus-jakarta"` | `"Plus Jakarta Sans", system-ui, -apple-system, sans-serif` | `400;500;700;800` |
+| `data-wk-font="outfit"` | `"Outfit", system-ui, -apple-system, sans-serif` | `400;500;700;800` |
+| `data-wk-font="bricolage"` | `"Bricolage Grotesque", system-ui, -apple-system, sans-serif` | `400;500;700;800` |
+| `data-wk-font="ibm-plex"` | `"IBM Plex Sans", system-ui, sans-serif` | `400;500;700` |
+| `data-wk-font="jetbrains-mono"` | `"JetBrains Mono", ui-monospace, monospace` (sets both sans & mono) | `400;500;700;800` |
+
+`IBM Plex Sans` loads the Latin family only. Projects targeting Arabic, Japanese, Korean, Thai, or Devanagari can add the matching sibling Google Fonts family (`IBM Plex Sans Arabic`, `IBM Plex Sans JP`, `IBM Plex Sans KR`, `IBM Plex Sans Thai`, or `IBM Plex Sans Devanagari`) alongside it and extend `--wk-font-sans` in `@layer overrides`.
+
+Corner radius presets set `--wk-radius` and automatically derive `--wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)))` for nested headers, footers, progress bars, and menu items inside bordered parents:
+
+- `data-wk-radius="0"` *(default)*: `0px`
+- `data-wk-radius="4"`: `4px`
+- `data-wk-radius="8"`: `8px`
+- `data-wk-radius="12"`: `12px`
+
+Radio buttons (`50%`), switch tracks/thumbs (`0px`), avatars (`0px`), and decorative shot dots keep their own fixed shapes regardless of `data-wk-radius`.
+
 ### Color Usage Rules (`fill`, `on-fill`, `ink`)
 
 Every hue (`blue`, `azure`, `indigo`, `purple`, `pink`, `red`, `orange`, `yellow`, `lime`, `green`, `teal`, `cyan`) and every semantic color role (`primary`, `secondary`, `success`, `warning`, `danger`, `info`) exposes three companion tokens: `--wk-role-<name>-fill`, `--wk-role-<name>-on-fill`, and `--wk-role-<name>-ink`, alongside the three neutrals (`--wk-role-black`, `--wk-role-white`, `--wk-role-paper`):

@@ -697,6 +697,7 @@
     --wk-border-width: var(--wk-raw-border-width);
     --wk-border-width-thick: var(--wk-raw-border-width-thick);
     --wk-radius: var(--wk-raw-radius);
+    --wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)));
 
     /* === Hard Offset Shadows (No Blur) === */
     --wk-shadow-none: 0 0 0 0 var(--wk-color-shadow);
@@ -752,6 +753,49 @@
     --wk-topbar-height: var(--wk-raw-topbar-height);
     --wk-container-max: var(--wk-raw-container-max);
     --wk-touch-target: var(--wk-raw-touch-target);
+  }
+
+  /* === Corner Radius Presets (allowlist: 0, 4, 8, 12) === */
+  :root[data-wk-radius="0"] {
+    --wk-radius: 0px;
+  }
+
+  :root[data-wk-radius="4"] {
+    --wk-radius: 4px;
+  }
+
+  :root[data-wk-radius="8"] {
+    --wk-radius: 8px;
+  }
+
+  :root[data-wk-radius="12"] {
+    --wk-radius: 12px;
+  }
+
+  /* === Font Family Presets (default/system uses --wk-raw-font-sans) === */
+  :root[data-wk-font="space-grotesk"] {
+    --wk-font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  }
+
+  :root[data-wk-font="plus-jakarta"] {
+    --wk-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  :root[data-wk-font="outfit"] {
+    --wk-font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  }
+
+  :root[data-wk-font="bricolage"] {
+    --wk-font-sans: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  }
+
+  :root[data-wk-font="ibm-plex"] {
+    --wk-font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  }
+
+  :root[data-wk-font="jetbrains-mono"] {
+    --wk-font-sans: "JetBrains Mono", ui-monospace, monospace;
+    --wk-font-mono: "JetBrains Mono", ui-monospace, monospace;
   }
 }
 
@@ -1783,6 +1827,17 @@ textarea {
 .wk-btn-group > .wk-btn {
   position: relative;
   z-index: var(--wk-z-base);
+  border-radius: 0;
+}
+
+.wk-btn-group > .wk-btn:first-child {
+  border-start-start-radius: var(--wk-radius);
+  border-end-start-radius: var(--wk-radius);
+}
+
+.wk-btn-group > .wk-btn:last-child {
+  border-start-end-radius: var(--wk-radius);
+  border-end-end-radius: var(--wk-radius);
 }
 
 .wk-btn-group > .wk-btn:not(:disabled):not(.wk-btn--disabled):not(.wk-btn--ghost) {
@@ -1818,6 +1873,10 @@ textarea {
 
   .wk-btn-group > .wk-btn + .wk-btn {
     margin-inline-start: var(--wk-space-0);
+  }
+
+  .wk-btn-group > .wk-btn {
+    border-radius: var(--wk-radius);
   }
 }
 
@@ -1965,6 +2024,20 @@ textarea {
   min-width: 0;
   position: relative;
   z-index: var(--wk-z-base);
+}
+
+.wk-input-group > * {
+  border-radius: 0;
+}
+
+.wk-input-group > *:first-child {
+  border-start-start-radius: var(--wk-radius);
+  border-end-start-radius: var(--wk-radius);
+}
+
+.wk-input-group > *:last-child {
+  border-start-end-radius: var(--wk-radius);
+  border-end-end-radius: var(--wk-radius);
 }
 
 .wk-input-group > * + * {
@@ -2132,7 +2205,7 @@ textarea {
   height: 1.5rem;
   background-color: var(--wk-color-surface-subtle);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: var(--wk-radius);
+  border-radius: 0px; /* always its own switch shape */
   box-shadow: var(--wk-shadow-sm);
   transition: background-color 120ms ease, box-shadow 120ms ease;
 }
@@ -2146,7 +2219,7 @@ textarea {
   height: calc(100% - 4px);
   background-color: var(--wk-color-surface);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: var(--wk-radius);
+  border-radius: 0px; /* always its own thumb shape */
   transition: transform 120ms ease, background-color 120ms ease;
 }
 
@@ -2274,6 +2347,8 @@ textarea {
   padding: var(--wk-space-4) var(--wk-space-5);
   background-color: var(--wk-color-surface-subtle);
   border-bottom: var(--wk-border-width) solid var(--wk-color-border);
+  border-start-start-radius: var(--wk-radius-inner);
+  border-start-end-radius: var(--wk-radius-inner);
 }
 
 .wk-card--accent .wk-card-header {
@@ -2303,6 +2378,8 @@ textarea {
   padding: var(--wk-space-3) var(--wk-space-5);
   background-color: var(--wk-color-surface-subtle);
   border-top: var(--wk-border-width) solid var(--wk-color-border);
+  border-end-start-radius: var(--wk-radius-inner);
+  border-end-end-radius: var(--wk-radius-inner);
 }
 
 .wk-card--accent .wk-card-footer {
@@ -2553,7 +2630,7 @@ textarea {
   background-color: var(--wk-color-surface-subtle);
   color: var(--wk-color-ink);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: var(--wk-radius);
+  border-radius: 0px; /* always its own square shape */
   box-shadow: var(--wk-shadow-sm);
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-xs);
@@ -2630,7 +2707,7 @@ textarea {
   background-color: var(--wk-color-surface);
   color: var(--wk-color-ink);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: var(--wk-radius);
+  border-radius: 0px; /* always its own square shape */
   box-shadow: var(--wk-shadow-sm);
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-sm);
@@ -2820,7 +2897,7 @@ textarea {
   background-color: var(--wk-color-surface-subtle);
   color: var(--wk-color-ink);
   border: var(--wk-border-width) solid var(--wk-color-border);
-  border-radius: var(--wk-radius);
+  border-radius: 0px; /* always its own square shape */
   box-shadow: var(--wk-shadow-sm);
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-sm);
@@ -2971,6 +3048,7 @@ textarea {
   background-color: var(--wk-color-primary);
   color: var(--wk-color-primary-ink);
   border-inline-end: var(--wk-border-width) solid var(--wk-color-border);
+  border-radius: var(--wk-radius-inner);
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-xs);
   font-weight: var(--wk-font-black);
@@ -3351,6 +3429,8 @@ textarea {
   background-color: var(--wk-color-primary);
   color: var(--wk-color-primary-ink);
   border-bottom: var(--wk-border-width-thick) solid var(--wk-color-border);
+  border-start-start-radius: var(--wk-radius-inner);
+  border-start-end-radius: var(--wk-radius-inner);
 }
 
 .wk-modal-header--subtle {
@@ -3412,6 +3492,8 @@ textarea {
   padding: var(--wk-space-4) var(--wk-space-5);
   background-color: var(--wk-color-surface-subtle);
   border-top: var(--wk-border-width) solid var(--wk-color-border);
+  border-end-start-radius: var(--wk-radius-inner);
+  border-end-end-radius: var(--wk-radius-inner);
 }
 
 /* === Dropdowns === */
@@ -3465,7 +3547,7 @@ textarea {
   background-color: transparent;
   color: var(--wk-color-ink);
   border: var(--wk-border-width) solid transparent;
-  border-radius: var(--wk-radius);
+  border-radius: var(--wk-radius-inner);
   font-size: var(--wk-text-sm);
   font-weight: var(--wk-font-bold);
   line-height: var(--wk-leading-normal);

@@ -34,7 +34,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-site-version>0.6.6</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.7.0</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -265,7 +265,7 @@
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Foundations</span>
-            <span class="wk-badge wk-badge--outline">v0.6.6</span>
+            <span class="wk-badge wk-badge--outline">v0.7.0</span>
           </div>
         </div>
 
@@ -315,6 +315,31 @@
     </tbody>
   </table>
 </div>
+<h3 id="font-family-corner-radius-presets-v0-7-0">Font Family &amp; Corner Radius Presets (<code>v0.7.0</code>) <a class="wk-doc-anchor" href="#font-family-corner-radius-presets-v0-7-0" aria-label="Link to section: Font Family &amp; Corner Radius Presets (v0.7.0)">#</a></h3>
+<p>Set <code>data-wk-font</code> and <code>data-wk-radius</code> on <code>&lt;html&gt;</code> (or pick them inside the <strong>Try the colors</strong> panel). Default values are <code>system</code> (zero font requests) and <code>0</code> (<code>0px</code> sharp corners).</p>
+<div class="wk-table-wrap">
+  <table class="wk-table wk-table--striped">
+    <thead><tr><th scope="col">Attribute Value</th><th scope="col">CSS Variable Effect</th><th scope="col">Google Fonts Weights Loaded On Demand</th></tr></thead>
+    <tbody>
+<tr><td><code>data-wk-font=&quot;system&quot;</code> <em>(default)</em></td><td>Uses local OS stack (<code>--wk-raw-font-sans</code>)</td><td>None</td></tr>
+<tr><td><code>data-wk-font=&quot;space-grotesk&quot;</code></td><td><code>&quot;Space Grotesk&quot;, system-ui, -apple-system, sans-serif</code></td><td><code>400;500;700</code></td></tr>
+<tr><td><code>data-wk-font=&quot;plus-jakarta&quot;</code></td><td><code>&quot;Plus Jakarta Sans&quot;, system-ui, -apple-system, sans-serif</code></td><td><code>400;500;700;800</code></td></tr>
+<tr><td><code>data-wk-font=&quot;outfit&quot;</code></td><td><code>&quot;Outfit&quot;, system-ui, -apple-system, sans-serif</code></td><td><code>400;500;700;800</code></td></tr>
+<tr><td><code>data-wk-font=&quot;bricolage&quot;</code></td><td><code>&quot;Bricolage Grotesque&quot;, system-ui, -apple-system, sans-serif</code></td><td><code>400;500;700;800</code></td></tr>
+<tr><td><code>data-wk-font=&quot;ibm-plex&quot;</code></td><td><code>&quot;IBM Plex Sans&quot;, system-ui, sans-serif</code></td><td><code>400;500;700</code></td></tr>
+<tr><td><code>data-wk-font=&quot;jetbrains-mono&quot;</code></td><td><code>&quot;JetBrains Mono&quot;, ui-monospace, monospace</code> (sets both sans &amp; mono)</td><td><code>400;500;700;800</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<p><code>IBM Plex Sans</code> loads the Latin family only. Projects targeting Arabic, Japanese, Korean, Thai, or Devanagari can add the matching sibling Google Fonts family (<code>IBM Plex Sans Arabic</code>, <code>IBM Plex Sans JP</code>, <code>IBM Plex Sans KR</code>, <code>IBM Plex Sans Thai</code>, or <code>IBM Plex Sans Devanagari</code>) alongside it and extend <code>--wk-font-sans</code> in <code>@layer overrides</code>.</p>
+<p>Corner radius presets set <code>--wk-radius</code> and automatically derive <code>--wk-radius-inner: max(0px, calc(var(--wk-radius) - var(--wk-border-width)))</code> for nested headers, footers, progress bars, and menu items inside bordered parents:</p>
+<ul>
+<li><code>data-wk-radius=&quot;0&quot;</code> <em>(default)</em>: <code>0px</code></li>
+<li><code>data-wk-radius=&quot;4&quot;</code>: <code>4px</code></li>
+<li><code>data-wk-radius=&quot;8&quot;</code>: <code>8px</code></li>
+<li><code>data-wk-radius=&quot;12&quot;</code>: <code>12px</code></li>
+</ul>
+<p>Radio buttons (<code>50%</code>), switch tracks/thumbs (<code>0px</code>), avatars (<code>0px</code>), and decorative shot dots keep their own fixed shapes regardless of <code>data-wk-radius</code>.</p>
 <h3 id="color-usage-rules-fill-on-fill-ink">Color Usage Rules (<code>fill</code>, <code>on-fill</code>, <code>ink</code>) <a class="wk-doc-anchor" href="#color-usage-rules-fill-on-fill-ink" aria-label="Link to section: Color Usage Rules (fill, on-fill, ink)">#</a></h3>
 <p>Every hue (<code>blue</code>, <code>azure</code>, <code>indigo</code>, <code>purple</code>, <code>pink</code>, <code>red</code>, <code>orange</code>, <code>yellow</code>, <code>lime</code>, <code>green</code>, <code>teal</code>, <code>cyan</code>) and every semantic color role (<code>primary</code>, <code>secondary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>) exposes three companion tokens: <code>--wk-role-&lt;name&gt;-fill</code>, <code>--wk-role-&lt;name&gt;-on-fill</code>, and <code>--wk-role-&lt;name&gt;-ink</code>, alongside the three neutrals (<code>--wk-role-black</code>, <code>--wk-role-white</code>, <code>--wk-role-paper</code>):</p>
 <ol>
@@ -433,7 +458,7 @@
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit this page on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.6.6) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.7.0) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
@@ -456,7 +481,7 @@
             <a class="wk-site-footer-link" href="../../LICENSE">License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
             <span class="wk-site-kofi"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.6.6</span></span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.7.0</span></span>
           </div>
         </div>
       </footer>
