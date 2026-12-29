@@ -2,6 +2,14 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.7.2] - 2026-12-29
+
+### Fixed
+- **Dropdown Focus Ring Token:** Switched `.wk-dropdown-item:focus-visible` and `.wk-dropdown-item--danger:focus-visible` in `src/css/components/feedback.css` to explicitly reference `var(--wk-role-primary-on-fill)` and `var(--wk-role-danger-on-fill)`, and added the primary/danger dropdown focus ring check to the build-time `6×2` contrast matrix (`scripts/lib/color-matrix.mjs`).
+
+### Changed
+- **Interactive Color Swatch Pages (`docs/colors/`, `demo/start/colors/`):** Rebuilt both pages from `palettes/colors.json` with live themed role swatches, all 12 fixed color families (`100`–`500`), extras, and gray (`100`–`900`). Each swatch is keyboard accessible and copies its CSS variable on click or Enter (with clipboard fallback), loading optional `dist/colors/utilities.min.css` only on those two pages.
+
 ## [0.7.1] - 2026-12-29
 
 ### Added

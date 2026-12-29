@@ -91,11 +91,17 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 - **Done when:** All components and demo pages pass `320–1440px` LTR/RTL layout checks across presets, stubbed font-load tests pass, and enforced budgets + 3-engine CI pass.
 - **Risks:** Radius or font metric shifts causing wrapping/overflow at `320px`; verified across presets and engines in CI.
 
-### 0.7.1 — Custom Color Overhaul & 6 Dual-Mode Themes *(Ready to tag)*
+### 0.7.1 — Custom Color Overhaul & 6 Dual-Mode Themes *(Released)*
 - **Goal:** Replace palette-relative hues with a fixed color set, ship 6 dual-mode themes, tighten contrast enforcement, and simplify the theme panel.
 - **Scope:** Fixed color set (`palettes/colors.json`), 6 themes (`pop`, `candy`, `acid`, `retro`, `forest`, `ocean`), opt-in `dist/colors/utilities.min.css`, dropdown focus & validation border contrast fixes, `onFill` emission fix, expanded `6×2` contrast matrix, and removal of `primary`/`secondary` pickers.
 - **Dependencies:** `0.7.0` typography, radius, and preference persistence.
 - **Done when:** Theme build, expanded `6×2` contrast matrix, `v0.7.1` snapshot test, Tier 0/1 checks, and 3-engine + 4-stack CI pass.
+
+### 0.7.2 — Dropdown Focus-Ring Clarity & Interactive Color Swatch Pages *(Ready to tag)*
+- **Goal:** Make dropdown focus-ring tokens explicit in CSS and matrix checks, and rebuild both color pages with interactive copyable swatches generated from `palettes/colors.json`.
+- **Scope:** `.wk-dropdown-item:focus-visible` / `--danger:focus-visible` using `var(--wk-role-*-on-fill)` directly, `dropdownFocusChecks` in `scripts/lib/color-matrix.mjs`, and rebuilt `docs/colors/` and `demo/start/colors/` with live themed roles, fixed families, extras, and grays.
+- **Dependencies:** `0.7.1` fixed color set and 6 dual-mode themes.
+- **Done when:** Build, Tier 0/1 checks (including swatch copy and live theme switch), and 3-engine + 4-stack CI pass.
 
 ### 0.8.0 — First Public Package Release (npm, Packagist, PyPI)
 - **Goal:** Publish signed, clean `wakuframe` packages to npm, Packagist, and PyPI verified against `0.5.0` runtime smoke setups.
