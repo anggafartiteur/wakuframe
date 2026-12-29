@@ -3,15 +3,13 @@
 
   var Wakuframe = root.Wakuframe = root.Wakuframe || {};
 
-  var HUES = [
-    'blue', 'azure', 'indigo', 'purple', 'pink', 'red',
-    'orange', 'yellow', 'lime', 'green', 'teal', 'cyan'
-  ];
-
   var PALETTES = [
     { id: 'pop', name: 'Pop Classic' },
     { id: 'candy', name: 'Candy Pastel' },
-    { id: 'acid', name: 'Acid Mono' }
+    { id: 'acid', name: 'Acid Mono' },
+    { id: 'retro', name: 'Retro Diner' },
+    { id: 'forest', name: 'Forest Market' },
+    { id: 'ocean', name: 'Ocean Club' }
   ];
   var FONTS = [
     { id: 'system', name: 'System' },
@@ -30,10 +28,8 @@
       trigger: 'Try the colors',
       title: 'Try the colors',
       closeLabel: 'Close color panel',
-      paletteLabel: 'Palette',
+      paletteLabel: 'Theme',
       modeLabel: 'Mode',
-      mainLabel: 'Main color',
-      secondaryLabel: 'Secondary color',
       fontLabel: 'Font',
       radiusLabel: 'Corners',
       fontSystem: 'System',
@@ -45,30 +41,14 @@
       previewAlert: 'Every button, badge, and alert box updates right away.',
       resetBtn: 'Reset',
       note: 'Saved only in this browser.',
-      modes: { light: 'Light', dark: 'Dark', system: 'System' },
-      hues: {
-        blue: 'Blue',
-        azure: 'Azure',
-        indigo: 'Indigo',
-        purple: 'Purple',
-        pink: 'Pink',
-        red: 'Red',
-        orange: 'Orange',
-        yellow: 'Yellow',
-        lime: 'Lime',
-        green: 'Green',
-        teal: 'Teal',
-        cyan: 'Cyan'
-      }
+      modes: { light: 'Light', dark: 'Dark', system: 'System' }
     },
     id: {
       trigger: 'Coba warnanya',
       title: 'Coba warnanya',
       closeLabel: 'Tutup panel warna',
-      paletteLabel: 'Palet',
+      paletteLabel: 'Tema',
       modeLabel: 'Mode',
-      mainLabel: 'Warna utama',
-      secondaryLabel: 'Warna kedua',
       fontLabel: 'Huruf',
       radiusLabel: 'Sudut',
       fontSystem: 'Sistem',
@@ -80,21 +60,7 @@
       previewAlert: 'Semua tombol, lencana, dan kotak info langsung ikut berubah.',
       resetBtn: 'Atur ulang',
       note: 'Pilihanmu hanya disimpan di browser ini.',
-      modes: { light: 'Terang', dark: 'Gelap', system: 'Sistem' },
-      hues: {
-        blue: 'Biru',
-        azure: 'Biru Langit',
-        indigo: 'Nila',
-        purple: 'Ungu',
-        pink: 'Merah Muda',
-        red: 'Merah',
-        orange: 'Oranye',
-        yellow: 'Kuning',
-        lime: 'Limau',
-        green: 'Hijau',
-        teal: 'Toska',
-        cyan: 'Sian'
-      }
+      modes: { light: 'Terang', dark: 'Gelap', system: 'Sistem' }
     }
   };
 
@@ -103,18 +69,14 @@
   var inlineCounter = 0;
 
   function isPanelDisabled() {
-    if (typeof document === 'undefined') {
-      return true;
-    }
+    if (typeof document === 'undefined') return true;
     var htmlAttr = document.documentElement ? document.documentElement.getAttribute('data-wk-theme-panel') : null;
     var bodyAttr = document.body ? document.body.getAttribute('data-wk-theme-panel') : null;
     return htmlAttr === 'off' || bodyAttr === 'off';
   }
 
   function getLocale() {
-    if (typeof document === 'undefined' || !document.documentElement) {
-      return 'en';
-    }
+    if (typeof document === 'undefined' || !document.documentElement) return 'en';
     var lang = (document.documentElement.getAttribute('lang') || '').trim().toLowerCase();
     return lang.indexOf('id') === 0 ? 'id' : 'en';
   }
@@ -132,9 +94,7 @@
   }
 
   function clearLegacyThemeOverride() {
-    if (typeof document === 'undefined' || !document.documentElement) {
-      return;
-    }
+    if (typeof document === 'undefined' || !document.documentElement) return;
     document.documentElement.removeAttribute('data-wk-theme');
     var themeLink = document.getElementById('wk-site-theme-css');
     if (themeLink && themeLink.parentNode) {
@@ -155,38 +115,27 @@
       '</button>';
     }).join('');
 
-    var modeOrder = ['light', 'dark', 'system'];
-    var modeButtons = modeOrder.map(function (m) {
+    var modeButtons = ['light', 'dark', 'system'].map(function (m) {
       return '<button type="button" class="wk-theme-panel-mode" role="radio" aria-checked="false" data-wk-mode-choice="' + m + '">' +
         escapeText(t.modes[m] || m) +
       '</button>';
     }).join('');
-
-    function buildSwatches(attrName) {
-      return HUES.map(function (hue) {
-        var label = escapeText(t.hues[hue] || hue);
-        return '<button type="button" class="wk-theme-panel-swatch wk-theme-panel-swatch--' + hue + '" role="radio" aria-checked="false" aria-label="' + label + '" title="' + label + '" ' + attrName + '="' + hue + '">' +
-          '<span class="wk-theme-panel-swatch-mark" aria-hidden="true"></span>' +
-        '</button>';
-      }).join('');
-    }
-
-    var pId = idPrefix + '-palette-lbl';
-    var mId = idPrefix + '-mode-lbl';
-    var mainId = idPrefix + '-main-lbl';
-    var secId = idPrefix + '-sec-lbl';
-    var fId = idPrefix + '-font-lbl';
-    var rId = idPrefix + '-radius-lbl';
 
     var fontButtons = FONTS.map(function (f) {
       var lbl = f.id === 'system' ? t.fontSystem : f.name;
       return '<button type="button" class="wk-theme-panel-font" role="radio" aria-checked="false" data-wk-font-choice="' + f.id + '">' +
         escapeText(lbl) + '</button>';
     }).join('');
+
     var radiusButtons = RADII.map(function (r) {
       return '<button type="button" class="wk-theme-panel-radius" role="radio" aria-checked="false" data-wk-radius-choice="' + r + '">' +
         r + 'px</button>';
     }).join('');
+
+    var pId = idPrefix + '-palette-lbl';
+    var mId = idPrefix + '-mode-lbl';
+    var fId = idPrefix + '-font-lbl';
+    var rId = idPrefix + '-radius-lbl';
 
     var markup =
       '<div class="wk-theme-panel-group">' +
@@ -196,14 +145,6 @@
       '<div class="wk-theme-panel-group">' +
         '<span class="wk-theme-panel-label" id="' + mId + '">' + escapeText(t.modeLabel) + '</span>' +
         '<div class="wk-theme-panel-modes" role="radiogroup" aria-labelledby="' + mId + '">' + modeButtons + '</div>' +
-      '</div>' +
-      '<div class="wk-theme-panel-group">' +
-        '<span class="wk-theme-panel-label" id="' + mainId + '">' + escapeText(t.mainLabel) + '</span>' +
-        '<div class="wk-theme-panel-swatches" role="radiogroup" aria-labelledby="' + mainId + '">' + buildSwatches('data-wk-primary-choice') + '</div>' +
-      '</div>' +
-      '<div class="wk-theme-panel-group">' +
-        '<span class="wk-theme-panel-label" id="' + secId + '">' + escapeText(t.secondaryLabel) + '</span>' +
-        '<div class="wk-theme-panel-swatches" role="radiogroup" aria-labelledby="' + secId + '">' + buildSwatches('data-wk-secondary-choice') + '</div>' +
       '</div>' +
       '<div class="wk-theme-panel-group">' +
         '<span class="wk-theme-panel-label" id="' + fId + '">' + escapeText(t.fontLabel) + '</span>' +
@@ -264,22 +205,14 @@
   }
 
   function syncUi(state) {
-    if (typeof document === 'undefined') {
-      return;
-    }
+    if (typeof document === 'undefined') return;
     var roots = document.querySelectorAll('[data-wk-theme-panel-root]');
-    if (!roots.length) {
-      return;
-    }
-    var s = state || (Wakuframe.theme ? Wakuframe.theme.get() : { palette: 'pop', mode: 'light', primary: null, secondary: null, font: 'system', radius: '0' });
-    var displayPrimary = s.primary || (s.palette === 'pop' ? 'yellow' : null);
-    var displaySecondary = s.secondary || (s.palette === 'pop' ? 'pink' : null);
+    if (!roots.length) return;
+    var s = state || (Wakuframe.theme ? Wakuframe.theme.get() : { palette: 'pop', mode: 'light', font: 'system', radius: '0' });
     for (var i = 0; i < roots.length; i++) {
       var el = roots[i];
       updateGroupChecks(el, 'data-wk-palette-choice', s.palette);
       updateGroupChecks(el, 'data-wk-mode-choice', s.mode);
-      updateGroupChecks(el, 'data-wk-primary-choice', displayPrimary);
-      updateGroupChecks(el, 'data-wk-secondary-choice', displaySecondary);
       updateGroupChecks(el, 'data-wk-font-choice', s.font || 'system');
       updateGroupChecks(el, 'data-wk-radius-choice', s.radius != null ? String(s.radius) : '0');
     }
@@ -287,26 +220,18 @@
 
   function setOpen(open, restoreFocus) {
     var panel = typeof document !== 'undefined' ? document.getElementById('wk-theme-panel') : null;
-    if (!panel) {
-      return;
-    }
+    if (!panel) return;
     var backdrop = document.querySelector('[data-wk-theme-panel-backdrop]');
     var openers = document.querySelectorAll('[data-wk-theme-panel-open], [data-wk-customizer-open], [data-wk-theme-panel-fab]');
 
     panel.hidden = !open;
-    if (open) {
-      panel.removeAttribute('hidden');
-    } else {
-      panel.setAttribute('hidden', '');
-    }
+    if (open) panel.removeAttribute('hidden');
+    else panel.setAttribute('hidden', '');
 
     if (backdrop) {
       backdrop.hidden = !open;
-      if (open) {
-        backdrop.removeAttribute('hidden');
-      } else {
-        backdrop.setAttribute('hidden', '');
-      }
+      if (open) backdrop.removeAttribute('hidden');
+      else backdrop.setAttribute('hidden', '');
     }
 
     for (var i = 0; i < openers.length; i++) {
@@ -316,27 +241,19 @@
     if (open) {
       syncUi();
       var closeBtn = panel.querySelector('[data-wk-theme-panel-close]');
-      if (closeBtn && typeof closeBtn.focus === 'function') {
-        closeBtn.focus();
-      }
+      if (closeBtn && typeof closeBtn.focus === 'function') closeBtn.focus();
     } else if (restoreFocus && lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus();
     }
   }
 
   function applyChoice(btn) {
-    if (!Wakuframe.theme) {
-      return;
-    }
+    if (!Wakuframe.theme) return;
     clearLegacyThemeOverride();
     if (btn.hasAttribute('data-wk-palette-choice')) {
       Wakuframe.theme.set({ palette: btn.getAttribute('data-wk-palette-choice') });
     } else if (btn.hasAttribute('data-wk-mode-choice')) {
       Wakuframe.theme.set({ mode: btn.getAttribute('data-wk-mode-choice') });
-    } else if (btn.hasAttribute('data-wk-primary-choice')) {
-      Wakuframe.theme.set({ primary: btn.getAttribute('data-wk-primary-choice') });
-    } else if (btn.hasAttribute('data-wk-secondary-choice')) {
-      Wakuframe.theme.set({ secondary: btn.getAttribute('data-wk-secondary-choice') });
     } else if (btn.hasAttribute('data-wk-font-choice')) {
       Wakuframe.theme.set({ font: btn.getAttribute('data-wk-font-choice') });
     } else if (btn.hasAttribute('data-wk-radius-choice')) {
@@ -346,9 +263,7 @@
 
   function handleDocumentClick(event) {
     var target = event.target;
-    if (!target || typeof target.closest !== 'function') {
-      return;
-    }
+    if (!target || typeof target.closest !== 'function') return;
 
     var opener = target.closest('[data-wk-theme-panel-open], [data-wk-customizer-open], [data-wk-theme-panel-fab]');
     if (opener) {
@@ -373,16 +288,12 @@
 
     if (target.closest('[data-wk-theme-panel-reset]')) {
       clearLegacyThemeOverride();
-      if (Wakuframe.theme) {
-        Wakuframe.theme.reset();
-      }
+      if (Wakuframe.theme) Wakuframe.theme.reset();
     }
   }
 
   function handleDocumentKeydown(event) {
-    if (typeof document === 'undefined') {
-      return;
-    }
+    if (typeof document === 'undefined') return;
     var panel = document.getElementById('wk-theme-panel');
     if ((event.key === 'Escape' || event.key === 'Esc') && panel && !panel.hidden) {
       event.preventDefault();
@@ -391,33 +302,23 @@
     }
     var target = event.target;
     var radio = target && typeof target.closest === 'function' ? target.closest('[data-wk-theme-panel-root] [role="radio"]') : null;
-    if (!radio) {
-      return;
-    }
+    if (!radio) return;
     var rootEl = radio.closest('[data-wk-theme-panel-root]');
-    if (rootEl && rootEl.id === 'wk-theme-panel' && rootEl.hidden) {
-      return;
-    }
+    if (rootEl && rootEl.id === 'wk-theme-panel' && rootEl.hidden) return;
     var group = radio.closest('[role="radiogroup"]');
-    if (!group) {
-      return;
-    }
+    if (!group) return;
     var radios = group.querySelectorAll('[role="radio"]');
     var idx = Array.prototype.indexOf.call(radios, radio);
-    if (idx === -1) {
-      return;
-    }
+    if (idx === -1) return;
 
     var isRtl = document.documentElement && (document.documentElement.getAttribute('dir') || '').toLowerCase() === 'rtl';
     var forwardKey = isRtl ? 'ArrowLeft' : 'ArrowRight';
     var backwardKey = isRtl ? 'ArrowRight' : 'ArrowLeft';
     var nextIdx = -1;
 
-    if (event.key === forwardKey || event.key === 'ArrowDown') {
-      nextIdx = (idx + 1) % radios.length;
-    } else if (event.key === backwardKey || event.key === 'ArrowUp') {
-      nextIdx = (idx - 1 + radios.length) % radios.length;
-    } else if (event.key === ' ' || event.key === 'Enter') {
+    if (event.key === forwardKey || event.key === 'ArrowDown') nextIdx = (idx + 1) % radios.length;
+    else if (event.key === backwardKey || event.key === 'ArrowUp') nextIdx = (idx - 1 + radios.length) % radios.length;
+    else if (event.key === ' ' || event.key === 'Enter') {
       event.preventDefault();
       applyChoice(radio);
       return;
@@ -444,9 +345,7 @@
   }
 
   function mountInlinePanel(container) {
-    if (!container || typeof container.setAttribute !== 'function' || isPanelDisabled()) {
-      return;
-    }
+    if (!container || typeof container.setAttribute !== 'function' || isPanelDisabled()) return;
     if (container.getAttribute('data-wk-theme-panel-mounted') === 'true') {
       syncUi();
       return;
@@ -461,9 +360,7 @@
   }
 
   function destroyThemePanel() {
-    if (typeof document === 'undefined') {
-      return;
-    }
+    if (typeof document === 'undefined') return;
     var fab = document.querySelector('[data-wk-theme-panel-fab]');
     var panel = document.getElementById('wk-theme-panel');
     var backdrop = document.querySelector('[data-wk-theme-panel-backdrop]');
@@ -488,9 +385,7 @@
   }
 
   function initThemePanel() {
-    if (typeof document === 'undefined' || !document.body) {
-      return;
-    }
+    if (typeof document === 'undefined' || !document.body) return;
     if (isPanelDisabled()) {
       destroyThemePanel();
       return;

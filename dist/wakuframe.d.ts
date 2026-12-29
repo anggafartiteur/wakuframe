@@ -34,21 +34,8 @@ export type WakuframeEventName =
   | 'wk:toast:show'
   | 'wk:theme-change';
 
-export type ThemePalette = 'pop' | 'candy' | 'acid';
+export type ThemePalette = 'pop' | 'candy' | 'acid' | 'retro' | 'forest' | 'ocean';
 export type ThemeMode = 'light' | 'dark' | 'system';
-export type ThemeHue =
-  | 'blue'
-  | 'azure'
-  | 'indigo'
-  | 'purple'
-  | 'pink'
-  | 'red'
-  | 'orange'
-  | 'yellow'
-  | 'lime'
-  | 'green'
-  | 'teal'
-  | 'cyan';
 
 export type ThemeFont =
   | 'system'
@@ -63,8 +50,6 @@ export type ThemeRadius = '0' | '4' | '8' | '12';
 export interface ThemeOptions {
   palette?: ThemePalette;
   mode?: ThemeMode;
-  primary?: ThemeHue | null;
-  secondary?: ThemeHue | null;
   font?: ThemeFont;
   radius?: ThemeRadius | number;
 }
@@ -73,8 +58,6 @@ export interface ThemeState {
   palette: ThemePalette;
   mode: ThemeMode;
   resolvedMode: 'light' | 'dark';
-  primary: ThemeHue | null;
-  secondary: ThemeHue | null;
   font: ThemeFont;
   radius: ThemeRadius;
 }
@@ -82,7 +65,6 @@ export interface ThemeState {
 export interface WakuframeThemeApi {
   readonly PALETTES: ThemePalette[];
   readonly MODES: ThemeMode[];
-  readonly HUES: ThemeHue[];
   readonly FONTS: ThemeFont[];
   readonly RADII: ThemeRadius[];
   readonly FONT_URLS: Record<string, string>;

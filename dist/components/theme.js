@@ -4,9 +4,8 @@
   var Wakuframe = root.Wakuframe = root.Wakuframe || {};
   var KEY = 'wk-theme-prefs';
   var LINK_ID = 'wk-font-stylesheet';
-  var PALETTES = ['pop', 'candy', 'acid'];
+  var PALETTES = ['pop', 'candy', 'acid', 'retro', 'forest', 'ocean'];
   var MODES = ['light', 'dark', 'system'];
-  var HUES = ['blue', 'azure', 'indigo', 'purple', 'pink', 'red', 'orange', 'yellow', 'lime', 'green', 'teal', 'cyan'];
   var FONTS = ['system', 'space-grotesk', 'plus-jakarta', 'outfit', 'bricolage', 'ibm-plex', 'jetbrains-mono'];
   var RADII = ['0', '4', '8', '12'];
   var GF = 'https://fonts.googleapis.com/css2?family=';
@@ -37,7 +36,7 @@
   function writeStore(s) {
     try {
       if (typeof root.localStorage !== 'undefined') {
-        root.localStorage.setItem(KEY, JSON.stringify({ palette: s.palette, mode: s.mode, primary: s.primary, secondary: s.secondary, font: s.font, radius: s.radius }));
+        root.localStorage.setItem(KEY, JSON.stringify({ palette: s.palette, mode: s.mode, font: s.font, radius: s.radius }));
       }
     } catch (e) {}
   }
@@ -69,8 +68,8 @@
     document.head.appendChild(lk);
   }
 
-  function makeState(p, m, pr, se, fn, rd) {
-    return { palette: p, mode: m, resolvedMode: m === 'system' ? (sysDark() ? 'dark' : 'light') : m, primary: pr, secondary: se, font: fn, radius: rd };
+  function makeState(p, m, fn, rd) {
+    return { palette: p, mode: m, resolvedMode: m === 'system' ? (sysDark() ? 'dark' : 'light') : m, font: fn, radius: rd };
   }
 
   function getState() {
@@ -86,8 +85,6 @@
     return makeState(
       pick(PALETTES, 'palette', s && s.palette, 'pop'),
       pick(MODES, 'mode', s && s.mode, 'light'),
-      pick(HUES, 'primary', s && s.primary, null),
-      pick(HUES, 'secondary', s && s.secondary, null),
       pick(FONTS, 'font', s && s.font, 'system'),
       pick(RADII, 'radius', sr, '0')
     );
@@ -104,10 +101,10 @@
     var el = document.documentElement;
     setAttr(el, 'palette', s.palette);
     setAttr(el, 'mode', s.mode);
-    setAttr(el, 'primary', s.primary);
-    setAttr(el, 'secondary', s.secondary);
     setAttr(el, 'font', s.font && s.font !== 'system' ? s.font : '');
     setAttr(el, 'radius', s.radius && s.radius !== '0' ? s.radius : '');
+    el.removeAttribute('data-wk-primary');
+    el.removeAttribute('data-wk-secondary');
     syncFont(s.font);
   }
 
@@ -118,8 +115,6 @@
     var next = makeState(
       has(o, 'palette') && inList(PALETTES, o.palette) ? o.palette : c.palette,
       has(o, 'mode') && inList(MODES, o.mode) ? o.mode : c.mode,
-      has(o, 'primary') ? (inList(HUES, o.primary) ? o.primary : null) : c.primary,
-      has(o, 'secondary') ? (inList(HUES, o.secondary) ? o.secondary : null) : c.secondary,
       has(o, 'font') ? (inList(FONTS, o.font) ? o.font : 'system') : c.font,
       has(o, 'radius') ? (inList(RADII, r) ? r : '0') : c.radius
     );
@@ -130,7 +125,7 @@
   }
 
   function resetState() {
-    var next = makeState('pop', 'light', null, null, 'system', '0');
+    var next = makeState('pop', 'light', 'system', '0');
     clearStore();
     apply(next);
     emit(next);
@@ -171,7 +166,7 @@
     }
   }
 
-  Wakuframe.theme = { PALETTES: PALETTES.slice(), MODES: MODES.slice(), HUES: HUES.slice(), FONTS: FONTS.slice(), RADII: RADII.slice(), FONT_URLS: FONT_URLS, get: getState, set: setState, reset: resetState };
+  Wakuframe.theme = { PALETTES: PALETTES.slice(), MODES: MODES.slice(), FONTS: FONTS.slice(), RADII: RADII.slice(), FONT_URLS: FONT_URLS, get: getState, set: setState, reset: resetState };
   if (typeof Wakuframe.register === 'function') Wakuframe.register('theme', { init: initTheme, destroy: destroyTheme });
   else initTheme();
 })(window);

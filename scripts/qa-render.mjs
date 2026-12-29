@@ -774,11 +774,10 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
       }
       defects.push(...(await measureTargets(page, [], ['.wk-bottom-nav-item'])));
 
-      // Theme panel at 375px: open from FAB, pick acid/dark/orange, verify cross-page persistence on login.html
+      // Theme panel at 375px: open from FAB, pick acid/dark, verify cross-page persistence on login.html
       await page.locator('[data-wk-theme-panel-fab]').tap();
       await page.locator('[data-wk-palette-choice="acid"]').tap();
       await page.locator('[data-wk-mode-choice="dark"]').tap();
-      await page.locator('[data-wk-primary-choice="orange"]').tap();
       await page.goto(pathToFileURL(path.join(PAGES_DIR, 'login.html')).href, { waitUntil: 'load' });
       const loginPersist = await page.evaluate(() => ({
         hasFab: Boolean(document.querySelector('[data-wk-theme-panel-fab]')),
@@ -786,7 +785,7 @@ async function runTouchTests(browser, browserName, silent, traceEnabled, targetP
         mode: document.documentElement.getAttribute('data-wk-mode'),
         primary: document.documentElement.getAttribute('data-wk-primary')
       }));
-      if (!loginPersist.hasFab || loginPersist.palette !== 'acid' || loginPersist.mode !== 'dark' || loginPersist.primary !== 'orange') {
+      if (!loginPersist.hasFab || loginPersist.palette !== 'acid' || loginPersist.mode !== 'dark' || loginPersist.primary) {
         defects.push(`Kit theme-panel cross-page persistence failed (${JSON.stringify(loginPersist)})`);
       }
 
