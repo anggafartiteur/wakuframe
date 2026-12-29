@@ -34,13 +34,13 @@
         <span class="wk-brand-mark" data-wk-brand-short>WK</span>
         <span class="wk-site-brand-meta">
           <span class="wk-site-brand-name" data-wk-brand>Wakuframe</span>
-          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.7.2</span></span>
+          <span class="wk-site-brand-ver">v<span data-wk-site-version>0.7.3</span></span>
         </span>
       </a>
 
       <nav id="wk-site-nav" class="wk-site-nav" aria-label="Primary navigation">
         <div class="wk-site-nav-head">
-          <span class="wk-font-mono wk-font-black wk-text-sm wk-uppercase">Menu</span>
+          <span class="wk-font-mono wk-font-black wk-text-sm">Menu</span>
           <button type="button" class="wk-site-nav-close" data-wk-site-menu-close aria-label="Close navigation menu">
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-x"></use></svg>
           </button>
@@ -78,8 +78,8 @@
       <div class="wk-container">
         <div class="wk-hero-grid">
           <div class="wk-hero-copy">
-            <a class="wk-site-kicker" href="docs/changelog-versioning/index.html">v0.7.2 · Updated Dec 29, 2026</a>
-            <h1 class="wk-hero-title">Bold, high-contrast neo-brutalist admin UI ready to drop in.</h1>
+            <a class="wk-site-kicker" href="docs/changelog-versioning/index.html">v0.7.3 · Updated Dec 29, 2026</a>
+            <h1 class="wk-hero-title">Bold, high-contrast neo-brutalist admin UI ready to drop in</h1>
             <p class="wk-hero-desc">Built with plain HTML, CSS, and JavaScript — thick ink borders, flat color blocks, and ready-made layouts, forms, and tables for any backend or static page.</p>
             <div class="wk-hero-actions">
               <a class="wk-btn wk-btn--lg wk-btn--primary" href="#install">
@@ -90,11 +90,6 @@
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
                 <span>Demo hub</span>
               </a>
-              <button type="button" class="wk-btn wk-btn--lg wk-btn--outline" data-wk-theme-panel-open aria-haspopup="dialog" aria-controls="wk-theme-panel" aria-expanded="false">
-                <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-settings"></use></svg>
-                <span>Try the colors</span>
-              </button>
-              <span class="wk-site-kofi"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>
             </div>
           </div>
 
@@ -108,7 +103,7 @@
               <span class="wk-site-shot-label">pages/dashboard.html · 1024×768</span>
             </div>
             <img class="wk-site-shot-img" src="assets/site/screenshots/dashboard-crop.jpg" alt="Above-the-fold preview of the Wakuframe dashboard demo page showing sidebar navigation, stat cards, and layout." width="1024" height="768" loading="eager">
-            <figcaption class="wk-site-shot-caption">Live preview of pages/dashboard.html (1024×768 capture).</figcaption>
+            <figcaption class="wk-site-shot-caption">Live preview of pages/dashboard.html (1024×768 capture)</figcaption>
           </figure>
         </div>
       </div>
@@ -165,31 +160,28 @@
                   <div class="wk-stat-card">
                     <div class="wk-stat-header">
                       <span class="wk-stat-label">Orders</span>
-                      <span class="wk-badge wk-badge--primary">Today</span>
                     </div>
                     <div class="wk-stat-value">128</div>
                     <div class="wk-stat-footer">
-                      <span class="wk-stat-delta wk-stat-delta--up">+12%</span>
+                      <span class="wk-stat-delta wk-stat-delta--up">+12% vs yesterday</span>
                     </div>
                   </div>
                   <div class="wk-stat-card">
                     <div class="wk-stat-header">
                       <span class="wk-stat-label">Invoices</span>
-                      <span class="wk-badge wk-badge--success">Paid</span>
                     </div>
                     <div class="wk-stat-value">42</div>
                     <div class="wk-stat-footer">
-                      <span class="wk-stat-delta wk-stat-delta--up">On track</span>
+                      <span class="wk-stat-delta wk-stat-delta--up">+8% vs last week</span>
                     </div>
                   </div>
                   <div class="wk-stat-card">
                     <div class="wk-stat-header">
                       <span class="wk-stat-label">Pending</span>
-                      <span class="wk-badge wk-badge--warning">Queue</span>
                     </div>
                     <div class="wk-stat-value">7</div>
                     <div class="wk-stat-footer">
-                      <span class="wk-stat-delta">Review</span>
+                      <span class="wk-stat-delta">3 fewer vs yesterday</span>
                     </div>
                   </div>
                 </div>
@@ -425,7 +417,6 @@
           <article class="wk-card">
             <header class="wk-card-header">
               <h3 class="wk-card-title">Server-Rendered Backends</h3>
-              <span class="wk-badge wk-badge--outline">Backend Friendly</span>
             </header>
             <div class="wk-card-body">
               <p>Link two static files in any backend template or plain HTML page and start building.</p>
@@ -434,7 +425,6 @@
           <article class="wk-card">
             <header class="wk-card-header">
               <h3 class="wk-card-title">Static HTML &amp; Offline Tools</h3>
-              <span class="wk-badge wk-badge--outline">Zero Setup</span>
             </header>
             <div class="wk-card-body">
               <p>Open pages straight from a local folder without running a local compiler or bundler. Handy for quick prototypes, offline tools, and internal guides.</p>
@@ -443,7 +433,6 @@
           <article class="wk-card">
             <header class="wk-card-header">
               <h3 class="wk-card-title">Easy to Customize</h3>
-              <span class="wk-badge wk-badge--outline">Clean Overrides</span>
             </header>
             <div class="wk-card-body">
               <p>Change brand colors, borders, or spacing in one override stylesheet without editing any core kit files.</p>
@@ -562,14 +551,14 @@
             <span class="wk-brand-mark" data-wk-brand-short>WK</span>
             <div>
               <strong class="wk-text-lg" data-wk-brand>Wakuframe</strong>
-              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.7.2</span></div>
+              <div class="wk-text-xs wk-font-mono wk-text-muted">v<span data-wk-site-version>0.7.3</span></div>
             </div>
           </div>
           <p class="wk-text-sm wk-text-muted">A bold neo-brutalist admin UI kit you can drop into any web project. Free and open source.</p>
         </div>
 
         <div>
-          <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">Kit &amp; Docs</h2>
+          <h2 class="wk-text-sm wk-font-mono wk-mb-3">Kit &amp; Docs</h2>
           <ul class="wk-site-footer-list">
             <li><a class="wk-site-footer-link" href="demo/index.html">Demo Hub</a></li>
             <li><a class="wk-site-footer-link" href="pages/showcase.html">Component Showcase</a></li>
@@ -579,7 +568,7 @@
         </div>
 
         <div>
-          <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">Community</h2>
+          <h2 class="wk-text-sm wk-font-mono wk-mb-3">Community</h2>
           <ul class="wk-site-footer-list">
             <li><a class="wk-site-footer-link" href="blog/index.html">Blog</a></li>
             <li><a class="wk-site-footer-link" href="blog/feed.xml">RSS Feed</a></li>
@@ -590,7 +579,7 @@
         </div>
 
         <div>
-          <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">Project</h2>
+          <h2 class="wk-text-sm wk-font-mono wk-mb-3">Project</h2>
           <ul class="wk-site-footer-list">
             <li><a class="wk-site-footer-link" href="https://github.com/anggafartiteur/wakuframe" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
             <li><a class="wk-site-footer-link" href="CHANGELOG.md">Changelog</a></li>
@@ -604,7 +593,7 @@
         <p class="wk-mb-0">&copy; <span data-wk-year>2026</span> <strong data-wk-brand>Wakuframe</strong> &middot; by Wakuteka &middot; Free and open source</p>
         <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-3">
           <span class="wk-site-kofi"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>
-          <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.7.2</span></p>
+          <p class="wk-mb-0 wk-font-mono wk-text-xs">v<span data-wk-site-version>0.7.3</span></p>
         </div>
       </div>
     </div>

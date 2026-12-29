@@ -762,8 +762,6 @@ textarea {
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-xs);
   font-weight: var(--wk-font-black);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--wk-color-ink-muted);
 }
 
@@ -1088,7 +1086,6 @@ textarea {
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-xs);
   font-weight: var(--wk-font-bold);
-  text-transform: uppercase;
   color: var(--wk-color-ink-muted);
 }
 

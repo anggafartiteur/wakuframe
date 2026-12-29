@@ -12,7 +12,7 @@ const _wkRoot = typeof window !== 'undefined' ? window : globalThis;
   "brandName": "Wakuframe",
   "brandShort": "WK",
   "tagline": "Neo-Brutalist Admin UI Kit",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "releaseDate": "2026-12-29",
   "copyrightYear": "2026"
 };

@@ -2,6 +2,14 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.7.3] - 2026-12-29
+
+### Changed
+- **Sentence-Case Defaults (Manual Uppercase):** Removed baked-in `text-transform: uppercase` and wide `letter-spacing` from labels, table headers, badges, stat labels, pills, chart labels, submenu headings, theme-panel labels, and site section kickers/footer headings (kept `uppercase` on `.wk-avatar` initials and kept `.wk-uppercase` utility for manual opt-in).
+- **Quieter Landing Hero & Site Cards:** Simplified hero actions to two buttons (`Get started` and `Demo hub`), keeping Ko-fi in header, Support section, and footer only; removed trailing periods from the hero headline and preview caption; removed redundant badges from the landing mini-admin stat cards and `Why Wakuframe` cards; and added explicit comparison labels to mini-admin deltas.
+- **Restrained Chart & Dashboard Telemetry:** Default `.wk-chart-bar` fill now uses `var(--wk-color-surface-muted)` so only the highlighted peak bar carries the accent color (`Fri`); updated dashboard chart axis labels to sentence case (`Mon`–`Sun`); calmed dashboard progress bars to `--primary` (with `--warning` for database pool utilization at `65%`); standardized stat card delta comparisons (`vs 30d`, `vs 24h`); shortened search placeholders; and refreshed static fallback versions to `v0.7.3`.
+- **Refreshed Preview Screenshots:** Re-captured `assets/site/screenshots/{dashboard,list,form,showcase}-crop.jpg` at `v0.7.3` (`1024×768`) without the floating theme button overlapping content.
+
 ## [0.7.2] - 2026-12-29
 
 ### Fixed

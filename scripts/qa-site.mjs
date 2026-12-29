@@ -1451,7 +1451,7 @@ async function runBrowserChecks(opts) {
 
             // Keyboard-only panel operation (Enter opens, ArrowRight switches palette, Escape restores focus)
             await page.evaluate(() => window.Wakuframe.theme.reset());
-            await page.locator('[data-wk-theme-panel-open]').first().focus();
+            await page.locator('[data-wk-theme-panel-fab]').first().focus();
             await page.keyboard.press('Enter');
             await page.locator('#wk-theme-panel [data-wk-palette-choice="pop"]').focus();
             await page.keyboard.press('ArrowRight');
@@ -1459,7 +1459,7 @@ async function runBrowserChecks(opts) {
             await page.keyboard.press('Escape');
             const kbAfterEsc = await page.evaluate(() => ({
               hidden: Boolean(document.getElementById('wk-theme-panel')?.hidden),
-              focusReturned: Boolean(document.activeElement?.hasAttribute('data-wk-theme-panel-open'))
+              focusReturned: Boolean(document.activeElement?.hasAttribute('data-wk-theme-panel-fab'))
             }));
             const kbOk = kbSelectedPalette === 'candy' && kbAfterEsc.hidden && kbAfterEsc.focusReturned;
             if (!kbOk) localFail = true;

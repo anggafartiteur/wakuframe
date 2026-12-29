@@ -104,8 +104,6 @@
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-xs);
   font-weight: var(--wk-font-black);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   border-bottom: var(--wk-border-width-thick) solid var(--wk-color-border);
   white-space: nowrap;
 }
@@ -289,8 +287,6 @@
     font-family: var(--wk-font-mono);
     font-size: var(--wk-text-xs);
     font-weight: var(--wk-font-black);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     color: var(--wk-color-ink-muted);
     text-align: start;
   }
@@ -322,8 +318,6 @@
   font-size: var(--wk-text-xs);
   font-weight: var(--wk-font-black);
   line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
@@ -448,8 +442,6 @@
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-xs);
   font-weight: var(--wk-font-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .wk-breadcrumb-item {
@@ -514,8 +506,6 @@
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-xs);
   font-weight: var(--wk-font-black);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--wk-color-ink-muted);
 }
 
@@ -849,8 +839,6 @@
   font-family: var(--wk-font-mono);
   font-size: var(--wk-text-xs);
   font-weight: var(--wk-font-black);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .wk-chart-bars {
@@ -866,7 +854,7 @@
 .wk-chart-bar {
   flex: 1;
   min-width: var(--wk-space-4);
-  background-color: var(--wk-color-primary);
+  background-color: var(--wk-color-surface-muted);
   border: var(--wk-border-width) solid var(--wk-color-border);
   border-bottom: 0;
   box-shadow: var(--wk-shadow-sm);
