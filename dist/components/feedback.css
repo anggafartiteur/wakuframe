@@ -307,7 +307,7 @@
 }
 
 .wk-dropdown-item:focus-visible {
-  outline: 3px solid var(--wk-color-primary-ink);
+  outline: 3px solid var(--wk-role-primary-on-fill);
   outline-offset: -3px;
 }
 
@@ -323,7 +323,7 @@
 }
 
 .wk-dropdown-item--danger:focus-visible {
-  outline-color: var(--wk-color-danger-ink);
+  outline-color: var(--wk-role-danger-on-fill);
 }
 
 .wk-dropdown-item[disabled],
