@@ -49,7 +49,7 @@
       "slug": "colors",
       "name": "Colors",
       "group": "start",
-      "description": "All 9 live theme roles (fill, on-fill, and ink) that respond immediately to the active palette and light/dark mode.",
+      "description": "Live themed color roles and fixed color swatches you can click to copy.",
       "classes": [
         "wk-swatch",
         "wk-swatch-grid",

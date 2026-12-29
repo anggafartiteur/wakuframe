@@ -4,22 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Colors — Components — Wakuframe</title>
-  <meta name="description" content="All 9 live theme roles (fill, on-fill, and ink) that respond immediately to the active palette and light/dark mode.">
+  <meta name="description" content="Live themed color roles and fixed color swatches you can click to copy.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/demo/start/colors/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Colors — Wakuframe Components">
-  <meta property="og:description" content="All 9 live theme roles (fill, on-fill, and ink) that respond immediately to the active palette and light/dark mode.">
+  <meta property="og:description" content="Live themed color roles and fixed color swatches you can click to copy.">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/demo/start/colors/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Colors — Wakuframe Components">
-  <meta name="twitter:description" content="All 9 live theme roles (fill, on-fill, and ink) that respond immediately to the active palette and light/dark mode.">
+  <meta name="twitter:description" content="Live themed color roles and fixed color swatches you can click to copy.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="icon" type="image/svg+xml" href="../../../assets/site/favicon.svg">
   <script src="../../../dist/components/theme-init.min.js"></script>
   <link rel="stylesheet" href="../../../dist/wakuframe.min.css">
   <link rel="stylesheet" href="../../../dist/themes/palettes.min.css">
   <link rel="stylesheet" href="../../../dist/components/theme-panel.min.css">
+  <link rel="stylesheet" href="../../../dist/colors/utilities.min.css">
   <link rel="stylesheet" href="../../../assets/site/site.css">
 </head>
 <body data-wk-site-root="../../../">
@@ -63,7 +64,7 @@
                     <svg class="wk-icon wk-nav-submenu-caret wk-rtl-flip" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg>
                   </summary>
                   <ul class="wk-nav-subgroup-list">
-                    <li data-wk-demo-menu-item data-wk-demo-search="colors start all 9 live theme roles (fill, on-fill, and ink) that respond immediately to the active palette and light/dark mode. wk-swatch wk-swatch-grid wk-swatch-card wk-swatch-ink-sample wk-swatch--primary wk-swatch--primary-soft wk-swatch--accent wk-swatch--accent-soft wk-swatch--success wk-swatch--success-soft wk-swatch--warning wk-swatch--warning-soft wk-swatch--danger wk-swatch--danger-soft wk-swatch--info wk-swatch--info-soft wk-swatch--black wk-swatch--white wk-swatch--paper wk-swatch--bg wk-swatch--surface wk-swatch--surface-subtle wk-swatch--surface-muted wk-swatch--ink wk-swatch--ink-muted">
+                    <li data-wk-demo-menu-item data-wk-demo-search="colors start live themed color roles and fixed color swatches you can click to copy. wk-swatch wk-swatch-grid wk-swatch-card wk-swatch-ink-sample wk-swatch--primary wk-swatch--primary-soft wk-swatch--accent wk-swatch--accent-soft wk-swatch--success wk-swatch--success-soft wk-swatch--warning wk-swatch--warning-soft wk-swatch--danger wk-swatch--danger-soft wk-swatch--info wk-swatch--info-soft wk-swatch--black wk-swatch--white wk-swatch--paper wk-swatch--bg wk-swatch--surface wk-swatch--surface-subtle wk-swatch--surface-muted wk-swatch--ink wk-swatch--ink-muted">
                       <a href="../../../demo/start/colors/index.html" class="wk-nav-link wk-nav-link--active" aria-current="page">
                         <span class="wk-nav-text">Colors</span>
                       </a>
@@ -348,7 +349,7 @@
               </ol>
             </nav>
             <h1 class="wk-page-title">Colors</h1>
-            <p class="wk-page-subtitle">All 9 live theme roles (fill, on-fill, and ink) that respond immediately to the active palette and light/dark mode.</p>
+            <p class="wk-page-subtitle">Live themed color roles and fixed color swatches you can click to copy.</p>
           </div>
           <div class="wk-page-actions">
             
@@ -357,158 +358,592 @@
           </div>
         </div>
 
-        <div class="wk-demo-toolbar wk-mb-5">
-          <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
-            <span class="wk-badge wk-badge--outline">pre-1.0</span>
-            <span class="wk-badge wk-badge--success">CSS only</span>
-          </div>
-          <div class="wk-demo-dir-toggle" role="group" aria-label="Preview text direction">
-            <span class="wk-text-xs wk-font-mono wk-font-bold">Preview:</span>
-            <button type="button" class="wk-btn wk-btn--sm wk-btn--primary" data-wk-preview-dir="ltr" aria-pressed="true">LTR</button>
-            <button type="button" class="wk-btn wk-btn--sm wk-btn--secondary" data-wk-preview-dir="rtl" aria-pressed="false">RTL</button>
-          </div>
-        </div>
-
-        <article class="wk-card wk-mb-6">
-          <header class="wk-card-header">
-            <h2 class="wk-card-title">Semantic roles (fill &amp; on-fill)</h2>
-            <span class="wk-badge wk-badge--outline">Live Preview</span>
-          </header>
-          <div class="wk-card-body wk-demo-variant-card">
-            <div class="wk-demo-preview-stage" data-wk-preview-stage dir="ltr">
-              <div class="wk-swatch-grid">
-  <div class="wk-swatch-card">
-    <div class="wk-swatch wk-swatch--primary">primary</div>
-    <div class="wk-p-3"><strong class="wk-text-primary">primary ink</strong></div>
-  </div>
-  <div class="wk-swatch-card">
-    <div class="wk-swatch wk-swatch--accent">secondary</div>
-    <div class="wk-p-3"><strong class="wk-text-secondary">secondary ink</strong></div>
-  </div>
-  <div class="wk-swatch-card">
-    <div class="wk-swatch wk-swatch--success">success</div>
-    <div class="wk-p-3"><strong class="wk-text-success">success ink</strong></div>
-  </div>
-  <div class="wk-swatch-card">
-    <div class="wk-swatch wk-swatch--warning">warning</div>
-    <div class="wk-p-3"><strong class="wk-text-warning">warning ink</strong></div>
-  </div>
-  <div class="wk-swatch-card">
-    <div class="wk-swatch wk-swatch--danger">danger</div>
-    <div class="wk-p-3"><strong class="wk-text-danger">danger ink</strong></div>
-  </div>
-  <div class="wk-swatch-card">
-    <div class="wk-swatch wk-swatch--info">info</div>
-    <div class="wk-p-3"><strong class="wk-text-info">info ink</strong></div>
-  </div>
+        <div class="wk-color-swatches">
+  <div class="wk-sr-only" aria-live="polite" data-wk-color-live></div>
+  <section class="wk-color-section" aria-label="Themed colors">
+    <h2 class="wk-color-section__title">Themed Colors</h2>
+    <p class="wk-color-section__lead">Switch the theme or light/dark mode to see these update live. Click any swatch to copy its CSS variable.</p>
+    <div class="wk-color-grid wk-color-grid--roles">
+      <button type="button" class="wk-color-swatch wk-color-swatch--role-primary" data-wk-copy-color="var(--wk-color-primary)" aria-label="Copy Primary CSS variable var(--wk-color-primary)">
+        <span class="wk-color-swatch__name">Primary</span>
+        <span class="wk-color-swatch__token">--wk-color-primary</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status>Click to copy</span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-color-swatch--role-secondary" data-wk-copy-color="var(--wk-color-accent)" aria-label="Copy Secondary CSS variable var(--wk-color-accent)">
+        <span class="wk-color-swatch__name">Secondary</span>
+        <span class="wk-color-swatch__token">--wk-color-accent</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status>Click to copy</span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-color-swatch--role-success" data-wk-copy-color="var(--wk-color-success)" aria-label="Copy Success CSS variable var(--wk-color-success)">
+        <span class="wk-color-swatch__name">Success</span>
+        <span class="wk-color-swatch__token">--wk-color-success</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status>Click to copy</span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-color-swatch--role-warning" data-wk-copy-color="var(--wk-color-warning)" aria-label="Copy Warning CSS variable var(--wk-color-warning)">
+        <span class="wk-color-swatch__name">Warning</span>
+        <span class="wk-color-swatch__token">--wk-color-warning</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status>Click to copy</span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-color-swatch--role-danger" data-wk-copy-color="var(--wk-color-danger)" aria-label="Copy Danger CSS variable var(--wk-color-danger)">
+        <span class="wk-color-swatch__name">Danger</span>
+        <span class="wk-color-swatch__token">--wk-color-danger</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status>Click to copy</span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-color-swatch--role-info" data-wk-copy-color="var(--wk-color-info)" aria-label="Copy Info CSS variable var(--wk-color-info)">
+        <span class="wk-color-swatch__name">Info</span>
+        <span class="wk-color-swatch__token">--wk-color-info</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status>Click to copy</span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-color-swatch--role-black" data-wk-copy-color="var(--wk-role-black)" aria-label="Copy Black CSS variable var(--wk-role-black)">
+        <span class="wk-color-swatch__name">Black</span>
+        <span class="wk-color-swatch__token">--wk-role-black</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status>Click to copy</span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-color-swatch--role-white" data-wk-copy-color="var(--wk-role-white)" aria-label="Copy White CSS variable var(--wk-role-white)">
+        <span class="wk-color-swatch__name">White</span>
+        <span class="wk-color-swatch__token">--wk-role-white</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status>Click to copy</span>
+      </button>
+    </div>
+  </section>
+  <section class="wk-color-section" aria-label="Color families">
+    <h2 class="wk-color-section__title">Color Families</h2>
+    <p class="wk-color-section__lead">Fixed colors that stay the same across themes. Click any swatch to copy its CSS variable.</p>
+    <div class="wk-color-family">
+      <h3 class="wk-color-family__title">Blue</h3>
+      <div class="wk-color-grid wk-color-grid--family">
+        <button type="button" class="wk-color-swatch wk-bg-sky wk-text-gray-900" data-wk-copy-color="var(--wk-sky)" aria-label="Copy Sky (blue-100, #8FD3FF) CSS variable var(--wk-sky)">
+          <span class="wk-color-swatch__name">Sky</span>
+          <span class="wk-color-swatch__token">blue-100</span>
+          <span class="wk-color-swatch__hex">#8FD3FF</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-breeze wk-text-gray-900" data-wk-copy-color="var(--wk-breeze)" aria-label="Copy Breeze (blue-200, #55B8FF) CSS variable var(--wk-breeze)">
+          <span class="wk-color-swatch__name">Breeze</span>
+          <span class="wk-color-swatch__token">blue-200</span>
+          <span class="wk-color-swatch__hex">#55B8FF</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-cornflower wk-text-gray-900" data-wk-copy-color="var(--wk-cornflower)" aria-label="Copy Cornflower (blue-300, #5B8DFF) CSS variable var(--wk-cornflower)">
+          <span class="wk-color-swatch__name">Cornflower</span>
+          <span class="wk-color-swatch__token">blue-300</span>
+          <span class="wk-color-swatch__hex">#5B8DFF</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-blue wk-text-gray-900" data-wk-copy-color="var(--wk-blue)" aria-label="Copy Blue (blue-400, #0087FE) CSS variable var(--wk-blue)">
+          <span class="wk-color-swatch__name">Blue</span>
+          <span class="wk-color-swatch__token">blue-400</span>
+          <span class="wk-color-swatch__hex">#0087FE</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-navy wk-text-milk" data-wk-copy-color="var(--wk-navy)" aria-label="Copy Navy (blue-500, #004E97) CSS variable var(--wk-navy)">
+          <span class="wk-color-swatch__name">Navy</span>
+          <span class="wk-color-swatch__token">blue-500</span>
+          <span class="wk-color-swatch__hex">#004E97</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+      </div>
+    </div>
+    <div class="wk-color-family">
+      <h3 class="wk-color-family__title">Purple</h3>
+      <div class="wk-color-grid wk-color-grid--family">
+        <button type="button" class="wk-color-swatch wk-bg-lavender wk-text-gray-900" data-wk-copy-color="var(--wk-lavender)" aria-label="Copy Lavender (purple-100, #CFB8FB) CSS variable var(--wk-lavender)">
+          <span class="wk-color-swatch__name">Lavender</span>
+          <span class="wk-color-swatch__token">purple-100</span>
+          <span class="wk-color-swatch__hex">#CFB8FB</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-lilac wk-text-gray-900" data-wk-copy-color="var(--wk-lilac)" aria-label="Copy Lilac (purple-200, #E1B1EC) CSS variable var(--wk-lilac)">
+          <span class="wk-color-swatch__name">Lilac</span>
+          <span class="wk-color-swatch__token">purple-200</span>
+          <span class="wk-color-swatch__hex">#E1B1EC</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-orchid wk-text-gray-900" data-wk-copy-color="var(--wk-orchid)" aria-label="Copy Orchid (purple-300, #C27CFF) CSS variable var(--wk-orchid)">
+          <span class="wk-color-swatch__name">Orchid</span>
+          <span class="wk-color-swatch__token">purple-300</span>
+          <span class="wk-color-swatch__hex">#C27CFF</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-periwinkle wk-text-gray-900" data-wk-copy-color="var(--wk-periwinkle)" aria-label="Copy Periwinkle (purple-400, #8B6CFF) CSS variable var(--wk-periwinkle)">
+          <span class="wk-color-swatch__name">Periwinkle</span>
+          <span class="wk-color-swatch__token">purple-400</span>
+          <span class="wk-color-swatch__hex">#8B6CFF</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-purple wk-text-milk" data-wk-copy-color="var(--wk-purple)" aria-label="Copy Purple (purple-500, #AE29C9) CSS variable var(--wk-purple)">
+          <span class="wk-color-swatch__name">Purple</span>
+          <span class="wk-color-swatch__token">purple-500</span>
+          <span class="wk-color-swatch__hex">#AE29C9</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+      </div>
+    </div>
+    <div class="wk-color-family">
+      <h3 class="wk-color-family__title">Pink</h3>
+      <div class="wk-color-grid wk-color-grid--family">
+        <button type="button" class="wk-color-swatch wk-bg-petal wk-text-gray-900" data-wk-copy-color="var(--wk-petal)" aria-label="Copy Petal (pink-100, #FFD0DA) CSS variable var(--wk-petal)">
+          <span class="wk-color-swatch__name">Petal</span>
+          <span class="wk-color-swatch__token">pink-100</span>
+          <span class="wk-color-swatch__hex">#FFD0DA</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-blush wk-text-gray-900" data-wk-copy-color="var(--wk-blush)" aria-label="Copy Blush (pink-200, #FCB3C4) CSS variable var(--wk-blush)">
+          <span class="wk-color-swatch__name">Blush</span>
+          <span class="wk-color-swatch__token">pink-200</span>
+          <span class="wk-color-swatch__hex">#FCB3C4</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-bubblegum wk-text-gray-900" data-wk-copy-color="var(--wk-bubblegum)" aria-label="Copy Bubblegum (pink-300, #FF7EB6) CSS variable var(--wk-bubblegum)">
+          <span class="wk-color-swatch__name">Bubblegum</span>
+          <span class="wk-color-swatch__token">pink-300</span>
+          <span class="wk-color-swatch__hex">#FF7EB6</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-rose wk-text-gray-900" data-wk-copy-color="var(--wk-rose)" aria-label="Copy Rose (pink-400, #FF7E9D) CSS variable var(--wk-rose)">
+          <span class="wk-color-swatch__name">Rose</span>
+          <span class="wk-color-swatch__token">pink-400</span>
+          <span class="wk-color-swatch__hex">#FF7E9D</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-pink wk-text-gray-900" data-wk-copy-color="var(--wk-pink)" aria-label="Copy Pink (pink-500, #ED618C) CSS variable var(--wk-pink)">
+          <span class="wk-color-swatch__name">Pink</span>
+          <span class="wk-color-swatch__token">pink-500</span>
+          <span class="wk-color-swatch__hex">#ED618C</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+      </div>
+    </div>
+    <div class="wk-color-family">
+      <h3 class="wk-color-family__title">Red</h3>
+      <div class="wk-color-grid wk-color-grid--family">
+        <button type="button" class="wk-color-swatch wk-bg-salmon wk-text-gray-900" data-wk-copy-color="var(--wk-salmon)" aria-label="Copy Salmon (red-100, #FFB4B3) CSS variable var(--wk-salmon)">
+          <span class="wk-color-swatch__name">Salmon</span>
+          <span class="wk-color-swatch__token">red-100</span>
+          <span class="wk-color-swatch__hex">#FFB4B3</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-coral wk-text-gray-900" data-wk-copy-color="var(--wk-coral)" aria-label="Copy Coral (red-200, #FF5A5F) CSS variable var(--wk-coral)">
+          <span class="wk-color-swatch__name">Coral</span>
+          <span class="wk-color-swatch__token">red-200</span>
+          <span class="wk-color-swatch__hex">#FF5A5F</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-tomato wk-text-gray-900" data-wk-copy-color="var(--wk-tomato)" aria-label="Copy Tomato (red-300, #E8433F) CSS variable var(--wk-tomato)">
+          <span class="wk-color-swatch__name">Tomato</span>
+          <span class="wk-color-swatch__token">red-300</span>
+          <span class="wk-color-swatch__hex">#E8433F</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-red wk-text-milk" data-wk-copy-color="var(--wk-red)" aria-label="Copy Red (red-400, #B61E35) CSS variable var(--wk-red)">
+          <span class="wk-color-swatch__name">Red</span>
+          <span class="wk-color-swatch__token">red-400</span>
+          <span class="wk-color-swatch__hex">#B61E35</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-maroon wk-text-milk" data-wk-copy-color="var(--wk-maroon)" aria-label="Copy Maroon (red-500, #7F1525) CSS variable var(--wk-maroon)">
+          <span class="wk-color-swatch__name">Maroon</span>
+          <span class="wk-color-swatch__token">red-500</span>
+          <span class="wk-color-swatch__hex">#7F1525</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+      </div>
+    </div>
+    <div class="wk-color-family">
+      <h3 class="wk-color-family__title">Orange</h3>
+      <div class="wk-color-grid wk-color-grid--family">
+        <button type="button" class="wk-color-swatch wk-bg-peach wk-text-gray-900" data-wk-copy-color="var(--wk-peach)" aria-label="Copy Peach (orange-100, #FFC8A2) CSS variable var(--wk-peach)">
+          <span class="wk-color-swatch__name">Peach</span>
+          <span class="wk-color-swatch__token">orange-100</span>
+          <span class="wk-color-swatch__hex">#FFC8A2</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-tangerine wk-text-gray-900" data-wk-copy-color="var(--wk-tangerine)" aria-label="Copy Tangerine (orange-200, #FF9F43) CSS variable var(--wk-tangerine)">
+          <span class="wk-color-swatch__name">Tangerine</span>
+          <span class="wk-color-swatch__token">orange-200</span>
+          <span class="wk-color-swatch__hex">#FF9F43</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-amber wk-text-gray-900" data-wk-copy-color="var(--wk-amber)" aria-label="Copy Amber (orange-300, #ED7B12) CSS variable var(--wk-amber)">
+          <span class="wk-color-swatch__name">Amber</span>
+          <span class="wk-color-swatch__token">orange-300</span>
+          <span class="wk-color-swatch__hex">#ED7B12</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-orange wk-text-gray-900" data-wk-copy-color="var(--wk-orange)" aria-label="Copy Orange (orange-400, #FF6800) CSS variable var(--wk-orange)">
+          <span class="wk-color-swatch__name">Orange</span>
+          <span class="wk-color-swatch__token">orange-400</span>
+          <span class="wk-color-swatch__hex">#FF6800</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-rust wk-text-milk" data-wk-copy-color="var(--wk-rust)" aria-label="Copy Rust (orange-500, #B94700) CSS variable var(--wk-rust)">
+          <span class="wk-color-swatch__name">Rust</span>
+          <span class="wk-color-swatch__token">orange-500</span>
+          <span class="wk-color-swatch__hex">#B94700</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+      </div>
+    </div>
+    <div class="wk-color-family">
+      <h3 class="wk-color-family__title">Yellow</h3>
+      <div class="wk-color-grid wk-color-grid--family">
+        <button type="button" class="wk-color-swatch wk-bg-butter wk-text-gray-900" data-wk-copy-color="var(--wk-butter)" aria-label="Copy Butter (yellow-100, #FFECA4) CSS variable var(--wk-butter)">
+          <span class="wk-color-swatch__name">Butter</span>
+          <span class="wk-color-swatch__token">yellow-100</span>
+          <span class="wk-color-swatch__hex">#FFECA4</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-lemon wk-text-gray-900" data-wk-copy-color="var(--wk-lemon)" aria-label="Copy Lemon (yellow-200, #FFE45E) CSS variable var(--wk-lemon)">
+          <span class="wk-color-swatch__name">Lemon</span>
+          <span class="wk-color-swatch__token">yellow-200</span>
+          <span class="wk-color-swatch__hex">#FFE45E</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-sunflower wk-text-gray-900" data-wk-copy-color="var(--wk-sunflower)" aria-label="Copy Sunflower (yellow-300, #FFD93D) CSS variable var(--wk-sunflower)">
+          <span class="wk-color-swatch__name">Sunflower</span>
+          <span class="wk-color-swatch__token">yellow-300</span>
+          <span class="wk-color-swatch__hex">#FFD93D</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-yellow wk-text-gray-900" data-wk-copy-color="var(--wk-yellow)" aria-label="Copy Yellow (yellow-400, #FFC900) CSS variable var(--wk-yellow)">
+          <span class="wk-color-swatch__name">Yellow</span>
+          <span class="wk-color-swatch__token">yellow-400</span>
+          <span class="wk-color-swatch__hex">#FFC900</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-mustard wk-text-gray-900" data-wk-copy-color="var(--wk-mustard)" aria-label="Copy Mustard (yellow-500, #E0A800) CSS variable var(--wk-mustard)">
+          <span class="wk-color-swatch__name">Mustard</span>
+          <span class="wk-color-swatch__token">yellow-500</span>
+          <span class="wk-color-swatch__hex">#E0A800</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+      </div>
+    </div>
+    <div class="wk-color-family">
+      <h3 class="wk-color-family__title">Lime</h3>
+      <div class="wk-color-grid wk-color-grid--family">
+        <button type="button" class="wk-color-swatch wk-bg-zest wk-text-gray-900" data-wk-copy-color="var(--wk-zest)" aria-label="Copy Zest (lime-100, #E2F7A9) CSS variable var(--wk-zest)">
+          <span class="wk-color-swatch__name">Zest</span>
+          <span class="wk-color-swatch__token">lime-100</span>
+          <span class="wk-color-swatch__hex">#E2F7A9</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-citron wk-text-gray-900" data-wk-copy-color="var(--wk-citron)" aria-label="Copy Citron (lime-200, #C5EF53) CSS variable var(--wk-citron)">
+          <span class="wk-color-swatch__name">Citron</span>
+          <span class="wk-color-swatch__token">lime-200</span>
+          <span class="wk-color-swatch__hex">#C5EF53</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-kiwi wk-text-gray-900" data-wk-copy-color="var(--wk-kiwi)" aria-label="Copy Kiwi (lime-300, #B8F23A) CSS variable var(--wk-kiwi)">
+          <span class="wk-color-swatch__name">Kiwi</span>
+          <span class="wk-color-swatch__token">lime-300</span>
+          <span class="wk-color-swatch__hex">#B8F23A</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-lime wk-text-gray-900" data-wk-copy-color="var(--wk-lime)" aria-label="Copy Lime (lime-400, #6BBD2B) CSS variable var(--wk-lime)">
+          <span class="wk-color-swatch__name">Lime</span>
+          <span class="wk-color-swatch__token">lime-400</span>
+          <span class="wk-color-swatch__hex">#6BBD2B</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-olive wk-text-milk" data-wk-copy-color="var(--wk-olive)" aria-label="Copy Olive (lime-500, #5C7F1E) CSS variable var(--wk-olive)">
+          <span class="wk-color-swatch__name">Olive</span>
+          <span class="wk-color-swatch__token">lime-500</span>
+          <span class="wk-color-swatch__hex">#5C7F1E</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+      </div>
+    </div>
+    <div class="wk-color-family">
+      <h3 class="wk-color-family__title">Green</h3>
+      <div class="wk-color-grid wk-color-grid--family">
+        <button type="button" class="wk-color-swatch wk-bg-seafoam wk-text-gray-900" data-wk-copy-color="var(--wk-seafoam)" aria-label="Copy Seafoam (green-100, #7DF0AE) CSS variable var(--wk-seafoam)">
+          <span class="wk-color-swatch__name">Seafoam</span>
+          <span class="wk-color-swatch__token">green-100</span>
+          <span class="wk-color-swatch__hex">#7DF0AE</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-mint wk-text-gray-900" data-wk-copy-color="var(--wk-mint)" aria-label="Copy Mint (green-200, #9CE2BC) CSS variable var(--wk-mint)">
+          <span class="wk-color-swatch__name">Mint</span>
+          <span class="wk-color-swatch__token">green-200</span>
+          <span class="wk-color-swatch__hex">#9CE2BC</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-emerald wk-text-gray-900" data-wk-copy-color="var(--wk-emerald)" aria-label="Copy Emerald (green-300, #3DDC84) CSS variable var(--wk-emerald)">
+          <span class="wk-color-swatch__name">Emerald</span>
+          <span class="wk-color-swatch__token">green-300</span>
+          <span class="wk-color-swatch__hex">#3DDC84</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-green wk-text-gray-900" data-wk-copy-color="var(--wk-green)" aria-label="Copy Green (green-400, #00B15A) CSS variable var(--wk-green)">
+          <span class="wk-color-swatch__name">Green</span>
+          <span class="wk-color-swatch__token">green-400</span>
+          <span class="wk-color-swatch__hex">#00B15A</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-forest wk-text-milk" data-wk-copy-color="var(--wk-forest)" aria-label="Copy Forest (green-500, #00703A) CSS variable var(--wk-forest)">
+          <span class="wk-color-swatch__name">Forest</span>
+          <span class="wk-color-swatch__token">green-500</span>
+          <span class="wk-color-swatch__hex">#00703A</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+      </div>
+    </div>
+    <div class="wk-color-family">
+      <h3 class="wk-color-family__title">Teal</h3>
+      <div class="wk-color-grid wk-color-grid--family">
+        <button type="button" class="wk-color-swatch wk-bg-seaglass wk-text-gray-900" data-wk-copy-color="var(--wk-seaglass)" aria-label="Copy Seaglass (teal-100, #BFF3EE) CSS variable var(--wk-seaglass)">
+          <span class="wk-color-swatch__name">Seaglass</span>
+          <span class="wk-color-swatch__token">teal-100</span>
+          <span class="wk-color-swatch__hex">#BFF3EE</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-aqua wk-text-gray-900" data-wk-copy-color="var(--wk-aqua)" aria-label="Copy Aqua (teal-200, #8DE8E1) CSS variable var(--wk-aqua)">
+          <span class="wk-color-swatch__name">Aqua</span>
+          <span class="wk-color-swatch__token">teal-200</span>
+          <span class="wk-color-swatch__hex">#8DE8E1</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-turquoise wk-text-gray-900" data-wk-copy-color="var(--wk-turquoise)" aria-label="Copy Turquoise (teal-300, #2EDFC0) CSS variable var(--wk-turquoise)">
+          <span class="wk-color-swatch__name">Turquoise</span>
+          <span class="wk-color-swatch__token">teal-300</span>
+          <span class="wk-color-swatch__hex">#2EDFC0</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-teal wk-text-gray-900" data-wk-copy-color="var(--wk-teal)" aria-label="Copy Teal (teal-400, #00BEB6) CSS variable var(--wk-teal)">
+          <span class="wk-color-swatch__name">Teal</span>
+          <span class="wk-color-swatch__token">teal-400</span>
+          <span class="wk-color-swatch__hex">#00BEB6</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-pine wk-text-milk" data-wk-copy-color="var(--wk-pine)" aria-label="Copy Pine (teal-500, #00736E) CSS variable var(--wk-pine)">
+          <span class="wk-color-swatch__name">Pine</span>
+          <span class="wk-color-swatch__token">teal-500</span>
+          <span class="wk-color-swatch__hex">#00736E</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+      </div>
+    </div>
+    <div class="wk-color-family">
+      <h3 class="wk-color-family__title">Cyan</h3>
+      <div class="wk-color-grid wk-color-grid--family">
+        <button type="button" class="wk-color-swatch wk-bg-frost wk-text-gray-900" data-wk-copy-color="var(--wk-frost)" aria-label="Copy Frost (cyan-100, #C9F2FF) CSS variable var(--wk-frost)">
+          <span class="wk-color-swatch__name">Frost</span>
+          <span class="wk-color-swatch__token">cyan-100</span>
+          <span class="wk-color-swatch__hex">#C9F2FF</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-ice wk-text-gray-900" data-wk-copy-color="var(--wk-ice)" aria-label="Copy Ice (cyan-200, #92E4FE) CSS variable var(--wk-ice)">
+          <span class="wk-color-swatch__name">Ice</span>
+          <span class="wk-color-swatch__token">cyan-200</span>
+          <span class="wk-color-swatch__hex">#92E4FE</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-lagoon wk-text-gray-900" data-wk-copy-color="var(--wk-lagoon)" aria-label="Copy Lagoon (cyan-300, #4CD9F0) CSS variable var(--wk-lagoon)">
+          <span class="wk-color-swatch__name">Lagoon</span>
+          <span class="wk-color-swatch__token">cyan-300</span>
+          <span class="wk-color-swatch__hex">#4CD9F0</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-cyan wk-text-gray-900" data-wk-copy-color="var(--wk-cyan)" aria-label="Copy Cyan (cyan-400, #00B4F8) CSS variable var(--wk-cyan)">
+          <span class="wk-color-swatch__name">Cyan</span>
+          <span class="wk-color-swatch__token">cyan-400</span>
+          <span class="wk-color-swatch__hex">#00B4F8</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-ocean wk-text-milk" data-wk-copy-color="var(--wk-ocean)" aria-label="Copy Ocean (cyan-500, #00759F) CSS variable var(--wk-ocean)">
+          <span class="wk-color-swatch__name">Ocean</span>
+          <span class="wk-color-swatch__token">cyan-500</span>
+          <span class="wk-color-swatch__hex">#00759F</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+      </div>
+    </div>
+    <div class="wk-color-family">
+      <h3 class="wk-color-family__title">Brown</h3>
+      <div class="wk-color-grid wk-color-grid--family">
+        <button type="button" class="wk-color-swatch wk-bg-latte wk-text-gray-900" data-wk-copy-color="var(--wk-latte)" aria-label="Copy Latte (brown-100, #E4C3AE) CSS variable var(--wk-latte)">
+          <span class="wk-color-swatch__name">Latte</span>
+          <span class="wk-color-swatch__token">brown-100</span>
+          <span class="wk-color-swatch__hex">#E4C3AE</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-tan wk-text-gray-900" data-wk-copy-color="var(--wk-tan)" aria-label="Copy Tan (brown-200, #D9AE84) CSS variable var(--wk-tan)">
+          <span class="wk-color-swatch__name">Tan</span>
+          <span class="wk-color-swatch__token">brown-200</span>
+          <span class="wk-color-swatch__hex">#D9AE84</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-caramel wk-text-gray-900" data-wk-copy-color="var(--wk-caramel)" aria-label="Copy Caramel (brown-300, #CD9670) CSS variable var(--wk-caramel)">
+          <span class="wk-color-swatch__name">Caramel</span>
+          <span class="wk-color-swatch__token">brown-300</span>
+          <span class="wk-color-swatch__hex">#CD9670</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-brown wk-text-gray-900" data-wk-copy-color="var(--wk-brown)" aria-label="Copy Brown (brown-400, #B66A32) CSS variable var(--wk-brown)">
+          <span class="wk-color-swatch__name">Brown</span>
+          <span class="wk-color-swatch__token">brown-400</span>
+          <span class="wk-color-swatch__hex">#B66A32</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-coffee wk-text-milk" data-wk-copy-color="var(--wk-coffee)" aria-label="Copy Coffee (brown-500, #6B4226) CSS variable var(--wk-coffee)">
+          <span class="wk-color-swatch__name">Coffee</span>
+          <span class="wk-color-swatch__token">brown-500</span>
+          <span class="wk-color-swatch__hex">#6B4226</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+      </div>
+    </div>
+    <div class="wk-color-family">
+      <h3 class="wk-color-family__title">Paper</h3>
+      <div class="wk-color-grid wk-color-grid--family">
+        <button type="button" class="wk-color-swatch wk-bg-milk wk-text-gray-900" data-wk-copy-color="var(--wk-milk)" aria-label="Copy Milk (paper-100, #FFFDF7) CSS variable var(--wk-milk)">
+          <span class="wk-color-swatch__name">Milk</span>
+          <span class="wk-color-swatch__token">paper-100</span>
+          <span class="wk-color-swatch__hex">#FFFDF7</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-ivory wk-text-gray-900" data-wk-copy-color="var(--wk-ivory)" aria-label="Copy Ivory (paper-200, #FFFBF0) CSS variable var(--wk-ivory)">
+          <span class="wk-color-swatch__name">Ivory</span>
+          <span class="wk-color-swatch__token">paper-200</span>
+          <span class="wk-color-swatch__hex">#FFFBF0</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-cream wk-text-gray-900" data-wk-copy-color="var(--wk-cream)" aria-label="Copy Cream (paper-300, #FFF4E0) CSS variable var(--wk-cream)">
+          <span class="wk-color-swatch__name">Cream</span>
+          <span class="wk-color-swatch__token">paper-300</span>
+          <span class="wk-color-swatch__hex">#FFF4E0</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-vanilla wk-text-gray-900" data-wk-copy-color="var(--wk-vanilla)" aria-label="Copy Vanilla (paper-400, #FDF0D0) CSS variable var(--wk-vanilla)">
+          <span class="wk-color-swatch__name">Vanilla</span>
+          <span class="wk-color-swatch__token">paper-400</span>
+          <span class="wk-color-swatch__hex">#FDF0D0</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+        <button type="button" class="wk-color-swatch wk-bg-oat wk-text-gray-900" data-wk-copy-color="var(--wk-oat)" aria-label="Copy Oat (paper-500, #F5E6CA) CSS variable var(--wk-oat)">
+          <span class="wk-color-swatch__name">Oat</span>
+          <span class="wk-color-swatch__token">paper-500</span>
+          <span class="wk-color-swatch__hex">#F5E6CA</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="wk-color-section" aria-label="Extra colors">
+    <h2 class="wk-color-section__title">Extras</h2>
+    <div class="wk-color-grid">
+      <button type="button" class="wk-color-swatch wk-bg-mist wk-text-gray-900" data-wk-copy-color="var(--wk-mist)" aria-label="Copy Mist (#B9D8EC) CSS variable var(--wk-mist)">
+        <span class="wk-color-swatch__name">Mist</span>
+        <span class="wk-color-swatch__token">--wk-mist</span>
+        <span class="wk-color-swatch__hex">#B9D8EC</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-denim wk-text-gray-900" data-wk-copy-color="var(--wk-denim)" aria-label="Copy Denim (#65A6D0) CSS variable var(--wk-denim)">
+        <span class="wk-color-swatch__name">Denim</span>
+        <span class="wk-color-swatch__token">--wk-denim</span>
+        <span class="wk-color-swatch__hex">#65A6D0</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-wisteria wk-text-gray-900" data-wk-copy-color="var(--wk-wisteria)" aria-label="Copy Wisteria (#C3B2F9) CSS variable var(--wk-wisteria)">
+        <span class="wk-color-swatch__name">Wisteria</span>
+        <span class="wk-color-swatch__token">--wk-wisteria</span>
+        <span class="wk-color-swatch__hex">#C3B2F9</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-violet wk-text-milk" data-wk-copy-color="var(--wk-violet)" aria-label="Copy Violet (#8E3DE8) CSS variable var(--wk-violet)">
+        <span class="wk-color-swatch__name">Violet</span>
+        <span class="wk-color-swatch__token">--wk-violet</span>
+        <span class="wk-color-swatch__hex">#8E3DE8</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-iris wk-text-milk" data-wk-copy-color="var(--wk-iris)" aria-label="Copy Iris (#7B53F2) CSS variable var(--wk-iris)">
+        <span class="wk-color-swatch__name">Iris</span>
+        <span class="wk-color-swatch__token">--wk-iris</span>
+        <span class="wk-color-swatch__hex">#7B53F2</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-watermelon wk-text-gray-900" data-wk-copy-color="var(--wk-watermelon)" aria-label="Copy Watermelon (#FF6B6B) CSS variable var(--wk-watermelon)">
+        <span class="wk-color-swatch__name">Watermelon</span>
+        <span class="wk-color-swatch__token">--wk-watermelon</span>
+        <span class="wk-color-swatch__hex">#FF6B6B</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-apricot wk-text-gray-900" data-wk-copy-color="var(--wk-apricot)" aria-label="Copy Apricot (#F8C48E) CSS variable var(--wk-apricot)">
+        <span class="wk-color-swatch__name">Apricot</span>
+        <span class="wk-color-swatch__token">--wk-apricot</span>
+        <span class="wk-color-swatch__hex">#F8C48E</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-pistachio wk-text-gray-900" data-wk-copy-color="var(--wk-pistachio)" aria-label="Copy Pistachio (#B6E0A0) CSS variable var(--wk-pistachio)">
+        <span class="wk-color-swatch__name">Pistachio</span>
+        <span class="wk-color-swatch__token">--wk-pistachio</span>
+        <span class="wk-color-swatch__hex">#B6E0A0</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+    </div>
+  </section>
+  <section class="wk-color-section" aria-label="Gray scale">
+    <h2 class="wk-color-section__title">Gray Scale</h2>
+    <div class="wk-color-grid">
+      <button type="button" class="wk-color-swatch wk-bg-gray-100 wk-text-gray-900" data-wk-copy-color="var(--wk-gray-100)" aria-label="Copy Gray 100 (#F0F2F3) CSS variable var(--wk-gray-100)">
+        <span class="wk-color-swatch__name">Gray 100</span>
+        <span class="wk-color-swatch__token">gray-100</span>
+        <span class="wk-color-swatch__hex">#F0F2F3</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-gray-200 wk-text-gray-900" data-wk-copy-color="var(--wk-gray-200)" aria-label="Copy Gray 200 (#C6CBCF) CSS variable var(--wk-gray-200)">
+        <span class="wk-color-swatch__name">Gray 200</span>
+        <span class="wk-color-swatch__token">gray-200</span>
+        <span class="wk-color-swatch__hex">#C6CBCF</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-gray-300 wk-text-gray-900" data-wk-copy-color="var(--wk-gray-300)" aria-label="Copy Gray 300 (#ABB2B8) CSS variable var(--wk-gray-300)">
+        <span class="wk-color-swatch__name">Gray 300</span>
+        <span class="wk-color-swatch__token">gray-300</span>
+        <span class="wk-color-swatch__hex">#ABB2B8</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-gray-400 wk-text-gray-900" data-wk-copy-color="var(--wk-gray-400)" aria-label="Copy Gray 400 (#909AA2) CSS variable var(--wk-gray-400)">
+        <span class="wk-color-swatch__name">Gray 400</span>
+        <span class="wk-color-swatch__token">gray-400</span>
+        <span class="wk-color-swatch__hex">#909AA2</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-gray-500 wk-text-gray-900" data-wk-copy-color="var(--wk-gray-500)" aria-label="Copy Gray 500 (#77828C) CSS variable var(--wk-gray-500)">
+        <span class="wk-color-swatch__name">Gray 500</span>
+        <span class="wk-color-swatch__token">gray-500</span>
+        <span class="wk-color-swatch__hex">#77828C</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-gray-600 wk-text-milk" data-wk-copy-color="var(--wk-gray-600)" aria-label="Copy Gray 600 (#5D666E) CSS variable var(--wk-gray-600)">
+        <span class="wk-color-swatch__name">Gray 600</span>
+        <span class="wk-color-swatch__token">gray-600</span>
+        <span class="wk-color-swatch__hex">#5D666E</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-gray-700 wk-text-milk" data-wk-copy-color="var(--wk-gray-700)" aria-label="Copy Gray 700 (#444B51) CSS variable var(--wk-gray-700)">
+        <span class="wk-color-swatch__name">Gray 700</span>
+        <span class="wk-color-swatch__token">gray-700</span>
+        <span class="wk-color-swatch__hex">#444B51</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-gray-800 wk-text-milk" data-wk-copy-color="var(--wk-gray-800)" aria-label="Copy Gray 800 (#2D3136) CSS variable var(--wk-gray-800)">
+        <span class="wk-color-swatch__name">Gray 800</span>
+        <span class="wk-color-swatch__token">gray-800</span>
+        <span class="wk-color-swatch__hex">#2D3136</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+      <button type="button" class="wk-color-swatch wk-bg-gray-900 wk-text-milk" data-wk-copy-color="var(--wk-gray-900)" aria-label="Copy Gray 900 (#171A1D) CSS variable var(--wk-gray-900)">
+        <span class="wk-color-swatch__name">Gray 900</span>
+        <span class="wk-color-swatch__token">gray-900</span>
+        <span class="wk-color-swatch__hex">#171A1D</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>
+    </div>
+  </section>
 </div>
-            </div>
-            <div class="wk-code-block">
-              <div class="wk-code-header">
-                <span class="wk-code-title">HTML Snippet</span>
-                <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
-                  <span data-wk-copy-label>Copy</span>
-                </button>
-              </div>
-              <pre class="wk-code-pre wk-demo-code-pre"><code>&lt;div class=&quot;wk-swatch-grid&quot;&gt;
-  &lt;div class=&quot;wk-swatch-card&quot;&gt;
-    &lt;div class=&quot;wk-swatch wk-swatch--primary&quot;&gt;primary&lt;/div&gt;
-    &lt;div class=&quot;wk-p-3&quot;&gt;&lt;strong class=&quot;wk-text-primary&quot;&gt;primary ink&lt;/strong&gt;&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;wk-swatch-card&quot;&gt;
-    &lt;div class=&quot;wk-swatch wk-swatch--accent&quot;&gt;secondary&lt;/div&gt;
-    &lt;div class=&quot;wk-p-3&quot;&gt;&lt;strong class=&quot;wk-text-secondary&quot;&gt;secondary ink&lt;/strong&gt;&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;wk-swatch-card&quot;&gt;
-    &lt;div class=&quot;wk-swatch wk-swatch--success&quot;&gt;success&lt;/div&gt;
-    &lt;div class=&quot;wk-p-3&quot;&gt;&lt;strong class=&quot;wk-text-success&quot;&gt;success ink&lt;/strong&gt;&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;wk-swatch-card&quot;&gt;
-    &lt;div class=&quot;wk-swatch wk-swatch--warning&quot;&gt;warning&lt;/div&gt;
-    &lt;div class=&quot;wk-p-3&quot;&gt;&lt;strong class=&quot;wk-text-warning&quot;&gt;warning ink&lt;/strong&gt;&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;wk-swatch-card&quot;&gt;
-    &lt;div class=&quot;wk-swatch wk-swatch--danger&quot;&gt;danger&lt;/div&gt;
-    &lt;div class=&quot;wk-p-3&quot;&gt;&lt;strong class=&quot;wk-text-danger&quot;&gt;danger ink&lt;/strong&gt;&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;wk-swatch-card&quot;&gt;
-    &lt;div class=&quot;wk-swatch wk-swatch--info&quot;&gt;info&lt;/div&gt;
-    &lt;div class=&quot;wk-p-3&quot;&gt;&lt;strong class=&quot;wk-text-info&quot;&gt;info ink&lt;/strong&gt;&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
-            </div>
-          </div>
-        </article>
-        <article class="wk-card wk-mb-6">
-          <header class="wk-card-header">
-            <h2 class="wk-card-title">Neutral roles (black, white, paper)</h2>
-            <span class="wk-badge wk-badge--outline">Live Preview</span>
-          </header>
-          <div class="wk-card-body wk-demo-variant-card">
-            <div class="wk-demo-preview-stage" data-wk-preview-stage dir="ltr">
-              <div class="wk-swatch-grid">
-  <div class="wk-swatch-card">
-    <div class="wk-swatch wk-swatch--black">black</div>
-    <div class="wk-p-3"><span class="wk-font-mono wk-text-xs">--wk-role-black</span></div>
-  </div>
-  <div class="wk-swatch-card">
-    <div class="wk-swatch wk-swatch--white">white</div>
-    <div class="wk-p-3"><span class="wk-font-mono wk-text-xs">--wk-role-white</span></div>
-  </div>
-  <div class="wk-swatch-card">
-    <div class="wk-swatch wk-swatch--paper">paper</div>
-    <div class="wk-p-3"><span class="wk-font-mono wk-text-xs">--wk-role-paper</span></div>
-  </div>
-</div>
-            </div>
-            <div class="wk-code-block">
-              <div class="wk-code-header">
-                <span class="wk-code-title">HTML Snippet</span>
-                <button type="button" class="wk-copy-btn" data-wk-copied-label="Copied">
-                  <span data-wk-copy-label>Copy</span>
-                </button>
-              </div>
-              <pre class="wk-code-pre wk-demo-code-pre"><code>&lt;div class=&quot;wk-swatch-grid&quot;&gt;
-  &lt;div class=&quot;wk-swatch-card&quot;&gt;
-    &lt;div class=&quot;wk-swatch wk-swatch--black&quot;&gt;black&lt;/div&gt;
-    &lt;div class=&quot;wk-p-3&quot;&gt;&lt;span class=&quot;wk-font-mono wk-text-xs&quot;&gt;--wk-role-black&lt;/span&gt;&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;wk-swatch-card&quot;&gt;
-    &lt;div class=&quot;wk-swatch wk-swatch--white&quot;&gt;white&lt;/div&gt;
-    &lt;div class=&quot;wk-p-3&quot;&gt;&lt;span class=&quot;wk-font-mono wk-text-xs&quot;&gt;--wk-role-white&lt;/span&gt;&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;wk-swatch-card&quot;&gt;
-    &lt;div class=&quot;wk-swatch wk-swatch--paper&quot;&gt;paper&lt;/div&gt;
-    &lt;div class=&quot;wk-p-3&quot;&gt;&lt;span class=&quot;wk-font-mono wk-text-xs&quot;&gt;--wk-role-paper&lt;/span&gt;&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
-            </div>
-          </div>
-        </article>
 
-        <section class="wk-demo-meta-grid wk-mb-6" aria-label="Component notes">
-          <article class="wk-card wk-card--flat">
-            <header class="wk-card-header"><h2 class="wk-card-title">States &amp; JavaScript</h2></header>
-            <div class="wk-card-body wk-flex wk-flex-col wk-gap-3">
-              <div class="wk-flex wk-flex-wrap wk-gap-2"><span class="wk-badge wk-badge--neutral">Light mode</span> <span class="wk-badge wk-badge--neutral">Dark mode</span> <span class="wk-badge wk-badge--neutral">System preference</span> <span class="wk-badge wk-badge--neutral">Pop / Candy / Acid palettes</span></div>
-              <p class="wk-text-sm wk-m-0">Roles switch via CSS custom properties; optional theme-panel.js updates data-wk-palette, data-wk-mode, data-wk-primary, and data-wk-secondary.</p>
-            </div>
-          </article>
-          <article class="wk-card wk-card--flat">
-            <header class="wk-card-header"><h2 class="wk-card-title">Accessibility &amp; Mobile</h2></header>
-            <div class="wk-card-body wk-flex wk-flex-col wk-gap-2">
-              <p class="wk-text-sm wk-m-0"><strong>Accessibility:</strong> Always pair a role fill with its on-fill color, wrap fills on paper in a thick border, and use ink tokens for text on paper.</p>
-              <p class="wk-text-sm wk-m-0"><strong>Mobile:</strong> Swatch grid wraps cleanly into readable columns down to 320px.</p>
-            </div>
-          </article>
-        </section>
-
-        <section class="wk-card wk-card--flat wk-mb-6" aria-label="CSS classes">
-          <header class="wk-card-header"><h2 class="wk-card-title">Owned CSS Classes</h2></header>
-          <div class="wk-card-body wk-demo-class-list">
-            <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch-grid</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch-card</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch-ink-sample</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--primary</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--primary-soft</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--accent</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--accent-soft</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--success</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--success-soft</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--warning</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--warning-soft</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--danger</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--danger-soft</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--info</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--info-soft</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--black</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--white</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--paper</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--bg</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--surface</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--surface-subtle</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--surface-muted</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--ink</code> <code class="wk-font-mono wk-text-xs wk-badge wk-badge--outline">.wk-swatch--ink-muted</code>
-          </div>
-        </section>
 
         <nav class="wk-demo-pager" aria-label="Previous and next component">
           <div>

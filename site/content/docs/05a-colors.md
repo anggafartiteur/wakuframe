@@ -1,39 +1,31 @@
 ---
 title: Colors
-description: Fixed v0.7.1 color set (12 families x 5 steps + nicknames, 8 extras, 9 grays), 6 dual-mode themes, verified contrast matrix, and theme APIs.
+description: Themed color roles, fixed color swatches, optional color utility classes, and theme APIs.
 group: Foundations
 order: 5.5
 slug: colors
 ---
 
-## Color Architecture & Rules
+## Using Colors
 
-Wakuframe separates its fixed color set from theme role mappings across `src/css/tokens-core.css`, `src/css/tokens-semantic.css`, and `themes/*.css`:
+Wakuframe splits colors into two parts:
 
-1. **Fixed Color Set (`palettes/colors.json` → `src/css/tokens-core.css`):** These colors **never change with the theme**:
-   - **12 families × 5 steps (`100`–`500`)** with nickname aliases (for example `--wk-blue-100` and `--wk-sky` point to the same `#8FD3FF`).
-   - **8 extras** (nickname only): `mist`, `denim`, `wisteria`, `violet`, `iris`, `watermelon`, `apricot`, `pistachio`.
-   - **9 grays** (`--wk-gray-100` through `--wk-gray-900`).
-2. **Opt-in Color Utilities (`dist/colors/utilities.min.css`):** Load separately when you want `.wk-bg-<name>`, `.wk-text-<name>`, and `.wk-border-<name>` utility classes for every fixed color and nickname. Excluded from `wakuframe-core.min.css` and `wakuframe.min.css`.
-3. **Themes (`6` themes × `light`/`dark`):** `pop` (`Pop Classic`, default), `candy` (`Candy Pastel`), `acid` (`Acid Mono`), `retro` (`Retro Diner`), `forest` (`Forest Market`), and `ocean` (`Ocean Club`). Each theme sets only `primary`, `secondary`, `success`, `warning`, `danger`, `info`, `black` (`gray-900`), `white` (`Milk`), and page neutrals.
+1. **Themed roles** (`primary`, `secondary`, `success`, `warning`, `danger`, `info`, `black`, `white`) update live when you switch the active theme or light/dark mode.
+2. **Fixed colors** stay the same in every theme. Each family entry has both a numbered variable (for example `--wk-blue-100`) and a nickname alias (`--wk-sky`).
 
-### Contrast Rules
+Click or press Enter on any swatch below to copy its CSS variable.
 
-- **A `fill` carries only its `on-fill` color:** Every shipped theme uses `gray-900` (`#171A1D`) on light/bright fills and `Milk` (`#FFFDF7`) only on `retro` `danger` (`Red` `#B61E35`) and `forest` `primary` (`Forest` `#00703A`).
-- **A `fill` on paper carries a thick border:** Filled elements rely on `--wk-color-border` (`2px` / `3px`) for clear separation.
-- **Never use `fill` as text on paper — use `ink`:** Links, validation borders, and colored labels always read `--wk-role-*-ink` (or `--wk-color-ink` / `--wk-color-ink-muted`).
+### Optional Color Utility Classes
 
-## Build-Time Verified Color & Contrast Matrix
+To use `.wk-bg-<name>`, `.wk-text-<name>`, and `.wk-border-<name>` utility classes for fixed colors, include the optional stylesheet alongside Wakuframe:
 
-All tables below are generated directly from the CSS token and theme files during the build via `scripts/lib/color-matrix.mjs` (`>= 4.5:1` required for `ink`, `ink-muted`, `ink-inverse`, `on-fill` vs `fill`, `on-fill` vs `hover`, `role.ink` vs `paper`/`surface`, and `ink` vs `soft`; `>= 3.0:1` required for `border` and `shadow` vs `paper`/`surface`).
+```html
+<link rel="stylesheet" href="dist/colors/utilities.min.css">
+```
 
-<!-- GENERATED:COLOR_MATRIX_TABLES -->
+## Swatches
 
-## Fixed Color Set (`palettes/colors.json`)
-
-Every family entry defines `--wk-<family>-<step>` and a nickname alias `--wk-<nickname>` pointing to it. Old hue names (`blue`, `purple`, `pink`, `red`, `orange`, `yellow`, `lime`, `green`, `teal`, `cyan`) resolve to the color with that nickname.
-
-<!-- GENERATED:COLOR_SCALE_TABLES -->
+<!-- GENERATED:COLOR_SWATCHES -->
 
 > **Browser support note for `color-mix()`:** Semantic hover and soft tint tokens (`--wk-color-*-hover`, `--wk-color-*-soft`) use CSS `color-mix(in srgb, ...)`, requiring **Chrome 111+**, **Firefox 113+**, or **Safari 16.2+**.
 
@@ -45,14 +37,14 @@ Select the active theme and light/dark mode declaratively on `<html>` or program
 
 | Attribute | Values | Default | Effect |
 | --- | --- | --- | --- |
-| `data-wk-palette` | `pop`, `candy`, `acid`, `retro`, `forest`, `ocean` | `pop` | Selects one of the six dual-mode themes from `dist/themes/palettes.min.css` |
+| `data-wk-palette` | `pop`, `candy`, `acid`, `retro`, `forest`, `ocean` | `pop` | Selects a dual-mode theme from `dist/themes/palettes.min.css` |
 | `data-wk-mode` | `light`, `dark`, `system` | `light` | Locks light/dark mode or follows OS `prefers-color-scheme` when set to `system` |
 | `data-wk-font` | `system`, `space-grotesk`, `plus-jakarta`, `outfit`, `bricolage`, `ibm-plex`, `jetbrains-mono` | `system` | Selects the font preset (loads from Google Fonts only when a webfont is selected) |
 | `data-wk-radius` | `0`, `4`, `8`, `12` | `0` | Sets `--wk-radius` and derived `--wk-radius-inner` |
 
-### Zero-Flash Early Boot Script (`<head>`)
+### Early Boot Script (`<head>`)
 
-Load `dist/components/theme-init.min.js` (`494 B` gzip) synchronously inside `<head>` before your stylesheets so saved preferences in `localStorage` apply before first paint:
+Load `dist/components/theme-init.min.js` synchronously inside `<head>` before your stylesheets so saved preferences in `localStorage` apply before first paint:
 
 ```html
 <!DOCTYPE html>
@@ -74,7 +66,7 @@ Load `dist/components/theme-init.min.js` (`494 B` gzip) synchronously inside `<h
 
 ### JavaScript API (`Wakuframe.theme`)
 
-Load `dist/components/theme.min.js` (`2261 B` gzip) to read, update, and persist theme preferences and react to `wk:theme-change` events:
+Load `dist/components/theme.min.js` to read, update, and persist theme preferences and react to `wk:theme-change` events:
 
 ```js
 // Read current preference & resolved OS mode ('light' or 'dark')

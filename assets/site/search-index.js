@@ -177,45 +177,21 @@ window.WAKUFRAME_SEARCH_INDEX = [
   },
   {
     "title": "Colors",
-    "description": "Fixed v0.7.1 color set (12 families x 5 steps + nicknames, 8 extras, 9 grays), 6 dual-mode themes, verified contrast matrix, and theme APIs.",
+    "description": "Themed color roles, fixed color swatches, optional color utility classes, and theme APIs.",
     "group": "Foundations",
     "url": "docs/colors/index.html",
     "headings": [
       {
-        "id": "color-architecture-rules",
-        "text": "Color Architecture & Rules"
+        "id": "using-colors",
+        "text": "Using Colors"
       },
       {
-        "id": "contrast-rules",
-        "text": "Contrast Rules"
+        "id": "optional-color-utility-classes",
+        "text": "Optional Color Utility Classes"
       },
       {
-        "id": "build-time-verified-color-contrast-matrix",
-        "text": "Build-Time Verified Color & Contrast Matrix"
-      },
-      {
-        "id": "surface-ink-muted-border-shadow-6-themes-x-2-modes",
-        "text": "Surface, Ink-Muted, Border & Shadow (6 Themes x 2 Modes)"
-      },
-      {
-        "id": "theme-roles-6-roles-x-6-themes-x-light-dark-72-states",
-        "text": "Theme Roles (6 Roles x 6 Themes x Light / Dark = 72 States)"
-      },
-      {
-        "id": "fixed-color-set-palettes-colors-json",
-        "text": "Fixed Color Set (palettes/colors.json)"
-      },
-      {
-        "id": "fixed-color-families-12-families-x-5-steps-nickname-aliases",
-        "text": "Fixed Color Families (12 Families x 5 Steps, Nickname Aliases)"
-      },
-      {
-        "id": "extras-nickname-only",
-        "text": "Extras (Nickname Only)"
-      },
-      {
-        "id": "gray-scale-gray-100-to-gray-900",
-        "text": "Gray Scale (gray-100 to gray-900)"
+        "id": "swatches",
+        "text": "Swatches"
       },
       {
         "id": "theme-and-customization",
@@ -226,8 +202,8 @@ window.WAKUFRAME_SEARCH_INDEX = [
         "text": "Data Attributes on <html>"
       },
       {
-        "id": "zero-flash-early-boot-script",
-        "text": "Zero-Flash Early Boot Script (<head>)"
+        "id": "early-boot-script",
+        "text": "Early Boot Script (<head>)"
       },
       {
         "id": "javascript-api-wakuframe-theme",
@@ -502,7 +478,7 @@ window.WAKUFRAME_SEARCH_INDEX = [
   },
   {
     "title": "Colors (Component)",
-    "description": "All 9 live theme roles (fill, on-fill, and ink) that respond immediately to the active palette and light/dark mode.",
+    "description": "Live themed color roles and fixed color swatches you can click to copy.",
     "group": "Demo · Start",
     "url": "demo/start/colors/index.html",
     "headings": [

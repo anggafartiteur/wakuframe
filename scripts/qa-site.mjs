@@ -9,6 +9,8 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const SCREENSHOTS_DIR = path.join(ROOT_DIR, 'qa', 'site-screenshots');
 const TRACES_DIR = path.join(ROOT_DIR, 'qa', 'traces');
 const REPORTS_DIR = path.join(ROOT_DIR, 'qa', 'reports');
+const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'wakuframe.config.json'), 'utf8'));
+const EXPECTED_VERSION = SITE_CONFIG.version;
 const SUPPORTED_ENGINES = new Set(['chromium', 'firefox', 'webkit']);
 
 const TECHNICAL_PATH_ALLOWLIST = [
@@ -953,7 +955,7 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
     await page.goto(pageUrl, { waitUntil: 'load' });
     await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
 
-    const audit = await page.evaluate((relPath) => {
+    const audit = await page.evaluate(({ relPath, expectedVer }) => {
       const innerWidth = window.innerWidth;
       const scrollWidth = document.documentElement.scrollWidth;
       const hasOverflow = scrollWidth > innerWidth;
@@ -1031,7 +1033,6 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
         }
       }
 
-      const expectedVer = '0.7.1';
       return {
         innerWidth,
         scrollWidth,
@@ -1045,7 +1046,7 @@ async function checkPageAtWidth(browser, engineName, rel, width, traceEnabled) {
         cardFooterOk: relPath !== '404.html' || (Boolean(cardFooter) && cardFooterText.includes(expectedVer) && !/0\.3\.[012]/.test(cardFooterText)),
         siteVersionOk: siteVersionValues.length > 0 && siteVersionValues.every((v) => v === expectedVer)
       };
-    }, rel);
+    }, { relPath: rel, expectedVer: EXPECTED_VERSION });
 
     await page.screenshot({
       path: shotPath,
@@ -1999,6 +2000,46 @@ async function runBrowserChecks(opts) {
             const docThemeOk = docDarkOk && docMintOk && docDefOk;
             if (!docThemeOk) localFail = true;
             track(docThemeOk, 'Legacy theme switcher preview', 'Live legacy theme switcher toggles default, dark, and mint on docs/tokens-theming');
+
+            for (const colorPageRel of ['docs/colors/index.html', 'demo/start/colors/index.html']) {
+              await page.goto(pathToFileURL(path.join(ROOT_DIR, colorPageRel)).href, { waitUntil: 'load' });
+              const swatchCount = await page.evaluate(() => ({
+                roles: document.querySelectorAll('.wk-color-swatch[class*="wk-color-swatch--role-"]').length,
+                sky: Boolean(document.querySelector('[data-wk-copy-color="var(--wk-sky)"]')),
+                navy: Boolean(document.querySelector('[data-wk-copy-color="var(--wk-navy)"]')),
+                mist: Boolean(document.querySelector('[data-wk-copy-color="var(--wk-mist)"]')),
+                gray100: Boolean(document.querySelector('[data-wk-copy-color="var(--wk-gray-100)"]')),
+                gray900: Boolean(document.querySelector('[data-wk-copy-color="var(--wk-gray-900)"]'))
+              }));
+              const hasAllSwatches = swatchCount.roles === 8 && swatchCount.sky && swatchCount.navy && swatchCount.mist && swatchCount.gray100 && swatchCount.gray900;
+              if (!hasAllSwatches) localFail = true;
+              track(hasAllSwatches, `Color swatches present (${colorPageRel})`, `roles=${swatchCount.roles}, sky=${swatchCount.sky}, navy=${swatchCount.navy}, mist=${swatchCount.mist}, gray=${swatchCount.gray100}/${swatchCount.gray900}`);
+
+              await page.click('[data-wk-copy-color="var(--wk-sky)"]');
+              const clickCopyOk = await page.evaluate(() => (
+                document.documentElement.getAttribute('data-wk-last-copied') === 'var(--wk-sky)'
+                && document.querySelector('[data-wk-copy-color="var(--wk-sky)"]').getAttribute('data-wk-copied') === 'true'
+              ));
+              if (!clickCopyOk) localFail = true;
+              track(clickCopyOk, `Color swatch click copy (${colorPageRel})`, 'Clicking Sky swatch copies var(--wk-sky)');
+
+              await page.focus('[data-wk-copy-color="var(--wk-mist)"]');
+              await page.keyboard.press('Enter');
+              const keyCopyOk = await page.evaluate(() => (
+                document.documentElement.getAttribute('data-wk-last-copied') === 'var(--wk-mist)'
+                && document.querySelector('[data-wk-copy-color="var(--wk-mist)"]').getAttribute('data-wk-copied') === 'true'
+              ));
+              if (!keyCopyOk) localFail = true;
+              track(keyCopyOk, `Color swatch keyboard copy (${colorPageRel})`, 'Pressing Enter on Mist swatch copies var(--wk-mist)');
+
+              const themeBefore = await page.evaluate(() => window.getComputedStyle(document.querySelector('.wk-color-swatch--role-primary')).backgroundColor);
+              await page.evaluate(() => document.documentElement.setAttribute('data-wk-palette', 'ocean'));
+              const themeAfter = await page.evaluate(() => window.getComputedStyle(document.querySelector('.wk-color-swatch--role-primary')).backgroundColor);
+              const liveThemeOk = themeBefore !== themeAfter;
+              if (!liveThemeOk) localFail = true;
+              track(liveThemeOk, `Color swatch live theme (${colorPageRel})`, `primary swatch updated ${themeBefore} -> ${themeAfter}`);
+              await page.evaluate(() => document.documentElement.removeAttribute('data-wk-palette'));
+            }
           } catch (err) {
             localFail = true;
             track(false, 'Docs interactive', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
