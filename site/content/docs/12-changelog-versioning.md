@@ -1,6 +1,6 @@
 ---
 title: Changelog & Versioning
-description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.1 releases.
+description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.2 releases.
 group: Reference
 order: 12
 slug: changelog-versioning
@@ -10,11 +10,16 @@ slug: changelog-versioning
 
 Wakuframe follows Semantic Versioning (`0.MINOR.PATCH` while pre-1.0) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) formatting in [CHANGELOG.md]({{root}}CHANGELOG.md).
 
-- **Pre-1.0 status (`v0.7.1`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
+- **Pre-1.0 status (`v0.7.2`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
 - **API stability surface:** Within a `0.x` minor series (and across `1.x+` major releases), public `.wk-*` class names, semantic `--wk-*` tokens, `data-wk-*` attribute hooks, `window.Wakuframe` methods, and `wk:*` custom event names are treated as public API and will not be changed without a deprecation notice in `CHANGELOG.md`.
-- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.7.1`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
+- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.7.2`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
 
 ## Release Summary
+
+### `v0.7.2` (2026-12-29)
+
+- **Dropdown Focus Ring Token:** Switched `.wk-dropdown-item:focus-visible` and `--danger:focus-visible` to explicitly reference `var(--wk-role-primary-on-fill)` and `var(--wk-role-danger-on-fill)`, and added the dropdown focus ring check to the `6×2` contrast matrix.
+- **Interactive Color Swatch Pages:** Rebuilt `docs/colors/` and `demo/start/colors/` from `palettes/colors.json` with live themed roles, fixed families, extras, and grays, click/Enter copy with clipboard fallback, and opt-in `dist/colors/utilities.min.css` loaded only on those two pages.
 
 ### `v0.7.1` (2026-12-29)
 

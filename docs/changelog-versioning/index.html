@@ -6,16 +6,16 @@
   <script src="../../dist/components/theme-init.min.js"></script>
   <meta name="wk-page-title" content="Changelog &amp; Versioning">
   <title>Changelog &amp; Versioning — Wakuframe Docs</title>
-  <meta name="description" content="Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.1 releases.">
+  <meta name="description" content="Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.2 releases.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/changelog-versioning/">
   <meta property="og:title" content="Changelog &amp; Versioning — Wakuframe Docs">
-  <meta property="og:description" content="Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.1 releases.">
+  <meta property="og:description" content="Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.2 releases.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/changelog-versioning/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Changelog &amp; Versioning — Wakuframe Docs">
-  <meta name="twitter:description" content="Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.1 releases.">
+  <meta name="twitter:description" content="Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.2 releases.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" type="application/rss+xml" title="Wakuframe Blog" href="../../blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
@@ -34,7 +34,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-site-version>0.7.1</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.7.2</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -261,11 +261,11 @@
               </ol>
             </nav>
             <h1 class="wk-page-title">Changelog &amp; Versioning</h1>
-            <p class="wk-page-subtitle">Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.1 releases.</p>
+            <p class="wk-page-subtitle">Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.2 releases.</p>
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Reference</span>
-            <span class="wk-badge wk-badge--outline">v0.7.1</span>
+            <span class="wk-badge wk-badge--outline">v0.7.2</span>
           </div>
         </div>
 
@@ -273,11 +273,16 @@
 <h2 id="pre-1-0-semantic-versioning-policy">Pre-1.0 Semantic Versioning Policy <a class="wk-doc-anchor" href="#pre-1-0-semantic-versioning-policy" aria-label="Link to section: Pre-1.0 Semantic Versioning Policy">#</a></h2>
 <p>Wakuframe follows Semantic Versioning (<code>0.MINOR.PATCH</code> while pre-1.0) and <a href="https://keepachangelog.com/en/1.1.0/" target="_blank" rel="noopener noreferrer">Keep a Changelog</a> formatting in <a href="../../CHANGELOG.md">CHANGELOG.md</a>.</p>
 <ul>
-<li><strong>Pre-1.0 status (<code>v0.7.1</code>):</strong> Wakuframe has not yet reached <code>v1.0.0</code>. Additive features bump <code>MINOR</code>, fixes bump <code>PATCH</code>, and breaking adjustments may still occur prior to <code>1.0.0</code>.</li>
+<li><strong>Pre-1.0 status (<code>v0.7.2</code>):</strong> Wakuframe has not yet reached <code>v1.0.0</code>. Additive features bump <code>MINOR</code>, fixes bump <code>PATCH</code>, and breaking adjustments may still occur prior to <code>1.0.0</code>.</li>
 <li><strong>API stability surface:</strong> Within a <code>0.x</code> minor series (and across <code>1.x+</code> major releases), public <code>.wk-*</code> class names, semantic <code>--wk-*</code> tokens, <code>data-wk-*</code> attribute hooks, <code>window.Wakuframe</code> methods, and <code>wk:*</code> custom event names are treated as public API and will not be changed without a deprecation notice in <code>CHANGELOG.md</code>.</li>
-<li><strong>Single-source version sync:</strong> <code>wakuframe.config.json</code> and <code>package.json</code> share the authoritative version string (<code>0.7.1</code>), compiled into <code>src/js/config.js</code> and <code>dist/</code> on every <code>node scripts/build.mjs</code> run.</li>
+<li><strong>Single-source version sync:</strong> <code>wakuframe.config.json</code> and <code>package.json</code> share the authoritative version string (<code>0.7.2</code>), compiled into <code>src/js/config.js</code> and <code>dist/</code> on every <code>node scripts/build.mjs</code> run.</li>
 </ul>
 <h2 id="release-summary">Release Summary <a class="wk-doc-anchor" href="#release-summary" aria-label="Link to section: Release Summary">#</a></h2>
+<h3 id="v0-7-2-2026-12-29"><code>v0.7.2</code> (2026-12-29) <a class="wk-doc-anchor" href="#v0-7-2-2026-12-29" aria-label="Link to section: v0.7.2 (2026-12-29)">#</a></h3>
+<ul>
+<li><strong>Dropdown Focus Ring Token:</strong> Switched <code>.wk-dropdown-item:focus-visible</code> and <code>--danger:focus-visible</code> to explicitly reference <code>var(--wk-role-primary-on-fill)</code> and <code>var(--wk-role-danger-on-fill)</code>, and added the dropdown focus ring check to the <code>6×2</code> contrast matrix.</li>
+<li><strong>Interactive Color Swatch Pages:</strong> Rebuilt <code>docs/colors/</code> and <code>demo/start/colors/</code> from <code>palettes/colors.json</code> with live themed roles, fixed families, extras, and grays, click/Enter copy with clipboard fallback, and opt-in <code>dist/colors/utilities.min.css</code> loaded only on those two pages.</li>
+</ul>
 <h3 id="v0-7-1-2026-12-29"><code>v0.7.1</code> (2026-12-29) <a class="wk-doc-anchor" href="#v0-7-1-2026-12-29" aria-label="Link to section: v0.7.1 (2026-12-29)">#</a></h3>
 <ul>
 <li><strong>Fixed Color Set &amp; 6 Themes:</strong> Replaced old palette-relative hues with a fixed color set (<code>palettes/colors.json</code>: 12 families × 5 steps + nickname aliases, 8 extras, 9 grays) and 6 dual-mode themes (<code>pop</code>, <code>candy</code>, <code>acid</code>, <code>retro</code>, <code>forest</code>, <code>ocean</code>), plus opt-in <code>dist/colors/utilities.min.css</code>.</li>
@@ -356,7 +361,7 @@
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit this page on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.7.1) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.7.2) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
@@ -379,7 +384,7 @@
             <a class="wk-site-footer-link" href="../../LICENSE">License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
             <span class="wk-site-kofi"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.7.1</span></span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.7.2</span></span>
           </div>
         </div>
       </footer>
