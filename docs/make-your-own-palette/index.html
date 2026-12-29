@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script src="../../dist/components/theme-init.min.js"></script>
-  <meta name="wk-page-title" content="Make Your Own Palette">
-  <title>Make Your Own Palette — Wakuframe Docs</title>
-  <meta name="description" content="Author a custom JSON palette, run contrast warning checks with scripts/palette.mjs, generate a theme CSS file, and activate it with data-wk-palette.">
+  <meta name="wk-page-title" content="Make Your Own Theme">
+  <title>Make Your Own Theme — Wakuframe Docs</title>
+  <meta name="description" content="Author a custom theme JSON, check contrast warnings with scripts/palette.mjs, generate a theme CSS file, and activate it with data-wk-palette.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/make-your-own-palette/">
-  <meta property="og:title" content="Make Your Own Palette — Wakuframe Docs">
-  <meta property="og:description" content="Author a custom JSON palette, run contrast warning checks with scripts/palette.mjs, generate a theme CSS file, and activate it with data-wk-palette.">
+  <meta property="og:title" content="Make Your Own Theme — Wakuframe Docs">
+  <meta property="og:description" content="Author a custom theme JSON, check contrast warnings with scripts/palette.mjs, generate a theme CSS file, and activate it with data-wk-palette.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/make-your-own-palette/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Make Your Own Palette — Wakuframe Docs">
-  <meta name="twitter:description" content="Author a custom JSON palette, run contrast warning checks with scripts/palette.mjs, generate a theme CSS file, and activate it with data-wk-palette.">
+  <meta name="twitter:title" content="Make Your Own Theme — Wakuframe Docs">
+  <meta name="twitter:description" content="Author a custom theme JSON, check contrast warnings with scripts/palette.mjs, generate a theme CSS file, and activate it with data-wk-palette.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" type="application/rss+xml" title="Wakuframe Blog" href="../../blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
@@ -34,7 +34,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-site-version>0.7.0</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.7.1</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -91,7 +91,7 @@
             <li>
               <a href="../../docs/make-your-own-palette/index.html" class="wk-nav-link wk-nav-link--active" aria-current="page">
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
-                <span class="wk-nav-text">Make Your Own Palette</span>
+                <span class="wk-nav-text">Make Your Own Theme</span>
               </a>
             </li>
           </ul>
@@ -257,24 +257,24 @@
               <ol class="wk-breadcrumb-list">
                 <li><a href="../../index.html">Home</a></li>
                 <li><a href="../../docs/index.html">Docs</a></li>
-                <li aria-current="page">Make Your Own Palette</li>
+                <li aria-current="page">Make Your Own Theme</li>
               </ol>
             </nav>
-            <h1 class="wk-page-title">Make Your Own Palette</h1>
-            <p class="wk-page-subtitle">Author a custom JSON palette, run contrast warning checks with scripts/palette.mjs, generate a theme CSS file, and activate it with data-wk-palette.</p>
+            <h1 class="wk-page-title">Make Your Own Theme</h1>
+            <p class="wk-page-subtitle">Author a custom theme JSON, check contrast warnings with scripts/palette.mjs, generate a theme CSS file, and activate it with data-wk-palette.</p>
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Foundations</span>
-            <span class="wk-badge wk-badge--outline">v0.7.0</span>
+            <span class="wk-badge wk-badge--outline">v0.7.1</span>
           </div>
         </div>
 
         <article class="wk-doc-prose">
 <h2 id="overview">Overview <a class="wk-doc-anchor" href="#overview" aria-label="Link to section: Overview">#</a></h2>
-<p>Every shipped Wakuframe palette lives in a single JSON file (<code>palettes/pop.json</code>, <code>palettes/candy.json</code>, <code>palettes/acid.json</code>). Changing a <code>fill</code> or hand-tuning an <code>ink</code> takes editing one hex value in JSON and rebuilding.</p>
-<p>You can use the same CLI (<code>scripts/palette.mjs</code>) to create your own palette, preview WCAG AA contrast warnings without blocking your workflow, and compile a standalone <code>@layer overrides</code> stylesheet containing all <code>11</code>-step OKLCH hue scales, roles, light/dark modes, and OS <code>prefers-color-scheme: dark</code> fallbacks.</p>
-<h2 id="palette-json-format">Palette JSON Format <a class="wk-doc-anchor" href="#palette-json-format" aria-label="Link to section: Palette JSON Format">#</a></h2>
-<p>Start by copying <code>palettes/example-custom.json</code> (<code>sunset</code>) and adjusting the neutral surfaces, <code>12</code> hues, and <code>6</code> default semantic roles:</p>
+<p>Every shipped Wakuframe theme lives in a single JSON file (<code>palettes/{pop,candy,acid,retro,forest,ocean}.json</code>). The fixed color set lives in <code>palettes/colors.json</code> and never changes with the theme.</p>
+<p>You can use <code>scripts/palette.mjs</code> to author your own theme JSON, inspect WCAG AA contrast warnings without blocking your workflow, and compile a standalone <code>@layer overrides</code> stylesheet containing light/dark role mappings (<code>onFill</code> is honored per role) and OS <code>prefers-color-scheme: dark</code> fallbacks.</p>
+<h2 id="theme-json-format">Theme JSON Format <a class="wk-doc-anchor" href="#theme-json-format" aria-label="Link to section: Theme JSON Format">#</a></h2>
+<p>Start by copying <code>palettes/example-custom.json</code> (<code>sunset</code>) and setting the neutral surfaces and <code>6</code> semantic roles (<code>primary</code>, <code>secondary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>):</p>
 <div class="wk-code-block">
   <div class="wk-code-header">
     <span class="wk-code-title">JSON</span>
@@ -285,46 +285,54 @@
   <pre class="wk-code-pre"><code>{
   &quot;id&quot;: &quot;sunset&quot;,
   &quot;name&quot;: &quot;Warm Sunset (Example)&quot;,
-  &quot;description&quot;: &quot;Custom palette with warm sand surfaces.&quot;,
+  &quot;description&quot;: &quot;Example custom theme using the v0.7.1 format.&quot;,
   &quot;neutrals&quot;: {
-    &quot;black&quot;: &quot;#111111&quot;,
-    &quot;white&quot;: &quot;#FFFFFF&quot;
+    &quot;black&quot;: &quot;#171A1D&quot;,
+    &quot;white&quot;: &quot;#FFFDF7&quot;
   },
   &quot;modes&quot;: {
     &quot;light&quot;: {
-      &quot;paper&quot;: &quot;#FFF6EC&quot;,
-      &quot;surface&quot;: &quot;#FFFFFF&quot;,
-      &quot;ink&quot;: &quot;#111111&quot;,
-      &quot;inkInverse&quot;: &quot;#FFFFFF&quot;,
-      &quot;border&quot;: &quot;#111111&quot;,
-      &quot;shadow&quot;: &quot;#111111&quot;,
-      &quot;hues&quot;: {
-        &quot;blue&quot;: { &quot;fill&quot;: &quot;#6CA6FF&quot;, &quot;onFill&quot;: &quot;#111111&quot;, &quot;ink&quot;: &quot;#2E5BA3&quot; },
-        &quot;orange&quot;: { &quot;fill&quot;: &quot;#FF9E44&quot;, &quot;onFill&quot;: &quot;#111111&quot;, &quot;ink&quot;: &quot;#944F11&quot; }
-      },
+      &quot;paper&quot;: &quot;#FFF4E0&quot;,
+      &quot;surface&quot;: &quot;#FFFDF7&quot;,
+      &quot;ink&quot;: &quot;#171A1D&quot;,
+      &quot;inkMuted&quot;: &quot;#444B51&quot;,
+      &quot;inkInverse&quot;: &quot;#FFFDF7&quot;,
+      &quot;border&quot;: &quot;#171A1D&quot;,
+      &quot;shadow&quot;: &quot;#171A1D&quot;,
       &quot;roles&quot;: {
-        &quot;primary&quot;: { &quot;fill&quot;: &quot;#FF9E44&quot;, &quot;onFill&quot;: &quot;#111111&quot;, &quot;ink&quot;: &quot;#944F11&quot; },
-        &quot;secondary&quot;: { &quot;fill&quot;: &quot;#FF8AB8&quot;, &quot;onFill&quot;: &quot;#111111&quot;, &quot;ink&quot;: &quot;#A13662&quot; },
-        &quot;success&quot;: { &quot;fill&quot;: &quot;#5AE08E&quot;, &quot;onFill&quot;: &quot;#111111&quot;, &quot;ink&quot;: &quot;#1D7341&quot; },
-        &quot;warning&quot;: { &quot;fill&quot;: &quot;#FFDD4A&quot;, &quot;onFill&quot;: &quot;#111111&quot;, &quot;ink&quot;: &quot;#755F0C&quot; },
-        &quot;danger&quot;: { &quot;fill&quot;: &quot;#D92626&quot;, &quot;onFill&quot;: &quot;#111111&quot;, &quot;ink&quot;: &quot;#A61B1B&quot; },
-        &quot;info&quot;: { &quot;fill&quot;: &quot;#5EDBFF&quot;, &quot;onFill&quot;: &quot;#111111&quot;, &quot;ink&quot;: &quot;#1E6980&quot; }
+        &quot;primary&quot;: { &quot;fill&quot;: &quot;#FF9F43&quot;, &quot;onFill&quot;: &quot;#171A1D&quot;, &quot;ink&quot;: &quot;#B94700&quot; },
+        &quot;secondary&quot;: { &quot;fill&quot;: &quot;#FF7EB6&quot;, &quot;onFill&quot;: &quot;#171A1D&quot;, &quot;ink&quot;: &quot;#171A1D&quot; },
+        &quot;success&quot;: { &quot;fill&quot;: &quot;#3DDC84&quot;, &quot;onFill&quot;: &quot;#171A1D&quot;, &quot;ink&quot;: &quot;#00703A&quot; },
+        &quot;warning&quot;: { &quot;fill&quot;: &quot;#FFD93D&quot;, &quot;onFill&quot;: &quot;#171A1D&quot;, &quot;ink&quot;: &quot;#171A1D&quot; },
+        &quot;danger&quot;: { &quot;fill&quot;: &quot;#B61E35&quot;, &quot;onFill&quot;: &quot;#171A1D&quot;, &quot;ink&quot;: &quot;#B61E35&quot; },
+        &quot;info&quot;: { &quot;fill&quot;: &quot;#55B8FF&quot;, &quot;onFill&quot;: &quot;#171A1D&quot;, &quot;ink&quot;: &quot;#004E97&quot; }
       }
     },
     &quot;dark&quot;: {
-      &quot;paper&quot;: &quot;#181312&quot;,
-      &quot;surface&quot;: &quot;#241D1B&quot;,
-      &quot;ink&quot;: &quot;#FAF4EE&quot;,
-      &quot;inkInverse&quot;: &quot;#111111&quot;,
-      &quot;border&quot;: &quot;#F2EAE2&quot;,
-      &quot;shadow&quot;: &quot;#8A766E&quot;
+      &quot;paper&quot;: &quot;#171A1D&quot;,
+      &quot;surface&quot;: &quot;#2D3136&quot;,
+      &quot;surfaceSubtle&quot;: &quot;#444B51&quot;,
+      &quot;surfaceMuted&quot;: &quot;#5D666E&quot;,
+      &quot;ink&quot;: &quot;#F0F2F3&quot;,
+      &quot;inkMuted&quot;: &quot;#C6CBCF&quot;,
+      &quot;inkInverse&quot;: &quot;#171A1D&quot;,
+      &quot;border&quot;: &quot;#F0F2F3&quot;,
+      &quot;shadow&quot;: &quot;#909AA2&quot;,
+      &quot;backdrop&quot;: &quot;rgba(23, 26, 29, 0.72)&quot;,
+      &quot;roles&quot;: {
+        &quot;primary&quot;: { &quot;fill&quot;: &quot;#FF9F43&quot;, &quot;onFill&quot;: &quot;#171A1D&quot;, &quot;ink&quot;: &quot;#FF6800&quot; },
+        &quot;secondary&quot;: { &quot;fill&quot;: &quot;#FF7EB6&quot;, &quot;onFill&quot;: &quot;#171A1D&quot;, &quot;ink&quot;: &quot;#FF7E9D&quot; },
+        &quot;success&quot;: { &quot;fill&quot;: &quot;#3DDC84&quot;, &quot;onFill&quot;: &quot;#171A1D&quot;, &quot;ink&quot;: &quot;#00B15A&quot; },
+        &quot;warning&quot;: { &quot;fill&quot;: &quot;#FFD93D&quot;, &quot;onFill&quot;: &quot;#171A1D&quot;, &quot;ink&quot;: &quot;#E0A800&quot; },
+        &quot;danger&quot;: { &quot;fill&quot;: &quot;#B61E35&quot;, &quot;onFill&quot;: &quot;#FFFDF7&quot;, &quot;ink&quot;: &quot;#FF6B6B&quot; },
+        &quot;info&quot;: { &quot;fill&quot;: &quot;#55B8FF&quot;, &quot;onFill&quot;: &quot;#171A1D&quot;, &quot;ink&quot;: &quot;#65A6D0&quot; }
+      }
     }
   }
 }</code></pre>
 </div>
-<p>Include all <code>12</code> hue names (<code>blue</code>, <code>azure</code>, <code>indigo</code>, <code>purple</code>, <code>pink</code>, <code>red</code>, <code>orange</code>, <code>yellow</code>, <code>lime</code>, <code>green</code>, <code>teal</code>, <code>cyan</code>) under <code>modes.light.hues</code> and <code>modes.dark.hues</code> so user-selected <code>data-wk-primary</code> / <code>data-wk-secondary</code> overrides and all <code>11</code> OKLCH steps generate completely.</p>
 <h2 id="1-check-contrast-warnings-check">1. Check Contrast Warnings (<code>check</code>) <a class="wk-doc-anchor" href="#1-check-contrast-warnings-check" aria-label="Link to section: 1. Check Contrast Warnings (check)">#</a></h2>
-<p>Run <code>check</code> to inspect contrast ratios across every surface, role, and hue in both modes:</p>
+<p>Run <code>check</code> to inspect contrast ratios across surfaces, muted ink, borders, shadows, role fills, hover mixes, and soft tints in both modes:</p>
 <div class="wk-code-block">
   <div class="wk-code-header">
     <span class="wk-code-title">BASH</span>
@@ -334,7 +342,7 @@
   </div>
   <pre class="wk-code-pre"><code>node scripts/palette.mjs check palettes/example-custom.json</code></pre>
 </div>
-<p>Unlike strict shipped-palette QA during library builds, <strong>custom palette checks print warnings only and always exit <code>0</code></strong>, so you can iterate freely while adjusting your colors:</p>
+<p>Custom theme checks print warnings only and always exit <code>0</code>:</p>
 <div class="wk-code-block">
   <div class="wk-code-header">
     <span class="wk-code-title">TEXT</span>
@@ -342,17 +350,12 @@
       <span data-wk-copy-label>Copy</span>
     </button>
   </div>
-  <pre class="wk-code-pre"><code>Palette Check: Warm Sunset (Example) (sunset)
-  Checked 2 mode(s), 36 role/hue states.
-  WARNINGS (1):
-    - WARNING danger / light: black on fill (#111111 on #D92626) is 3.83:1, below AA</code></pre>
+  <pre class="wk-code-pre"><code>Theme Check: Warm Sunset (Example) (sunset)
+  Checked 2 mode(s), 12 role states.
+  WARNINGS (2):
+    - WARNING danger / light: onFill (#171A1D) on fill (#B61E35) is 2.66:1, below AA
+    - WARNING danger / light: onFill (#171A1D) on hover (#C03D50) is 3.22:1, below AA</code></pre>
 </div>
-<p>How to fix common warnings:</p>
-<ul>
-<li><strong><code>black on fill ... below AA</code>:</strong> Raise lightness slightly on <code>fill</code> so <code>#111111</code> text maintains <code>&gt;= 4.5:1</code>.</li>
-<li><strong><code>ink ... on paper / surface below AA</code>:</strong> Darken light-mode <code>ink</code> (step <code>700</code>) or lighten dark-mode <code>ink</code> (step <code>300</code>) until both <code>paper</code> and card <code>surface</code> hit <code>&gt;= 4.5:1</code>.</li>
-<li><strong><code>border / shadow ... below 3.0:1</code>:</strong> Brighten dark-mode borders and hard offset shadows against your dark paper background.</li>
-</ul>
 <h2 id="2-generate-your-theme-css-build">2. Generate Your Theme CSS (<code>build</code>) <a class="wk-doc-anchor" href="#2-generate-your-theme-css-build" aria-label="Link to section: 2. Generate Your Theme CSS (build)">#</a></h2>
 <p>Compile the JSON file to a standalone CSS theme file with <code>--out</code>:</p>
 <div class="wk-code-block">
@@ -364,11 +367,7 @@
   </div>
   <pre class="wk-code-pre"><code>node scripts/palette.mjs build palettes/example-custom.json --out assets/sunset.css</code></pre>
 </div>
-<p>The generated file includes:</p>
-<ol>
-<li>All <code>11</code>-step OKLCH hue variables (<code>--wk-hue-&lt;name&gt;-50</code> through <code>--wk-hue-&lt;name&gt;-950</code>) scoped to <code>[data-wk-palette=&quot;&lt;id&gt;&quot;]</code> (<code>300</code> anchored to your dark ink, <code>400</code> to your fill, and <code>700</code> to your light ink).</li>
-<li>Role mappings (<code>primary</code>, <code>secondary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>) plus dark mode (<code>[data-wk-mode=&quot;dark&quot;]</code>) and OS <code>prefers-color-scheme: dark</code> blocks.</li>
-</ol>
+<p>The generated file honors each role&#39;s <code>onFill</code> (<code>var(--wk-neutral-black)</code>, <code>var(--wk-neutral-white)</code>, or custom hex), emits dark-fill hover mixes automatically, and scopes everything to <code>[data-wk-palette=&quot;&lt;id&gt;&quot;]</code>.</p>
 <h2 id="3-register-and-load-in-html">3. Register and Load in HTML <a class="wk-doc-anchor" href="#3-register-and-load-in-html" aria-label="Link to section: 3. Register and Load in HTML">#</a></h2>
 <p>Load your generated CSS <strong>after</strong> <code>dist/wakuframe.min.css</code> (or <code>dist/wakuframe-core.min.css</code>) and set <code>data-wk-palette=&quot;&lt;id&gt;&quot;</code> on <code>&lt;html&gt;</code>:</p>
 <div class="wk-code-block">
@@ -388,7 +387,6 @@
   &lt;link rel=&quot;stylesheet&quot; href=&quot;assets/sunset.css&quot;&gt;
 &lt;/head&gt;</code></pre>
 </div>
-<p>Because semantic tokens (<code>--wk-color-primary-hover</code>, <code>--wk-color-primary-soft</code>) derive hover and tint shades cleanly with CSS <code>color-mix()</code>, this setup requires <strong>Chrome 111+</strong>, <strong>Firefox 113+</strong>, or <strong>Safari 16.2+</strong>.</p>
 
         </article>
 
@@ -397,7 +395,7 @@
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit this page on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.7.0) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.7.1) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
@@ -420,7 +418,7 @@
             <a class="wk-site-footer-link" href="../../LICENSE">License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
             <span class="wk-site-kofi"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.7.0</span></span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.7.1</span></span>
           </div>
         </div>
       </footer>

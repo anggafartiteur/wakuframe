@@ -34,7 +34,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-site-version>0.7.0</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.7.1</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -91,7 +91,7 @@
             <li>
               <a href="../../docs/make-your-own-palette/index.html" class="wk-nav-link">
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
-                <span class="wk-nav-text">Make Your Own Palette</span>
+                <span class="wk-nav-text">Make Your Own Theme</span>
               </a>
             </li>
           </ul>
@@ -265,7 +265,7 @@
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Foundations</span>
-            <span class="wk-badge wk-badge--outline">v0.7.0</span>
+            <span class="wk-badge wk-badge--outline">v0.7.1</span>
           </div>
         </div>
 
@@ -341,22 +341,22 @@
 </ul>
 <p>Radio buttons (<code>50%</code>), switch tracks/thumbs (<code>0px</code>), avatars (<code>0px</code>), and decorative shot dots keep their own fixed shapes regardless of <code>data-wk-radius</code>.</p>
 <h3 id="color-usage-rules-fill-on-fill-ink">Color Usage Rules (<code>fill</code>, <code>on-fill</code>, <code>ink</code>) <a class="wk-doc-anchor" href="#color-usage-rules-fill-on-fill-ink" aria-label="Link to section: Color Usage Rules (fill, on-fill, ink)">#</a></h3>
-<p>Every hue (<code>blue</code>, <code>azure</code>, <code>indigo</code>, <code>purple</code>, <code>pink</code>, <code>red</code>, <code>orange</code>, <code>yellow</code>, <code>lime</code>, <code>green</code>, <code>teal</code>, <code>cyan</code>) and every semantic color role (<code>primary</code>, <code>secondary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>) exposes three companion tokens: <code>--wk-role-&lt;name&gt;-fill</code>, <code>--wk-role-&lt;name&gt;-on-fill</code>, and <code>--wk-role-&lt;name&gt;-ink</code>, alongside the three neutrals (<code>--wk-role-black</code>, <code>--wk-role-white</code>, <code>--wk-role-paper</code>):</p>
+<p>Every semantic color role (<code>primary</code>, <code>secondary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>) exposes three companion tokens: <code>--wk-role-&lt;name&gt;-fill</code>, <code>--wk-role-&lt;name&gt;-on-fill</code>, and <code>--wk-role-&lt;name&gt;-ink</code>, alongside the three neutrals (<code>--wk-role-black</code>, <code>--wk-role-white</code>, <code>--wk-role-paper</code>):</p>
 <ol>
-<li><strong>A <code>fill</code> never carries text except its <code>on-fill</code> color:</strong> Solid fills use <code>--wk-neutral-black</code> (<code>on-fill</code>) for AA contrast across bright and pastel hues.</li>
-<li><strong>A <code>fill</code> on paper always needs the thick black border:</strong> Solid colored elements sitting on <code>--wk-role-paper</code> rely on the thick border (<code>var(--wk-border-width-thick)</code>) for crisp visual separation rather than background luminance contrast alone.</li>
-<li><strong>Never use <code>fill</code> as text color on paper — use <code>ink</code>:</strong> Links, colored labels, and inline icons over paper/surface backgrounds always read <code>--wk-role-&lt;name&gt;-ink</code>.</li>
+<li><strong>A <code>fill</code> carries only its <code>on-fill</code> color:</strong> Shipped themes use <code>gray-900</code> (<code>#171A1D</code>) on light/bright fills and <code>Milk</code> (<code>#FFFDF7</code>) only on <code>retro</code> <code>danger</code> (<code>Red</code>) and <code>forest</code> <code>primary</code> (<code>Forest</code>).</li>
+<li><strong>A <code>fill</code> on paper always needs the thick black border:</strong> Solid colored elements sitting on <code>--wk-role-paper</code> rely on the thick border (<code>var(--wk-border-width-thick)</code>) for crisp visual separation.</li>
+<li><strong>Never use <code>fill</code> as text color on paper — use <code>ink</code>:</strong> Links, validation borders, colored labels, and inline icons over paper/surface backgrounds always read <code>--wk-role-&lt;name&gt;-ink</code>.</li>
 </ol>
 <h2 id="classic-themes-legacy-default-dark-mint">Classic Themes (Legacy): <code>default</code>, <code>dark</code>, <code>mint</code> <a class="wk-doc-anchor" href="#classic-themes-legacy-default-dark-mint" aria-label="Link to section: Classic Themes (Legacy): default, dark, mint">#</a></h2>
-<p>For backward compatibility, Wakuframe still ships the original three static theme stylesheets in <code>dist/themes/</code>. For new projects, prefer the dual-mode palette system (<code>dist/themes/palettes.min.css</code> + <code>data-wk-palette=&quot;pop|candy|acid&quot;</code>) covered on the <a href="../../docs/colors/index.html">Colors</a> page — removal of the legacy <code>default</code>, <code>dark</code>, and <code>mint</code> files will be decided before <code>v1.0.0</code>.</p>
-<p>Approximate mappings to the current palette system:</p>
+<p>For backward compatibility, Wakuframe still ships the original three static theme stylesheets in <code>dist/themes/</code>. For new projects, prefer the 6 dual-mode themes (<code>dist/themes/palettes.min.css</code> + <code>data-wk-palette=&quot;pop|candy|acid|retro|forest|ocean&quot;</code>) covered on the <a href="../../docs/colors/index.html">Colors</a> page — removal of the legacy <code>default</code>, <code>dark</code>, and <code>mint</code> files will be decided before <code>v1.0.0</code>.</p>
+<p>Approximate mappings to the current theme system:</p>
 <div class="wk-table-wrap">
   <table class="wk-table wk-table--striped">
-    <thead><tr><th scope="col">Classic Theme (Legacy)</th><th scope="col">Closest New Palette Equivalent</th></tr></thead>
+    <thead><tr><th scope="col">Classic Theme (Legacy)</th><th scope="col">Closest New Theme Equivalent</th></tr></thead>
     <tbody>
-<tr><td><code>default</code> (<code>dist/themes/default.min.css</code>)</td><td><code>data-wk-palette=&quot;pop&quot; data-wk-mode=&quot;light&quot;</code> (default <code>yellow</code> primary, <code>pink</code> secondary)</td></tr>
-<tr><td><code>dark</code> (<code>dist/themes/dark.min.css</code>)</td><td><code>data-wk-palette=&quot;pop&quot; data-wk-mode=&quot;dark&quot;</code> with <code>data-wk-primary=&quot;yellow&quot;</code></td></tr>
-<tr><td><code>mint</code> (<code>dist/themes/mint.min.css</code>)</td><td><code>data-wk-palette=&quot;candy&quot; data-wk-mode=&quot;light&quot;</code> with <code>data-wk-primary=&quot;green&quot;</code> (<code>azure</code> accent)</td></tr>
+<tr><td><code>default</code> (<code>dist/themes/default.min.css</code>)</td><td><code>data-wk-palette=&quot;pop&quot; data-wk-mode=&quot;light&quot;</code></td></tr>
+<tr><td><code>dark</code> (<code>dist/themes/dark.min.css</code>)</td><td><code>data-wk-palette=&quot;pop&quot; data-wk-mode=&quot;dark&quot;</code></td></tr>
+<tr><td><code>mint</code> (<code>dist/themes/mint.min.css</code>)</td><td><code>data-wk-palette=&quot;forest&quot; data-wk-mode=&quot;light&quot;</code></td></tr>
     </tbody>
   </table>
 </div>
@@ -458,7 +458,7 @@
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit this page on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.7.0) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.7.1) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
@@ -481,7 +481,7 @@
             <a class="wk-site-footer-link" href="../../LICENSE">License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
             <span class="wk-site-kofi"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.7.0</span></span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.7.1</span></span>
           </div>
         </div>
       </footer>

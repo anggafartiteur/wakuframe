@@ -236,3 +236,26 @@
 - **Strict allowlists:** Both `theme-init.js` and `theme.js` enforce fixed allowlists for `font` (`system` + 6 curated fonts) and `radius` (`0`, `4`, `8`, `12`). Google Fonts URLs are built strictly from a hardcoded map (`FONT_URLS`) inside `theme.js`; storage strings are never interpolated into URLs.
 - **Enforced budget adjustment:** After compacting `theme-init.js` (`577 B / 640 B`, OK) and `theme-panel.js` (`4729 B / 4800 B`, OK), `dist/components/theme.min.js` measured `2311 B` gzip vs the old `2048 B` limit (`+263 B` delta from the 6 allowlisted Google Fonts URLs, `FONTS`/`RADII` validation, backward-compatible storage handling, `syncFont`, and `<html data-wk-font-load="off">` opt-out). Raised `dist/components/theme.min.js` in `budgets.json` to the smallest 128 B step above `2311 B`: **`2432 B`** (`+121 B` headroom). Left `theme-init.min.js`, `theme-panel.min.js`, and `pageWeight.softCeilingBytes` (`49152 B`) unchanged.
 - **Roadmap:** `0.7.1` is reserved for the owner's custom color palette overhaul.
+
+---
+
+## v0.7.1 — Fixed Color Set, 6 Dual-Mode Themes & Size Budgets
+
+- **Fixed color set (`palettes/colors.json` → `src/css/tokens-core.css`):** Replaced palette-relative `--wk-hue-*` tokens and 11-step OKLCH scales with a fixed color set (12 families × 5 steps + nickname aliases, 8 extras, 9 grays) that never changes with the theme. Old hue names (`blue`, `purple`, `pink`, `red`, `orange`, `yellow`, `lime`, `green`, `teal`, `cyan`) alias to their nickname colors; `azure` and `indigo` are removed.
+- **6 dual-mode themes (`pop`, `candy`, `acid`, `retro`, `forest`, `ocean`):** Each theme maps only `primary`, `secondary`, `success`, `warning`, `danger`, `info`, `black` (`gray-900`), `white` (`Milk`), and page neutrals. `onFill` is `Milk` only on `retro` `danger` (`Red`) and `forest` `primary` (`Forest`); `gray-900` on all other role fills.
+- **Opt-in color utilities (`dist/colors/utilities.min.css`):** Generated `.wk-bg-*`, `.wk-text-*`, and `.wk-border-*` for all fixed colors and nickname aliases as a separate opt-in file, excluded from `wakuframe-core.min.css` and `wakuframe.min.css`.
+- **Removed `primary`/`secondary` pickers & API options:** Removing `[data-wk-primary]`/`[data-wk-secondary]` avoids mismatches between Pop Classic hue tokens and theme-specific dark/light mappings. Old stored `primary`/`secondary` keys in `wk-theme-prefs` are ignored silently without errors.
+- **Budget adjustments (gzip, before → after):**
+  - `dist/colors/hues.min.css` (`988 B / 1216 B`) & `dist/colors/scales.min.css` (`2679 B / 3264 B`) → removed; replaced by opt-in `dist/colors/utilities.min.css` (`2795 B / 3264 B`, `+469 B`).
+  - `dist/themes/pop.min.css`: `1152 B` → `613 B` (budget tightened `1408 B` → `768 B`).
+  - `dist/themes/candy.min.css`: `973 B` → `511 B` (budget tightened `1216 B` → `768 B`).
+  - `dist/themes/acid.min.css`: `969 B` → `505 B` (budget tightened `1216 B` → `768 B`).
+  - Added `dist/themes/retro.min.css` (`540 B / 768 B`), `dist/themes/forest.min.css` (`540 B / 768 B`), `dist/themes/ocean.min.css` (`510 B / 768 B`).
+  - `dist/themes/palettes.min.css` (now 6 themes): `1995 B` → `1208 B` (budget tightened `2432 B` → `1536 B`).
+  - `dist/wakuframe-core.min.css`: `6150 B` → `7017 B / 7168 B` (`+151 B`).
+  - `dist/wakuframe.min.css` (informational): `15011 B` → `12449 B / 17408 B` (`+4959 B`).
+  - `dist/components/theme-init.min.js`: `577 B` → `494 B / 640 B` (`+146 B`).
+  - `dist/components/theme.min.js`: `2407 B` → `2261 B / 2432 B` (`+171 B`).
+  - `dist/components/theme-panel.min.js`: `4729 B` → `4231 B / 4800 B` (`+569 B`).
+  - `dist/components/theme-panel.min.css`: `2545 B` → `1403 B / 3008 B` (`+1605 B`).
+  - `docs/colors/index.html` (informational soft ceiling): `50492 B` (WARN) → `45305 B / 49152 B` (INFO, `+3847 B`).

@@ -75,23 +75,23 @@ Radio buttons (`50%`), switch tracks/thumbs (`0px`), avatars (`0px`), and decora
 
 ### Color Usage Rules (`fill`, `on-fill`, `ink`)
 
-Every hue (`blue`, `azure`, `indigo`, `purple`, `pink`, `red`, `orange`, `yellow`, `lime`, `green`, `teal`, `cyan`) and every semantic color role (`primary`, `secondary`, `success`, `warning`, `danger`, `info`) exposes three companion tokens: `--wk-role-<name>-fill`, `--wk-role-<name>-on-fill`, and `--wk-role-<name>-ink`, alongside the three neutrals (`--wk-role-black`, `--wk-role-white`, `--wk-role-paper`):
+Every semantic color role (`primary`, `secondary`, `success`, `warning`, `danger`, `info`) exposes three companion tokens: `--wk-role-<name>-fill`, `--wk-role-<name>-on-fill`, and `--wk-role-<name>-ink`, alongside the three neutrals (`--wk-role-black`, `--wk-role-white`, `--wk-role-paper`):
 
-1. **A `fill` never carries text except its `on-fill` color:** Solid fills use `--wk-neutral-black` (`on-fill`) for AA contrast across bright and pastel hues.
-2. **A `fill` on paper always needs the thick black border:** Solid colored elements sitting on `--wk-role-paper` rely on the thick border (`var(--wk-border-width-thick)`) for crisp visual separation rather than background luminance contrast alone.
-3. **Never use `fill` as text color on paper — use `ink`:** Links, colored labels, and inline icons over paper/surface backgrounds always read `--wk-role-<name>-ink`.
+1. **A `fill` carries only its `on-fill` color:** Shipped themes use `gray-900` (`#171A1D`) on light/bright fills and `Milk` (`#FFFDF7`) only on `retro` `danger` (`Red`) and `forest` `primary` (`Forest`).
+2. **A `fill` on paper always needs the thick black border:** Solid colored elements sitting on `--wk-role-paper` rely on the thick border (`var(--wk-border-width-thick)`) for crisp visual separation.
+3. **Never use `fill` as text color on paper — use `ink`:** Links, validation borders, colored labels, and inline icons over paper/surface backgrounds always read `--wk-role-<name>-ink`.
 
 ## Classic Themes (Legacy): `default`, `dark`, `mint`
 
-For backward compatibility, Wakuframe still ships the original three static theme stylesheets in `dist/themes/`. For new projects, prefer the dual-mode palette system (`dist/themes/palettes.min.css` + `data-wk-palette="pop|candy|acid"`) covered on the [Colors]({{root}}docs/colors/index.html) page — removal of the legacy `default`, `dark`, and `mint` files will be decided before `v1.0.0`.
+For backward compatibility, Wakuframe still ships the original three static theme stylesheets in `dist/themes/`. For new projects, prefer the 6 dual-mode themes (`dist/themes/palettes.min.css` + `data-wk-palette="pop|candy|acid|retro|forest|ocean"`) covered on the [Colors]({{root}}docs/colors/index.html) page — removal of the legacy `default`, `dark`, and `mint` files will be decided before `v1.0.0`.
 
-Approximate mappings to the current palette system:
+Approximate mappings to the current theme system:
 
-| Classic Theme (Legacy) | Closest New Palette Equivalent |
+| Classic Theme (Legacy) | Closest New Theme Equivalent |
 | --- | --- |
-| `default` (`dist/themes/default.min.css`) | `data-wk-palette="pop" data-wk-mode="light"` (default `yellow` primary, `pink` secondary) |
-| `dark` (`dist/themes/dark.min.css`) | `data-wk-palette="pop" data-wk-mode="dark"` with `data-wk-primary="yellow"` |
-| `mint` (`dist/themes/mint.min.css`) | `data-wk-palette="candy" data-wk-mode="light"` with `data-wk-primary="green"` (`azure` accent) |
+| `default` (`dist/themes/default.min.css`) | `data-wk-palette="pop" data-wk-mode="light"` |
+| `dark` (`dist/themes/dark.min.css`) | `data-wk-palette="pop" data-wk-mode="dark"` |
+| `mint` (`dist/themes/mint.min.css`) | `data-wk-palette="forest" data-wk-mode="light"` |
 
 All three legacy stylesheets continue to pass WCAG AA (`>= 4.5:1`) contrast checks (`5.01:1` minimum on `default` and `mint`, `5.73:1` minimum on `dark`) and remain safe to use across existing setups.
 
