@@ -1,0 +1,109 @@
+{
+  "families": {
+    "blue": {
+      "100": { "name": "sky", "hex": "#8FD3FF" },
+      "200": { "name": "breeze", "hex": "#55B8FF" },
+      "300": { "name": "cornflower", "hex": "#5B8DFF" },
+      "400": { "name": "blue", "hex": "#0087FE" },
+      "500": { "name": "navy", "hex": "#004E97" }
+    },
+    "purple": {
+      "100": { "name": "lavender", "hex": "#CFB8FB" },
+      "200": { "name": "lilac", "hex": "#E1B1EC" },
+      "300": { "name": "orchid", "hex": "#C27CFF" },
+      "400": { "name": "periwinkle", "hex": "#8B6CFF" },
+      "500": { "name": "purple", "hex": "#AE29C9" }
+    },
+    "pink": {
+      "100": { "name": "petal", "hex": "#FFD0DA" },
+      "200": { "name": "blush", "hex": "#FCB3C4" },
+      "300": { "name": "bubblegum", "hex": "#FF7EB6" },
+      "400": { "name": "rose", "hex": "#FF7E9D" },
+      "500": { "name": "pink", "hex": "#ED618C" }
+    },
+    "red": {
+      "100": { "name": "salmon", "hex": "#FFB4B3" },
+      "200": { "name": "coral", "hex": "#FF5A5F" },
+      "300": { "name": "tomato", "hex": "#E8433F" },
+      "400": { "name": "red", "hex": "#B61E35" },
+      "500": { "name": "maroon", "hex": "#7F1525" }
+    },
+    "orange": {
+      "100": { "name": "peach", "hex": "#FFC8A2" },
+      "200": { "name": "tangerine", "hex": "#FF9F43" },
+      "300": { "name": "amber", "hex": "#ED7B12" },
+      "400": { "name": "orange", "hex": "#FF6800" },
+      "500": { "name": "rust", "hex": "#B94700" }
+    },
+    "yellow": {
+      "100": { "name": "butter", "hex": "#FFECA4" },
+      "200": { "name": "lemon", "hex": "#FFE45E" },
+      "300": { "name": "sunflower", "hex": "#FFD93D" },
+      "400": { "name": "yellow", "hex": "#FFC900" },
+      "500": { "name": "mustard", "hex": "#E0A800" }
+    },
+    "lime": {
+      "100": { "name": "zest", "hex": "#E2F7A9" },
+      "200": { "name": "citron", "hex": "#C5EF53" },
+      "300": { "name": "kiwi", "hex": "#B8F23A" },
+      "400": { "name": "lime", "hex": "#6BBD2B" },
+      "500": { "name": "olive", "hex": "#5C7F1E" }
+    },
+    "green": {
+      "100": { "name": "seafoam", "hex": "#7DF0AE" },
+      "200": { "name": "mint", "hex": "#9CE2BC" },
+      "300": { "name": "emerald", "hex": "#3DDC84" },
+      "400": { "name": "green", "hex": "#00B15A" },
+      "500": { "name": "forest", "hex": "#00703A" }
+    },
+    "teal": {
+      "100": { "name": "seaglass", "hex": "#BFF3EE" },
+      "200": { "name": "aqua", "hex": "#8DE8E1" },
+      "300": { "name": "turquoise", "hex": "#2EDFC0" },
+      "400": { "name": "teal", "hex": "#00BEB6" },
+      "500": { "name": "pine", "hex": "#00736E" }
+    },
+    "cyan": {
+      "100": { "name": "frost", "hex": "#C9F2FF" },
+      "200": { "name": "ice", "hex": "#92E4FE" },
+      "300": { "name": "lagoon", "hex": "#4CD9F0" },
+      "400": { "name": "cyan", "hex": "#00B4F8" },
+      "500": { "name": "ocean", "hex": "#00759F" }
+    },
+    "brown": {
+      "100": { "name": "latte", "hex": "#E4C3AE" },
+      "200": { "name": "tan", "hex": "#D9AE84" },
+      "300": { "name": "caramel", "hex": "#CD9670" },
+      "400": { "name": "brown", "hex": "#B66A32" },
+      "500": { "name": "coffee", "hex": "#6B4226" }
+    },
+    "paper": {
+      "100": { "name": "milk", "hex": "#FFFDF7" },
+      "200": { "name": "ivory", "hex": "#FFFBF0" },
+      "300": { "name": "cream", "hex": "#FFF4E0" },
+      "400": { "name": "vanilla", "hex": "#FDF0D0" },
+      "500": { "name": "oat", "hex": "#F5E6CA" }
+    }
+  },
+  "extras": {
+    "mist": "#B9D8EC",
+    "denim": "#65A6D0",
+    "wisteria": "#C3B2F9",
+    "violet": "#8E3DE8",
+    "iris": "#7B53F2",
+    "watermelon": "#FF6B6B",
+    "apricot": "#F8C48E",
+    "pistachio": "#B6E0A0"
+  },
+  "gray": {
+    "100": "#F0F2F3",
+    "200": "#C6CBCF",
+    "300": "#ABB2B8",
+    "400": "#909AA2",
+    "500": "#77828C",
+    "600": "#5D666E",
+    "700": "#444B51",
+    "800": "#2D3136",
+    "900": "#171A1D"
+  }
+}

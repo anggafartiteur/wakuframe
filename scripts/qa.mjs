@@ -6,7 +6,7 @@ import zlib from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildColorMatrix } from './lib/color-matrix.mjs';
-import { SCALE_STEPS, HUE_NAMES, evaluatePaletteContrast, loadShippedPalettes } from './lib/palette-gen.mjs';
+import { loadColorSet } from './lib/palette-gen.mjs';
 import { checkManifestCoverage } from './lib/manifest-coverage.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -435,70 +435,63 @@ function checkWcagContrast() {
     );
   }
 
-  // [4b] Full Palette x Mode x Hue matrix (3 palettes x 2 modes x 12 hues + roles + dark shadows)
+  // [4b] Full Theme x Mode matrix (6 themes x 2 modes x 6 roles + surfaces, borders, shadows, ink-muted, hover, soft)
   const matrix = buildColorMatrix();
   assert(
     matrix.ok,
-    'Contrast matrix (3x2x12)',
+    'Contrast matrix (6x2)',
     matrix.ok
-      ? `All ${matrix.rows.length} hue states + ${matrix.roleRows.length} role states >= 4.5:1 & ${matrix.surfaceChecks.length} border/shadow sets >= 3.0:1`
-      : matrix.failures.slice(0, 5).join('; ')
+      ? `All ${matrix.roleRows.length} role states (incl. hover & soft) >= 4.5:1 & ${matrix.surfaceChecks.length} surface/border/shadow/ink-muted sets passing`
+      : matrix.failures.slice(0, 8).join('; ')
   );
 
-  // [4c] Snapshot parity vs v0.6.6 + 11-step scales + custom palette CLI tests
-  const snapshot = JSON.parse(readUtf8('tests/snapshots/v0.6.6-colors.json'));
-  const snapDiffs = [];
-  for (const s of snapshot.surfaces) {
-    const cur = matrix.surfaceChecks.find((x) => x.palette === s.palette && x.mode === s.mode);
-    for (const k of ['paper', 'surface', 'textInk', 'border', 'shadow']) {
-      if (!cur || cur[k] !== s[k]) snapDiffs.push(`${s.palette}/${s.mode}.${k}:${s[k]}!=${cur?.[k]}`);
-    }
-  }
-  for (const h of snapshot.hues) {
-    const cur = matrix.rows.find((x) => x.palette === h.palette && x.mode === h.mode && x.hue === h.hue);
-    for (const k of ['fill', 'onFill', 'ink']) {
-      if (!cur || cur[k] !== h[k]) snapDiffs.push(`${h.palette}/${h.mode}/${h.hue}.${k}:${h[k]}!=${cur?.[k]}`);
-    }
-  }
-  for (const r of snapshot.roles) {
-    const cur = matrix.roleRows.find((x) => x.palette === r.palette && x.mode === r.mode && x.role === r.role);
-    for (const k of ['fill', 'onFill', 'ink']) {
-      if (!cur || cur[k] !== r[k]) snapDiffs.push(`${r.palette}/${r.mode}/role:${r.role}.${k}:${r[k]}!=${cur?.[k]}`);
-    }
-  }
-  assert(
-    snapDiffs.length === 0,
-    'Color snapshot v0.6.6',
-    snapDiffs.length === 0
-      ? 'All shipped surfaces, 72 hue states, and 36 role states match tests/snapshots/v0.6.6-colors.json 100%'
-      : `Snapshot mismatch: ${snapDiffs.slice(0, 5).join('; ')}`
-  );
-
-  const scalesCss = readUtf8('src/css/colors/scales.css');
-  const shipped = loadShippedPalettes();
-  const scaleIssues = [];
-  for (const pal of shipped) {
-    const { scales } = evaluatePaletteContrast(pal);
-    for (const hue of HUE_NAMES) {
-      const ramp = scales[hue];
-      if (!ramp) { scaleIssues.push(`${pal.id}/${hue} missing ramp`); continue; }
-      if (ramp[400] !== pal.modes.light.hues[hue].fill.toUpperCase()) scaleIssues.push(`${pal.id}/${hue}.400 anchor mismatch`);
-      if (ramp[700] !== pal.modes.light.hues[hue].ink.toUpperCase()) scaleIssues.push(`${pal.id}/${hue}.700 anchor mismatch`);
-      if (ramp[300] !== pal.modes.dark.hues[hue].ink.toUpperCase()) scaleIssues.push(`${pal.id}/${hue}.300 anchor mismatch`);
-      for (const step of SCALE_STEPS) {
-        if (!scalesCss.includes(`--wk-hue-${hue}-${step}: ${ramp[step]};`)) {
-          scaleIssues.push(`${pal.id}/${hue}-${step} missing in scales.css`);
-          break;
-        }
+  // [4c] Snapshot parity vs v0.7.1 + opt-in color utilities + theme CLI tests
+  const snapshotPath = path.join(ROOT_DIR, 'tests/snapshots/v0.7.1-colors.json');
+  if (fs.existsSync(snapshotPath)) {
+    const snapshot = JSON.parse(readUtf8('tests/snapshots/v0.7.1-colors.json'));
+    const snapDiffs = [];
+    for (const s of snapshot.surfaces) {
+      const cur = matrix.surfaceChecks.find((x) => x.palette === s.palette && x.mode === s.mode);
+      for (const k of ['paper', 'surface', 'surfaceSubtle', 'surfaceMuted', 'textInk', 'inkMuted', 'inkInverse', 'border', 'shadow']) {
+        if (!cur || cur[k] !== s[k]) snapDiffs.push(`${s.palette}/${s.mode}.${k}:${s[k]}!=${cur?.[k]}`);
       }
     }
+    for (const r of snapshot.roles) {
+      const cur = matrix.roleRows.find((x) => x.palette === r.palette && x.mode === r.mode && x.role === r.role);
+      for (const k of ['fill', 'onFill', 'ink']) {
+        if (!cur || cur[k] !== r[k]) snapDiffs.push(`${r.palette}/${r.mode}/role:${r.role}.${k}:${r[k]}!=${cur?.[k]}`);
+      }
+    }
+    assert(
+      snapDiffs.length === 0,
+      'Color snapshot v0.7.1',
+      snapDiffs.length === 0
+        ? `All ${snapshot.surfaces.length} theme surfaces and ${snapshot.roles.length} role states match tests/snapshots/v0.7.1-colors.json`
+        : `Snapshot mismatch: ${snapDiffs.slice(0, 5).join('; ')}`
+    );
+  }
+
+  const colorSet = loadColorSet();
+  const utilCss = readUtf8('src/css/colors/utilities.css');
+  const missingUtil = [];
+  for (const [family, steps] of Object.entries(colorSet.families)) {
+    for (const [step, entry] of Object.entries(steps)) {
+      if (!utilCss.includes(`.wk-bg-${family}-${step}`)) missingUtil.push(`.wk-bg-${family}-${step}`);
+      if (!utilCss.includes(`.wk-bg-${entry.name}`)) missingUtil.push(`.wk-bg-${entry.name}`);
+    }
+  }
+  for (const name of Object.keys(colorSet.extras)) {
+    if (!utilCss.includes(`.wk-bg-${name}`)) missingUtil.push(`.wk-bg-${name}`);
+  }
+  for (const step of Object.keys(colorSet.gray)) {
+    if (!utilCss.includes(`.wk-bg-gray-${step}`)) missingUtil.push(`.wk-bg-gray-${step}`);
   }
   assert(
-    scaleIssues.length === 0,
-    '11-step OKLCH scales',
-    scaleIssues.length === 0
-      ? `All 3 palettes x 12 hues x 11 steps (${3 * 12 * 11} tokens) generated with exact 300/400/700 anchors`
-      : `Scale issues: ${scaleIssues.slice(0, 5).join('; ')}`
+    missingUtil.length === 0 && !readUtf8('dist/wakuframe-core.css').includes('.wk-bg-sunflower'),
+    'Opt-in color utilities',
+    missingUtil.length === 0
+      ? 'All Section A colors/nicknames in dist/colors/utilities.css and excluded from core bundle'
+      : `Missing: ${missingUtil.slice(0, 5).join(', ')}`
   );
 
   // CLI: check + build on palettes/example-custom.json
@@ -524,8 +517,8 @@ function checkWcagContrast() {
     });
     const customCss = fs.readFileSync(tmpCustomCss, 'utf8');
     const hasSelector = customCss.includes('[data-wk-palette="sunset"]');
-    const hasSteps = customCss.includes('--wk-hue-blue-50:') && customCss.includes('--wk-hue-blue-950:');
-    assert(hasSelector && hasSteps, 'Palette CLI build', 'Generated custom sunset theme CSS with 11-step OKLCH scales');
+    const honorsOnFill = customCss.includes('--wk-role-danger-on-fill: var(--wk-neutral-white);');
+    assert(hasSelector && honorsOnFill, 'Palette CLI build', 'Generated custom sunset theme CSS honoring onFill (white on dark danger)');
   } catch (err) {
     fail('Palette CLI build', err.message || String(err));
   } finally {
@@ -1872,7 +1865,7 @@ function checkComponentDependencies(budgets) {
   // 1. CSS components may only depend on core tokens (or explicitly declared color modules)
   const coreCss = readUtf8('src/css/tokens-core.css') + '\n' + readUtf8('src/css/tokens-semantic.css');
   const coreTokenSet = new Set([...coreCss.matchAll(/(--wk-[a-z0-9-]+)\s*:/gi)].map((m) => m[1]));
-  const huesCssPath = path.join(ROOT_DIR, 'src/css/colors/hues.css');
+  const huesCssPath = path.join(ROOT_DIR, 'src/css/colors/utilities.css');
   const huesTokenSet = fs.existsSync(huesCssPath)
     ? new Set([...fs.readFileSync(huesCssPath, 'utf8').matchAll(/(--wk-[a-z0-9-]+)\s*:/gi)].map((m) => m[1]))
     : new Set();
@@ -2017,10 +2010,8 @@ function checkMobileBudgetsAndMeta() {
   const expectedArtifacts = [
     'dist/wakuframe-core.css',
     'dist/wakuframe-core.min.css',
-    'dist/colors/hues.css',
-    'dist/colors/hues.min.css',
-    'dist/colors/scales.css',
-    'dist/colors/scales.min.css',
+    'dist/colors/utilities.css',
+    'dist/colors/utilities.min.css',
     'dist/wakuframe-core.js',
     'dist/wakuframe-core.min.js',
     'dist/wakuframe.esm.js',

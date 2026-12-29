@@ -5,29 +5,29 @@
     --wk-role-white: var(--wk-neutral-white);
     --wk-role-paper: var(--wk-neutral-paper);
 
-    --wk-role-primary-fill: var(--wk-hue-yellow-fill);
-    --wk-role-primary-on-fill: var(--wk-hue-yellow-on-fill);
-    --wk-role-primary-ink: var(--wk-hue-yellow-ink);
+    --wk-role-primary-fill: var(--wk-sunflower);
+    --wk-role-primary-on-fill: var(--wk-gray-900);
+    --wk-role-primary-ink: var(--wk-gray-900);
 
-    --wk-role-secondary-fill: var(--wk-hue-pink-fill);
-    --wk-role-secondary-on-fill: var(--wk-hue-pink-on-fill);
-    --wk-role-secondary-ink: var(--wk-hue-pink-ink);
+    --wk-role-secondary-fill: var(--wk-bubblegum);
+    --wk-role-secondary-on-fill: var(--wk-gray-900);
+    --wk-role-secondary-ink: var(--wk-gray-900);
 
-    --wk-role-success-fill: var(--wk-hue-green-fill);
-    --wk-role-success-on-fill: var(--wk-hue-green-on-fill);
-    --wk-role-success-ink: var(--wk-hue-green-ink);
+    --wk-role-success-fill: var(--wk-emerald);
+    --wk-role-success-on-fill: var(--wk-gray-900);
+    --wk-role-success-ink: var(--wk-forest);
 
-    --wk-role-warning-fill: var(--wk-hue-orange-fill);
-    --wk-role-warning-on-fill: var(--wk-hue-orange-on-fill);
-    --wk-role-warning-ink: var(--wk-hue-orange-ink);
+    --wk-role-warning-fill: var(--wk-tangerine);
+    --wk-role-warning-on-fill: var(--wk-gray-900);
+    --wk-role-warning-ink: var(--wk-rust);
 
-    --wk-role-danger-fill: var(--wk-hue-red-fill);
-    --wk-role-danger-on-fill: var(--wk-hue-red-on-fill);
-    --wk-role-danger-ink: var(--wk-hue-red-ink);
+    --wk-role-danger-fill: var(--wk-coral);
+    --wk-role-danger-on-fill: var(--wk-gray-900);
+    --wk-role-danger-ink: var(--wk-red);
 
-    --wk-role-info-fill: var(--wk-hue-cyan-fill);
-    --wk-role-info-on-fill: var(--wk-hue-cyan-on-fill);
-    --wk-role-info-ink: var(--wk-hue-cyan-ink);
+    --wk-role-info-fill: var(--wk-breeze);
+    --wk-role-info-on-fill: var(--wk-gray-900);
+    --wk-role-info-ink: var(--wk-navy);
 
     /* === Semantic Color Roles (Component Interface) === */
     --wk-color-bg: var(--wk-role-paper);
@@ -36,7 +36,7 @@
     --wk-color-surface-muted: color-mix(in srgb, var(--wk-role-paper) 84%, var(--wk-role-black));
 
     --wk-color-ink: var(--wk-role-black);
-    --wk-color-ink-muted: color-mix(in srgb, var(--wk-role-black) 75%, var(--wk-role-paper));
+    --wk-color-ink-muted: var(--wk-gray-700);
     --wk-color-ink-inverse: var(--wk-role-white);
     --wk-color-border: var(--wk-role-black);
     --wk-color-shadow: var(--wk-color-border);

@@ -44,14 +44,11 @@ const OPTIONAL_CSS_FILES = [
 ];
 
 const COLOR_MODULE_CSS_FILES = [
-  'src/css/colors/hues.css',
-  'src/css/colors/scales.css'
+  'src/css/colors/utilities.css'
 ];
 
 const CSS_FILES = [
   'src/css/tokens-core.css',
-  'src/css/colors/hues.css',
-  'src/css/colors/scales.css',
   'src/css/tokens-semantic.css',
   'src/css/base.css',
   'src/css/layout.css',
@@ -794,7 +791,7 @@ function main() {
     throw new Error(`Missing budgets file: ${BUDGETS_PATH}`);
   }
 
-  // Regenerate tokens-core.css, colors/scales.css, and themes/*.css from palettes/*.json
+  // Regenerate tokens-core.css, colors/utilities.css, and themes/*.css from palettes/*.json
   syncShippedPaletteFiles();
 
   const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
@@ -824,7 +821,11 @@ function main() {
   writeCssPair(path.join(DIST_DIR, 'wakuframe-core.css'), coreCssResult.content);
   measuredEntries.push(['dist/wakuframe-core.min.css', coreCssResult.content]);
 
-  // 3b. Build optional color modules (scales, etc.)
+  // 3b. Build opt-in color modules (utilities.css — not bundled into core/full)
+  for (const stale of ['hues.css', 'hues.min.css', 'scales.css', 'scales.min.css']) {
+    const abs = path.join(distColorsDir, stale);
+    if (fs.existsSync(abs)) fs.unlinkSync(abs);
+  }
   for (const relPath of COLOR_MODULE_CSS_FILES) {
     const absPath = path.join(ROOT_DIR, relPath);
     if (!fs.existsSync(absPath)) continue;
@@ -836,14 +837,11 @@ function main() {
   }
 
   // 4. Build per-component CSS files (with @layer order header)
-  const huesRawPath = path.join(ROOT_DIR, 'src/css/colors/hues.css');
-  const huesRaw = fs.existsSync(huesRawPath) ? fs.readFileSync(huesRawPath, 'utf8').replace(/\r\n/g, '\n').trimEnd() + '\n\n' : '';
   for (const relPath of [...COMPONENT_CSS_FILES, ...OPTIONAL_CSS_FILES]) {
     const absPath = path.join(ROOT_DIR, relPath);
     if (!fs.existsSync(absPath)) continue;
     const raw = fs.readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');
-    const prefix = relPath === 'src/css/components/theme-panel.css' ? huesRaw : '';
-    const content = LAYER_HEADER + prefix + raw.trimEnd() + '\n';
+    const content = LAYER_HEADER + raw.trimEnd() + '\n';
     const baseName = path.basename(relPath);
     writeCssPair(path.join(distComponentsDir, baseName), content);
     measuredEntries.push([`dist/components/${baseName.replace(/\.css$/, '.min.css')}`, content]);
@@ -858,8 +856,15 @@ function main() {
       writeCssPair(path.join(distThemesDir, fileName), content);
       measuredEntries.push([`dist/themes/${fileName.replace(/\.css$/, '.min.css')}`, content]);
     }
-    const paletteSet = concatFiles(['themes/pop.css', 'themes/candy.css', 'themes/acid.css']);
-    if (paletteSet.included.length === 3) {
+    const paletteSet = concatFiles([
+      'themes/pop.css',
+      'themes/candy.css',
+      'themes/acid.css',
+      'themes/retro.css',
+      'themes/forest.css',
+      'themes/ocean.css'
+    ]);
+    if (paletteSet.included.length === 6) {
       writeCssPair(path.join(distThemesDir, 'palettes.css'), paletteSet.content);
       measuredEntries.push(['dist/themes/palettes.min.css', paletteSet.content]);
     }

@@ -1,0 +1,48 @@
+{
+  "id": "retro",
+  "name": "Retro Diner",
+  "description": "Warm vintage theme with Cream paper, Orange primary, Teal secondary, and Milk text on Red danger.",
+  "neutrals": {
+    "black": "#171A1D",
+    "white": "#FFFDF7"
+  },
+  "modes": {
+    "light": {
+      "paper": "#FFF4E0",
+      "surface": "#FFFDF7",
+      "ink": "#171A1D",
+      "inkMuted": "#444B51",
+      "inkInverse": "#FFFDF7",
+      "border": "#171A1D",
+      "shadow": "#171A1D",
+      "roles": {
+        "primary": { "fill": "#FF6800", "onFill": "#171A1D", "ink": "#B94700" },
+        "secondary": { "fill": "#00BEB6", "onFill": "#171A1D", "ink": "#00736E" },
+        "success": { "fill": "#00B15A", "onFill": "#171A1D", "ink": "#00703A" },
+        "warning": { "fill": "#FFC900", "onFill": "#171A1D", "ink": "#171A1D" },
+        "danger": { "fill": "#B61E35", "onFill": "#FFFDF7", "ink": "#B61E35" },
+        "info": { "fill": "#5B8DFF", "onFill": "#171A1D", "ink": "#004E97" }
+      }
+    },
+    "dark": {
+      "paper": "#171A1D",
+      "surface": "#2D3136",
+      "surfaceSubtle": "#444B51",
+      "surfaceMuted": "#5D666E",
+      "ink": "#F0F2F3",
+      "inkMuted": "#C6CBCF",
+      "inkInverse": "#171A1D",
+      "border": "#F0F2F3",
+      "shadow": "#909AA2",
+      "backdrop": "rgba(23, 26, 29, 0.72)",
+      "roles": {
+        "primary": { "fill": "#FF6800", "onFill": "#171A1D", "ink": "#FF6800" },
+        "secondary": { "fill": "#00BEB6", "onFill": "#171A1D", "ink": "#00BEB6" },
+        "success": { "fill": "#00B15A", "onFill": "#171A1D", "ink": "#00B15A" },
+        "warning": { "fill": "#FFC900", "onFill": "#171A1D", "ink": "#E0A800" },
+        "danger": { "fill": "#B61E35", "onFill": "#FFFDF7", "ink": "#FF6B6B" },
+        "info": { "fill": "#5B8DFF", "onFill": "#171A1D", "ink": "#65A6D0" }
+      }
+    }
+  }
+}

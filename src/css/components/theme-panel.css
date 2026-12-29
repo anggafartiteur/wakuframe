@@ -343,18 +343,18 @@
   display: inline-block;
 }
 
-.wk-theme-panel-swatch--blue { background-color: var(--wk-hue-blue-fill); }
-.wk-theme-panel-swatch--azure { background-color: var(--wk-hue-azure-fill); }
-.wk-theme-panel-swatch--indigo { background-color: var(--wk-hue-indigo-fill); }
-.wk-theme-panel-swatch--purple { background-color: var(--wk-hue-purple-fill); }
-.wk-theme-panel-swatch--pink { background-color: var(--wk-hue-pink-fill); }
-.wk-theme-panel-swatch--red { background-color: var(--wk-hue-red-fill); }
-.wk-theme-panel-swatch--orange { background-color: var(--wk-hue-orange-fill); }
-.wk-theme-panel-swatch--yellow { background-color: var(--wk-hue-yellow-fill); }
-.wk-theme-panel-swatch--lime { background-color: var(--wk-hue-lime-fill); }
-.wk-theme-panel-swatch--green { background-color: var(--wk-hue-green-fill); }
-.wk-theme-panel-swatch--teal { background-color: var(--wk-hue-teal-fill); }
-.wk-theme-panel-swatch--cyan { background-color: var(--wk-hue-cyan-fill); }
+.wk-theme-panel-swatch--blue { background-color: var(--wk-blue); }
+.wk-theme-panel-swatch--azure { background-color: var(--wk-breeze); }
+.wk-theme-panel-swatch--indigo { background-color: var(--wk-periwinkle); }
+.wk-theme-panel-swatch--purple { background-color: var(--wk-orchid); }
+.wk-theme-panel-swatch--pink { background-color: var(--wk-bubblegum); }
+.wk-theme-panel-swatch--red { background-color: var(--wk-coral); }
+.wk-theme-panel-swatch--orange { background-color: var(--wk-tangerine); }
+.wk-theme-panel-swatch--yellow { background-color: var(--wk-sunflower); }
+.wk-theme-panel-swatch--lime { background-color: var(--wk-kiwi); }
+.wk-theme-panel-swatch--green { background-color: var(--wk-emerald); }
+.wk-theme-panel-swatch--teal { background-color: var(--wk-turquoise); }
+.wk-theme-panel-swatch--cyan { background-color: var(--wk-lagoon); }
 
 .wk-theme-panel-preview {
   display: flex;
