@@ -641,13 +641,13 @@
 .wk-field--valid .wk-input,
 .wk-field--valid .wk-select,
 .wk-field--valid .wk-textarea {
-  border-color: var(--wk-color-success);
+  border-color: var(--wk-role-success-ink);
 }
 
 .wk-field--invalid .wk-input,
 .wk-field--invalid .wk-select,
 .wk-field--invalid .wk-textarea {
-  border-color: var(--wk-color-danger);
+  border-color: var(--wk-role-danger-ink);
 }
 
 .wk-feedback {
@@ -665,13 +665,13 @@
 .wk-feedback--valid {
   background-color: var(--wk-color-success-soft);
   color: var(--wk-color-ink);
-  border-color: var(--wk-color-success-hover);
+  border-color: var(--wk-role-success-ink);
 }
 
 .wk-feedback--invalid {
   background-color: var(--wk-color-danger-soft);
   color: var(--wk-color-ink);
-  border-color: var(--wk-color-danger);
+  border-color: var(--wk-role-danger-ink);
 }
 
 .wk-help {

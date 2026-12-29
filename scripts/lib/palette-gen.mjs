@@ -6,16 +6,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '../..');
 
-export const HUE_NAMES = [
-  'blue', 'azure', 'indigo', 'purple', 'pink', 'red',
-  'orange', 'yellow', 'lime', 'green', 'teal', 'cyan'
-];
-
-export const CORE_ROLE_HUES = ['indigo', 'pink', 'green', 'orange', 'yellow', 'red', 'cyan'];
-
+export const THEME_IDS = ['pop', 'candy', 'acid', 'retro', 'forest', 'ocean'];
 export const ROLE_NAMES = ['primary', 'secondary', 'success', 'warning', 'danger', 'info'];
-
-export const SCALE_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
 export function normalizeHex(hex) {
   let clean = String(hex || '').replace('#', '').trim();
@@ -39,6 +31,18 @@ export function rgbToHex([r, g, b]) {
   return '#' + [r, g, b].map((v) => clamp(v).toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 
+export function mixSrgbHex(hexA, pctA, hexB) {
+  const a = hexToRgb(hexA);
+  const b = hexToRgb(hexB);
+  const wA = pctA / 100;
+  const wB = 1 - wA;
+  return rgbToHex([
+    a[0] * wA + b[0] * wB,
+    a[1] * wA + b[1] * wB,
+    a[2] * wA + b[2] * wB
+  ]);
+}
+
 export function relativeLuminance([r, g, b]) {
   const srgb = [r, g, b].map((v) => {
     const c = v / 255;
@@ -55,202 +59,89 @@ export function contrastRatio(hexA, hexB) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-function srgbChannelToLinear(c255) {
-  const c = c255 / 255;
-  return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-}
-
-function linearChannelToSrgb(c) {
-  const clamped = Math.max(0, Math.min(1, c));
-  const s = clamped <= 0.0031308
-    ? 12.92 * clamped
-    : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055;
-  return Math.round(s * 255);
-}
-
-/**
- * Converts a 6-digit hex color to OKLCH { L, C, h }.
- * Uses standard Björn Ottosson OKLab matrices.
- */
-export function hexToOklch(hex) {
-  const [r8, g8, b8] = hexToRgb(hex);
-  const r = srgbChannelToLinear(r8);
-  const g = srgbChannelToLinear(g8);
-  const b = srgbChannelToLinear(b8);
-
-  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
-  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
-  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-
-  const L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
-  const a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
-  const bv = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
-
-  const C = Math.hypot(a, bv);
-  const h = C < 1e-6 ? 0 : ((Math.atan2(bv, a) * 180) / Math.PI + 360) % 360;
-  return { L, C, h };
-}
-
-function oklchToLinearRgb(L, C, hDeg) {
-  const rad = (hDeg * Math.PI) / 180;
-  const a = C * Math.cos(rad);
-  const b = C * Math.sin(rad);
-
-  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
-  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
-  const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
-
-  const l = l_ * l_ * l_;
-  const m = m_ * m_ * m_;
-  const s = s_ * s_ * s_;
-
-  return [
-    +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
-  ];
-}
-
-function inSrgbGamut([r, g, b]) {
-  const eps = -0.0005;
-  const hi = 1.0005;
-  return r >= eps && r <= hi && g >= eps && g <= hi && b >= eps && b <= hi;
-}
-
-/**
- * Converts OKLCH to the nearest in-gamut hex color by clamping chroma while holding L and hue.
- */
-export function oklchToHex({ L, C, h }) {
-  const clampedL = Math.max(0, Math.min(1, L));
-  let rgb = oklchToLinearRgb(clampedL, Math.max(0, C), h);
-  if (!inSrgbGamut(rgb)) {
-    let low = 0;
-    let high = Math.max(0, C);
-    for (let i = 0; i < 20; i++) {
-      const mid = (low + high) / 2;
-      const probe = oklchToLinearRgb(clampedL, mid, h);
-      if (inSrgbGamut(probe)) {
-        low = mid;
-      } else {
-        high = mid;
-      }
-    }
-    rgb = oklchToLinearRgb(clampedL, low, h);
-  }
-  return rgbToHex([
-    linearChannelToSrgb(rgb[0]),
-    linearChannelToSrgb(rgb[1]),
-    linearChannelToSrgb(rgb[2])
-  ]);
-}
-
-function interpolateOklch(c1, c2, t) {
-  let dh = c2.h - c1.h;
-  if (dh > 180) dh -= 360;
-  if (dh < -180) dh += 360;
-  const h = (c1.h + dh * t + 360) % 360;
-  return {
-    L: c1.L + (c2.L - c1.L) * t,
-    C: c1.C + (c2.C - c1.C) * t,
-    h: c1.C < 1e-5 ? c2.h : c2.C < 1e-5 ? c1.h : h
-  };
-}
-
-/**
- * Generates an 11-step hue scale (50..950) anchored strictly at:
- *   300 -> darkInk (exact)
- *   400 -> fill    (exact)
- *   700 -> lightInk (exact)
- */
-export function generateHueScale({ fill, lightInk, darkInk }) {
-  const hex400 = normalizeHex(fill);
-  const hex700 = normalizeHex(lightInk);
-  const hex300 = normalizeHex(darkInk || fill);
-
-  const o300 = hexToOklch(hex300);
-  const o400 = hexToOklch(hex400);
-  const o700 = hexToOklch(hex700);
-
-  const highlight = {
-    L: Math.min(0.985, Math.max(0.955, o300.L + 0.085)),
-    C: Math.min(o300.C * 0.24, 0.055),
-    h: o300.h
-  };
-
-  const shadow = {
-    L: Math.max(0.18, o700.L * 0.44),
-    C: o700.C * 0.55,
-    h: o700.h
-  };
-
-  return {
-    50: oklchToHex(highlight),
-    100: oklchToHex(interpolateOklch(o300, highlight, 0.68)),
-    200: oklchToHex(interpolateOklch(o300, highlight, 0.34)),
-    300: hex300,
-    400: hex400,
-    500: oklchToHex(interpolateOklch(o400, o700, 1 / 3)),
-    600: oklchToHex(interpolateOklch(o400, o700, 2 / 3)),
-    700: hex700,
-    800: oklchToHex(interpolateOklch(o700, shadow, 0.33)),
-    900: oklchToHex(interpolateOklch(o700, shadow, 0.67)),
-    950: oklchToHex(shadow)
-  };
+export function loadColorSet() {
+  const filePath = path.join(ROOT_DIR, 'palettes/colors.json');
+  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
 }
 
 export function loadPaletteJson(filePath) {
   const raw = fs.readFileSync(filePath, 'utf8');
   const data = JSON.parse(raw);
   if (!data || typeof data !== 'object' || !data.id || !data.modes || !data.modes.light) {
-    throw new Error(`Invalid palette JSON (${filePath}): requires "id", "name", and "modes.light".`);
+    throw new Error(`Invalid theme JSON (${filePath}): requires "id" and "modes.light".`);
   }
   return data;
 }
 
 export function loadShippedPalettes() {
   const dir = path.join(ROOT_DIR, 'palettes');
-  return ['pop', 'candy', 'acid'].map((id) => loadPaletteJson(path.join(dir, `${id}.json`)));
+  return THEME_IDS.map((id) => loadPaletteJson(path.join(dir, `${id}.json`)));
+}
+
+function getNeutralRef(hex, palette) {
+  const norm = normalizeHex(hex);
+  const black = normalizeHex((palette.neutrals && palette.neutrals.black) || '#171A1D');
+  const white = normalizeHex((palette.neutrals && palette.neutrals.white) || '#FFFDF7');
+  if (norm === black) return 'var(--wk-neutral-black)';
+  if (norm === white) return 'var(--wk-neutral-white)';
+  return norm;
 }
 
 /**
- * Evaluates all contrast pairs for a palette JSON across available modes.
- * Returns { warnings, rows, surfaceChecks, scales }.
+ * Evaluates contrast pairs for a theme JSON across available modes.
+ * Checks ink, inkMuted, inkInverse, border (paper + surface), shadow (paper + surface),
+ * and per role: onFill on fill, onFill on hover, role.ink on paper + surface, ink on soft.
  */
 export function evaluatePaletteContrast(palette) {
   const warnings = [];
   const rows = [];
   const surfaceChecks = [];
-  const blackFallback = (palette.neutrals && palette.neutrals.black) || '#111111';
+  const blackFallback = normalizeHex((palette.neutrals && palette.neutrals.black) || '#171A1D');
+  const whiteFallback = normalizeHex((palette.neutrals && palette.neutrals.white) || '#FFFDF7');
   const modeEntries = Object.entries(palette.modes || {}).filter(([, m]) => m && typeof m === 'object');
 
   for (const [modeName, modeData] of modeEntries) {
     const paper = normalizeHex(modeData.paper);
-    const surface = normalizeHex(modeData.surface || (modeName === 'light' ? '#FFFFFF' : paper));
-    const textInk = normalizeHex(modeData.ink || (modeName === 'light' ? '#111111' : '#F4F4F0'));
+    const surface = normalizeHex(modeData.surface || (modeName === 'light' ? whiteFallback : '#2D3136'));
+    const surfaceSubtle = modeData.surfaceSubtle && /^#/.test(modeData.surfaceSubtle)
+      ? normalizeHex(modeData.surfaceSubtle)
+      : mixSrgbHex(paper, 92, blackFallback);
+    const surfaceMuted = modeData.surfaceMuted && /^#/.test(modeData.surfaceMuted)
+      ? normalizeHex(modeData.surfaceMuted)
+      : mixSrgbHex(paper, 84, blackFallback);
+    const textInk = normalizeHex(modeData.ink || (modeName === 'light' ? blackFallback : '#F0F2F3'));
+    const inkMuted = modeData.inkMuted && /^#/.test(modeData.inkMuted)
+      ? normalizeHex(modeData.inkMuted)
+      : (modeName === 'light' ? '#444B51' : '#C6CBCF');
+    const inkInverse = normalizeHex(modeData.inkInverse || (modeName === 'light' ? whiteFallback : blackFallback));
     const border = normalizeHex(modeData.border || textInk);
     const shadow = normalizeHex(modeData.shadow || border);
 
     const textOnPaper = contrastRatio(textInk, paper);
     const textOnSurface = contrastRatio(textInk, surface);
+    const textOnSubtle = contrastRatio(textInk, surfaceSubtle);
+    const textOnMuted = contrastRatio(textInk, surfaceMuted);
+    const mutedOnPaper = contrastRatio(inkMuted, paper);
+    const mutedOnSurface = contrastRatio(inkMuted, surface);
+    const mutedOnSubtle = contrastRatio(inkMuted, surfaceSubtle);
+    const inverseOnInk = contrastRatio(inkInverse, textInk);
     const borderOnPaper = contrastRatio(border, paper);
+    const borderOnSurface = contrastRatio(border, surface);
     const shadowOnPaper = contrastRatio(shadow, paper);
     const shadowOnSurface = contrastRatio(shadow, surface);
 
-    if (textOnPaper < 4.5) {
-      warnings.push(`text / ${modeName}: ink ${textInk} on paper ${paper} is ${textOnPaper.toFixed(2)}:1, below AA (4.5:1)`);
-    }
-    if (textOnSurface < 4.5) {
-      warnings.push(`text / ${modeName}: ink ${textInk} on surface ${surface} is ${textOnSurface.toFixed(2)}:1, below AA (4.5:1)`);
-    }
-    if (borderOnPaper < 3.0) {
-      warnings.push(`border / ${modeName}: border ${border} on paper ${paper} is ${borderOnPaper.toFixed(2)}:1, below 3.0:1`);
-    }
-    if (shadowOnPaper < 3.0) {
-      warnings.push(`shadow / ${modeName}: shadow ${shadow} on paper ${paper} is ${shadowOnPaper.toFixed(2)}:1, below 3.0:1`);
-    }
-    if (shadowOnSurface < 3.0) {
-      warnings.push(`shadow / ${modeName}: shadow ${shadow} on surface ${surface} is ${shadowOnSurface.toFixed(2)}:1, below 3.0:1`);
-    }
+    if (textOnPaper < 4.5) warnings.push(`text / ${modeName}: ink ${textInk} on paper ${paper} is ${textOnPaper.toFixed(2)}:1, below AA (4.5:1)`);
+    if (textOnSurface < 4.5) warnings.push(`text / ${modeName}: ink ${textInk} on surface ${surface} is ${textOnSurface.toFixed(2)}:1, below AA (4.5:1)`);
+    if (textOnSubtle < 4.5) warnings.push(`text / ${modeName}: ink ${textInk} on surfaceSubtle ${surfaceSubtle} is ${textOnSubtle.toFixed(2)}:1, below AA (4.5:1)`);
+    if (textOnMuted < 4.5) warnings.push(`text / ${modeName}: ink ${textInk} on surfaceMuted ${surfaceMuted} is ${textOnMuted.toFixed(2)}:1, below AA (4.5:1)`);
+    if (mutedOnPaper < 4.5) warnings.push(`inkMuted / ${modeName}: ${inkMuted} on paper ${paper} is ${mutedOnPaper.toFixed(2)}:1, below AA (4.5:1)`);
+    if (mutedOnSurface < 4.5) warnings.push(`inkMuted / ${modeName}: ${inkMuted} on surface ${surface} is ${mutedOnSurface.toFixed(2)}:1, below AA (4.5:1)`);
+    if (mutedOnSubtle < 4.5) warnings.push(`inkMuted / ${modeName}: ${inkMuted} on surfaceSubtle ${surfaceSubtle} is ${mutedOnSubtle.toFixed(2)}:1, below AA (4.5:1)`);
+    if (inverseOnInk < 4.5) warnings.push(`inkInverse / ${modeName}: ${inkInverse} on ink ${textInk} is ${inverseOnInk.toFixed(2)}:1, below AA (4.5:1)`);
+    if (borderOnPaper < 3.0) warnings.push(`border / ${modeName}: border ${border} on paper ${paper} is ${borderOnPaper.toFixed(2)}:1, below 3.0:1`);
+    if (borderOnSurface < 3.0) warnings.push(`border / ${modeName}: border ${border} on surface ${surface} is ${borderOnSurface.toFixed(2)}:1, below 3.0:1`);
+    if (shadowOnPaper < 3.0) warnings.push(`shadow / ${modeName}: shadow ${shadow} on paper ${paper} is ${shadowOnPaper.toFixed(2)}:1, below 3.0:1`);
+    if (shadowOnSurface < 3.0) warnings.push(`shadow / ${modeName}: shadow ${shadow} on surface ${surface} is ${shadowOnSurface.toFixed(2)}:1, below 3.0:1`);
 
     surfaceChecks.push({
       palette: palette.id,
@@ -258,12 +149,23 @@ export function evaluatePaletteContrast(palette) {
       mode: modeName,
       paper,
       surface,
+      surfaceSubtle,
+      surfaceMuted,
       textInk,
+      inkMuted,
+      inkInverse,
       border,
       shadow,
       textOnPaper,
       textOnSurface,
+      textOnSubtle,
+      textOnMuted,
+      mutedOnPaper,
+      mutedOnSurface,
+      mutedOnSubtle,
+      inverseOnInk,
       borderOnPaper,
+      borderOnSurface,
       shadowOnPaper,
       shadowOnSurface
     });
@@ -275,103 +177,87 @@ export function evaluatePaletteContrast(palette) {
       const fill = normalizeHex(entry.fill);
       const onFill = normalizeHex(entry.onFill || blackFallback);
       const ink = normalizeHex(entry.ink);
+      const hoverMixTarget = onFill === whiteFallback ? blackFallback : whiteFallback;
+      const hoverBg = mixSrgbHex(fill, 86, hoverMixTarget);
+      const softBg = mixSrgbHex(fill, 18, paper);
 
       const onFillContrast = contrastRatio(onFill, fill);
+      const onFillHoverContrast = contrastRatio(onFill, hoverBg);
       const inkOnPaperContrast = contrastRatio(ink, paper);
       const inkOnSurfaceContrast = contrastRatio(ink, surface);
+      const textOnSoftContrast = contrastRatio(textInk, softBg);
 
-      if (onFillContrast < 4.5) {
-        warnings.push(`${role} / ${modeName}: black on fill (${onFill} on ${fill}) is ${onFillContrast.toFixed(2)}:1, below AA`);
-      }
-      if (inkOnPaperContrast < 4.5) {
-        warnings.push(`${role} / ${modeName}: ink (${ink}) on paper (${paper}) is ${inkOnPaperContrast.toFixed(2)}:1, below AA`);
-      }
-      if (inkOnSurfaceContrast < 4.5) {
-        warnings.push(`${role} / ${modeName}: ink (${ink}) on surface (${surface}) is ${inkOnSurfaceContrast.toFixed(2)}:1, below AA`);
-      }
+      if (onFillContrast < 4.5) warnings.push(`${role} / ${modeName}: onFill (${onFill}) on fill (${fill}) is ${onFillContrast.toFixed(2)}:1, below AA`);
+      if (onFillHoverContrast < 4.5) warnings.push(`${role} / ${modeName}: onFill (${onFill}) on hover (${hoverBg}) is ${onFillHoverContrast.toFixed(2)}:1, below AA`);
+      if (inkOnPaperContrast < 4.5) warnings.push(`${role} / ${modeName}: ink (${ink}) on paper (${paper}) is ${inkOnPaperContrast.toFixed(2)}:1, below AA`);
+      if (inkOnSurfaceContrast < 4.5) warnings.push(`${role} / ${modeName}: ink (${ink}) on surface (${surface}) is ${inkOnSurfaceContrast.toFixed(2)}:1, below AA`);
+      if (textOnSoftContrast < 4.5) warnings.push(`${role} / ${modeName}: ink (${textInk}) on soft (${softBg}) is ${textOnSoftContrast.toFixed(2)}:1, below AA`);
 
-      rows.push({ kind: 'role', name: role, mode: modeName, fill, onFill, ink, onFillContrast, inkOnPaperContrast, inkOnSurfaceContrast });
-    }
-
-    const hues = modeData.hues || {};
-    for (const hue of HUE_NAMES) {
-      const entry = hues[hue];
-      if (!entry) continue;
-      const fill = normalizeHex(entry.fill);
-      const onFill = normalizeHex(entry.onFill || blackFallback);
-      const ink = normalizeHex(entry.ink);
-
-      const onFillContrast = contrastRatio(onFill, fill);
-      const inkOnPaperContrast = contrastRatio(ink, paper);
-      const inkOnSurfaceContrast = contrastRatio(ink, surface);
-
-      if (onFillContrast < 4.5) {
-        warnings.push(`hue ${hue} / ${modeName}: black on fill (${onFill} on ${fill}) is ${onFillContrast.toFixed(2)}:1, below AA`);
-      }
-      if (inkOnPaperContrast < 4.5) {
-        warnings.push(`hue ${hue} / ${modeName}: ink (${ink}) on paper (${paper}) is ${inkOnPaperContrast.toFixed(2)}:1, below AA`);
-      }
-      if (inkOnSurfaceContrast < 4.5) {
-        warnings.push(`hue ${hue} / ${modeName}: ink (${ink}) on surface (${surface}) is ${inkOnSurfaceContrast.toFixed(2)}:1, below AA`);
-      }
-
-      rows.push({ kind: 'hue', name: hue, mode: modeName, fill, onFill, ink, onFillContrast, inkOnPaperContrast, inkOnSurfaceContrast });
+      rows.push({
+        kind: 'role',
+        palette: palette.id,
+        paletteName: palette.name || palette.id,
+        name: role,
+        role,
+        mode: modeName,
+        fill,
+        onFill,
+        ink,
+        hoverBg,
+        softBg,
+        onFillContrast,
+        onFillHoverContrast,
+        inkOnPaperContrast,
+        inkOnSurfaceContrast,
+        textOnSoftContrast
+      });
     }
   }
 
-  const scales = {};
-  const lightHues = (palette.modes.light && palette.modes.light.hues) || {};
-  const darkHues = (palette.modes.dark && palette.modes.dark.hues) || {};
-  for (const hue of HUE_NAMES) {
-    if (!lightHues[hue]) continue;
-    const fill = lightHues[hue].fill;
-    const lightInk = lightHues[hue].ink;
-    const darkInk = darkHues[hue] ? darkHues[hue].ink : fill;
-    scales[hue] = generateHueScale({ fill, lightInk, darkInk });
-  }
-
-  return { warnings, rows, surfaceChecks, scales };
+  return { warnings, rows, surfaceChecks };
 }
 
 /**
- * Generates src/css/tokens-core.css from Pop Classic light palette JSON.
- * Keeps spacing, typography, z-index, and layout tokens preserved cleanly.
+ * Generates src/css/tokens-core.css with the fixed v0.7.1 color set (Section A)
+ * plus raw spacing, typography, z-index, and layout tokens.
  */
-export function generateCoreTokensCss(popPalette) {
-  const light = popPalette.modes.light;
-  const dark = popPalette.modes.dark;
-  const black = normalizeHex((popPalette.neutrals && popPalette.neutrals.black) || '#111111');
-  const white = normalizeHex((popPalette.neutrals && popPalette.neutrals.white) || '#FFFFFF');
-  const paper = normalizeHex(light.paper);
-
+export function generateCoreTokensCss(colorSet = loadColorSet()) {
   const lines = [
     '@layer tokens, base, layout, components, utilities, overrides;',
     '',
     '@layer tokens {',
-    '  /* Generated from palettes/pop.json. Edit palettes/pop.json to tune colors. */',
+    '  /* Generated from palettes/colors.json. Fixed color set (never changes with theme). */',
     '  :root {',
-    '    /* === Neutral Anchors === */',
-    `    --wk-neutral-black: ${black};`,
-    `    --wk-neutral-white: ${white};`,
-    `    --wk-neutral-paper: ${paper};`,
+    '    /* === Neutral Role Anchors === */',
+    '    --wk-neutral-black: var(--wk-gray-900);',
+    '    --wk-neutral-white: var(--wk-milk);',
+    '    --wk-neutral-paper: var(--wk-ivory);',
     '',
-    '    /* === Core Role Hue Families (7: indigo/pink/green/orange/yellow/red/cyan); full 12 hues live in colors/hues.css === */'
+    '    /* === Color Families (12 x 5 steps + nickname aliases) === */'
   ];
 
-  for (const hue of CORE_ROLE_HUES) {
-    const lh = light.hues[hue];
-    const hex400 = normalizeHex(lh.fill);
-    const hex700 = normalizeHex(lh.ink);
-    lines.push(`    --wk-hue-${hue}-400: ${hex400};`);
-    lines.push(`    --wk-hue-${hue}-700: ${hex700};`);
-    lines.push(`    --wk-hue-${hue}-fill: var(--wk-hue-${hue}-400);`);
-    lines.push(`    --wk-hue-${hue}-on-fill: var(--wk-neutral-black);`);
-    lines.push(`    --wk-hue-${hue}-ink: var(--wk-hue-${hue}-700);`);
-    lines.push('');
+  for (const [family, steps] of Object.entries(colorSet.families)) {
+    for (const [step, entry] of Object.entries(steps)) {
+      lines.push(`    --wk-${family}-${step}: ${normalizeHex(entry.hex)};`);
+      lines.push(`    --wk-${entry.name}: var(--wk-${family}-${step});`);
+    }
+  }
+
+  lines.push('');
+  lines.push('    /* === Extras (nickname only) === */');
+  for (const [name, hex] of Object.entries(colorSet.extras)) {
+    lines.push(`    --wk-${name}: ${normalizeHex(hex)};`);
+  }
+
+  lines.push('');
+  lines.push('    /* === Gray Scale (100-900) === */');
+  for (const [step, hex] of Object.entries(colorSet.gray)) {
+    lines.push(`    --wk-gray-${step}: ${normalizeHex(hex)};`);
   }
 
   lines.push(
-    '    --wk-raw-backdrop: rgba(17, 17, 17, 0.55);',
+    '',
+    '    --wk-raw-backdrop: rgba(23, 26, 29, 0.55);',
     '',
     '    /* === Raw Borders & Radius === */',
     '    --wk-raw-border-width: 2px;',
@@ -434,168 +320,123 @@ export function generateCoreTokensCss(popPalette) {
   return lines.join('\n');
 }
 
-function buildPaletteBaseDecls(palette, includeAnchors, includeTransition) {
+/**
+ * Generates opt-in src/css/colors/utilities.css for all Section A color tokens & aliases.
+ */
+export function generateColorUtilitiesCss(colorSet = loadColorSet()) {
+  const names = [];
+  for (const [family, steps] of Object.entries(colorSet.families)) {
+    for (const [step, entry] of Object.entries(steps)) {
+      names.push(`${family}-${step}`);
+      if (entry.name !== `${family}-${step}`) {
+        names.push(entry.name);
+      }
+    }
+  }
+  for (const name of Object.keys(colorSet.extras)) {
+    names.push(name);
+  }
+  for (const step of Object.keys(colorSet.gray)) {
+    names.push(`gray-${step}`);
+  }
+
+  const lines = [
+    '@layer utilities {',
+    '  /* Opt-in color utilities generated from palettes/colors.json (not included in core bundle). */'
+  ];
+  for (const name of names) {
+    lines.push(`  .wk-bg-${name} { background-color: var(--wk-${name}); }`);
+    lines.push(`  .wk-text-${name} { color: var(--wk-${name}); }`);
+    lines.push(`  .wk-border-${name} { border-color: var(--wk-${name}); }`);
+  }
+  lines.push('}');
+  lines.push('');
+  return lines.join('\n');
+}
+
+function buildThemeBaseDecls(palette, includeTransition) {
   const light = palette.modes.light;
   const dark = palette.modes.dark || null;
   const id = palette.id;
   const isDefault = Boolean(palette.isDefault);
+  const black = normalizeHex((palette.neutrals && palette.neutrals.black) || '#171A1D');
+  const white = normalizeHex((palette.neutrals && palette.neutrals.white) || '#FFFDF7');
   const lightSelector = isDefault ? `:root,\n  [data-wk-palette="${id}"]` : `[data-wk-palette="${id}"]`;
   const lines = [];
 
   lines.push(`  ${lightSelector} {`);
   lines.push(`    --wk-neutral-paper: ${normalizeHex(light.paper)};`);
   lines.push('    --wk-color-bg: var(--wk-role-paper);');
-  lines.push(`    --wk-color-surface: ${normalizeHex(light.surface) === normalizeHex(palette.neutrals?.white || '#FFFFFF') ? 'var(--wk-neutral-white)' : normalizeHex(light.surface)};`);
-  lines.push(`    --wk-color-ink: ${normalizeHex(light.ink) === normalizeHex(palette.neutrals?.black || '#111111') ? 'var(--wk-neutral-black)' : normalizeHex(light.ink)};`);
-  lines.push(`    --wk-color-ink-inverse: ${normalizeHex(light.inkInverse) === normalizeHex(palette.neutrals?.white || '#FFFFFF') ? 'var(--wk-neutral-white)' : normalizeHex(light.inkInverse)};`);
-  lines.push(`    --wk-color-border: ${normalizeHex(light.border) === normalizeHex(palette.neutrals?.black || '#111111') ? 'var(--wk-neutral-black)' : normalizeHex(light.border)};`);
-  lines.push(`    --wk-color-shadow: ${normalizeHex(light.shadow) === normalizeHex(palette.neutrals?.black || '#111111') ? 'var(--wk-neutral-black)' : normalizeHex(light.shadow)};`);
-
+  lines.push(`    --wk-color-surface: ${getNeutralRef(light.surface, palette)};`);
+  lines.push(`    --wk-color-ink: ${getNeutralRef(light.ink, palette)};`);
+  lines.push(`    --wk-color-ink-inverse: ${getNeutralRef(light.inkInverse, palette)};`);
+  lines.push(`    --wk-color-border: ${getNeutralRef(light.border, palette)};`);
+  lines.push(`    --wk-color-shadow: ${getNeutralRef(light.shadow, palette)};`);
   if (light.surfaceSubtle) lines.push(`    --wk-color-surface-subtle: ${light.surfaceSubtle};`);
   if (light.surfaceMuted) lines.push(`    --wk-color-surface-muted: ${light.surfaceMuted};`);
-  if (light.inkMuted) lines.push(`    --wk-color-ink-muted: ${light.inkMuted};`);
+  if (light.inkMuted) lines.push(`    --wk-color-ink-muted: ${normalizeHex(light.inkMuted)};`);
   if (light.backdrop) lines.push(`    --wk-color-backdrop: ${light.backdrop};`);
 
-  for (const hue of HUE_NAMES) {
-    const lh = light.hues[hue];
-    if (!lh) continue;
-    const dh = dark && dark.hues && dark.hues[hue] ? dark.hues[hue] : lh;
-    const hex300 = normalizeHex(dh.ink);
-    const hex400 = normalizeHex(lh.fill);
-    const hex700 = normalizeHex(lh.ink);
-    lines.push(`    --wk-hue-${hue}-300: ${hex300};`);
-    lines.push(`    --wk-hue-${hue}-400: ${hex400};`);
-    lines.push(`    --wk-hue-${hue}-700: ${hex700};`);
-    lines.push(`    --wk-hue-${hue}-fill: var(--wk-hue-${hue}-400);`);
-    lines.push(`    --wk-hue-${hue}-ink: var(--wk-hue-${hue}-700);`);
-  }
-
-  const findMatchingHue = (modeObj, roleObj) => {
-    if (!modeObj || !modeObj.hues || !roleObj) return null;
-    for (const h of HUE_NAMES) {
-      const mh = modeObj.hues[h];
-      if (mh && normalizeHex(mh.fill) === normalizeHex(roleObj.fill) && normalizeHex(mh.ink) === normalizeHex(roleObj.ink)) {
-        return h;
-      }
-    }
-    return null;
-  };
-
-  for (const role of ['success', 'warning', 'danger', 'info']) {
-    const lr = light.roles[role];
+  for (const role of ROLE_NAMES) {
+    const lr = light.roles && light.roles[role];
     if (!lr) continue;
-    const matchHue = findMatchingHue(light, lr);
-    if (matchHue && (!dark || findMatchingHue(dark, dark.roles?.[role]) === matchHue)) {
-      lines.push(`    --wk-role-${role}-fill: var(--wk-hue-${matchHue}-fill);`);
-      lines.push(`    --wk-role-${role}-on-fill: var(--wk-neutral-black);`);
-      lines.push(`    --wk-role-${role}-ink: var(--wk-hue-${matchHue}-ink);`);
-    } else {
-      lines.push(`    --wk-role-${role}-fill: ${normalizeHex(lr.fill)};`);
-      lines.push(`    --wk-role-${role}-on-fill: var(--wk-neutral-black);`);
-      lines.push(`    --wk-role-${role}-ink: ${normalizeHex(lr.ink)};`);
+    const onFillHex = normalizeHex(lr.onFill || black);
+    lines.push(`    --wk-role-${role}-fill: ${normalizeHex(lr.fill)};`);
+    lines.push(`    --wk-role-${role}-on-fill: ${getNeutralRef(onFillHex, palette)};`);
+    lines.push(`    --wk-role-${role}-ink: ${getNeutralRef(lr.ink, palette)};`);
+    const hoverKey = role === 'secondary' ? 'accent' : role;
+    if (onFillHex === white) {
+      lines.push(`    --wk-color-${hoverKey}-hover: color-mix(in srgb, var(--wk-role-${role}-fill) 86%, var(--wk-neutral-black));`);
     }
   }
   lines.push('  }');
   lines.push('');
 
-  for (const role of ['primary', 'secondary']) {
-    const lr = light.roles[role];
-    if (!lr) continue;
-    const whereSel = isDefault
-      ? `:where(:root, [data-wk-palette="${id}"]):not([data-wk-${role}])`
-      : `:where([data-wk-palette="${id}"]):not([data-wk-${role}])`;
-    lines.push(`  ${whereSel} {`);
-    const matchHue = findMatchingHue(light, lr);
-    if (matchHue && (!dark || findMatchingHue(dark, dark.roles?.[role]) === matchHue)) {
-      lines.push(`    --wk-role-${role}-fill: var(--wk-hue-${matchHue}-fill);`);
-      lines.push(`    --wk-role-${role}-on-fill: var(--wk-neutral-black);`);
-      lines.push(`    --wk-role-${role}-ink: var(--wk-hue-${matchHue}-ink);`);
-    } else {
-      lines.push(`    --wk-role-${role}-fill: ${normalizeHex(lr.fill)};`);
-      lines.push(`    --wk-role-${role}-on-fill: var(--wk-neutral-black);`);
-      lines.push(`    --wk-role-${role}-ink: ${normalizeHex(lr.ink)};`);
-    }
-    lines.push('  }');
-    lines.push('');
-  }
-
   if (dark) {
-    const writeDarkBlock = (selectorPrefix, indent, isMediaBlock) => {
+    const writeDarkBlock = (selectorPrefix, indent) => {
       lines.push(`${indent}${selectorPrefix} {`);
       lines.push(`${indent}  --wk-neutral-paper: ${normalizeHex(dark.paper)};`);
-      lines.push(`${indent}  --wk-color-surface: ${normalizeHex(dark.surface)};`);
-      if (dark.surfaceSubtle) lines.push(`${indent}  --wk-color-surface-subtle: ${dark.surfaceSubtle};`);
-      if (dark.surfaceMuted) lines.push(`${indent}  --wk-color-surface-muted: ${dark.surfaceMuted};`);
-      lines.push(`${indent}  --wk-color-ink: ${normalizeHex(dark.ink)};`);
-      if (dark.inkMuted) lines.push(`${indent}  --wk-color-ink-muted: ${dark.inkMuted};`);
-      lines.push(`${indent}  --wk-color-ink-inverse: ${normalizeHex(dark.inkInverse)};`);
-      lines.push(`${indent}  --wk-color-border: ${normalizeHex(dark.border)};`);
-      lines.push(`${indent}  --wk-color-shadow: ${normalizeHex(dark.shadow)};`);
+      lines.push(`${indent}  --wk-color-surface: ${getNeutralRef(dark.surface, palette)};`);
+      if (dark.surfaceSubtle) lines.push(`${indent}  --wk-color-surface-subtle: ${normalizeHex(dark.surfaceSubtle)};`);
+      if (dark.surfaceMuted) lines.push(`${indent}  --wk-color-surface-muted: ${normalizeHex(dark.surfaceMuted)};`);
+      lines.push(`${indent}  --wk-color-ink: ${getNeutralRef(dark.ink, palette)};`);
+      if (dark.inkMuted) lines.push(`${indent}  --wk-color-ink-muted: ${normalizeHex(dark.inkMuted)};`);
+      lines.push(`${indent}  --wk-color-ink-inverse: ${getNeutralRef(dark.inkInverse, palette)};`);
+      lines.push(`${indent}  --wk-color-border: ${getNeutralRef(dark.border, palette)};`);
+      lines.push(`${indent}  --wk-color-shadow: ${getNeutralRef(dark.shadow, palette)};`);
       if (dark.backdrop) lines.push(`${indent}  --wk-color-backdrop: ${dark.backdrop};`);
 
-      for (const hue of HUE_NAMES) {
-        const dh = dark.hues && dark.hues[hue];
-        if (!dh) continue;
-        const lh = light.hues && light.hues[hue];
-        if (lh && normalizeHex(dh.fill) !== normalizeHex(lh.fill)) {
-          lines.push(`${indent}  --wk-hue-${hue}-fill: ${normalizeHex(dh.fill)};`);
-        }
-        lines.push(`${indent}  --wk-hue-${hue}-ink: var(--wk-hue-${hue}-300);`);
-      }
-      for (const role of ['success', 'warning', 'danger', 'info']) {
+      for (const role of ROLE_NAMES) {
         const dr = dark.roles && dark.roles[role];
         if (!dr) continue;
         const lr = light.roles && light.roles[role];
-        const matchHue = lr ? findMatchingHue(light, lr) : null;
-        if (matchHue && findMatchingHue(dark, dr) === matchHue) {
-          continue;
-        }
-        if (lr && normalizeHex(dr.fill) !== normalizeHex(lr.fill)) {
+        const drOnFill = normalizeHex(dr.onFill || black);
+        if (!lr || normalizeHex(dr.fill) !== normalizeHex(lr.fill)) {
           lines.push(`${indent}  --wk-role-${role}-fill: ${normalizeHex(dr.fill)};`);
         }
-        lines.push(`${indent}  --wk-role-${role}-ink: ${normalizeHex(dr.ink)};`);
+        if (!lr || drOnFill !== normalizeHex(lr.onFill || black)) {
+          lines.push(`${indent}  --wk-role-${role}-on-fill: ${getNeutralRef(drOnFill, palette)};`);
+        }
+        lines.push(`${indent}  --wk-role-${role}-ink: ${getNeutralRef(dr.ink, palette)};`);
+        const hoverKey = role === 'secondary' ? 'accent' : role;
+        if (drOnFill === white && (!lr || normalizeHex(lr.onFill || black) !== white)) {
+          lines.push(`${indent}  --wk-color-${hoverKey}-hover: color-mix(in srgb, var(--wk-role-${role}-fill) 86%, var(--wk-neutral-black));`);
+        }
       }
       lines.push(`${indent}}`);
       lines.push('');
-
-      for (const role of ['primary', 'secondary']) {
-        const dr = dark.roles && dark.roles[role];
-        if (!dr) continue;
-        const lr = light.roles && light.roles[role];
-        const matchHue = lr ? findMatchingHue(light, lr) : null;
-        if (matchHue && findMatchingHue(dark, dr) === matchHue) {
-          continue;
-        }
-        let whereSel;
-        if (isMediaBlock) {
-          whereSel = isDefault
-            ? `:where(:root:not([data-wk-palette]), [data-wk-palette="${id}"])[data-wk-mode="system"]:not([data-wk-${role}])`
-            : `:where([data-wk-palette="${id}"])[data-wk-mode="system"]:not([data-wk-${role}])`;
-        } else {
-          whereSel = isDefault
-            ? `:where(:root:not([data-wk-palette]), [data-wk-palette="${id}"])[data-wk-mode="dark"]:not([data-wk-${role}])`
-            : `:where([data-wk-palette="${id}"][data-wk-mode="dark"]):not([data-wk-${role}])`;
-        }
-        lines.push(`${indent}${whereSel} {`);
-        if (lr && normalizeHex(dr.fill) !== normalizeHex(lr.fill)) {
-          lines.push(`${indent}  --wk-role-${role}-fill: ${normalizeHex(dr.fill)};`);
-        }
-        lines.push(`${indent}  --wk-role-${role}-ink: ${normalizeHex(dr.ink)};`);
-        lines.push(`${indent}}`);
-        lines.push('');
-      }
     };
 
     const darkSelector = isDefault
       ? `:root:not([data-wk-palette])[data-wk-mode="dark"],\n  [data-wk-palette="${id}"][data-wk-mode="dark"]`
       : `[data-wk-palette="${id}"][data-wk-mode="dark"]`;
-    writeDarkBlock(darkSelector, '  ', false);
+    writeDarkBlock(darkSelector, '  ');
 
     lines.push('  @media (prefers-color-scheme: dark) {');
     const mediaSelector = isDefault
       ? `:root:not([data-wk-palette])[data-wk-mode="system"],\n    [data-wk-palette="${id}"][data-wk-mode="system"]`
       : `[data-wk-palette="${id}"][data-wk-mode="system"]`;
-    writeDarkBlock(mediaSelector, '    ', true);
+    writeDarkBlock(mediaSelector, '    ');
     lines.push('  }');
   }
 
@@ -619,132 +460,34 @@ function buildPaletteBaseDecls(palette, includeAnchors, includeTransition) {
 }
 
 export function generateThemeCss(palette) {
-  const header = [
+  return [
     '/*',
-    ` * Wakuframe Palette: ${palette.name || palette.id}${palette.isDefault ? ' (Default)' : ''}`,
-    ` * ${palette.description || 'Generated from palette JSON source.'}`,
+    ` * Wakuframe Theme: ${palette.name || palette.id}${palette.isDefault ? ' (Default)' : ''}`,
+    ` * ${palette.description || 'Generated from theme JSON source.'}`,
     ` * Usage: <html data-wk-palette="${palette.id}" data-wk-mode="light|dark|system">`,
-    ' * Generated by scripts/palette.mjs — edit palettes/' + palette.id + '.json instead.',
+    ` * Generated by scripts/palette.mjs — edit palettes/${palette.id}.json instead.`,
     ' */',
     '',
     '@layer overrides {',
-    buildPaletteBaseDecls(palette, true, Boolean(palette.isDefault)),
+    buildThemeBaseDecls(palette, Boolean(palette.isDefault)),
     '}',
     ''
-  ];
-  return header.join('\n');
+  ].join('\n');
 }
 
-/**
- * Generates src/css/colors/hues.css defining all 12 Pop Classic hue families
- * plus data-wk-primary / data-wk-secondary role selectors.
- */
-export function generateHuesCss(popPalette) {
-  const light = popPalette.modes.light;
-  const lines = [
-    '@layer tokens {',
-    '  /* Full 12-hue families generated from palettes/pop.json (optional for core-only builds). */',
-    '  :root {'
-  ];
-
-  for (const hue of HUE_NAMES) {
-    const lh = light.hues[hue];
-    const hex400 = normalizeHex(lh.fill);
-    const hex700 = normalizeHex(lh.ink);
-    lines.push(`    --wk-hue-${hue}-400: ${hex400};`);
-    lines.push(`    --wk-hue-${hue}-700: ${hex700};`);
-    lines.push(`    --wk-hue-${hue}-fill: var(--wk-hue-${hue}-400);`);
-    lines.push(`    --wk-hue-${hue}-on-fill: var(--wk-neutral-black);`);
-    lines.push(`    --wk-hue-${hue}-ink: var(--wk-hue-${hue}-700);`);
-  }
-
-  lines.push('  }');
-  lines.push('}');
-  lines.push('');
-  lines.push('@layer overrides {');
-  for (const hue of HUE_NAMES) {
-    lines.push(`  [data-wk-primary="${hue}"] { --wk-role-primary-fill: var(--wk-hue-${hue}-fill); --wk-role-primary-on-fill: var(--wk-hue-${hue}-on-fill); --wk-role-primary-ink: var(--wk-hue-${hue}-ink); }`);
-  }
-  lines.push('');
-  for (const hue of HUE_NAMES) {
-    lines.push(`  [data-wk-secondary="${hue}"] { --wk-role-secondary-fill: var(--wk-hue-${hue}-fill); --wk-role-secondary-on-fill: var(--wk-hue-${hue}-on-fill); --wk-role-secondary-ink: var(--wk-hue-${hue}-ink); }`);
-  }
-  lines.push('}');
-  lines.push('');
-  return lines.join('\n');
-}
-
-/**
- * Generates src/css/colors/scales.css defining all 11 OKLCH scale steps (50..950)
- * for every shipped palette (used optionally or via full bundle).
- */
-export function generateScalesCss(palettes) {
-  const lines = [
-    '@layer tokens {',
-    '  /* Generated 11-step OKLCH hue scales from palettes/*.json (300=dark ink, 400=fill, 700=light ink). */'
-  ];
-
-  for (const palette of palettes) {
-    const id = palette.id;
-    const selector = palette.isDefault ? `:root,\n  [data-wk-palette="${id}"]` : `[data-wk-palette="${id}"]`;
-    const { scales } = evaluatePaletteContrast(palette);
-
-    lines.push(`  ${selector} {`);
-    for (const hue of HUE_NAMES) {
-      const ramp = scales[hue];
-      if (!ramp) continue;
-      for (const step of SCALE_STEPS) {
-        lines.push(`    --wk-hue-${hue}-${step}: ${ramp[step]};`);
-      }
-    }
-    lines.push('  }');
-    lines.push('');
-  }
-
-  lines.push('}');
-  lines.push('');
-  return lines.join('\n');
-}
-
-/**
- * Generates a complete standalone theme CSS file for a custom palette JSON
- * (including its 11-step scales, hue mappings, role mappings, and dark/system modes).
- */
 export function generateCustomThemeCss(palette) {
-  const id = palette.id;
-  const { scales } = evaluatePaletteContrast(palette);
-  const light = palette.modes.light;
-  const dark = palette.modes.dark || null;
-
-  const scaleLines = [];
-  scaleLines.push(`@layer tokens {`);
-  scaleLines.push(`  [data-wk-palette="${id}"] {`);
-  for (const hue of HUE_NAMES) {
-    const ramp = scales[hue];
-    if (!ramp) continue;
-    for (const step of SCALE_STEPS) {
-      scaleLines.push(`    --wk-hue-${hue}-${step}: ${ramp[step]};`);
-    }
-  }
-  scaleLines.push('  }');
-  scaleLines.push('}');
-  scaleLines.push('');
-
-  const overridesHeader = [
+  return [
     '/*',
-    ` * Wakuframe Custom Palette: ${palette.name || id}`,
+    ` * Wakuframe Custom Theme: ${palette.name || palette.id}`,
     ` * ${palette.description || 'Generated by scripts/palette.mjs'}`,
-    ` * Usage: <html data-wk-palette="${id}" data-wk-mode="light|dark|system">`,
+    ` * Usage: <html data-wk-palette="${palette.id}" data-wk-mode="light|dark|system">`,
     ' */',
     '',
     '@layer tokens, base, layout, components, utilities, overrides;',
     '',
-    scaleLines.join('\n'),
     '@layer overrides {',
-    buildPaletteBaseDecls({ ...palette, isDefault: false }, true, false),
+    buildThemeBaseDecls({ ...palette, isDefault: false }, false),
     '}',
     ''
-  ];
-
-  return overridesHeader.join('\n');
+  ].join('\n');
 }

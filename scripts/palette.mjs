@@ -3,11 +3,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   evaluatePaletteContrast,
+  generateColorUtilitiesCss,
   generateCoreTokensCss,
   generateCustomThemeCss,
-  generateHuesCss,
-  generateScalesCss,
   generateThemeCss,
+  loadColorSet,
   loadPaletteJson,
   loadShippedPalettes
 } from './lib/palette-gen.mjs';
@@ -17,7 +17,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 function printHelp() {
-  console.log(`Wakuframe Palette CLI (artist mode & code generation)
+  console.log(`Wakuframe Theme CLI
 
 Usage:
   node scripts/palette.mjs check <file.json>
@@ -31,8 +31,8 @@ function cmdCheck(fileArg) {
   const palette = loadPaletteJson(absPath);
   const { warnings, rows, surfaceChecks } = evaluatePaletteContrast(palette);
 
-  console.log(`Palette Check: ${palette.name || palette.id} (${palette.id})`);
-  console.log(`  Checked ${surfaceChecks.length} mode(s), ${rows.length} role/hue states.`);
+  console.log(`Theme Check: ${palette.name || palette.id} (${palette.id})`);
+  console.log(`  Checked ${surfaceChecks.length} mode(s), ${rows.length} role states.`);
 
   if (warnings.length === 0) {
     console.log('  PASS: 0 contrast warnings (all pairs meet WCAG AA).');
@@ -42,7 +42,6 @@ function cmdCheck(fileArg) {
       console.log(`    - WARNING ${w}`);
     }
   }
-  // Custom-palette check prints warnings only and never fails with non-zero exit code.
   process.exit(0);
 }
 
@@ -73,16 +72,17 @@ function cmdBuild(fileArg, outArg) {
 }
 
 export function syncShippedPaletteFiles() {
+  const colorSet = loadColorSet();
   const palettes = loadShippedPalettes();
-  const pop = palettes.find((p) => p.id === 'pop');
-  if (!pop) {
-    throw new Error('Missing palettes/pop.json');
-  }
 
-  fs.writeFileSync(path.join(ROOT_DIR, 'src/css/tokens-core.css'), generateCoreTokensCss(pop).replace(/\r\n/g, '\n'), 'utf8');
+  fs.writeFileSync(path.join(ROOT_DIR, 'src/css/tokens-core.css'), generateCoreTokensCss(colorSet).replace(/\r\n/g, '\n'), 'utf8');
   fs.mkdirSync(path.join(ROOT_DIR, 'src/css/colors'), { recursive: true });
-  fs.writeFileSync(path.join(ROOT_DIR, 'src/css/colors/hues.css'), generateHuesCss(pop).replace(/\r\n/g, '\n'), 'utf8');
-  fs.writeFileSync(path.join(ROOT_DIR, 'src/css/colors/scales.css'), generateScalesCss(palettes).replace(/\r\n/g, '\n'), 'utf8');
+  fs.writeFileSync(path.join(ROOT_DIR, 'src/css/colors/utilities.css'), generateColorUtilitiesCss(colorSet).replace(/\r\n/g, '\n'), 'utf8');
+
+  for (const oldFile of ['src/css/colors/hues.css', 'src/css/colors/scales.css']) {
+    const abs = path.join(ROOT_DIR, oldFile);
+    if (fs.existsSync(abs)) fs.unlinkSync(abs);
+  }
 
   for (const palette of palettes) {
     fs.writeFileSync(path.join(ROOT_DIR, 'themes', `${palette.id}.css`), generateThemeCss(palette).replace(/\r\n/g, '\n'), 'utf8');
@@ -122,8 +122,8 @@ function main() {
   }
 
   if (cmd === 'sync-shipped') {
-    const synced = syncShippedPaletteFiles();
-    console.log(`Synced core tokens, 11-step scales, and themes for: ${synced.map((p) => p.id).join(', ')}`);
+    const palettes = syncShippedPaletteFiles();
+    console.log(`Synced ${palettes.length} themes (${palettes.map((p) => p.id).join(', ')}) and fixed color set.`);
     process.exit(0);
   }
 
@@ -132,6 +132,7 @@ function main() {
   process.exit(1);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+const isEntrypoint = process.argv[1] && path.resolve(process.argv[1]) === __filename;
+if (isEntrypoint) {
   main();
 }

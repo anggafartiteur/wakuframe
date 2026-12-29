@@ -11,8 +11,7 @@
     "mode": "enforced",
     "default": 3264,
     "files": {
-      "dist/colors/hues.min.css": 1216,
-      "dist/colors/scales.min.css": 3264
+      "dist/colors/utilities.min.css": 3264
     }
   },
   "componentsCss": {
@@ -46,15 +45,18 @@
   },
   "themesCss": {
     "mode": "enforced",
-    "default": 512,
+    "default": 768,
     "files": {
       "dist/themes/default.min.css": 512,
       "dist/themes/dark.min.css": 512,
       "dist/themes/mint.min.css": 512,
-      "dist/themes/pop.min.css": 1408,
-      "dist/themes/candy.min.css": 1216,
-      "dist/themes/acid.min.css": 1216,
-      "dist/themes/palettes.min.css": 2432
+      "dist/themes/pop.min.css": 768,
+      "dist/themes/candy.min.css": 768,
+      "dist/themes/acid.min.css": 768,
+      "dist/themes/retro.min.css": 768,
+      "dist/themes/forest.min.css": 768,
+      "dist/themes/ocean.min.css": 768,
+      "dist/themes/palettes.min.css": 1536
     }
   },
   "fullBundle": {
@@ -74,7 +76,7 @@
     "feedback.css": [],
     "bottom-nav.css": [],
     "nav-submenu.css": [],
-    "theme-panel.css": ["hues.css"],
+    "theme-panel.css": [],
     "sidebar.js": [],
     "dropdown.js": [],
     "modal.js": [],

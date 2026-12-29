@@ -1,0 +1,48 @@
+{
+  "id": "forest",
+  "name": "Forest Market",
+  "description": "Earthy theme with Vanilla paper, Forest primary (Milk text), and Caramel secondary.",
+  "neutrals": {
+    "black": "#171A1D",
+    "white": "#FFFDF7"
+  },
+  "modes": {
+    "light": {
+      "paper": "#FDF0D0",
+      "surface": "#FFFDF7",
+      "ink": "#171A1D",
+      "inkMuted": "#444B51",
+      "inkInverse": "#FFFDF7",
+      "border": "#171A1D",
+      "shadow": "#171A1D",
+      "roles": {
+        "primary": { "fill": "#00703A", "onFill": "#FFFDF7", "ink": "#00703A" },
+        "secondary": { "fill": "#CD9670", "onFill": "#171A1D", "ink": "#6B4226" },
+        "success": { "fill": "#6BBD2B", "onFill": "#171A1D", "ink": "#171A1D" },
+        "warning": { "fill": "#ED7B12", "onFill": "#171A1D", "ink": "#B94700" },
+        "danger": { "fill": "#FF5A5F", "onFill": "#171A1D", "ink": "#B61E35" },
+        "info": { "fill": "#00BEB6", "onFill": "#171A1D", "ink": "#00736E" }
+      }
+    },
+    "dark": {
+      "paper": "#171A1D",
+      "surface": "#2D3136",
+      "surfaceSubtle": "#444B51",
+      "surfaceMuted": "#5D666E",
+      "ink": "#F0F2F3",
+      "inkMuted": "#C6CBCF",
+      "inkInverse": "#171A1D",
+      "border": "#F0F2F3",
+      "shadow": "#909AA2",
+      "backdrop": "rgba(23, 26, 29, 0.72)",
+      "roles": {
+        "primary": { "fill": "#00703A", "onFill": "#FFFDF7", "ink": "#00B15A" },
+        "secondary": { "fill": "#CD9670", "onFill": "#171A1D", "ink": "#CD9670" },
+        "success": { "fill": "#6BBD2B", "onFill": "#171A1D", "ink": "#6BBD2B" },
+        "warning": { "fill": "#ED7B12", "onFill": "#171A1D", "ink": "#FF6800" },
+        "danger": { "fill": "#FF5A5F", "onFill": "#171A1D", "ink": "#FF6B6B" },
+        "info": { "fill": "#00BEB6", "onFill": "#171A1D", "ink": "#00BEB6" }
+      }
+    }
+  }
+}

@@ -1,20 +1,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contrastRatio, hexToRgb, mixSrgbHex, relativeLuminance } from './palette-gen.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '../..');
 
+export { hexToRgb, relativeLuminance, contrastRatio };
+
 export const PALETTES = [
   { id: 'pop', name: 'Pop Classic', file: 'themes/pop.css' },
   { id: 'candy', name: 'Candy Pastel', file: 'themes/candy.css' },
-  { id: 'acid', name: 'Acid Mono', file: 'themes/acid.css' }
-];
-
-export const HUES = [
-  'blue', 'azure', 'indigo', 'purple', 'pink', 'red',
-  'orange', 'yellow', 'lime', 'green', 'teal', 'cyan'
+  { id: 'acid', name: 'Acid Mono', file: 'themes/acid.css' },
+  { id: 'retro', name: 'Retro Diner', file: 'themes/retro.css' },
+  { id: 'forest', name: 'Forest Market', file: 'themes/forest.css' },
+  { id: 'ocean', name: 'Ocean Club', file: 'themes/ocean.css' }
 ];
 
 export const COLOR_ROLES = ['primary', 'secondary', 'success', 'warning', 'danger', 'info'];
@@ -26,34 +27,7 @@ function readCss(relPath) {
     .replace(/\/\*[\s\S]*?\*\//g, '');
 }
 
-export function hexToRgb(hex) {
-  let clean = hex.replace('#', '').trim();
-  if (clean.length === 3) {
-    clean = clean.split('').map((c) => c + c).join('');
-  }
-  const num = parseInt(clean, 16);
-  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
-}
-
-export function relativeLuminance([r, g, b]) {
-  const srgb = [r, g, b].map((v) => {
-    const c = v / 255;
-    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-  });
-  return 0.2126 * srgb[0] + 0.7152 * srgb[1] + 0.0722 * srgb[2];
-}
-
-export function contrastRatio(hexA, hexB) {
-  const lumA = relativeLuminance(hexToRgb(hexA));
-  const lumB = relativeLuminance(hexToRgb(hexB));
-  const lighter = Math.max(lumA, lumB);
-  const darker = Math.min(lumA, lumB);
-  return (lighter + 0.05) / (darker + 0.05);
-}
-
 function parseTopLevelBlocks(css) {
-  // Strip outer @layer ... { ... } wrapper(s) to examine individual selector & @media blocks cleanly
-  let normalized = css.replace(/@layer\s+[^{]+\{/g, (m) => '');
   const blocks = [];
   let depth = 0;
   let selectorStart = 0;
@@ -75,7 +49,6 @@ function parseTopLevelBlocks(css) {
       depth++;
     } else if (ch === '}') {
       if (depth === 0) {
-        // Closing brace of an @layer block we skipped
         selectorStart = i + 1;
         continue;
       }
@@ -100,31 +73,35 @@ function extractDecls(body) {
   return map;
 }
 
-function resolveVar(name, decls, depth = 0) {
-  if (!name || depth > 12) return null;
-  const val = decls.get(name);
-  if (!val) return null;
-  if (/^#[0-9a-fA-F]{3,6}$/.test(val)) return val.toUpperCase();
-  const varMatch = val.match(/^var\(\s*(--wk-[a-z0-9-]+)\s*\)$/);
+function resolveColor(val, decls, depth = 0) {
+  if (!val || depth > 14) return null;
+  const trimmed = val.trim();
+  if (/^#[0-9a-fA-F]{3,6}$/.test(trimmed)) return trimmed.toUpperCase();
+  const varMatch = trimmed.match(/^var\(\s*(--wk-[a-z0-9-]+)\s*\)$/);
   if (varMatch) {
-    return resolveVar(varMatch[1], decls, depth + 1);
+    return resolveColor(decls.get(varMatch[1]), decls, depth + 1);
+  }
+  const mixMatch = trimmed.match(/^color-mix\(\s*in\s+srgb\s*,\s*(var\(--wk-[a-z0-9-]+\)|#[0-9a-fA-F]{3,6})\s+([0-9.]+)%\s*,\s*(var\(--wk-[a-z0-9-]+\)|#[0-9a-fA-F]{3,6})\s*\)$/i);
+  if (mixMatch) {
+    const a = resolveColor(mixMatch[1], decls, depth + 1);
+    const b = resolveColor(mixMatch[3], decls, depth + 1);
+    if (a && b) return mixSrgbHex(a, parseFloat(mixMatch[2]), b);
   }
   return null;
 }
 
+function resolveVar(name, decls) {
+  return resolveColor(decls.get(name), decls);
+}
+
 export function buildColorMatrix() {
   const coreCss = readCss('src/css/tokens-core.css');
-  const huesCss = fs.existsSync(path.join(ROOT_DIR, 'src/css/colors/hues.css'))
-    ? readCss('src/css/colors/hues.css')
-    : '';
   const semanticCss = readCss('src/css/tokens-semantic.css');
   const baseDecls = new Map([
     ...extractDecls(coreCss),
-    ...extractDecls(huesCss),
     ...extractDecls(semanticCss)
   ]);
 
-  const rows = [];
   const roleRows = [];
   const surfaceChecks = [];
   const failures = [];
@@ -136,7 +113,6 @@ export function buildColorMatrix() {
     const lightDecls = new Map(baseDecls);
     const darkDecls = new Map(baseDecls);
 
-    // Light blocks: top-level selectors without [data-wk-mode="dark"] and outside @media (prefers-color-scheme: dark)
     for (const block of blocks) {
       if (block.selector.startsWith('@media')) continue;
       if (block.selector.includes('[data-wk-mode="dark"]')) continue;
@@ -146,7 +122,6 @@ export function buildColorMatrix() {
       }
     }
 
-    // Explicit dark blocks
     for (const block of blocks) {
       if (block.selector.includes('[data-wk-mode="dark"]')) {
         for (const [k, v] of extractDecls(block.body)) {
@@ -158,18 +133,29 @@ export function buildColorMatrix() {
     for (const [modeName, decls] of [['light', lightDecls], ['dark', darkDecls]]) {
       const paper = resolveVar('--wk-neutral-paper', decls);
       const surface = resolveVar('--wk-color-surface', decls);
+      const surfaceSubtle = resolveVar('--wk-color-surface-subtle', decls);
+      const surfaceMuted = resolveVar('--wk-color-surface-muted', decls);
       const textInk = resolveVar('--wk-color-ink', decls);
+      const inkMuted = resolveVar('--wk-color-ink-muted', decls);
+      const inkInverse = resolveVar('--wk-color-ink-inverse', decls);
       const border = resolveVar('--wk-color-border', decls);
       const shadow = resolveVar('--wk-color-shadow', decls);
 
-      if (!paper || !surface || !textInk || !border || !shadow) {
+      if (!paper || !surface || !surfaceSubtle || !surfaceMuted || !textInk || !inkMuted || !inkInverse || !border || !shadow) {
         failures.push(`${palette.id}/${modeName}: missing neutral/surface/border/shadow hex token`);
         continue;
       }
 
       const textOnPaper = contrastRatio(textInk, paper);
       const textOnSurface = contrastRatio(textInk, surface);
+      const textOnSubtle = contrastRatio(textInk, surfaceSubtle);
+      const textOnMuted = contrastRatio(textInk, surfaceMuted);
+      const mutedOnPaper = contrastRatio(inkMuted, paper);
+      const mutedOnSurface = contrastRatio(inkMuted, surface);
+      const mutedOnSubtle = contrastRatio(inkMuted, surfaceSubtle);
+      const inverseOnInk = contrastRatio(inkInverse, textInk);
       const borderOnPaper = contrastRatio(border, paper);
+      const borderOnSurface = contrastRatio(border, surface);
       const shadowOnPaper = contrastRatio(shadow, paper);
       const shadowOnSurface = contrastRatio(shadow, surface);
 
@@ -179,85 +165,64 @@ export function buildColorMatrix() {
         mode: modeName,
         paper,
         surface,
+        surfaceSubtle,
+        surfaceMuted,
         textInk,
+        inkMuted,
+        inkInverse,
         border,
         shadow,
         textOnPaper,
         textOnSurface,
+        textOnSubtle,
+        textOnMuted,
+        mutedOnPaper,
+        mutedOnSurface,
+        mutedOnSubtle,
+        inverseOnInk,
         borderOnPaper,
+        borderOnSurface,
         shadowOnPaper,
         shadowOnSurface
       });
 
       if (textOnPaper < 4.5) failures.push(`${palette.id}/${modeName}: text ${textInk} vs paper ${paper} = ${textOnPaper.toFixed(2)}:1 < 4.5:1`);
       if (textOnSurface < 4.5) failures.push(`${palette.id}/${modeName}: text ${textInk} vs surface ${surface} = ${textOnSurface.toFixed(2)}:1 < 4.5:1`);
+      if (textOnSubtle < 4.5) failures.push(`${palette.id}/${modeName}: text ${textInk} vs subtle ${surfaceSubtle} = ${textOnSubtle.toFixed(2)}:1 < 4.5:1`);
+      if (textOnMuted < 4.5) failures.push(`${palette.id}/${modeName}: text ${textInk} vs muted ${surfaceMuted} = ${textOnMuted.toFixed(2)}:1 < 4.5:1`);
+      if (mutedOnPaper < 4.5) failures.push(`${palette.id}/${modeName}: ink-muted ${inkMuted} vs paper ${paper} = ${mutedOnPaper.toFixed(2)}:1 < 4.5:1`);
+      if (mutedOnSurface < 4.5) failures.push(`${palette.id}/${modeName}: ink-muted ${inkMuted} vs surface ${surface} = ${mutedOnSurface.toFixed(2)}:1 < 4.5:1`);
+      if (mutedOnSubtle < 4.5) failures.push(`${palette.id}/${modeName}: ink-muted ${inkMuted} vs subtle ${surfaceSubtle} = ${mutedOnSubtle.toFixed(2)}:1 < 4.5:1`);
+      if (inverseOnInk < 4.5) failures.push(`${palette.id}/${modeName}: ink-inverse ${inkInverse} vs ink ${textInk} = ${inverseOnInk.toFixed(2)}:1 < 4.5:1`);
       if (borderOnPaper < 3.0) failures.push(`${palette.id}/${modeName}: border ${border} vs paper ${paper} = ${borderOnPaper.toFixed(2)}:1 < 3.0:1`);
+      if (borderOnSurface < 3.0) failures.push(`${palette.id}/${modeName}: border ${border} vs surface ${surface} = ${borderOnSurface.toFixed(2)}:1 < 3.0:1`);
       if (shadowOnPaper < 3.0) failures.push(`${palette.id}/${modeName}: shadow ${shadow} vs paper ${paper} = ${shadowOnPaper.toFixed(2)}:1 < 3.0:1`);
       if (shadowOnSurface < 3.0) failures.push(`${palette.id}/${modeName}: shadow ${shadow} vs surface ${surface} = ${shadowOnSurface.toFixed(2)}:1 < 3.0:1`);
-
-      for (const hue of HUES) {
-        const fill = resolveVar(`--wk-hue-${hue}-fill`, decls);
-        const onFill = resolveVar(`--wk-hue-${hue}-on-fill`, decls);
-        const ink = resolveVar(`--wk-hue-${hue}-ink`, decls);
-
-        if (!fill || !onFill || !ink) {
-          failures.push(`${palette.id}/${modeName}/${hue}: missing hue token`);
-          continue;
-        }
-
-        const onFillContrast = contrastRatio(onFill, fill);
-        const inkOnPaperContrast = contrastRatio(ink, paper);
-        const inkOnSurfaceContrast = contrastRatio(ink, surface);
-
-        if (onFillContrast < 4.5) {
-          failures.push(`${palette.id}/${modeName}/${hue}: on-fill ${onFill} vs fill ${fill} = ${onFillContrast.toFixed(2)}:1 < 4.5:1`);
-        }
-        if (inkOnPaperContrast < 4.5) {
-          failures.push(`${palette.id}/${modeName}/${hue}: ink ${ink} vs paper ${paper} = ${inkOnPaperContrast.toFixed(2)}:1 < 4.5:1`);
-        }
-        if (inkOnSurfaceContrast < 4.5) {
-          failures.push(`${palette.id}/${modeName}/${hue}: ink ${ink} vs surface ${surface} = ${inkOnSurfaceContrast.toFixed(2)}:1 < 4.5:1`);
-        }
-
-        rows.push({
-          palette: palette.id,
-          paletteName: palette.name,
-          mode: modeName,
-          hue,
-          fill,
-          onFill,
-          ink,
-          paper,
-          surface,
-          onFillContrast,
-          inkOnPaperContrast,
-          inkOnSurfaceContrast
-        });
-      }
 
       for (const role of COLOR_ROLES) {
         const fill = resolveVar(`--wk-role-${role}-fill`, decls);
         const onFill = resolveVar(`--wk-role-${role}-on-fill`, decls);
         const ink = resolveVar(`--wk-role-${role}-ink`, decls);
+        const key = role === 'secondary' ? 'accent' : role;
+        const hoverBg = resolveVar(`--wk-color-${key}-hover`, decls);
+        const softBg = resolveVar(`--wk-color-${key}-soft`, decls);
 
-        if (!fill || !onFill || !ink) {
-          failures.push(`${palette.id}/${modeName}/role:${role}: missing role token`);
+        if (!fill || !onFill || !ink || !hoverBg || !softBg) {
+          failures.push(`${palette.id}/${modeName}/role:${role}: missing role/hover/soft color token`);
           continue;
         }
 
         const onFillContrast = contrastRatio(onFill, fill);
+        const onFillHoverContrast = contrastRatio(onFill, hoverBg);
         const inkOnPaperContrast = contrastRatio(ink, paper);
         const inkOnSurfaceContrast = contrastRatio(ink, surface);
+        const textOnSoftContrast = contrastRatio(textInk, softBg);
 
-        if (onFillContrast < 4.5) {
-          failures.push(`${palette.id}/${modeName}/role:${role}: on-fill ${onFill} vs fill ${fill} = ${onFillContrast.toFixed(2)}:1 < 4.5:1`);
-        }
-        if (inkOnPaperContrast < 4.5) {
-          failures.push(`${palette.id}/${modeName}/role:${role}: ink ${ink} vs paper ${paper} = ${inkOnPaperContrast.toFixed(2)}:1 < 4.5:1`);
-        }
-        if (inkOnSurfaceContrast < 4.5) {
-          failures.push(`${palette.id}/${modeName}/role:${role}: ink ${ink} vs surface ${surface} = ${inkOnSurfaceContrast.toFixed(2)}:1 < 4.5:1`);
-        }
+        if (onFillContrast < 4.5) failures.push(`${palette.id}/${modeName}/role:${role}: on-fill ${onFill} vs fill ${fill} = ${onFillContrast.toFixed(2)}:1 < 4.5:1`);
+        if (onFillHoverContrast < 4.5) failures.push(`${palette.id}/${modeName}/role:${role}: on-fill ${onFill} vs hover ${hoverBg} = ${onFillHoverContrast.toFixed(2)}:1 < 4.5:1`);
+        if (inkOnPaperContrast < 4.5) failures.push(`${palette.id}/${modeName}/role:${role}: ink ${ink} vs paper ${paper} = ${inkOnPaperContrast.toFixed(2)}:1 < 4.5:1`);
+        if (inkOnSurfaceContrast < 4.5) failures.push(`${palette.id}/${modeName}/role:${role}: ink ${ink} vs surface ${surface} = ${inkOnSurfaceContrast.toFixed(2)}:1 < 4.5:1`);
+        if (textOnSoftContrast < 4.5) failures.push(`${palette.id}/${modeName}/role:${role}: text ${textInk} vs soft ${softBg} = ${textOnSoftContrast.toFixed(2)}:1 < 4.5:1`);
 
         roleRows.push({
           palette: palette.id,
@@ -267,36 +232,19 @@ export function buildColorMatrix() {
           fill,
           onFill,
           ink,
+          hoverBg,
+          softBg,
           paper,
+          surface,
           onFillContrast,
+          onFillHoverContrast,
           inkOnPaperContrast,
-          inkOnSurfaceContrast
+          inkOnSurfaceContrast,
+          textOnSoftContrast
         });
       }
     }
   }
 
-  return {
-    rows,
-    roleRows,
-    surfaceChecks,
-    failures,
-    ok: failures.length === 0
-  };
-}
-
-if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
-  const result = buildColorMatrix();
-  console.log(`Checked ${result.rows.length} hue states (3 palettes x 2 modes x 12 hues), ${result.roleRows.length} role states, and ${result.surfaceChecks.length} surface/border/shadow sets.`);
-  if (!result.ok) {
-    console.error('Contrast matrix failures:');
-    for (const f of result.failures) {
-      console.error(`  - ${f}`);
-    }
-    process.exit(1);
-  }
-  const minOnFill = Math.min(...result.rows.map((r) => r.onFillContrast));
-  const minInk = Math.min(...result.rows.map((r) => Math.min(r.inkOnPaperContrast, r.inkOnSurfaceContrast)));
-  const minShadow = Math.min(...result.surfaceChecks.map((s) => Math.min(s.shadowOnPaper, s.shadowOnSurface)));
-  console.log(`PASS: min on-fill = ${minOnFill.toFixed(2)}:1, min ink = ${minInk.toFixed(2)}:1, min shadow = ${minShadow.toFixed(2)}:1`);
+  return { ok: failures.length === 0, failures, roleRows, surfaceChecks };
 }

@@ -1,57 +1,157 @@
 @layer tokens, base, layout, components, utilities, overrides;
 
 @layer tokens {
-  /* Generated from palettes/pop.json. Edit palettes/pop.json to tune colors. */
+  /* Generated from palettes/colors.json. Fixed color set (never changes with theme). */
   :root {
-    /* === Neutral Anchors === */
-    --wk-neutral-black: #111111;
-    --wk-neutral-white: #FFFFFF;
-    --wk-neutral-paper: #FFFBF0;
+    /* === Neutral Role Anchors === */
+    --wk-neutral-black: var(--wk-gray-900);
+    --wk-neutral-white: var(--wk-milk);
+    --wk-neutral-paper: var(--wk-ivory);
 
-    /* === Core Role Hue Families (7: indigo/pink/green/orange/yellow/red/cyan); full 12 hues live in colors/hues.css === */
-    --wk-hue-indigo-400: #8B6CFF;
-    --wk-hue-indigo-700: #6F56CC;
-    --wk-hue-indigo-fill: var(--wk-hue-indigo-400);
-    --wk-hue-indigo-on-fill: var(--wk-neutral-black);
-    --wk-hue-indigo-ink: var(--wk-hue-indigo-700);
+    /* === Color Families (12 x 5 steps + nickname aliases) === */
+    --wk-blue-100: #8FD3FF;
+    --wk-sky: var(--wk-blue-100);
+    --wk-blue-200: #55B8FF;
+    --wk-breeze: var(--wk-blue-200);
+    --wk-blue-300: #5B8DFF;
+    --wk-cornflower: var(--wk-blue-300);
+    --wk-blue-400: #0087FE;
+    --wk-blue: var(--wk-blue-400);
+    --wk-blue-500: #004E97;
+    --wk-navy: var(--wk-blue-500);
+    --wk-purple-100: #CFB8FB;
+    --wk-lavender: var(--wk-purple-100);
+    --wk-purple-200: #E1B1EC;
+    --wk-lilac: var(--wk-purple-200);
+    --wk-purple-300: #C27CFF;
+    --wk-orchid: var(--wk-purple-300);
+    --wk-purple-400: #8B6CFF;
+    --wk-periwinkle: var(--wk-purple-400);
+    --wk-purple-500: #AE29C9;
+    --wk-purple: var(--wk-purple-500);
+    --wk-pink-100: #FFD0DA;
+    --wk-petal: var(--wk-pink-100);
+    --wk-pink-200: #FCB3C4;
+    --wk-blush: var(--wk-pink-200);
+    --wk-pink-300: #FF7EB6;
+    --wk-bubblegum: var(--wk-pink-300);
+    --wk-pink-400: #FF7E9D;
+    --wk-rose: var(--wk-pink-400);
+    --wk-pink-500: #ED618C;
+    --wk-pink: var(--wk-pink-500);
+    --wk-red-100: #FFB4B3;
+    --wk-salmon: var(--wk-red-100);
+    --wk-red-200: #FF5A5F;
+    --wk-coral: var(--wk-red-200);
+    --wk-red-300: #E8433F;
+    --wk-tomato: var(--wk-red-300);
+    --wk-red-400: #B61E35;
+    --wk-red: var(--wk-red-400);
+    --wk-red-500: #7F1525;
+    --wk-maroon: var(--wk-red-500);
+    --wk-orange-100: #FFC8A2;
+    --wk-peach: var(--wk-orange-100);
+    --wk-orange-200: #FF9F43;
+    --wk-tangerine: var(--wk-orange-200);
+    --wk-orange-300: #ED7B12;
+    --wk-amber: var(--wk-orange-300);
+    --wk-orange-400: #FF6800;
+    --wk-orange: var(--wk-orange-400);
+    --wk-orange-500: #B94700;
+    --wk-rust: var(--wk-orange-500);
+    --wk-yellow-100: #FFECA4;
+    --wk-butter: var(--wk-yellow-100);
+    --wk-yellow-200: #FFE45E;
+    --wk-lemon: var(--wk-yellow-200);
+    --wk-yellow-300: #FFD93D;
+    --wk-sunflower: var(--wk-yellow-300);
+    --wk-yellow-400: #FFC900;
+    --wk-yellow: var(--wk-yellow-400);
+    --wk-yellow-500: #E0A800;
+    --wk-mustard: var(--wk-yellow-500);
+    --wk-lime-100: #E2F7A9;
+    --wk-zest: var(--wk-lime-100);
+    --wk-lime-200: #C5EF53;
+    --wk-citron: var(--wk-lime-200);
+    --wk-lime-300: #B8F23A;
+    --wk-kiwi: var(--wk-lime-300);
+    --wk-lime-400: #6BBD2B;
+    --wk-lime: var(--wk-lime-400);
+    --wk-lime-500: #5C7F1E;
+    --wk-olive: var(--wk-lime-500);
+    --wk-green-100: #7DF0AE;
+    --wk-seafoam: var(--wk-green-100);
+    --wk-green-200: #9CE2BC;
+    --wk-mint: var(--wk-green-200);
+    --wk-green-300: #3DDC84;
+    --wk-emerald: var(--wk-green-300);
+    --wk-green-400: #00B15A;
+    --wk-green: var(--wk-green-400);
+    --wk-green-500: #00703A;
+    --wk-forest: var(--wk-green-500);
+    --wk-teal-100: #BFF3EE;
+    --wk-seaglass: var(--wk-teal-100);
+    --wk-teal-200: #8DE8E1;
+    --wk-aqua: var(--wk-teal-200);
+    --wk-teal-300: #2EDFC0;
+    --wk-turquoise: var(--wk-teal-300);
+    --wk-teal-400: #00BEB6;
+    --wk-teal: var(--wk-teal-400);
+    --wk-teal-500: #00736E;
+    --wk-pine: var(--wk-teal-500);
+    --wk-cyan-100: #C9F2FF;
+    --wk-frost: var(--wk-cyan-100);
+    --wk-cyan-200: #92E4FE;
+    --wk-ice: var(--wk-cyan-200);
+    --wk-cyan-300: #4CD9F0;
+    --wk-lagoon: var(--wk-cyan-300);
+    --wk-cyan-400: #00B4F8;
+    --wk-cyan: var(--wk-cyan-400);
+    --wk-cyan-500: #00759F;
+    --wk-ocean: var(--wk-cyan-500);
+    --wk-brown-100: #E4C3AE;
+    --wk-latte: var(--wk-brown-100);
+    --wk-brown-200: #D9AE84;
+    --wk-tan: var(--wk-brown-200);
+    --wk-brown-300: #CD9670;
+    --wk-caramel: var(--wk-brown-300);
+    --wk-brown-400: #B66A32;
+    --wk-brown: var(--wk-brown-400);
+    --wk-brown-500: #6B4226;
+    --wk-coffee: var(--wk-brown-500);
+    --wk-paper-100: #FFFDF7;
+    --wk-milk: var(--wk-paper-100);
+    --wk-paper-200: #FFFBF0;
+    --wk-ivory: var(--wk-paper-200);
+    --wk-paper-300: #FFF4E0;
+    --wk-cream: var(--wk-paper-300);
+    --wk-paper-400: #FDF0D0;
+    --wk-vanilla: var(--wk-paper-400);
+    --wk-paper-500: #F5E6CA;
+    --wk-oat: var(--wk-paper-500);
 
-    --wk-hue-pink-400: #FF7EB6;
-    --wk-hue-pink-700: #A35174;
-    --wk-hue-pink-fill: var(--wk-hue-pink-400);
-    --wk-hue-pink-on-fill: var(--wk-neutral-black);
-    --wk-hue-pink-ink: var(--wk-hue-pink-700);
+    /* === Extras (nickname only) === */
+    --wk-mist: #B9D8EC;
+    --wk-denim: #65A6D0;
+    --wk-wisteria: #C3B2F9;
+    --wk-violet: #8E3DE8;
+    --wk-iris: #7B53F2;
+    --wk-watermelon: #FF6B6B;
+    --wk-apricot: #F8C48E;
+    --wk-pistachio: #B6E0A0;
 
-    --wk-hue-green-400: #3DDC84;
-    --wk-hue-green-700: #227B4A;
-    --wk-hue-green-fill: var(--wk-hue-green-400);
-    --wk-hue-green-on-fill: var(--wk-neutral-black);
-    --wk-hue-green-ink: var(--wk-hue-green-700);
+    /* === Gray Scale (100-900) === */
+    --wk-gray-100: #F0F2F3;
+    --wk-gray-200: #C6CBCF;
+    --wk-gray-300: #ABB2B8;
+    --wk-gray-400: #909AA2;
+    --wk-gray-500: #77828C;
+    --wk-gray-600: #5D666E;
+    --wk-gray-700: #444B51;
+    --wk-gray-800: #2D3136;
+    --wk-gray-900: #171A1D;
 
-    --wk-hue-orange-400: #FF9F43;
-    --wk-hue-orange-700: #A14F00;
-    --wk-hue-orange-fill: var(--wk-hue-orange-400);
-    --wk-hue-orange-on-fill: var(--wk-neutral-black);
-    --wk-hue-orange-ink: var(--wk-hue-orange-700);
-
-    --wk-hue-yellow-400: #FFD93D;
-    --wk-hue-yellow-700: #855C00;
-    --wk-hue-yellow-fill: var(--wk-hue-yellow-400);
-    --wk-hue-yellow-on-fill: var(--wk-neutral-black);
-    --wk-hue-yellow-ink: var(--wk-hue-yellow-700);
-
-    --wk-hue-red-400: #FF5A5F;
-    --wk-hue-red-700: #BD4346;
-    --wk-hue-red-fill: var(--wk-hue-red-400);
-    --wk-hue-red-on-fill: var(--wk-neutral-black);
-    --wk-hue-red-ink: var(--wk-hue-red-700);
-
-    --wk-hue-cyan-400: #4CD9F0;
-    --wk-hue-cyan-700: #297582;
-    --wk-hue-cyan-fill: var(--wk-hue-cyan-400);
-    --wk-hue-cyan-on-fill: var(--wk-neutral-black);
-    --wk-hue-cyan-ink: var(--wk-hue-cyan-700);
-
-    --wk-raw-backdrop: rgba(17, 17, 17, 0.55);
+    --wk-raw-backdrop: rgba(23, 26, 29, 0.55);
 
     /* === Raw Borders & Radius === */
     --wk-raw-border-width: 2px;
