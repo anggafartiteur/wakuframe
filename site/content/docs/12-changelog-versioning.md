@@ -1,6 +1,6 @@
 ---
 title: Changelog & Versioning
-description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.0 releases.
+description: Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.1 releases.
 group: Reference
 order: 12
 slug: changelog-versioning
@@ -10,11 +10,17 @@ slug: changelog-versioning
 
 Wakuframe follows Semantic Versioning (`0.MINOR.PATCH` while pre-1.0) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) formatting in [CHANGELOG.md]({{root}}CHANGELOG.md).
 
-- **Pre-1.0 status (`v0.7.0`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
+- **Pre-1.0 status (`v0.7.1`):** Wakuframe has not yet reached `v1.0.0`. Additive features bump `MINOR`, fixes bump `PATCH`, and breaking adjustments may still occur prior to `1.0.0`.
 - **API stability surface:** Within a `0.x` minor series (and across `1.x+` major releases), public `.wk-*` class names, semantic `--wk-*` tokens, `data-wk-*` attribute hooks, `window.Wakuframe` methods, and `wk:*` custom event names are treated as public API and will not be changed without a deprecation notice in `CHANGELOG.md`.
-- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.7.0`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
+- **Single-source version sync:** `wakuframe.config.json` and `package.json` share the authoritative version string (`0.7.1`), compiled into `src/js/config.js` and `dist/` on every `node scripts/build.mjs` run.
 
 ## Release Summary
+
+### `v0.7.1` (2026-12-29)
+
+- **Fixed Color Set & 6 Themes:** Replaced old palette-relative hues with a fixed color set (`palettes/colors.json`: 12 families × 5 steps + nickname aliases, 8 extras, 9 grays) and 6 dual-mode themes (`pop`, `candy`, `acid`, `retro`, `forest`, `ocean`), plus opt-in `dist/colors/utilities.min.css`.
+- **Contrast Fixes & Expanded Matrix:** Fixed dropdown focus ring contrast in dark mode, switched valid/invalid borders to role ink, honored per-role `onFill` (`Milk` on `retro` `danger` and `forest` `primary`), and enforced `border` on `surface`, `ink-muted`, `ink-inverse`, `hover`, and `soft` across all 6 themes × 2 modes.
+- **Breaking Changes:** Removed `azure`, `indigo`, old `--wk-hue-*` tokens, 11-step OKLCH scales, and the `primary`/`secondary` pickers (`data-wk-primary`/`data-wk-secondary`, `Wakuframe.theme.HUES`, `ThemeHue`). Old stored `primary`/`secondary` prefs are ignored safely.
 
 ### `v0.7.0` (2026-12-26)
 

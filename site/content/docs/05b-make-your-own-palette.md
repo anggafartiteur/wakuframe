@@ -1,6 +1,6 @@
 ---
-title: Make Your Own Palette
-description: Author a custom JSON palette, run contrast warning checks with scripts/palette.mjs, generate a theme CSS file, and activate it with data-wk-palette.
+title: Make Your Own Theme
+description: Author a custom theme JSON, check contrast warnings with scripts/palette.mjs, generate a theme CSS file, and activate it with data-wk-palette.
 group: Foundations
 order: 5.75
 slug: make-your-own-palette
@@ -8,80 +8,82 @@ slug: make-your-own-palette
 
 ## Overview
 
-Every shipped Wakuframe palette lives in a single JSON file (`palettes/pop.json`, `palettes/candy.json`, `palettes/acid.json`). Changing a `fill` or hand-tuning an `ink` takes editing one hex value in JSON and rebuilding.
+Every shipped Wakuframe theme lives in a single JSON file (`palettes/{pop,candy,acid,retro,forest,ocean}.json`). The fixed color set lives in `palettes/colors.json` and never changes with the theme.
 
-You can use the same CLI (`scripts/palette.mjs`) to create your own palette, preview WCAG AA contrast warnings without blocking your workflow, and compile a standalone `@layer overrides` stylesheet containing all `11`-step OKLCH hue scales, roles, light/dark modes, and OS `prefers-color-scheme: dark` fallbacks.
+You can use `scripts/palette.mjs` to author your own theme JSON, inspect WCAG AA contrast warnings without blocking your workflow, and compile a standalone `@layer overrides` stylesheet containing light/dark role mappings (`onFill` is honored per role) and OS `prefers-color-scheme: dark` fallbacks.
 
-## Palette JSON Format
+## Theme JSON Format
 
-Start by copying `palettes/example-custom.json` (`sunset`) and adjusting the neutral surfaces, `12` hues, and `6` default semantic roles:
+Start by copying `palettes/example-custom.json` (`sunset`) and setting the neutral surfaces and `6` semantic roles (`primary`, `secondary`, `success`, `warning`, `danger`, `info`):
 
 ```json
 {
   "id": "sunset",
   "name": "Warm Sunset (Example)",
-  "description": "Custom palette with warm sand surfaces.",
+  "description": "Example custom theme using the v0.7.1 format.",
   "neutrals": {
-    "black": "#111111",
-    "white": "#FFFFFF"
+    "black": "#171A1D",
+    "white": "#FFFDF7"
   },
   "modes": {
     "light": {
-      "paper": "#FFF6EC",
-      "surface": "#FFFFFF",
-      "ink": "#111111",
-      "inkInverse": "#FFFFFF",
-      "border": "#111111",
-      "shadow": "#111111",
-      "hues": {
-        "blue": { "fill": "#6CA6FF", "onFill": "#111111", "ink": "#2E5BA3" },
-        "orange": { "fill": "#FF9E44", "onFill": "#111111", "ink": "#944F11" }
-      },
+      "paper": "#FFF4E0",
+      "surface": "#FFFDF7",
+      "ink": "#171A1D",
+      "inkMuted": "#444B51",
+      "inkInverse": "#FFFDF7",
+      "border": "#171A1D",
+      "shadow": "#171A1D",
       "roles": {
-        "primary": { "fill": "#FF9E44", "onFill": "#111111", "ink": "#944F11" },
-        "secondary": { "fill": "#FF8AB8", "onFill": "#111111", "ink": "#A13662" },
-        "success": { "fill": "#5AE08E", "onFill": "#111111", "ink": "#1D7341" },
-        "warning": { "fill": "#FFDD4A", "onFill": "#111111", "ink": "#755F0C" },
-        "danger": { "fill": "#D92626", "onFill": "#111111", "ink": "#A61B1B" },
-        "info": { "fill": "#5EDBFF", "onFill": "#111111", "ink": "#1E6980" }
+        "primary": { "fill": "#FF9F43", "onFill": "#171A1D", "ink": "#B94700" },
+        "secondary": { "fill": "#FF7EB6", "onFill": "#171A1D", "ink": "#171A1D" },
+        "success": { "fill": "#3DDC84", "onFill": "#171A1D", "ink": "#00703A" },
+        "warning": { "fill": "#FFD93D", "onFill": "#171A1D", "ink": "#171A1D" },
+        "danger": { "fill": "#B61E35", "onFill": "#171A1D", "ink": "#B61E35" },
+        "info": { "fill": "#55B8FF", "onFill": "#171A1D", "ink": "#004E97" }
       }
     },
     "dark": {
-      "paper": "#181312",
-      "surface": "#241D1B",
-      "ink": "#FAF4EE",
-      "inkInverse": "#111111",
-      "border": "#F2EAE2",
-      "shadow": "#8A766E"
+      "paper": "#171A1D",
+      "surface": "#2D3136",
+      "surfaceSubtle": "#444B51",
+      "surfaceMuted": "#5D666E",
+      "ink": "#F0F2F3",
+      "inkMuted": "#C6CBCF",
+      "inkInverse": "#171A1D",
+      "border": "#F0F2F3",
+      "shadow": "#909AA2",
+      "backdrop": "rgba(23, 26, 29, 0.72)",
+      "roles": {
+        "primary": { "fill": "#FF9F43", "onFill": "#171A1D", "ink": "#FF6800" },
+        "secondary": { "fill": "#FF7EB6", "onFill": "#171A1D", "ink": "#FF7E9D" },
+        "success": { "fill": "#3DDC84", "onFill": "#171A1D", "ink": "#00B15A" },
+        "warning": { "fill": "#FFD93D", "onFill": "#171A1D", "ink": "#E0A800" },
+        "danger": { "fill": "#B61E35", "onFill": "#FFFDF7", "ink": "#FF6B6B" },
+        "info": { "fill": "#55B8FF", "onFill": "#171A1D", "ink": "#65A6D0" }
+      }
     }
   }
 }
 ```
 
-Include all `12` hue names (`blue`, `azure`, `indigo`, `purple`, `pink`, `red`, `orange`, `yellow`, `lime`, `green`, `teal`, `cyan`) under `modes.light.hues` and `modes.dark.hues` so user-selected `data-wk-primary` / `data-wk-secondary` overrides and all `11` OKLCH steps generate completely.
-
 ## 1. Check Contrast Warnings (`check`)
 
-Run `check` to inspect contrast ratios across every surface, role, and hue in both modes:
+Run `check` to inspect contrast ratios across surfaces, muted ink, borders, shadows, role fills, hover mixes, and soft tints in both modes:
 
 ```bash
 node scripts/palette.mjs check palettes/example-custom.json
 ```
 
-Unlike strict shipped-palette QA during library builds, **custom palette checks print warnings only and always exit `0`**, so you can iterate freely while adjusting your colors:
+Custom theme checks print warnings only and always exit `0`:
 
 ```text
-Palette Check: Warm Sunset (Example) (sunset)
-  Checked 2 mode(s), 36 role/hue states.
-  WARNINGS (1):
-    - WARNING danger / light: black on fill (#111111 on #D92626) is 3.83:1, below AA
+Theme Check: Warm Sunset (Example) (sunset)
+  Checked 2 mode(s), 12 role states.
+  WARNINGS (2):
+    - WARNING danger / light: onFill (#171A1D) on fill (#B61E35) is 2.66:1, below AA
+    - WARNING danger / light: onFill (#171A1D) on hover (#C03D50) is 3.22:1, below AA
 ```
-
-How to fix common warnings:
-
-- **`black on fill ... below AA`:** Raise lightness slightly on `fill` so `#111111` text maintains `>= 4.5:1`.
-- **`ink ... on paper / surface below AA`:** Darken light-mode `ink` (step `700`) or lighten dark-mode `ink` (step `300`) until both `paper` and card `surface` hit `>= 4.5:1`.
-- **`border / shadow ... below 3.0:1`:** Brighten dark-mode borders and hard offset shadows against your dark paper background.
 
 ## 2. Generate Your Theme CSS (`build`)
 
@@ -91,10 +93,7 @@ Compile the JSON file to a standalone CSS theme file with `--out`:
 node scripts/palette.mjs build palettes/example-custom.json --out assets/sunset.css
 ```
 
-The generated file includes:
-
-1. All `11`-step OKLCH hue variables (`--wk-hue-<name>-50` through `--wk-hue-<name>-950`) scoped to `[data-wk-palette="<id>"]` (`300` anchored to your dark ink, `400` to your fill, and `700` to your light ink).
-2. Role mappings (`primary`, `secondary`, `success`, `warning`, `danger`, `info`) plus dark mode (`[data-wk-mode="dark"]`) and OS `prefers-color-scheme: dark` blocks.
+The generated file honors each role's `onFill` (`var(--wk-neutral-black)`, `var(--wk-neutral-white)`, or custom hex), emits dark-fill hover mixes automatically, and scopes everything to `[data-wk-palette="<id>"]`.
 
 ## 3. Register and Load in HTML
 
@@ -111,5 +110,3 @@ Load your generated CSS **after** `dist/wakuframe.min.css` (or `dist/wakuframe-c
   <link rel="stylesheet" href="assets/sunset.css">
 </head>
 ```
-
-Because semantic tokens (`--wk-color-primary-hover`, `--wk-color-primary-soft`) derive hover and tint shades cleanly with CSS `color-mix()`, this setup requires **Chrome 111+**, **Firefox 113+**, or **Safari 16.2+**.

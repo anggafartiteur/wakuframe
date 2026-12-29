@@ -84,18 +84,18 @@ Every release below follows Wakuframe's [Standard Definition of Done](../ROADMAP
 - **Dependencies:** `0.6.5` demo navigation and landing polish.
 - **Done when:** Contrast matrix, `v0.6.6` snapshot, Tier 0/1 checks, and 3-engine + 4-stack CI checks pass.
 
-### 0.7.0 — Typography, Corner Radius & Kit-Wide Preferences *(Ready to tag)*
+### 0.7.0 — Typography, Corner Radius & Kit-Wide Preferences *(Released)*
 - **Goal:** Add selectable font family and corner radius presets on top of the `0.6.x` color system with zero requests on default load and unified persistence across the kit.
 - **Scope:** `System` default + 6 curated fonts (`Space Grotesk`, `Plus Jakarta Sans`, `Outfit`, `Bricolage Grotesque`, `IBM Plex Sans`, `JetBrains Mono`) via an allowlisted on-demand Google Fonts loader (`<html data-wk-font-load="off">` opt-out), 4 corner radius presets (`0px`, `4px`, `8px`, `12px`) + `--wk-radius-inner` nested-corner token, unified `wk-theme-prefs` persistence (backward compatible with old prefs), expanded floating & inline customizer panels, and updated `Copy settings`.
 - **Dependencies:** `0.6.0` theme engine, `0.6.1` color scales & `theme-panel`, and `0.6.2` manifest demo structure.
 - **Done when:** All components and demo pages pass `320–1440px` LTR/RTL layout checks across presets, stubbed font-load tests pass, and enforced budgets + 3-engine CI pass.
 - **Risks:** Radius or font metric shifts causing wrapping/overflow at `320px`; verified across presets and engines in CI.
 
-### 0.7.1 — Custom Color Palette Overhaul *(Planned)*
-- **Goal:** Replace or expand the `0.7.x` palettes with a new owner-authored color palette set.
-- **Scope:** Owner-specified palette definitions, ink/fill tuning, strict AA contrast matrix updates, and regenerated scales/docs.
+### 0.7.1 — Custom Color Overhaul & 6 Dual-Mode Themes *(Ready to tag)*
+- **Goal:** Replace palette-relative hues with a fixed color set, ship 6 dual-mode themes, tighten contrast enforcement, and simplify the theme panel.
+- **Scope:** Fixed color set (`palettes/colors.json`), 6 themes (`pop`, `candy`, `acid`, `retro`, `forest`, `ocean`), opt-in `dist/colors/utilities.min.css`, dropdown focus & validation border contrast fixes, `onFill` emission fix, expanded `6×2` contrast matrix, and removal of `primary`/`secondary` pickers.
 - **Dependencies:** `0.7.0` typography, radius, and preference persistence.
-- **Done when:** Palette build, contrast matrix, snapshot tests, and 3-engine CI pass.
+- **Done when:** Theme build, expanded `6×2` contrast matrix, `v0.7.1` snapshot test, Tier 0/1 checks, and 3-engine + 4-stack CI pass.
 
 ### 0.8.0 — First Public Package Release (npm, Packagist, PyPI)
 - **Goal:** Publish signed, clean `wakuframe` packages to npm, Packagist, and PyPI verified against `0.5.0` runtime smoke setups.

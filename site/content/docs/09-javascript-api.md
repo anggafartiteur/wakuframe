@@ -77,7 +77,7 @@ All interactive components dispatch bubbling `CustomEvent` objects (`{ bubbles: 
 | `wk:modal:close` | `.wk-modal` | `{ modal }` |
 | `wk:tab:change` | `[role="tab"]` | `{ tab, panel, container }` |
 | `wk:toast:show` | `.wk-toast` | `{ toast, title, message, variant, duration }` |
-| `wk:theme-change` | `document` | `{ palette, mode, resolvedMode, primary, secondary }` |
+| `wk:theme-change` | `document` | `{ palette, mode, resolvedMode, font, radius }` |
 
 ## Subtree Re-Initialization (htmx, Turbo, Livewire, Inertia, SPAs)
 

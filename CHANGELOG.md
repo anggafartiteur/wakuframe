@@ -2,6 +2,22 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.7.1] - 2026-12-29
+
+### Added
+- **Fixed Color Set (`palettes/colors.json` → `src/css/tokens-core.css`):** Replaced old palette-relative hues with a single fixed color set that never changes with the theme: 12 families × 5 steps (`100`–`500`) with nickname aliases, 8 extras (`mist`, `denim`, `wisteria`, `violet`, `iris`, `watermelon`, `apricot`, `pistachio`), and 9 grays (`gray-100`–`gray-900`).
+- **6 Dual-Mode Themes (`pop`, `candy`, `acid`, `retro`, `forest`, `ocean`):** Added `Retro Diner`, `Forest Market`, and `Ocean Club` alongside updated `Pop Classic`, `Candy Pastel`, and `Acid Mono`. Each theme maps only `primary`, `secondary`, `success`, `warning`, `danger`, `info`, `black` (`gray-900`), `white` (`Milk`), and page neutrals.
+- **Opt-In Color Utilities (`dist/colors/utilities.{css,min.css}`):** Generated `.wk-bg-*`, `.wk-text-*`, and `.wk-border-*` for all fixed colors and nickname aliases without bloating core or full bundles.
+
+### Changed
+- **Theme Panel (`Try the colors`):** Renamed `"Palette"` to `"Theme"` (`"Palet"` → `"Tema"` in ID), updated the 6-theme grid, and kept `Theme`, `Mode`, `Font`, `Corners`, `Reset`, and `Copy settings`.
+- **Contrast Fixes & Expanded Matrix:** Dropdown item focus rings now use `var(--wk-color-primary-ink)` (and `var(--wk-color-danger-ink)` for danger items) for high contrast in dark mode; valid/invalid field and feedback borders now use `var(--wk-role-success-ink)` / `var(--wk-role-danger-ink)`; `palette-gen.mjs` now honors each role's actual `onFill` (white text on `retro` `danger` and `forest` `primary`); and the build-time `6×2` matrix now enforces `border` on `surface`, `ink-muted`, `ink-inverse`, `hover`, and `soft`.
+- **Size Budgets (`budgets.json`):** Replaced `hues.min.css` and `scales.min.css` with opt-in `utilities.min.css` (`3264 B`), added `retro`/`forest`/`ocean` (`768 B`), tightened `pop`/`candy`/`acid` to `768 B` and `palettes.min.css` to `1536 B`.
+
+### Removed (Breaking Changes)
+- **Removed `azure`, `indigo`, all old `--wk-hue-*` tokens, and 11-step OKLCH scales (`dist/colors/{hues,scales}.*`):** Old color names (`blue`, `purple`, `pink`, `red`, `orange`, `yellow`, `lime`, `green`, `teal`, `cyan`) now resolve to the color with that nickname in `palettes/colors.json`.
+- **Removed `primary` / `secondary` pickers, `data-wk-primary` / `data-wk-secondary` options, `ThemeHue`, and `HUES` from `Wakuframe.theme` and `Copy settings`:** Old stored `primary`/`secondary` keys in `wk-theme-prefs` are ignored silently without errors.
+
 ## [0.7.0] - 2026-12-26
 
 ### Added

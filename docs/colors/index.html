@@ -6,16 +6,16 @@
   <script src="../../dist/components/theme-init.min.js"></script>
   <meta name="wk-page-title" content="Colors">
   <title>Colors — Wakuframe Docs</title>
-  <meta name="description" content="Complete 12-hue, 3-neutral, and 9-role color matrix across Pop Classic, Candy Pastel, and Acid Mono in Light and Dark modes, plus theme customization APIs.">
+  <meta name="description" content="Fixed v0.7.1 color set (12 families x 5 steps + nicknames, 8 extras, 9 grays), 6 dual-mode themes, verified contrast matrix, and theme APIs.">
   <link rel="canonical" href="https://anggafartiteur.github.io/wakuframe/docs/colors/">
   <meta property="og:title" content="Colors — Wakuframe Docs">
-  <meta property="og:description" content="Complete 12-hue, 3-neutral, and 9-role color matrix across Pop Classic, Candy Pastel, and Acid Mono in Light and Dark modes, plus theme customization APIs.">
+  <meta property="og:description" content="Fixed v0.7.1 color set (12 families x 5 steps + nicknames, 8 extras, 9 grays), 6 dual-mode themes, verified contrast matrix, and theme APIs.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anggafartiteur.github.io/wakuframe/docs/colors/">
   <meta property="og:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Colors — Wakuframe Docs">
-  <meta name="twitter:description" content="Complete 12-hue, 3-neutral, and 9-role color matrix across Pop Classic, Candy Pastel, and Acid Mono in Light and Dark modes, plus theme customization APIs.">
+  <meta name="twitter:description" content="Fixed v0.7.1 color set (12 families x 5 steps + nicknames, 8 extras, 9 grays), 6 dual-mode themes, verified contrast matrix, and theme APIs.">
   <meta name="twitter:image" content="https://anggafartiteur.github.io/wakuframe/assets/site/og-wakuframe.png">
   <link rel="alternate" type="application/rss+xml" title="Wakuframe Blog" href="../../blog/feed.xml">
   <link rel="icon" type="image/svg+xml" href="../../assets/site/favicon.svg">
@@ -34,7 +34,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-site-version>0.7.0</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.7.1</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -91,7 +91,7 @@
             <li>
               <a href="../../docs/make-your-own-palette/index.html" class="wk-nav-link">
                 <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-dashboard"></use></svg>
-                <span class="wk-nav-text">Make Your Own Palette</span>
+                <span class="wk-nav-text">Make Your Own Theme</span>
               </a>
             </li>
           </ul>
@@ -261,35 +261,35 @@
               </ol>
             </nav>
             <h1 class="wk-page-title">Colors</h1>
-            <p class="wk-page-subtitle">Complete 12-hue, 3-neutral, and 9-role color matrix across Pop Classic, Candy Pastel, and Acid Mono in Light and Dark modes, plus theme customization APIs.</p>
+            <p class="wk-page-subtitle">Fixed v0.7.1 color set (12 families x 5 steps + nicknames, 8 extras, 9 grays), 6 dual-mode themes, verified contrast matrix, and theme APIs.</p>
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Foundations</span>
-            <span class="wk-badge wk-badge--outline">v0.7.0</span>
+            <span class="wk-badge wk-badge--outline">v0.7.1</span>
           </div>
         </div>
 
         <article class="wk-doc-prose">
 <h2 id="color-architecture-rules">Color Architecture &amp; Rules <a class="wk-doc-anchor" href="#color-architecture-rules" aria-label="Link to section: Color Architecture &amp; Rules">#</a></h2>
-<p>Wakuframe separates color choices into three layers inside <code>src/css/tokens-core.css</code>, <code>src/css/tokens-semantic.css</code>, and <code>themes/*.css</code>:</p>
+<p>Wakuframe separates its fixed color set from theme role mappings across <code>src/css/tokens-core.css</code>, <code>src/css/tokens-semantic.css</code>, and <code>themes/*.css</code>:</p>
 <ol>
-<li><strong>Neutrals (<code>3</code>):</strong> <code>--wk-neutral-black</code> (<code>#111111</code>), <code>--wk-neutral-white</code> (<code>#FFFFFF</code>), and <code>--wk-neutral-paper</code> (default <code>#FFFBF0</code> in light mode, near-black <code>#121216</code>–<code>#17131D</code> in dark mode).</li>
-<li><strong>Hue families (<code>12</code>):</strong> <code>blue</code>, <code>azure</code>, <code>indigo</code>, <code>purple</code>, <code>pink</code>, <code>red</code>, <code>orange</code>, <code>yellow</code>, <code>lime</code>, <code>green</code>, <code>teal</code>, and <code>cyan</code>. Every hue exposes three custom properties:<ul>
-<li><code>--wk-hue-&lt;name&gt;-fill</code>: saturated or pastel background fill</li>
-<li><code>--wk-hue-&lt;name&gt;-on-fill</code>: foreground text color placed on top of the fill (always <code>--wk-neutral-black</code> <code>#111111</code>)</li>
-<li><code>--wk-hue-&lt;name&gt;-ink</code>: high-contrast ink for text links and colored icons on paper or card surfaces</li>
+<li><strong>Fixed Color Set (<code>palettes/colors.json</code> → <code>src/css/tokens-core.css</code>):</strong> These colors <strong>never change with the theme</strong>:<ul>
+<li><strong>12 families × 5 steps (<code>100</code>–<code>500</code>)</strong> with nickname aliases (for example <code>--wk-blue-100</code> and <code>--wk-sky</code> point to the same <code>#8FD3FF</code>).</li>
+<li><strong>8 extras</strong> (nickname only): <code>mist</code>, <code>denim</code>, <code>wisteria</code>, <code>violet</code>, <code>iris</code>, <code>watermelon</code>, <code>apricot</code>, <code>pistachio</code>.</li>
+<li><strong>9 grays</strong> (<code>--wk-gray-100</code> through <code>--wk-gray-900</code>).</li>
 </ul>
 </li>
-<li><strong>Theme roles (<code>9</code>):</strong> <code>primary</code>, <code>secondary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code> (each exposing <code>-fill</code>, <code>-on-fill</code>, <code>-ink</code>), plus <code>black</code>, <code>white</code>, and <code>paper</code>. Components read roles only — never hue tokens directly — so switching palettes or assigning <code>[data-wk-primary]</code> / <code>[data-wk-secondary]</code> recolors the entire UI consistently.</li>
+<li><strong>Opt-in Color Utilities (<code>dist/colors/utilities.min.css</code>):</strong> Load separately when you want <code>.wk-bg-&lt;name&gt;</code>, <code>.wk-text-&lt;name&gt;</code>, and <code>.wk-border-&lt;name&gt;</code> utility classes for every fixed color and nickname. Excluded from <code>wakuframe-core.min.css</code> and <code>wakuframe.min.css</code>.</li>
+<li><strong>Themes (<code>6</code> themes × <code>light</code>/<code>dark</code>):</strong> <code>pop</code> (<code>Pop Classic</code>, default), <code>candy</code> (<code>Candy Pastel</code>), <code>acid</code> (<code>Acid Mono</code>), <code>retro</code> (<code>Retro Diner</code>), <code>forest</code> (<code>Forest Market</code>), and <code>ocean</code> (<code>Ocean Club</code>). Each theme sets only <code>primary</code>, <code>secondary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>, <code>black</code> (<code>gray-900</code>), <code>white</code> (<code>Milk</code>), and page neutrals.</li>
 </ol>
-<h3 id="non-negotiable-contrast-rules">Non-Negotiable Contrast Rules <a class="wk-doc-anchor" href="#non-negotiable-contrast-rules" aria-label="Link to section: Non-Negotiable Contrast Rules">#</a></h3>
+<h3 id="contrast-rules">Contrast Rules <a class="wk-doc-anchor" href="#contrast-rules" aria-label="Link to section: Contrast Rules">#</a></h3>
 <ul>
-<li><strong>A <code>fill</code> never carries text except its <code>on-fill</code> color:</strong> Every shipped fill pairs with <code>#111111</code> (<code>on-fill</code>) at <code>&gt;= 4.5:1</code>. Do not place white text or other muted inks onto colored fills.</li>
-<li><strong>A <code>fill</code> on paper always needs a thick border:</strong> Fills and paper share bright luminance by design (<code>Pop</code> and <code>Candy</code> especially), so filled controls rely on <code>--wk-color-border</code> (<code>2px</code> / <code>3px</code>) for crisp visual boundaries.</li>
-<li><strong>Never use <code>fill</code> as text color on paper — use <code>ink</code>:</strong> Text links, error stars, and danger menu labels always read <code>--wk-role-*-ink</code> (or <code>--wk-color-ink</code> / <code>--wk-color-ink-muted</code>), never raw <code>fill</code>.</li>
+<li><strong>A <code>fill</code> carries only its <code>on-fill</code> color:</strong> Every shipped theme uses <code>gray-900</code> (<code>#171A1D</code>) on light/bright fills and <code>Milk</code> (<code>#FFFDF7</code>) only on <code>retro</code> <code>danger</code> (<code>Red</code> <code>#B61E35</code>) and <code>forest</code> <code>primary</code> (<code>Forest</code> <code>#00703A</code>).</li>
+<li><strong>A <code>fill</code> on paper carries a thick border:</strong> Filled elements rely on <code>--wk-color-border</code> (<code>2px</code> / <code>3px</code>) for clear separation.</li>
+<li><strong>Never use <code>fill</code> as text on paper — use <code>ink</code>:</strong> Links, validation borders, and colored labels always read <code>--wk-role-*-ink</code> (or <code>--wk-color-ink</code> / <code>--wk-color-ink-muted</code>).</li>
 </ul>
 <h2 id="build-time-verified-color-contrast-matrix">Build-Time Verified Color &amp; Contrast Matrix <a class="wk-doc-anchor" href="#build-time-verified-color-contrast-matrix" aria-label="Link to section: Build-Time Verified Color &amp; Contrast Matrix">#</a></h2>
-<p>All tables below are generated directly from the CSS token and theme files during the build via <code>scripts/lib/color-matrix.mjs</code> (<code>&gt;= 4.5:1</code> required for <code>on-fill</code> vs <code>fill</code> and <code>ink</code> vs <code>paper</code> / <code>surface</code>; <code>&gt;= 3.0:1</code> required for dark-mode borders and hard shadows).</p>
+<p>All tables below are generated directly from the CSS token and theme files during the build via <code>scripts/lib/color-matrix.mjs</code> (<code>&gt;= 4.5:1</code> required for <code>ink</code>, <code>ink-muted</code>, <code>ink-inverse</code>, <code>on-fill</code> vs <code>fill</code>, <code>on-fill</code> vs <code>hover</code>, <code>role.ink</code> vs <code>paper</code>/<code>surface</code>, and <code>ink</code> vs <code>soft</code>; <code>&gt;= 3.0:1</code> required for <code>border</code> and <code>shadow</code> vs <code>paper</code>/<code>surface</code>).</p>
 <h3 id="surface-ink-muted-border-shadow-6-themes-x-2-modes">Surface, Ink-Muted, Border &amp; Shadow (<code>6 Themes x 2 Modes</code>) <a class="wk-doc-anchor" href="#surface-ink-muted-border-shadow-6-themes-x-2-modes" aria-label="Link to section: Surface, Ink-Muted, Border &amp; Shadow (6 Themes x 2 Modes)">#</a></h3>
 <div class="wk-table-wrap">
   <table class="wk-table wk-table--striped">
@@ -390,12 +390,8 @@
     </tbody>
   </table>
 </div>
-<h2 id="11-step-oklch-hue-scales">11-Step OKLCH Hue Scales <a class="wk-doc-anchor" href="#11-step-oklch-hue-scales" aria-label="Link to section: 11-Step OKLCH Hue Scales">#</a></h2>
-<p>Every hue family exposes an 11-step ramp (<code>50</code>, <code>100</code>, <code>200</code>, <code>300</code>, <code>400</code>, <code>500</code>, <code>600</code>, <code>700</code>, <code>800</code>, <code>900</code>, <code>950</code>) generated at build time in OKLCH from the palette JSON files (<code>palettes/{pop,candy,acid}.json</code>) and shipped in both the full CSS bundle and the optional <code>dist/colors/scales.min.css</code> file:</p>
-<ul>
-<li><strong>Anchors stay exact:</strong> Step <code>400</code> equals the shipped <code>fill</code>, step <code>700</code> equals the shipped light <code>ink</code>, and step <code>300</code> equals the shipped dark <code>ink</code>.</li>
-<li><strong>Component rule:</strong> Library components still read only semantic roles (<code>--wk-role-*</code>) and neutrals, never numbered scale steps. Use <code>--wk-hue-&lt;name&gt;-&lt;step&gt;</code> when authoring your own custom components or overrides.</li>
-</ul>
+<h2 id="fixed-color-set-palettes-colors-json">Fixed Color Set (<code>palettes/colors.json</code>) <a class="wk-doc-anchor" href="#fixed-color-set-palettes-colors-json" aria-label="Link to section: Fixed Color Set (palettes/colors.json)">#</a></h2>
+<p>Every family entry defines <code>--wk-&lt;family&gt;-&lt;step&gt;</code> and a nickname alias <code>--wk-&lt;nickname&gt;</code> pointing to it. Old hue names (<code>blue</code>, <code>purple</code>, <code>pink</code>, <code>red</code>, <code>orange</code>, <code>yellow</code>, <code>lime</code>, <code>green</code>, <code>teal</code>, <code>cyan</code>) resolve to the color with that nickname.</p>
 <h3 id="fixed-color-families-12-families-x-5-steps-nickname-aliases">Fixed Color Families (<code>12 Families x 5 Steps</code>, Nickname Aliases) <a class="wk-doc-anchor" href="#fixed-color-families-12-families-x-5-steps-nickname-aliases" aria-label="Link to section: Fixed Color Families (12 Families x 5 Steps, Nickname Aliases)">#</a></h3>
 <div class="wk-table-wrap">
   <table class="wk-table wk-table--striped">
@@ -450,24 +446,24 @@
   </table>
 </div>
 <blockquote>
-<p><strong>Browser support note for <code>color-mix()</code>:</strong> Semantic hover and soft tint tokens (<code>--wk-color-*-hover</code>, <code>--wk-color-*-soft</code>) use CSS <code>color-mix(in srgb, ...)</code> cleanly without duplicate static fallbacks, requiring <strong>Chrome 111+</strong>, <strong>Firefox 113+</strong>, or <strong>Safari 16.2+</strong>.</p>
+<p><strong>Browser support note for <code>color-mix()</code>:</strong> Semantic hover and soft tint tokens (<code>--wk-color-*-hover</code>, <code>--wk-color-*-soft</code>) use CSS <code>color-mix(in srgb, ...)</code>, requiring <strong>Chrome 111+</strong>, <strong>Firefox 113+</strong>, or <strong>Safari 16.2+</strong>.</p>
 </blockquote>
 <h2 id="theme-and-customization">Theme and Customization <a class="wk-doc-anchor" href="#theme-and-customization" aria-label="Link to section: Theme and Customization">#</a></h2>
-<p>You can control the active palette, light/dark preference, and main/secondary hue either declaratively via <code>&lt;html&gt;</code> attributes or programmatically with <code>Wakuframe.theme</code>.</p>
+<p>Select the active theme and light/dark mode declaratively on <code>&lt;html&gt;</code> or programmatically with <code>Wakuframe.theme</code>.</p>
 <h3 id="data-attributes-on">Data Attributes on <code>&lt;html&gt;</code> <a class="wk-doc-anchor" href="#data-attributes-on" aria-label="Link to section: Data Attributes on &lt;html&gt;">#</a></h3>
 <div class="wk-table-wrap">
   <table class="wk-table wk-table--striped">
     <thead><tr><th scope="col">Attribute</th><th scope="col">Values</th><th scope="col">Default</th><th scope="col">Effect</th></tr></thead>
     <tbody>
-<tr><td><code>data-wk-palette</code></td><td><code>pop</code>, <code>candy</code>, <code>acid</code></td><td><code>pop</code></td><td>Selects one of the three dual-mode color palettes from <code>dist/themes/palettes.min.css</code></td></tr>
-<tr><td><code>data-wk-mode</code></td><td><code>light</code>, <code>dark</code>, <code>system</code></td><td><code>light</code></td><td>Locks light/dark mode or explicitly follows OS <code>prefers-color-scheme</code> when set to <code>system</code></td></tr>
-<tr><td><code>data-wk-primary</code></td><td>Any of the 12 hue names</td><td>Palette default (<code>yellow</code> for Pop Classic; Candy Pastel and Acid Mono keep their own defaults)</td><td>Overrides <code>--wk-role-primary-{fill,on-fill,ink}</code> with the chosen hue</td></tr>
-<tr><td><code>data-wk-secondary</code></td><td>Any of the 12 hue names</td><td>Palette default</td><td>Overrides <code>--wk-role-secondary-{fill,on-fill,ink}</code> with the chosen hue</td></tr>
+<tr><td><code>data-wk-palette</code></td><td><code>pop</code>, <code>candy</code>, <code>acid</code>, <code>retro</code>, <code>forest</code>, <code>ocean</code></td><td><code>pop</code></td><td>Selects one of the six dual-mode themes from <code>dist/themes/palettes.min.css</code></td></tr>
+<tr><td><code>data-wk-mode</code></td><td><code>light</code>, <code>dark</code>, <code>system</code></td><td><code>light</code></td><td>Locks light/dark mode or follows OS <code>prefers-color-scheme</code> when set to <code>system</code></td></tr>
+<tr><td><code>data-wk-font</code></td><td><code>system</code>, <code>space-grotesk</code>, <code>plus-jakarta</code>, <code>outfit</code>, <code>bricolage</code>, <code>ibm-plex</code>, <code>jetbrains-mono</code></td><td><code>system</code></td><td>Selects the font preset (loads from Google Fonts only when a webfont is selected)</td></tr>
+<tr><td><code>data-wk-radius</code></td><td><code>0</code>, <code>4</code>, <code>8</code>, <code>12</code></td><td><code>0</code></td><td>Sets <code>--wk-radius</code> and derived <code>--wk-radius-inner</code></td></tr>
     </tbody>
   </table>
 </div>
 <h3 id="zero-flash-early-boot-script">Zero-Flash Early Boot Script (<code>&lt;head&gt;</code>) <a class="wk-doc-anchor" href="#zero-flash-early-boot-script" aria-label="Link to section: Zero-Flash Early Boot Script (&lt;head&gt;)">#</a></h3>
-<p>Load <code>dist/components/theme-init.min.js</code> (<code>508 B</code> gzip) synchronously inside <code>&lt;head&gt;</code> before your stylesheets so saved preferences in <code>localStorage</code> apply before first paint (wrapped in <code>try/catch</code>, falling back to <code>pop</code> + <code>light</code> when storage is blocked or private; <code>mode: &#39;system&#39;</code> remains selectable for OS-following behavior):</p>
+<p>Load <code>dist/components/theme-init.min.js</code> (<code>494 B</code> gzip) synchronously inside <code>&lt;head&gt;</code> before your stylesheets so saved preferences in <code>localStorage</code> apply before first paint:</p>
 <div class="wk-code-block">
   <div class="wk-code-header">
     <span class="wk-code-title">HTML</span>
@@ -492,7 +488,7 @@
 &lt;/html&gt;</code></pre>
 </div>
 <h3 id="javascript-api-wakuframe-theme">JavaScript API (<code>Wakuframe.theme</code>) <a class="wk-doc-anchor" href="#javascript-api-wakuframe-theme" aria-label="Link to section: JavaScript API (Wakuframe.theme)">#</a></h3>
-<p>Load <code>dist/components/theme.min.js</code> (<code>1496 B</code> gzip) to read, update, and persist theme preferences and react to <code>wk:theme-change</code> events:</p>
+<p>Load <code>dist/components/theme.min.js</code> (<code>2261 B</code> gzip) to read, update, and persist theme preferences and react to <code>wk:theme-change</code> events:</p>
 <div class="wk-code-block">
   <div class="wk-code-header">
     <span class="wk-code-title">JS</span>
@@ -505,10 +501,10 @@ const state = window.Wakuframe.theme.get();
 
 // Update any subset of options (persists safely to localStorage when available)
 window.Wakuframe.theme.set({
-  palette: &#39;candy&#39;,
+  palette: &#39;retro&#39;,
   mode: &#39;dark&#39;,
-  primary: &#39;orange&#39;,
-  secondary: &#39;teal&#39;
+  font: &#39;space-grotesk&#39;,
+  radius: &#39;8&#39;
 });
 
 // Listen for changes (including OS prefers-color-scheme updates in &#39;system&#39; mode)
@@ -516,7 +512,7 @@ document.addEventListener(&#39;wk:theme-change&#39;, function (event) {
   console.log(&#39;Active theme:&#39;, event.detail);
 });
 
-// Clear saved preference and return to { palette: &#39;pop&#39;, mode: &#39;system&#39;, primary: null, secondary: null }
+// Clear saved preference and return to { palette: &#39;pop&#39;, mode: &#39;light&#39;, font: &#39;system&#39;, radius: &#39;0&#39; }
 window.Wakuframe.theme.reset();</code></pre>
 </div>
 
@@ -527,7 +523,7 @@ window.Wakuframe.theme.reset();</code></pre>
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit this page on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.7.0) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.7.1) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
@@ -537,7 +533,7 @@ window.Wakuframe.theme.reset();</code></pre>
       </a>
           <a class="wk-doc-pager-card wk-doc-pager-card--next" href="../../docs/make-your-own-palette/index.html">
         <span class="wk-doc-pager-dir">Next <svg class="wk-icon wk-rtl-flip" aria-hidden="true"><use href="#wk-icon-chevron-right"></use></svg></span>
-        <span class="wk-doc-pager-title">Make Your Own Palette</span>
+        <span class="wk-doc-pager-title">Make Your Own Theme</span>
       </a>
         </nav>
       </main>
@@ -550,7 +546,7 @@ window.Wakuframe.theme.reset();</code></pre>
             <a class="wk-site-footer-link" href="../../LICENSE">License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
             <span class="wk-site-kofi"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.7.0</span></span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.7.1</span></span>
           </div>
         </div>
       </footer>

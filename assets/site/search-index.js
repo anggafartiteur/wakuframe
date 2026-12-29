@@ -177,7 +177,7 @@ window.WAKUFRAME_SEARCH_INDEX = [
   },
   {
     "title": "Colors",
-    "description": "Complete 12-hue, 3-neutral, and 9-role color matrix across Pop Classic, Candy Pastel, and Acid Mono in Light and Dark modes, plus theme customization APIs.",
+    "description": "Fixed v0.7.1 color set (12 families x 5 steps + nicknames, 8 extras, 9 grays), 6 dual-mode themes, verified contrast matrix, and theme APIs.",
     "group": "Foundations",
     "url": "docs/colors/index.html",
     "headings": [
@@ -186,8 +186,8 @@ window.WAKUFRAME_SEARCH_INDEX = [
         "text": "Color Architecture & Rules"
       },
       {
-        "id": "non-negotiable-contrast-rules",
-        "text": "Non-Negotiable Contrast Rules"
+        "id": "contrast-rules",
+        "text": "Contrast Rules"
       },
       {
         "id": "build-time-verified-color-contrast-matrix",
@@ -202,8 +202,8 @@ window.WAKUFRAME_SEARCH_INDEX = [
         "text": "Theme Roles (6 Roles x 6 Themes x Light / Dark = 72 States)"
       },
       {
-        "id": "11-step-oklch-hue-scales",
-        "text": "11-Step OKLCH Hue Scales"
+        "id": "fixed-color-set-palettes-colors-json",
+        "text": "Fixed Color Set (palettes/colors.json)"
       },
       {
         "id": "fixed-color-families-12-families-x-5-steps-nickname-aliases",
@@ -236,8 +236,8 @@ window.WAKUFRAME_SEARCH_INDEX = [
     ]
   },
   {
-    "title": "Make Your Own Palette",
-    "description": "Author a custom JSON palette, run contrast warning checks with scripts/palette.mjs, generate a theme CSS file, and activate it with data-wk-palette.",
+    "title": "Make Your Own Theme",
+    "description": "Author a custom theme JSON, check contrast warnings with scripts/palette.mjs, generate a theme CSS file, and activate it with data-wk-palette.",
     "group": "Foundations",
     "url": "docs/make-your-own-palette/index.html",
     "headings": [
@@ -246,8 +246,8 @@ window.WAKUFRAME_SEARCH_INDEX = [
         "text": "Overview"
       },
       {
-        "id": "palette-json-format",
-        "text": "Palette JSON Format"
+        "id": "theme-json-format",
+        "text": "Theme JSON Format"
       },
       {
         "id": "1-check-contrast-warnings-check",
@@ -414,7 +414,7 @@ window.WAKUFRAME_SEARCH_INDEX = [
   },
   {
     "title": "Changelog & Versioning",
-    "description": "Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.0 releases.",
+    "description": "Pre-1.0 Semantic Versioning policy, API stability rules, and summary of v0.1.0 through v0.7.1 releases.",
     "group": "Reference",
     "url": "docs/changelog-versioning/index.html",
     "headings": [
@@ -425,6 +425,10 @@ window.WAKUFRAME_SEARCH_INDEX = [
       {
         "id": "release-summary",
         "text": "Release Summary"
+      },
+      {
+        "id": "v0-7-1-2026-12-29",
+        "text": "v0.7.1 (2026-12-29)"
       },
       {
         "id": "v0-7-0-2026-12-26",
