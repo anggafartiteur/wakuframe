@@ -347,7 +347,7 @@ function renderLayout(opts) {
 
       <nav id="wk-site-nav" class="wk-site-nav" aria-label="${escapeHtml(labels.navLabel)}">
         <div class="wk-site-nav-head">
-          <span class="wk-font-mono wk-font-black wk-text-sm wk-uppercase">${escapeHtml(labels.menuTitle)}</span>
+          <span class="wk-font-mono wk-font-black wk-text-sm">${escapeHtml(labels.menuTitle)}</span>
           <button type="button" class="wk-site-nav-close" data-wk-site-menu-close aria-label="${escapeHtml(labels.menuClose)}">
             ${icon('x')}
           </button>
@@ -392,7 +392,7 @@ function renderLayout(opts) {
         </div>
 
         <div>
-          <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">${escapeHtml(labels.footerColProduct)}</h2>
+          <h2 class="wk-text-sm wk-font-mono wk-mb-3">${escapeHtml(labels.footerColProduct)}</h2>
           <ul class="wk-site-footer-list">
             <li><a class="wk-site-footer-link" href="${escapeHtml(demoHref)}">${escapeHtml(labels.footerDemoHub)}</a></li>
             <li><a class="wk-site-footer-link" href="${relRoot}pages/showcase.html">${escapeHtml(labels.footerShowcase)}</a></li>
@@ -402,7 +402,7 @@ function renderLayout(opts) {
         </div>
 
         <div>
-          <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">${escapeHtml(labels.footerColCommunity)}</h2>
+          <h2 class="wk-text-sm wk-font-mono wk-mb-3">${escapeHtml(labels.footerColCommunity)}</h2>
           <ul class="wk-site-footer-list">
             <li><a class="wk-site-footer-link" href="${escapeHtml(blogHref)}">${escapeHtml(labels.blog)}</a></li>
             <li><a class="wk-site-footer-link" href="${relRoot}blog/feed.xml">${escapeHtml(labels.rssFeed)}</a></li>
@@ -413,7 +413,7 @@ function renderLayout(opts) {
         </div>
 
         <div>
-          <h2 class="wk-text-sm wk-font-mono wk-uppercase wk-mb-3">${escapeHtml(labels.footerColProject)}</h2>
+          <h2 class="wk-text-sm wk-font-mono wk-mb-3">${escapeHtml(labels.footerColProject)}</h2>
           <ul class="wk-site-footer-list">
             <li><a class="wk-site-footer-link" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels.footerRepo)}</a></li>
             <li><a class="wk-site-footer-link" href="${relRoot}CHANGELOG.md">${escapeHtml(labels.footerChangelog)}</a></li>
@@ -468,13 +468,13 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
   const releaseDateLabel = formatReleaseDate(cfg.releaseDate);
   const copyText = {
         heroKicker: `v${cfg.version} · Updated ${releaseDateLabel}`,
-        heroTitle: 'Bold, high-contrast neo-brutalist admin UI ready to drop in.',
+        heroTitle: 'Bold, high-contrast neo-brutalist admin UI ready to drop in',
         heroDesc: 'Built with plain HTML, CSS, and JavaScript — thick ink borders, flat color blocks, and ready-made layouts, forms, and tables for any backend or static page.',
         heroCtaDemo: 'Demo hub',
         heroCtaStart: 'Get started',
         shotLabel: 'pages/dashboard.html · 1024×768',
         shotAlt: 'Above-the-fold preview of the Wakuframe dashboard demo page showing sidebar navigation, stat cards, and layout.',
-        shotCaption: 'Live preview of pages/dashboard.html (1024×768 capture).',
+        shotCaption: 'Live preview of pages/dashboard.html (1024×768 capture)',
 
         sec1Kicker: '01 · Make it yours',
         sec1Title: 'Make it look like yours',
@@ -558,11 +558,6 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
                 ${icon('dashboard')}
                 <span>${escapeHtml(copyText.heroCtaDemo)}</span>
               </a>
-              <button type="button" class="wk-btn wk-btn--lg wk-btn--outline" data-wk-theme-panel-open aria-haspopup="dialog" aria-controls="wk-theme-panel" aria-expanded="false">
-                ${icon('settings')}
-                <span>${escapeHtml(copyText.customizerTrigger)}</span>
-              </button>
-              ${KOFI_FOOTER_HTML}
             </div>
           </div>
 
@@ -633,31 +628,28 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
                   <div class="wk-stat-card">
                     <div class="wk-stat-header">
                       <span class="wk-stat-label">Orders</span>
-                      <span class="wk-badge wk-badge--primary">Today</span>
                     </div>
                     <div class="wk-stat-value">128</div>
                     <div class="wk-stat-footer">
-                      <span class="wk-stat-delta wk-stat-delta--up">+12%</span>
+                      <span class="wk-stat-delta wk-stat-delta--up">+12% vs yesterday</span>
                     </div>
                   </div>
                   <div class="wk-stat-card">
                     <div class="wk-stat-header">
                       <span class="wk-stat-label">Invoices</span>
-                      <span class="wk-badge wk-badge--success">Paid</span>
                     </div>
                     <div class="wk-stat-value">42</div>
                     <div class="wk-stat-footer">
-                      <span class="wk-stat-delta wk-stat-delta--up">On track</span>
+                      <span class="wk-stat-delta wk-stat-delta--up">+8% vs last week</span>
                     </div>
                   </div>
                   <div class="wk-stat-card">
                     <div class="wk-stat-header">
                       <span class="wk-stat-label">Pending</span>
-                      <span class="wk-badge wk-badge--warning">Queue</span>
                     </div>
                     <div class="wk-stat-value">7</div>
                     <div class="wk-stat-footer">
-                      <span class="wk-stat-delta">Review</span>
+                      <span class="wk-stat-delta">3 fewer vs yesterday</span>
                     </div>
                   </div>
                 </div>
@@ -770,7 +762,6 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
               (c) => `<article class="wk-card">
             <header class="wk-card-header">
               <h3 class="wk-card-title">${escapeHtml(c.title)}</h3>
-              <span class="wk-badge wk-badge--outline">${escapeHtml(c.badge)}</span>
             </header>
             <div class="wk-card-body">
               <p>${escapeHtml(c.desc)}</p>
@@ -2846,7 +2837,7 @@ function renderDemoComponentPage(opts) {
           <button type="button" class="wk-topbar-collapse-btn" data-wk-sidebar-collapse aria-controls="wk-sidebar" aria-expanded="true" aria-label="Toggle sidebar">
             ${icon('chevron-left')}
           </button>
-          <span class="wk-font-mono wk-text-xs wk-font-bold wk-uppercase">${escapeHtml(entry.groupName)}</span>
+          <span class="wk-font-mono wk-text-xs wk-font-bold">${escapeHtml(entry.groupName)}</span>
         </div>
         <div class="wk-topbar-actions">
           <a href="${relRoot}demo/index.html" class="wk-btn wk-btn--sm wk-btn--ghost">Demo Hub</a>
