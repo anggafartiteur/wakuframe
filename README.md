@@ -1,6 +1,6 @@
 # Wakuframe
 
-**Wakuframe** (`v0.7.0`) is a zero-dependency **neo-brutalist admin UI kit** built with plain semantic HTML, `@layer`-ordered CSS custom properties, and progressive IIFE/ESM JavaScript. It works directly from local files, behind any server-rendered backend, or inside modern bundlers like Vite.
+**Wakuframe** (`v0.7.1`) is a zero-dependency **neo-brutalist admin UI kit** built with plain semantic HTML, `@layer`-ordered CSS custom properties, and progressive IIFE/ESM JavaScript. It works directly from local files, behind any server-rendered backend, or inside modern bundlers like Vite.
 
 - **Crisp Neo-Brutalist Visuals & Dual-Mode Palettes:** `2px`/`3px` ink borders, `0px` corners, hard-offset shadows, JSON-driven OKLCH color scales + `scripts/palette.mjs` custom palette builder, and Light/Dark/System palettes (`Pop Classic`, `Candy Pastel`, `Acid Mono`) plus legacy `default`, `dark`, and `mint` themes.
 - **Modular Layout & Mobile Support:** Responsive sidebar shell, comfortable touch targets, `16px` mobile inputs, right-to-left (`dir="rtl"`) logical layout, and standalone starter layouts under `integrations/`.
@@ -38,18 +38,18 @@ See [integrations/plain-html/index.html](integrations/plain-html/index.html) or 
 
 ### 2. jsDelivr CDN (GitHub Release Tag)
 
-Load the latest published release bundle (`v0.7.0`) directly from GitHub via jsDelivr:
+Load the latest published release bundle (`v0.7.1`) directly from GitHub via jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.7.0/dist/wakuframe.min.css">
-<script src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.7.0/dist/wakuframe.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.7.1/dist/wakuframe.min.css">
+<script src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.7.1/dist/wakuframe.min.js" defer></script>
 ```
 
-See [integrations/cdn/README.md](integrations/cdn/README.md) for theme overrides and Subresource Integrity (`sha384`) instructions. *(Note: `v0.7.0` is the latest published GitHub Release tag; npm and Packagist registry packages are coming soon and not yet published. You can download the `v0.7.0` release archive from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.7.0).)*
+See [integrations/cdn/README.md](integrations/cdn/README.md) for theme overrides and Subresource Integrity (`sha384`) instructions. *(Note: `v0.7.1` is the latest published GitHub Release tag; npm and Packagist registry packages are coming soon and not yet published. You can download the `v0.7.1` release archive from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.7.1).)*
 
 ### 3. PHP / Laravel / CodeIgniter
 
-Download `dist/` from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.7.0) (latest published tag `v0.7.0`) and copy it to `public/vendor/wakuframe/` (a local Composer path starter is also in [integrations/php/](integrations/php/README.md); Packagist release coming soon):
+Download `dist/` from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.7.1) (latest published tag `v0.7.1`) and copy it to `public/vendor/wakuframe/` (a local Composer path starter is also in [integrations/php/](integrations/php/README.md); Packagist release coming soon):
 
 ```php
 <?php
