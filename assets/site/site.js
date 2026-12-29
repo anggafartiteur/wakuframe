@@ -488,11 +488,53 @@
     }
   }
 
+  function initColorSwatches() {
+    var swatches = document.querySelectorAll('[data-wk-copy-color]');
+    if (!swatches.length) {
+      return;
+    }
+    var live = document.querySelector('[data-wk-color-live]');
+    for (var i = 0; i < swatches.length; i++) {
+      (function (btn) {
+        var timer = null;
+        var statusEl = btn.querySelector('[data-wk-copy-status]');
+        var defaultStatus = statusEl ? statusEl.textContent : '';
+        btn.addEventListener('click', function () {
+          var value = btn.getAttribute('data-wk-copy-color') || '';
+          if (!value) {
+            return;
+          }
+          copyCodeText(value, function () {
+            if (timer) {
+              clearTimeout(timer);
+            }
+            btn.setAttribute('data-wk-copied', 'true');
+            document.documentElement.setAttribute('data-wk-last-copied', value);
+            if (statusEl) {
+              statusEl.textContent = 'Copied';
+            }
+            if (live) {
+              live.textContent = 'Copied ' + value;
+            }
+            timer = setTimeout(function () {
+              btn.removeAttribute('data-wk-copied');
+              if (statusEl) {
+                statusEl.textContent = defaultStatus;
+              }
+              timer = null;
+            }, 1800);
+          });
+        });
+      })(swatches[i]);
+    }
+  }
+
   Wakuframe.setSiteTheme = setSiteTheme;
   Wakuframe.formatThemeSnippet = formatThemeSnippet;
   Wakuframe.initSite = function () {
     initThemeSwitchers();
     initCopyButtons();
+    initColorSwatches();
     initCopyThemeSettings();
     initSiteNav();
     initDocSearch();

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { marked, Marked } from 'marked';
-import { buildColorMatrix } from './lib/color-matrix.mjs';
+import { buildColorMatrix, contrastRatio } from './lib/color-matrix.mjs';
 import { loadColorSet } from './lib/palette-gen.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -230,7 +230,8 @@ function renderLayout(opts) {
     idCanonicalPath,
     activeNav,
     navBase,
-    bodyHtml
+    bodyHtml,
+    extraStylesheets = []
   } = opts;
 
   const toCanonicalUrl = (p) => `${SITE_BASE_URL}/${p}`.replace(/\/index\.html$/, '/');
@@ -327,7 +328,7 @@ function renderLayout(opts) {
   <link rel="icon" type="image/svg+xml" href="${relRoot}assets/site/favicon.svg">
   <link rel="stylesheet" href="${relRoot}dist/wakuframe.min.css">
   <link rel="stylesheet" href="${relRoot}dist/themes/palettes.min.css">
-  <link rel="stylesheet" href="${relRoot}dist/components/theme-panel.min.css">
+  <link rel="stylesheet" href="${relRoot}dist/components/theme-panel.min.css">${extraStylesheets.map((href) => `\n  <link rel="stylesheet" href="${relRoot}${href}">`).join('')}
   <link rel="stylesheet" href="${relRoot}assets/site/site.css">
 </head>
 <body data-wk-site-root="${relRoot}">
@@ -1163,8 +1164,113 @@ function renderGeneratedColorScaleMarkdown() {
   return lines.join('\n');
 }
 
+function capitalizeWord(str) {
+  const s = String(str || '');
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+}
+
+function renderColorSwatchesHtml(options = {}) {
+  const colorSet = loadColorSet();
+  const darkHex = colorSet.gray['900'];
+  const lightHex = colorSet.families.paper['100'].hex;
+  const pickTextClass = (hex) => (
+    contrastRatio(darkHex, hex) >= contrastRatio(lightHex, hex)
+      ? 'wk-text-gray-900'
+      : 'wk-text-milk'
+  );
+
+  const roles = [
+    { role: 'primary', label: 'Primary', cssVar: '--wk-color-primary' },
+    { role: 'secondary', label: 'Secondary', cssVar: '--wk-color-accent' },
+    { role: 'success', label: 'Success', cssVar: '--wk-color-success' },
+    { role: 'warning', label: 'Warning', cssVar: '--wk-color-warning' },
+    { role: 'danger', label: 'Danger', cssVar: '--wk-color-danger' },
+    { role: 'info', label: 'Info', cssVar: '--wk-color-info' },
+    { role: 'black', label: 'Black', cssVar: '--wk-role-black' },
+    { role: 'white', label: 'White', cssVar: '--wk-role-white' }
+  ];
+
+  const roleCards = roles.map((r) => `      <button type="button" class="wk-color-swatch wk-color-swatch--role-${r.role}" data-wk-copy-color="var(${r.cssVar})" aria-label="Copy ${escapeHtml(r.label)} CSS variable var(${r.cssVar})">
+        <span class="wk-color-swatch__name">${escapeHtml(r.label)}</span>
+        <span class="wk-color-swatch__token">${escapeHtml(r.cssVar)}</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status>Click to copy</span>
+      </button>`).join('\n');
+
+  const familyBlocks = Object.entries(colorSet.families).map(([family, steps]) => {
+    const cards = ['100', '200', '300', '400', '500'].map((step) => {
+      const entry = steps[step];
+      const textCls = pickTextClass(entry.hex);
+      const token = `--wk-${entry.name}`;
+      return `        <button type="button" class="wk-color-swatch wk-bg-${entry.name} ${textCls}" data-wk-copy-color="var(${token})" aria-label="Copy ${escapeHtml(capitalizeWord(entry.name))} (${family}-${step}, ${entry.hex}) CSS variable var(${token})">
+          <span class="wk-color-swatch__name">${escapeHtml(capitalizeWord(entry.name))}</span>
+          <span class="wk-color-swatch__token">${escapeHtml(`${family}-${step}`)}</span>
+          <span class="wk-color-swatch__hex">${escapeHtml(entry.hex)}</span>
+          <span class="wk-color-swatch__status" data-wk-copy-status></span>
+        </button>`;
+    }).join('\n');
+    return `    <div class="wk-color-family">
+      <h3 class="wk-color-family__title">${escapeHtml(capitalizeWord(family))}</h3>
+      <div class="wk-color-grid wk-color-grid--family">
+${cards}
+      </div>
+    </div>`;
+  }).join('\n');
+
+  const extraCards = Object.entries(colorSet.extras).map(([name, hex]) => {
+    const textCls = pickTextClass(hex);
+    const token = `--wk-${name}`;
+    return `      <button type="button" class="wk-color-swatch wk-bg-${name} ${textCls}" data-wk-copy-color="var(${token})" aria-label="Copy ${escapeHtml(capitalizeWord(name))} (${hex}) CSS variable var(${token})">
+        <span class="wk-color-swatch__name">${escapeHtml(capitalizeWord(name))}</span>
+        <span class="wk-color-swatch__token">${escapeHtml(token)}</span>
+        <span class="wk-color-swatch__hex">${escapeHtml(hex)}</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>`;
+  }).join('\n');
+
+  const grayCards = Object.entries(colorSet.gray).map(([step, hex]) => {
+    const textCls = pickTextClass(hex);
+    const token = `--wk-gray-${step}`;
+    return `      <button type="button" class="wk-color-swatch wk-bg-gray-${step} ${textCls}" data-wk-copy-color="var(${token})" aria-label="Copy Gray ${step} (${hex}) CSS variable var(${token})">
+        <span class="wk-color-swatch__name">Gray ${escapeHtml(step)}</span>
+        <span class="wk-color-swatch__token">${escapeHtml(`gray-${step}`)}</span>
+        <span class="wk-color-swatch__hex">${escapeHtml(hex)}</span>
+        <span class="wk-color-swatch__status" data-wk-copy-status></span>
+      </button>`;
+  }).join('\n');
+
+  const headingTag = options.mode === 'demo' ? 'h2' : 'h3';
+  return `<div class="wk-color-swatches">
+  <div class="wk-sr-only" aria-live="polite" data-wk-color-live></div>
+  <section class="wk-color-section" aria-label="Themed colors">
+    <${headingTag} class="wk-color-section__title">Themed Colors</${headingTag}>
+    <p class="wk-color-section__lead">Switch the theme or light/dark mode to see these update live. Click any swatch to copy its CSS variable.</p>
+    <div class="wk-color-grid wk-color-grid--roles">
+${roleCards}
+    </div>
+  </section>
+  <section class="wk-color-section" aria-label="Color families">
+    <${headingTag} class="wk-color-section__title">Color Families</${headingTag}>
+    <p class="wk-color-section__lead">Fixed colors that stay the same across themes. Click any swatch to copy its CSS variable.</p>
+${familyBlocks}
+  </section>
+  <section class="wk-color-section" aria-label="Extra colors">
+    <${headingTag} class="wk-color-section__title">Extras</${headingTag}>
+    <div class="wk-color-grid">
+${extraCards}
+    </div>
+  </section>
+  <section class="wk-color-section" aria-label="Gray scale">
+    <${headingTag} class="wk-color-section__title">Gray Scale</${headingTag}>
+    <div class="wk-color-grid">
+${grayCards}
+    </div>
+  </section>
+</div>`;
+}
+
 function preprocessPreviewComments(markdown) {
   const withColors = markdown
+    .replace('<!-- GENERATED:COLOR_SWATCHES -->', renderColorSwatchesHtml({ mode: 'docs' }))
     .replace('<!-- GENERATED:COLOR_MATRIX_TABLES -->', renderGeneratedColorMatrixMarkdown())
     .replace('<!-- GENERATED:COLOR_SCALE_TABLES -->', renderGeneratedColorScaleMarkdown());
   return withColors.replace(
@@ -1350,7 +1456,8 @@ function renderDocsShellPage(opts) {
     idCanonicalPath,
     groups,
     activeOut,
-    mainHtml
+    mainHtml,
+    extraStylesheets = []
   } = opts;
 
   const toCanonicalUrl = (p) => `${SITE_BASE_URL}/${p}`.replace(/\/index\.html$/, '/');
@@ -1434,7 +1541,7 @@ ${itemsHtml}
   <link rel="icon" type="image/svg+xml" href="${relRoot}assets/site/favicon.svg">
   <link rel="stylesheet" href="${relRoot}dist/wakuframe.min.css">
   <link rel="stylesheet" href="${relRoot}dist/themes/palettes.min.css">
-  <link rel="stylesheet" href="${relRoot}dist/components/theme-panel.min.css">
+  <link rel="stylesheet" href="${relRoot}dist/components/theme-panel.min.css">${extraStylesheets.map((href) => `\n  <link rel="stylesheet" href="${relRoot}${href}">`).join('')}
   <link rel="stylesheet" href="${relRoot}assets/site/site.css">
 </head>
 <body data-wk-site-root="${relRoot}">
@@ -2625,10 +2732,11 @@ function syncDemoPagesMenu(groups, orderedEntries) {
 }
 
 function renderDemoComponentPage(opts) {
-  const { cfg, entry, prevEntry, nextEntry, groups, orderedEntries, relRoot } = opts;
+  const { cfg, entry, prevEntry, nextEntry, groups, orderedEntries, relRoot, extraStylesheets = [] } = opts;
   const canonicalUrl = `${SITE_BASE_URL}/${entry.canonicalPath}`.replace(/\/index\.html$/, '/');
   const ogImageUrl = `${SITE_BASE_URL}/assets/site/og-wakuframe.png`;
   const componentsSubmenuHtml = renderComponentsSubmenuHtml(groups, orderedEntries, entry.out, relRoot, false);
+  const isColorsPage = entry.id === 'colors';
 
   const variantBlocks = (entry.variants || []).map((v, idx) => {
     const rawHtml = String(v.html || '');
@@ -2683,7 +2791,7 @@ function renderDemoComponentPage(opts) {
   <script src="${relRoot}dist/components/theme-init.min.js"></script>
   <link rel="stylesheet" href="${relRoot}dist/wakuframe.min.css">
   <link rel="stylesheet" href="${relRoot}dist/themes/palettes.min.css">
-  <link rel="stylesheet" href="${relRoot}dist/components/theme-panel.min.css">
+  <link rel="stylesheet" href="${relRoot}dist/components/theme-panel.min.css">${extraStylesheets.map((href) => `\n  <link rel="stylesheet" href="${relRoot}${href}">`).join('')}
   <link rel="stylesheet" href="${relRoot}assets/site/site.css">
 </head>
 <body data-wk-site-root="${relRoot}">
@@ -2766,7 +2874,7 @@ function renderDemoComponentPage(opts) {
           </div>
         </div>
 
-        <div class="wk-demo-toolbar wk-mb-5">
+        ${isColorsPage ? `${renderColorSwatchesHtml({ mode: 'demo' })}\n` : `<div class="wk-demo-toolbar wk-mb-5">
           <div class="wk-flex wk-flex-wrap wk-items-center wk-gap-2">
             <span class="wk-badge wk-badge--outline">${escapeHtml(entry.status || 'pre-1.0')}</span>
             ${needsJsRequired
@@ -2804,7 +2912,7 @@ function renderDemoComponentPage(opts) {
           <div class="wk-card-body wk-demo-class-list">
             ${classesHtml}${moreClassesCount > 0 ? `<span class="wk-badge wk-badge--neutral">+${moreClassesCount} more</span>` : ''}
           </div>
-        </section>` : ''}
+        </section>` : ''}`}
 
         <nav class="wk-demo-pager" aria-label="Previous and next component">
           <div>
@@ -3235,7 +3343,8 @@ async function main() {
       idCanonicalPath: 'id/docs/index.html',
       groups: docGroups,
       activeOut: doc.out,
-      mainHtml: renderDocPageMain(cfg, doc, prevDoc, nextDoc, relRoot, bodyHtml)
+      mainHtml: renderDocPageMain(cfg, doc, prevDoc, nextDoc, relRoot, bodyHtml),
+      extraStylesheets: doc.slug === 'colors' ? ['dist/colors/utilities.min.css'] : []
     });
     written.push(writeOutput(doc.out, pageHtml));
   }
@@ -3260,7 +3369,8 @@ async function main() {
       nextEntry,
       groups: demoGroups,
       orderedEntries: demoEntries,
-      relRoot
+      relRoot,
+      extraStylesheets: entry.id === 'colors' ? ['dist/colors/utilities.min.css'] : []
     });
     written.push(writeOutput(entry.out, html));
   }
