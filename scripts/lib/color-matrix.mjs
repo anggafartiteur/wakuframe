@@ -104,6 +104,7 @@ export function buildColorMatrix() {
 
   const roleRows = [];
   const surfaceChecks = [];
+  const dropdownFocusChecks = [];
   const failures = [];
 
   for (const palette of PALETTES) {
@@ -243,8 +244,46 @@ export function buildColorMatrix() {
           textOnSoftContrast
         });
       }
+      const primaryFill = resolveVar('--wk-role-primary-fill', decls);
+      const primaryOnFill = resolveVar('--wk-role-primary-on-fill', decls);
+      const dangerFill = resolveVar('--wk-role-danger-fill', decls);
+      const dangerOnFill = resolveVar('--wk-role-danger-on-fill', decls);
+
+      if (!primaryFill || !primaryOnFill || !dangerFill || !dangerOnFill) {
+        failures.push(`${palette.id}/${modeName}/dropdown-focus: missing primary/danger fill or on-fill token`);
+      } else {
+        const primaryFocusContrast = contrastRatio(primaryOnFill, primaryFill);
+        const dangerFocusContrast = contrastRatio(dangerOnFill, dangerFill);
+        dropdownFocusChecks.push({
+          palette: palette.id,
+          paletteName: palette.name,
+          mode: modeName,
+          primaryFill,
+          primaryOnFill,
+          primaryFocusContrast,
+          dangerFill,
+          dangerOnFill,
+          dangerFocusContrast
+        });
+        if (primaryFocusContrast < 3.0) {
+          failures.push(`${palette.id}/${modeName}/dropdown-focus:primary: on-fill ${primaryOnFill} vs fill ${primaryFill} = ${primaryFocusContrast.toFixed(2)}:1 < 3.0:1`);
+        }
+        if (dangerFocusContrast < 3.0) {
+          failures.push(`${palette.id}/${modeName}/dropdown-focus:danger: on-fill ${dangerOnFill} vs fill ${dangerFill} = ${dangerFocusContrast.toFixed(2)}:1 < 3.0:1`);
+        }
+      }
     }
   }
 
-  return { ok: failures.length === 0, failures, roleRows, surfaceChecks };
+  const feedbackCss = readCss('src/css/components/feedback.css');
+  const primaryFocusMatch = feedbackCss.match(/\.wk-dropdown-item:focus-visible\s*\{[^}]*outline\s*:\s*3px\s+solid\s+var\(--wk-role-primary-on-fill\)/);
+  const dangerFocusMatch = feedbackCss.match(/\.wk-dropdown-item--danger:focus-visible\s*\{[^}]*outline-color\s*:\s*var\(--wk-role-danger-on-fill\)/);
+  if (!primaryFocusMatch) {
+    failures.push('src/css/components/feedback.css: .wk-dropdown-item:focus-visible must use var(--wk-role-primary-on-fill)');
+  }
+  if (!dangerFocusMatch) {
+    failures.push('src/css/components/feedback.css: .wk-dropdown-item--danger:focus-visible must use var(--wk-role-danger-on-fill)');
+  }
+
+  return { ok: failures.length === 0, failures, roleRows, surfaceChecks, dropdownFocusChecks };
 }

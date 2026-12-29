@@ -435,13 +435,13 @@ function checkWcagContrast() {
     );
   }
 
-  // [4b] Full Theme x Mode matrix (6 themes x 2 modes x 6 roles + surfaces, borders, shadows, ink-muted, hover, soft)
+  // [4b] Full Theme x Mode matrix (6 themes x 2 modes x 6 roles + surfaces, borders, shadows, ink-muted, hover, soft, dropdown focus rings)
   const matrix = buildColorMatrix();
   assert(
     matrix.ok,
     'Contrast matrix (6x2)',
     matrix.ok
-      ? `All ${matrix.roleRows.length} role states (incl. hover & soft) >= 4.5:1 & ${matrix.surfaceChecks.length} surface/border/shadow/ink-muted sets passing`
+      ? `All ${matrix.roleRows.length} role states (incl. hover & soft) >= 4.5:1, ${matrix.surfaceChecks.length} surface/border/shadow/ink-muted sets passing, & ${matrix.dropdownFocusChecks.length} themes x modes primary/danger dropdown focus rings >= 3:1`
       : matrix.failures.slice(0, 8).join('; ')
   );
 
