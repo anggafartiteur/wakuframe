@@ -1293,26 +1293,24 @@ async function runBrowserChecks(opts) {
             // Return to index.html for theme panel checks
             await page.goto(pathToFileURL(path.join(ROOT_DIR, 'index.html')).href, { waitUntil: 'load' });
 
-            // Theme panel: open from FAB, switch palette/mode/main/secondary, verify bidirectional sync with inline panel
+            // Theme panel: open from FAB, switch theme/mode, verify pickers removed & bidirectional sync with inline panel
             await page.click('[data-wk-theme-panel-fab]');
-            await page.click('#wk-theme-panel [data-wk-palette-choice="candy"]');
+            await page.click('#wk-theme-panel [data-wk-palette-choice="retro"]');
             await page.click('#wk-theme-panel [data-wk-mode-choice="dark"]');
-            await page.click('#wk-theme-panel [data-wk-primary-choice="orange"]');
-            await page.click('#wk-theme-panel [data-wk-secondary-choice="teal"]');
             const syncFromFloating = await page.evaluate(() => {
               const inline = document.querySelector('[data-wk-theme-panel-inline]');
+              const noPickers = document.querySelectorAll('[data-wk-primary-choice], [data-wk-secondary-choice]').length === 0;
               return Boolean(
+                noPickers &&
                 inline &&
-                inline.querySelector('[data-wk-palette-choice="candy"]')?.getAttribute('aria-checked') === 'true' &&
-                inline.querySelector('[data-wk-mode-choice="dark"]')?.getAttribute('aria-checked') === 'true' &&
-                inline.querySelector('[data-wk-primary-choice="orange"]')?.getAttribute('aria-checked') === 'true' &&
-                inline.querySelector('[data-wk-secondary-choice="teal"]')?.getAttribute('aria-checked') === 'true'
+                inline.querySelector('[data-wk-palette-choice="retro"]')?.getAttribute('aria-checked') === 'true' &&
+                inline.querySelector('[data-wk-mode-choice="dark"]')?.getAttribute('aria-checked') === 'true'
               );
             });
             if (!syncFromFloating) localFail = true;
-            track(syncFromFloating, 'Theme panel sync (floating -> inline)', 'Inline controls mirror floating panel choices');
+            track(syncFromFloating, 'Theme panel sync (floating -> inline)', 'Inline controls mirror floating panel choices and primary/secondary pickers removed');
 
-            // Copy settings snippet for custom state (candy/dark/orange/teal)
+            // Copy settings snippet for custom state (retro/dark) — no data-wk-primary or data-wk-secondary
             await page.click('[data-wk-theme-panel-close]');
             await page.click('[data-wk-copy-theme-settings]');
             const customSnippet = await page.getAttribute('[data-wk-copy-theme-settings]', 'data-wk-last-copied');
@@ -1320,13 +1318,13 @@ async function runBrowserChecks(opts) {
               customSnippet &&
               customSnippet.includes('theme-init.min.js') &&
               customSnippet.includes('palettes.min.css') &&
-              customSnippet.includes('data-wk-palette="candy"') &&
+              customSnippet.includes('data-wk-palette="retro"') &&
               customSnippet.includes('data-wk-mode="dark"') &&
-              customSnippet.includes('data-wk-primary="orange"') &&
-              customSnippet.includes('data-wk-secondary="teal"')
+              !customSnippet.includes('data-wk-primary') &&
+              !customSnippet.includes('data-wk-secondary')
             );
             if (!customSnippetOk) localFail = true;
-            track(customSnippetOk, 'Copy settings (custom)', 'Produces non-default attributes for candy/dark/orange/teal');
+            track(customSnippetOk, 'Copy settings (custom)', 'Produces non-default attributes for retro/dark without primary/secondary');
 
             await page.reload({ waitUntil: 'load' });
             const persistedLanding = await page.evaluate(() => ({
@@ -1336,20 +1334,26 @@ async function runBrowserChecks(opts) {
               secondary: document.documentElement.getAttribute('data-wk-secondary')
             }));
             const persistOk =
-              persistedLanding.palette === 'candy' &&
+              persistedLanding.palette === 'retro' &&
               persistedLanding.mode === 'dark' &&
-              persistedLanding.primary === 'orange' &&
-              persistedLanding.secondary === 'teal';
+              !persistedLanding.primary &&
+              !persistedLanding.secondary;
             if (!persistOk) localFail = true;
-            track(persistOk, 'Theme panel persistence', 'Palette, mode, main, and secondary persist across reload');
+            track(persistOk, 'Theme panel persistence', 'Theme and mode persist across reload without primary/secondary attrs');
 
             // Inline -> floating sync + single-override & default snippets
-            await page.click('[data-wk-theme-panel-inline] [data-wk-palette-choice="acid"]');
+            await page.click('[data-wk-theme-panel-inline] [data-wk-palette-choice="forest"]');
             const syncFromInline = await page.evaluate(() =>
-              document.querySelector('#wk-theme-panel [data-wk-palette-choice="acid"]')?.getAttribute('aria-checked') === 'true'
+              document.querySelector('#wk-theme-panel [data-wk-palette-choice="forest"]')?.getAttribute('aria-checked') === 'true'
             );
             if (!syncFromInline) localFail = true;
-            track(syncFromInline, 'Theme panel sync (inline -> floating)', 'Floating panel mirrors inline panel choices');
+            track(syncFromInline, 'Theme panel sync (inline -> floating)', 'Floating panel mirrors inline panel choices (forest)');
+
+            // Check ocean theme switches cleanly
+            await page.click('[data-wk-theme-panel-inline] [data-wk-palette-choice="ocean"]');
+            const oceanOk = await page.evaluate(() => document.documentElement.getAttribute('data-wk-palette') === 'ocean');
+            if (!oceanOk) localFail = true;
+            track(oceanOk, 'Theme selection (ocean)', 'Switches to ocean theme cleanly');
 
             await page.evaluate(() => window.Wakuframe.theme.reset());
             await page.click('[data-wk-copy-theme-settings]');
@@ -1542,8 +1546,8 @@ async function runBrowserChecks(opts) {
             if (!defOk) localFail = true;
             track(defOk, 'Default look under dark OS', `No saved choice + dark OS renders ${initial.palette}/${initial.mode} (body=${initial.bodyBg}, primary=${initial.primaryBg})`);
 
-            // Switch to dark/blue, then Reset must return to pop/light/yellow even with emulated dark OS
-            await page.evaluate(() => window.Wakuframe.theme.set({ palette: 'acid', mode: 'dark', primary: 'blue' }));
+            // Switch to dark/acid, then Reset must return to pop/light/Sunflower even with emulated dark OS
+            await page.evaluate(() => window.Wakuframe.theme.set({ palette: 'acid', mode: 'dark' }));
             await page.click('[data-wk-theme-panel-fab]');
             await page.click('#wk-theme-panel [data-wk-theme-panel-reset]');
             await page.waitForFunction(() => getComputedStyle(document.body).backgroundColor === 'rgb(255, 251, 240)');
@@ -1560,16 +1564,16 @@ async function runBrowserChecks(opts) {
                 primaryAttr: document.documentElement.getAttribute('data-wk-primary'),
                 bodyBg: getComputedStyle(document.body).backgroundColor,
                 primaryBg,
-                checkedYellow: document.querySelector('[data-wk-primary-choice="yellow"]')?.getAttribute('aria-checked')
+                checkedPop: document.querySelector('[data-wk-palette-choice="pop"]')?.getAttribute('aria-checked')
               };
             });
             const resetOk = afterReset.palette === 'pop' && afterReset.mode === 'light'
               && !afterReset.primaryAttr
               && afterReset.bodyBg === 'rgb(255, 251, 240)'
               && afterReset.primaryBg === 'rgb(255, 217, 61)'
-              && afterReset.checkedYellow === 'true';
+              && afterReset.checkedPop === 'true';
             if (!resetOk) localFail = true;
-            track(resetOk, 'Reset restores light yellow', `Reset under dark OS returns pop/light/yellow (body=${afterReset.bodyBg}, primary=${afterReset.primaryBg}, checkedYellow=${afterReset.checkedYellow})`);
+            track(resetOk, 'Reset restores light yellow', `Reset under dark OS returns pop/light/Sunflower (body=${afterReset.bodyBg}, primary=${afterReset.primaryBg}, checkedPop=${afterReset.checkedPop})`);
           } catch (err) {
             localFail = true;
             track(false, 'Default look under dark OS', `Exception: ${String(err && err.message ? err.message : err).split('\n')[0]}`);
@@ -1713,16 +1717,20 @@ async function runBrowserChecks(opts) {
               window.Wakuframe.theme.reset();
             });
 
-            // 4. Backward compatibility: old-shape wk-theme-prefs (no font/radius)
+            // 4. Backward compatibility: old-shape wk-theme-prefs (with old primary/secondary, no font/radius)
             fontRequests.length = 0;
             await page.evaluate(() => {
               localStorage.setItem('wk-theme-prefs', JSON.stringify({ palette: 'candy', mode: 'dark', primary: 'orange', secondary: 'teal' }));
             });
             await page.reload({ waitUntil: 'load' });
-            const oldPrefState = await page.evaluate(() => window.Wakuframe.theme.get());
-            const oldPrefOk = oldPrefState.palette === 'candy' && oldPrefState.mode === 'dark' && oldPrefState.primary === 'orange' && oldPrefState.secondary === 'teal' && oldPrefState.font === 'system' && oldPrefState.radius === '0' && fontRequests.length === 0;
+            const oldPrefState = await page.evaluate(() => ({
+              state: window.Wakuframe.theme.get(),
+              hasPrimaryAttr: document.documentElement.hasAttribute('data-wk-primary'),
+              hasSecondaryAttr: document.documentElement.hasAttribute('data-wk-secondary')
+            }));
+            const oldPrefOk = oldPrefState.state.palette === 'candy' && oldPrefState.state.mode === 'dark' && !oldPrefState.hasPrimaryAttr && !oldPrefState.hasSecondaryAttr && oldPrefState.state.font === 'system' && oldPrefState.state.radius === '0' && fontRequests.length === 0;
             if (!oldPrefOk) localFail = true;
-            track(oldPrefOk, 'Backward-compat wk-theme-prefs', 'Old prefs load with font=system and radius=0 (0 font requests)');
+            track(oldPrefOk, 'Backward-compat wk-theme-prefs', 'Old prefs with primary/secondary load safely (ignored), font=system, radius=0 (0 font requests)');
 
             // 5. Invalid stored font/radius fall back safely with 0 font requests
             fontRequests.length = 0;

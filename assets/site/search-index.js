@@ -194,32 +194,28 @@ window.WAKUFRAME_SEARCH_INDEX = [
         "text": "Build-Time Verified Color & Contrast Matrix"
       },
       {
-        "id": "surface-border-shadow-visibility-3-palettes-x-2-modes",
-        "text": "Surface, Border & Shadow Visibility (3 Palettes x 2 Modes)"
+        "id": "surface-ink-muted-border-shadow-6-themes-x-2-modes",
+        "text": "Surface, Ink-Muted, Border & Shadow (6 Themes x 2 Modes)"
       },
       {
-        "id": "default-theme-roles-6-color-roles-x-3-palettes-x-light-dark",
-        "text": "Default Theme Roles (6 Color Roles x 3 Palettes x Light / Dark)"
-      },
-      {
-        "id": "all-12-hues-3-palettes-x-light-dark-x-12-hues-72-states",
-        "text": "All 12 Hues (3 Palettes x Light / Dark x 12 Hues = 72 States)"
+        "id": "theme-roles-6-roles-x-6-themes-x-light-dark-72-states",
+        "text": "Theme Roles (6 Roles x 6 Themes x Light / Dark = 72 States)"
       },
       {
         "id": "11-step-oklch-hue-scales",
         "text": "11-Step OKLCH Hue Scales"
       },
       {
-        "id": "pop-classic-data-wk-palette-pop-11-step-hue-scales",
-        "text": "Pop Classic (data-wk-palette=\"pop\") — 11-Step Hue Scales"
+        "id": "fixed-color-families-12-families-x-5-steps-nickname-aliases",
+        "text": "Fixed Color Families (12 Families x 5 Steps, Nickname Aliases)"
       },
       {
-        "id": "candy-pastel-data-wk-palette-candy-11-step-hue-scales",
-        "text": "Candy Pastel (data-wk-palette=\"candy\") — 11-Step Hue Scales"
+        "id": "extras-nickname-only",
+        "text": "Extras (Nickname Only)"
       },
       {
-        "id": "acid-mono-data-wk-palette-acid-11-step-hue-scales",
-        "text": "Acid Mono (data-wk-palette=\"acid\") — 11-Step Hue Scales"
+        "id": "gray-scale-gray-100-to-gray-900",
+        "text": "Gray Scale (gray-100 to gray-900)"
       },
       {
         "id": "theme-and-customization",

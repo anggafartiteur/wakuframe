@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { marked, Marked } from 'marked';
-import { buildColorMatrix, HUES as COLOR_HUES } from './lib/color-matrix.mjs';
-import { SCALE_STEPS, evaluatePaletteContrast, loadShippedPalettes } from './lib/palette-gen.mjs';
+import { buildColorMatrix } from './lib/color-matrix.mjs';
+import { loadColorSet } from './lib/palette-gen.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -477,7 +477,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
 
         sec1Kicker: '01 · Make it yours',
         sec1Title: 'Make it look like yours',
-        sec1Lead: 'Pick a palette, a mode, and your two main colors. The whole page changes at once.',
+        sec1Lead: 'Pick a theme and a mode. The whole page changes at once.',
         copySettingsBtn: 'Copy settings',
         makePaletteLink: 'Make your own palette',
         miniBrand: 'Workspace',
@@ -698,7 +698,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
                   <span class="wk-alert-icon" aria-hidden="true">${icon('info')}</span>
                   <div class="wk-alert-body">
                     <p class="wk-alert-title">Every piece updates together</p>
-                    <p class="wk-alert-desc wk-mb-0">Switch palette, mode, or main colors to restyle the sidebar, buttons, badges, table, and alert at once.</p>
+                    <p class="wk-alert-desc wk-mb-0">Switch theme or mode to restyle the sidebar, buttons, badges, table, and alert at once.</p>
                   </div>
                 </div>
               </div>
@@ -1112,27 +1112,19 @@ function renderGeneratedColorMatrixMarkdown() {
   const matrix = buildColorMatrix();
   const lines = [];
 
-  lines.push('### Surface, Border & Shadow Visibility (`3 Palettes x 2 Modes`)', '');
-  lines.push('| Palette | Mode | Paper | Surface | Ink | Border | Shadow | Ink vs Paper | Shadow vs Paper |');
-  lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+  lines.push('### Surface, Ink-Muted, Border & Shadow (`6 Themes x 2 Modes`)', '');
+  lines.push('| Theme | Mode | Paper | Surface | Ink | Muted Ink | Border | Shadow | Ink/Paper | Muted/Subtle | Border/Surface | Shadow/Paper |');
+  lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
   for (const s of matrix.surfaceChecks) {
-    lines.push(`| ${s.paletteName} | ${s.mode} | \`${s.paper}\` | \`${s.surface}\` | \`${s.textInk}\` | \`${s.border}\` | \`${s.shadow}\` | ${s.textOnPaper.toFixed(2)}:1 | ${s.shadowOnPaper.toFixed(2)}:1 |`);
+    lines.push(`| ${s.paletteName} | ${s.mode} | \`${s.paper}\` | \`${s.surface}\` | \`${s.textInk}\` | \`${s.inkMuted}\` | \`${s.border}\` | \`${s.shadow}\` | ${s.textOnPaper.toFixed(2)}:1 | ${s.mutedOnSubtle.toFixed(2)}:1 | ${s.borderOnSurface.toFixed(2)}:1 | ${s.shadowOnPaper.toFixed(2)}:1 |`);
   }
   lines.push('');
 
-  lines.push('### Default Theme Roles (`6 Color Roles x 3 Palettes x Light / Dark`)', '');
-  lines.push('| Palette | Mode | Role | Fill | On-Fill | Ink | On-Fill vs Fill | Ink vs Paper | Ink vs Surface |');
-  lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+  lines.push('### Theme Roles (`6 Roles x 6 Themes x Light / Dark = 72 States`)', '');
+  lines.push('| Theme | Mode | Role | Fill | On-Fill | Ink | On-Fill/Fill | On-Fill/Hover | Ink/Paper | Ink/Surface | Text/Soft |');
+  lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
   for (const r of matrix.roleRows) {
-    lines.push(`| ${r.paletteName} | ${r.mode} | \`${r.role}\` | \`${r.fill}\` | \`${r.onFill}\` | \`${r.ink}\` | ${r.onFillContrast.toFixed(2)}:1 | ${r.inkOnPaperContrast.toFixed(2)}:1 | ${r.inkOnSurfaceContrast.toFixed(2)}:1 |`);
-  }
-  lines.push('');
-
-  lines.push('### All 12 Hues (`3 Palettes x Light / Dark x 12 Hues = 72 States`)', '');
-  lines.push('| Palette | Mode | Hue | Fill | On-Fill | Ink | On-Fill vs Fill | Ink vs Paper | Ink vs Surface |');
-  lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
-  for (const row of matrix.rows) {
-    lines.push(`| ${row.paletteName} | ${row.mode} | \`${row.hue}\` | \`${row.fill}\` | \`${row.onFill}\` | \`${row.ink}\` | ${row.onFillContrast.toFixed(2)}:1 | ${row.inkOnPaperContrast.toFixed(2)}:1 | ${row.inkOnSurfaceContrast.toFixed(2)}:1 |`);
+    lines.push(`| ${r.paletteName} | ${r.mode} | \`${r.role}\` | \`${r.fill}\` | \`${r.onFill}\` | \`${r.ink}\` | ${r.onFillContrast.toFixed(2)}:1 | ${r.onFillHoverContrast.toFixed(2)}:1 | ${r.inkOnPaperContrast.toFixed(2)}:1 | ${r.inkOnSurfaceContrast.toFixed(2)}:1 | ${r.textOnSoftContrast.toFixed(2)}:1 |`);
   }
   lines.push('');
 
@@ -1140,20 +1132,34 @@ function renderGeneratedColorMatrixMarkdown() {
 }
 
 function renderGeneratedColorScaleMarkdown() {
-  const palettes = loadShippedPalettes();
+  const colorSet = loadColorSet();
   const lines = [];
-  for (const pal of palettes) {
-    const { scales } = evaluatePaletteContrast(pal);
-    lines.push(`### ${pal.name} (\`data-wk-palette="${pal.id}"\`) — 11-Step Hue Scales`, '');
-    lines.push('| Hue | 50 | 100 | 200 | 300 (Dark Ink) | 400 (Fill) | 500 | 600 | 700 (Light Ink) | 800 | 900 | 950 |');
-    lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
-    for (const hue of COLOR_HUES) {
-      const ramp = scales[hue];
-      const cells = SCALE_STEPS.map((s) => `\`${ramp[s]}\``);
-      lines.push(`| \`${hue}\` | ${cells.join(' | ')} |`);
-    }
-    lines.push('');
+
+  lines.push('### Fixed Color Families (`12 Families x 5 Steps`, Nickname Aliases)', '');
+  lines.push('| Family | 100 | 200 | 300 | 400 | 500 |');
+  lines.push('| --- | --- | --- | --- | --- | --- |');
+  for (const [family, steps] of Object.entries(colorSet.families)) {
+    const cells = ['100', '200', '300', '400', '500'].map((s) => `\`${steps[s].name}\` \`${steps[s].hex}\``);
+    lines.push(`| \`${family}\` | ${cells.join(' | ')} |`);
   }
+  lines.push('');
+
+  lines.push('### Extras (Nickname Only)', '');
+  lines.push('| Name | Token | Hex |');
+  lines.push('| --- | --- | --- |');
+  for (const [name, hex] of Object.entries(colorSet.extras)) {
+    lines.push(`| \`${name}\` | \`--wk-${name}\` | \`${hex}\` |`);
+  }
+  lines.push('');
+
+  lines.push('### Gray Scale (`gray-100` to `gray-900`)', '');
+  lines.push('| Step | Token | Hex |');
+  lines.push('| --- | --- | --- |');
+  for (const [step, hex] of Object.entries(colorSet.gray)) {
+    lines.push(`| \`${step}\` | \`--wk-gray-${step}\` | \`${hex}\` |`);
+  }
+  lines.push('');
+
   return lines.join('\n');
 }
 

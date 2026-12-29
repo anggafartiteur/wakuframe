@@ -1761,24 +1761,26 @@ function checkBehavioralDom() {
   assert(
     themeEnv.doc.documentElement.getAttribute('data-wk-palette') === 'candy' &&
       themeEnv.doc.documentElement.getAttribute('data-wk-mode') === 'dark' &&
-      themeEnv.doc.documentElement.getAttribute('data-wk-primary') === 'orange' &&
-      themeEnv.doc.documentElement.getAttribute('data-wk-secondary') === 'teal',
+      !themeEnv.doc.documentElement.hasAttribute('data-wk-primary') &&
+      !themeEnv.doc.documentElement.hasAttribute('data-wk-secondary'),
     'Theme early boot',
-    'theme-init.min.js applies saved palette/mode/primary/secondary before first paint'
+    'theme-init.min.js applies saved palette/mode and ignores legacy primary/secondary before first paint'
   );
 
   vm.runInContext(readUtf8('dist/wakuframe-core.min.js'), themeCtx, { filename: 'wakuframe-core.min.js' });
   vm.runInContext(readUtf8('dist/components/theme.min.js'), themeCtx, { filename: 'theme.min.js' });
   const themeChanges = [];
   themeEnv.doc.addEventListener('wk:theme-change', (e) => themeChanges.push(e.detail));
-  const afterSet = themeEnv.win.Wakuframe.theme.set({ palette: 'acid', mode: 'light', primary: 'lime', secondary: 'pink' });
+  const afterSet = themeEnv.win.Wakuframe.theme.set({ palette: 'retro', mode: 'light', primary: 'lime', secondary: 'pink' });
   assert(
-    afterSet.palette === 'acid' &&
-      themeEnv.doc.documentElement.getAttribute('data-wk-palette') === 'acid' &&
+    afterSet.palette === 'retro' &&
+      themeEnv.doc.documentElement.getAttribute('data-wk-palette') === 'retro' &&
       themeEnv.doc.documentElement.getAttribute('data-wk-mode') === 'light' &&
+      !themeEnv.doc.documentElement.hasAttribute('data-wk-primary') &&
+      !themeEnv.doc.documentElement.hasAttribute('data-wk-secondary') &&
       themeChanges.length === 1,
     'Wakuframe.theme.set',
-    'theme.set() updates attributes, saves prefs, and dispatches wk:theme-change'
+    'theme.set() updates palette/mode (incl. retro), ignores legacy primary/secondary, and dispatches wk:theme-change'
   );
   const afterReset = themeEnv.win.Wakuframe.theme.reset();
   assert(
@@ -1789,7 +1791,7 @@ function checkBehavioralDom() {
       themeEnv.doc.documentElement.getAttribute('data-wk-mode') === 'light' &&
       !themeEnv.doc.documentElement.hasAttribute('data-wk-primary'),
     'Wakuframe.theme.reset',
-    'theme.reset() restores pop/light defaults and clears primary/secondary overrides'
+    'theme.reset() restores pop/light defaults'
   );
 
   const blockedEnv = createMockEnvironment();

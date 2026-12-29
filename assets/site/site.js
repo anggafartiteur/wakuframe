@@ -437,19 +437,13 @@
   function formatThemeSnippet(state) {
     var s = state || (Wakuframe.theme && typeof Wakuframe.theme.get === 'function'
       ? Wakuframe.theme.get()
-      : { palette: 'pop', mode: 'light', primary: null, secondary: null, font: 'system', radius: '0' });
+      : { palette: 'pop', mode: 'light', font: 'system', radius: '0' });
     var attrs = ['lang="en"'];
     if (s.palette && s.palette !== 'pop') {
       attrs.push('data-wk-palette="' + s.palette + '"');
     }
     if (s.mode && s.mode !== 'light') {
       attrs.push('data-wk-mode="' + s.mode + '"');
-    }
-    if (s.primary) {
-      attrs.push('data-wk-primary="' + s.primary + '"');
-    }
-    if (s.secondary) {
-      attrs.push('data-wk-secondary="' + s.secondary + '"');
     }
     if (s.font && s.font !== 'system') {
       attrs.push('data-wk-font="' + s.font + '"');
