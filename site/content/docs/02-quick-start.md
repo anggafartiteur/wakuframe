@@ -152,10 +152,8 @@ If your page uses `[data-wk-brand]`, `[data-wk-brand-short]`, `[data-wk-tagline]
 
 ## Registry Package Status (Coming Soon)
 
-> **Coming soon — not yet published:** Do not run public package registry install commands yet. `npm`, `Packagist`, and `PyPI` artifacts are prepared in the repository (`package.json`, `integrations/php/`, `integrations/python/`), but are not yet published to public registries:
+> **Coming soon — not yet published:** Do not run `npm install wakuframe` yet. The `npm` package is prepared in `package.json`, but is not yet published to npmjs.com:
 >
 > - `npm install wakuframe` — **Coming soon (not yet published to npmjs.com)**
-> - `composer require wakuframe/wakuframe-php` — **Coming soon (not yet published to Packagist)**
-> - `pip install wakuframe-static` — **Coming soon (not yet published to PyPI)**
 
 If you clone the repository locally, you can test the npm package tarball via `npm pack` (`wakuframe-0.4.0.tgz`) or inspect all ecosystem starters in the [Installation Guide]({{root}}docs/installation/index.html).

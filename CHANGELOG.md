@@ -5,8 +5,8 @@ All notable changes to Wakuframe are documented in this file following [Keep a C
 ## [0.8.0] - 2026-12-30
 
 ### Changed
-- **npm Package Preparation:** Updated `package.json` metadata (`version: 0.8.0`, `description`, `keywords`, `homepage`, `repository`, `bugs`, and `sideEffects` covering `./dist/**/*.js`) in preparation for first manual publish to npm.
-- **Drafted npm Install Docs:** Updated `integrations/npm/README.md`, `docs/INSTALLATION.md`, and `site/content/docs/03-installation.md` with `npm install wakuframe` examples (all 6 dual-mode themes, opt-in color utilities, plain HTML and Vite usage). Draft branch only — not merged until the npm package is live.
+- **npm Package Preparation:** Updated `package.json` metadata (`version: 0.8.0`, `description`, `keywords`, `homepage`, `repository`, `bugs`, and `sideEffects` covering `./dist/**/*.js`) and removed `budgets.json` from `files` in preparation for first manual publish to npm.
+- **Public Registry Copy Cleanup:** Removed Packagist and PyPI `"coming soon"` wording from public site pages (`scripts/site.mjs`, `site/content/docs/01-introduction.md`, `site/content/docs/02-quick-start.md`, `site/content/docs/03-installation.md`, `docs/INSTALLATION.md`).
 
 ## [0.7.3] - 2026-12-29
 

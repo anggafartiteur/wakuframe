@@ -525,9 +525,7 @@ function renderLandingPage(cfg, _lang, relRoot, demoGroups = [], demoEntries = [
         registryTitle: 'Package Registry Status (Not Yet Published)',
         registryNote: 'Do not run registry install commands yet — the following packages are coming soon and not yet published:',
         registryItems: [
-          'npm (wakuframe) — Coming soon (not yet published to npmjs.com)',
-          'Packagist (wakuframe/wakuframe-php) — Coming soon (not yet published to Packagist)',
-          'PyPI (wakuframe-static) — Coming soon (not yet published to PyPI)'
+          'npm (wakuframe) — Coming soon (not yet published to npmjs.com)'
         ],
         installLinksTitle: 'Explore installation files:',
         installLinkGuide: 'Installation Guide',
@@ -2446,7 +2444,7 @@ function renderRoadmapPage(cfg, _lang, relRoot) {
             items: [
               'Full 11-step hue scales, custom-palette contrast warnings, hand-tuned ink refinements, and full right-to-left cleanup (v0.6.1).',
               'Font family selection and corner radius options applied across the whole kit (v0.7.0).',
-              'Publishing verified packages on npm, Packagist (PHP), and PyPI for one-command installs (v0.8.0).'
+              'Preparing the npm package for one-command installs (v0.8.0).'
             ]
           }
         ]
