@@ -95,7 +95,7 @@
       ],
       "needsJs": {
         "required": false,
-        "initNote": "Roles switch via CSS custom properties; optional theme-panel.js updates data-wk-palette, data-wk-mode, data-wk-primary, and data-wk-secondary."
+        "initNote": "Roles switch via CSS custom properties; optional theme-panel.js updates data-wk-palette, data-wk-mode, data-wk-font, and data-wk-radius."
       },
       "a11yNote": "Always pair a role fill with its on-fill color, wrap fills on paper in a thick border, and use ink tokens for text on paper.",
       "mobileNote": "Swatch grid wraps cleanly into readable columns down to 320px.",
