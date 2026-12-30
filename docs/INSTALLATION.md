@@ -10,8 +10,8 @@ Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runti
 | :--- | :--- | :--- | :--- |
 | **Plain HTML / Static (`file://`)** | Tier 1 | Download from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.8.0) (latest published tag `v0.8.0`) and copy `dist/wakuframe.min.css` + `dist/wakuframe.min.js` | [`integrations/plain-html/README.md`](../integrations/plain-html/README.md) · [`tests/stacks/static/`](../tests/stacks/static/README.md) |
 | **CDN (jsDelivr via GitHub)** | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.8.0/dist/...` (latest published tag) with `sha384` SRI integrity | [`integrations/cdn/README.md`](../integrations/cdn/README.md) |
-| **npm (Package Manager)** | Tier 1 | **Coming soon** (not yet published to npm; local tarball and `github:anggafartiteur/wakuframe#v0.8.0` available) | [`integrations/npm/README.md`](../integrations/npm/README.md) |
-| **Vite (Node / JS)** | Tier 1 | Install `github:anggafartiteur/wakuframe#v0.8.0` (npm coming soon), import `wakuframe/core.css` + components + theme | [`integrations/node-frameworks/vite/README.md`](../integrations/node-frameworks/vite/README.md) · [`tests/stacks/vite/`](../tests/stacks/vite/README.md) |
+| **npm (Package Manager)** | Tier 1 | `npm install wakuframe` | [`integrations/npm/README.md`](../integrations/npm/README.md) |
+| **Vite (Node / JS)** | Tier 1 | `npm install wakuframe`, import `wakuframe/core.css/min` + components + theme | [`integrations/node-frameworks/vite/README.md`](../integrations/node-frameworks/vite/README.md) · [`tests/stacks/vite/`](../tests/stacks/vite/README.md) |
 | **Next.js, Nuxt, SvelteKit, Astro, Express** | Tier 1 | Copy `dist/` or install local tarball (`npm` coming soon) | [`integrations/node-frameworks/README.md`](../integrations/node-frameworks/README.md) |
 | **PHP / Laravel** | Tier 1 | Copy `dist/` or use `wakuframe-publish` / Composer path repo | [`integrations/php/laravel/README.md`](../integrations/php/laravel/README.md) · [`tests/stacks/laravel/`](../tests/stacks/laravel/README.md) |
 | **PHP / CodeIgniter 3 & 4** | Tier 1 | Copy `dist/` or use Composer path repo + CI view helper | [`integrations/php/codeigniter/README.md`](../integrations/php/codeigniter/README.md) |
@@ -56,22 +56,18 @@ Available theme overrides (`dist/themes/`):
 - `dark` (`dist/themes/dark.min.css`, `<html data-wk-theme="dark">`)
 - `mint` (`dist/themes/mint.min.css`, `<html data-wk-theme="mint">`)
 
-### npm Setup (Coming Soon)
-
-> The `wakuframe` package is **coming soon** to the public npm registry (not yet published). Today, you can test or consume it from a local tarball built with `npm pack`:
+### npm Setup
 
 ```sh
-# Inside a local clone of https://github.com/anggafartiteur/wakuframe
-npm pack
-# Then install the generated wakuframe-0.4.0.tgz in your project
+npm install wakuframe
 ```
 
-Import the compiled CSS and either the IIFE global bundle or the typed ESM module (`dist/wakuframe.esm.js` + `dist/wakuframe.d.ts`):
+Import the compiled CSS, optional themes/utilities, and the typed ESM module (`dist/wakuframe.esm.js` + `dist/wakuframe.d.ts`):
 
 ```ts
-import "wakuframe/css";
-// Optional theme:
-// import "wakuframe/themes/dark.css";
+import "wakuframe/css/min";
+import "wakuframe/themes/palettes.min.css"; // Optional: 6 dual-mode themes
+// import "wakuframe/colors/utilities.min.css"; // Optional: fixed color utilities
 
 import Wakuframe, { init, destroy, register, toast } from "wakuframe";
 ```

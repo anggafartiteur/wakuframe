@@ -74,8 +74,8 @@ window.WAKUFRAME_SEARCH_INDEX = [
         "text": "What Is Inside dist/"
       },
       {
-        "id": "vite-local-tarball-setup",
-        "text": "Vite & Local Tarball Setup"
+        "id": "npm-vite-setup",
+        "text": "npm & Vite Setup"
       },
       {
         "id": "laravel-php-notes",
