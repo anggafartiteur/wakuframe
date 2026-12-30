@@ -34,7 +34,7 @@
           <span class="wk-brand-mark" data-wk-brand-short>WK</span>
           <span class="wk-brand-text">
             <strong class="wk-brand-name" data-wk-brand>Wakuframe</strong>
-            <span class="wk-brand-version">v<span data-wk-site-version>0.7.3</span> Docs</span>
+            <span class="wk-brand-version">v<span data-wk-site-version>0.8.0</span> Docs</span>
           </span>
         </a>
         <button type="button" class="wk-sidebar-close" data-wk-sidebar-close aria-label="Close navigation">
@@ -265,7 +265,7 @@
           </div>
           <div class="wk-page-actions">
             <span class="wk-badge wk-badge--primary">Getting Started</span>
-            <span class="wk-badge wk-badge--outline">v0.7.3</span>
+            <span class="wk-badge wk-badge--outline">v0.8.0</span>
           </div>
         </div>
 
@@ -280,7 +280,7 @@
 <tr><td><strong>Release Download</strong></td><td>Download the archive from <a href="https://github.com/anggafartiteur/wakuframe/releases/tag/v0.7.3" target="_blank" rel="noopener noreferrer">GitHub Releases</a> and copy <code>dist/</code></td><td><a href="../../docs/quick-start/index.html">Quick Start</a></td></tr>
 <tr><td><strong>Plain HTML</strong></td><td>Copy <code>dist/wakuframe.min.css</code> and <code>dist/wakuframe.min.js</code> into your project folder</td><td><a href="../../integrations/plain-html/README.md">integrations/plain-html/README.md</a></td></tr>
 <tr><td><strong>Laravel (PHP)</strong></td><td>Copy <code>dist/</code> into <code>public/vendor/wakuframe/</code> or use <code>wakuframe-publish</code> (<code>Packagist</code> coming soon)</td><td><a href="../../integrations/php/laravel/README.md">integrations/php/laravel/README.md</a></td></tr>
-<tr><td><strong>Vite (JavaScript)</strong></td><td>Install <code>github:anggafartiteur/wakuframe#v0.7.3</code> or copy <code>dist/</code> (<code>npm</code> coming soon)</td><td><a href="../../integrations/node-frameworks/vite/README.md">integrations/node-frameworks/vite/README.md</a></td></tr>
+<tr><td><strong>Vite (JavaScript)</strong></td><td><code>npm install wakuframe</code> <em>(draft — not yet published to npm)</em></td><td><a href="../../integrations/node-frameworks/vite/README.md">integrations/node-frameworks/vite/README.md</a></td></tr>
 <tr><td><strong>Django (Python)</strong></td><td>Point <code>STATICFILES_DIRS</code> to <code>dist/</code> and run <code>collectstatic</code> (<code>PyPI</code> coming soon)</td><td><a href="../../integrations/python/README.md">integrations/python/README.md</a></td></tr>
     </tbody>
   </table>
@@ -294,8 +294,10 @@
 <li><strong>Standalone component CSS/JS:</strong> <code>dist/components/forms.min.css</code>, <code>dist/components/data-display.min.css</code>, <code>dist/components/feedback.min.css</code>, <code>dist/components/bottom-nav.min.css</code>, <code>dist/components/theme-panel.min.css</code>, and individual JS modules (<code>config.js</code>, <code>icons.js</code>, <code>sidebar.js</code>, <code>dropdown.js</code>, <code>modal.js</code>, <code>tabs.js</code>, <code>toast.js</code>, <code>theme-init.js</code>, <code>theme.js</code>, <code>theme-panel.js</code>, <code>index.js</code>).</li>
 <li><strong>Compiled palettes &amp; themes:</strong> <code>dist/themes/palettes.min.css</code>, <code>dist/themes/pop.min.css</code>, <code>dist/themes/candy.min.css</code>, <code>dist/themes/acid.min.css</code>, and legacy <code>default.min.css</code>, <code>dark.min.css</code>, <code>mint.min.css</code>.</li>
 </ul>
-<h2 id="vite-local-tarball-setup">Vite &amp; Local Tarball Setup <a class="wk-doc-anchor" href="#vite-local-tarball-setup" aria-label="Link to section: Vite &amp; Local Tarball Setup">#</a></h2>
-<p>Until <code>wakuframe</code> is published to npm, install directly from the GitHub tag (<code>github:anggafartiteur/wakuframe#v0.7.3</code>) or generate a local tarball from a cloned repository:</p>
+<h2 id="npm-vite-setup-draft-not-yet-published">npm &amp; Vite Setup (Draft — Not Yet Published) <a class="wk-doc-anchor" href="#npm-vite-setup-draft-not-yet-published" aria-label="Link to section: npm &amp; Vite Setup (Draft — Not Yet Published)">#</a></h2>
+<blockquote>
+<p><strong>Draft docs (do not merge until <code>wakuframe</code> is live on npm).</strong></p>
+</blockquote>
 <div class="wk-code-block">
   <div class="wk-code-header">
     <span class="wk-code-title">SH</span>
@@ -303,9 +305,7 @@
       <span data-wk-copy-label>Copy</span>
     </button>
   </div>
-  <pre class="wk-code-pre"><code>git clone https://github.com/anggafartiteur/wakuframe.git
-cd wakuframe
-npm pack</code></pre>
+  <pre class="wk-code-pre"><code>npm install wakuframe</code></pre>
 </div>
 <p>In a Vite or TypeScript project:</p>
 <div class="wk-code-block">
@@ -316,8 +316,8 @@ npm pack</code></pre>
     </button>
   </div>
   <pre class="wk-code-pre"><code>import &quot;wakuframe/css/min&quot;;
-// Optional theme override:
-// import &quot;wakuframe/themes/palettes.min.css&quot;;
+import &quot;wakuframe/themes/palettes.min.css&quot;; // Optional: 6 dual-mode themes
+// import &quot;wakuframe/colors/utilities.min.css&quot;; // Optional: fixed color utilities
 
 import Wakuframe, { init, destroy, register, toast } from &quot;wakuframe&quot;;</code></pre>
 </div>
@@ -360,7 +360,7 @@ window.Wakuframe.init(container);</code></pre>
             <svg class="wk-icon" aria-hidden="true"><use href="#wk-icon-edit"></use></svg>
             <span>Edit this page on GitHub</span>
           </a>
-          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.7.3) &middot; MIT License</span>
+          <span class="wk-font-mono wk-text-xs wk-text-muted">Pre-1.0 (v0.8.0) &middot; MIT License</span>
         </div>
 
         <nav class="wk-doc-pager" aria-label="Documentation pagination">
@@ -383,7 +383,7 @@ window.Wakuframe.init(container);</code></pre>
             <a class="wk-site-footer-link" href="../../LICENSE">License</a>
             <a class="wk-site-footer-link" href="../../THIRD-PARTY-NOTICES.md">Third-Party Notices</a>
             <span class="wk-site-kofi"><a href="https://ko-fi.com/W8M52CTRUB" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" width="143"></a></span>
-            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.7.3</span></span>
+            <span class="wk-font-mono wk-text-xs">v<span data-wk-site-version>0.8.0</span></span>
           </div>
         </div>
       </footer>

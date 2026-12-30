@@ -2,6 +2,12 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.8.0] - 2026-12-30
+
+### Changed
+- **npm Package Preparation:** Updated `package.json` metadata (`version: 0.8.0`, `description`, `keywords`, `homepage`, `repository`, `bugs`, and `sideEffects` covering `./dist/**/*.js`) in preparation for first manual publish to npm.
+- **Drafted npm Install Docs:** Updated `integrations/npm/README.md`, `docs/INSTALLATION.md`, and `site/content/docs/03-installation.md` with `npm install wakuframe` examples (all 6 dual-mode themes, opt-in color utilities, plain HTML and Vite usage). Draft branch only — not merged until the npm package is live.
+
 ## [0.7.3] - 2026-12-29
 
 ### Changed

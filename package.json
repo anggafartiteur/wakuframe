@@ -1,18 +1,38 @@
 {
   "name": "wakuframe",
-  "version": "0.7.3",
-  "description": "Neo-brutalist admin UI kit in plain HTML, CSS custom properties, and vanilla JS.",
+  "version": "0.8.0",
+  "description": "Neo-brutalist admin UI kit in plain HTML, CSS custom properties, and vanilla JavaScript.",
+  "keywords": [
+    "wakuframe",
+    "ui-kit",
+    "admin",
+    "dashboard",
+    "neo-brutalism",
+    "neo-brutalist",
+    "css",
+    "css-custom-properties",
+    "vanilla-js",
+    "html",
+    "themes",
+    "rtl"
+  ],
   "type": "module",
   "license": "MIT",
+  "homepage": "https://anggafartiteur.github.io/wakuframe/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anggafartiteur/wakuframe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anggafartiteur/wakuframe/issues"
+  },
   "main": "./dist/wakuframe.js",
   "module": "./dist/wakuframe.esm.js",
   "types": "./dist/wakuframe.d.ts",
   "style": "./dist/wakuframe.css",
   "sideEffects": [
     "**/*.css",
-    "./dist/wakuframe.js",
-    "./dist/wakuframe.min.js",
-    "./dist/wakuframe.esm.js"
+    "./dist/**/*.js"
   ],
   "files": [
     "dist",
