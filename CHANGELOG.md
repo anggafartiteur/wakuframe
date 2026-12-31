@@ -2,6 +2,12 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.8.1] - 2026-12-31
+
+### Added
+- **Packagist Packaging (`wakuteka/wakuframe`):** Added root `composer.json` (`type: "library"`, MIT, no hard-coded version) and `.gitattributes` `export-ignore` rules so Composer installs include only `dist/`, `src/`, `palettes/`, `themes/`, `composer.json`, `LICENSE`, `README.md`, `THIRD-PARTY-NOTICES.md`, `CHANGELOG.md`, and `wakuframe.config.json`.
+- **PyPI Packaging (`wakuframe`):** Added `python/pyproject.toml`, `python/wakuframe/__init__.py` (`get_static_dir()`, `get_assets_dir()`), `scripts/build-pypi.mjs` (builds sdist and wheel directly from `dist/` with version synced from `wakuframe.config.json`, no committed duplicate), and `.github/workflows/publish-pypi.yml` (trusted publishing via OIDC, `environment: pypi`).
+
 ## [0.8.0] - 2026-12-30
 
 ### Changed

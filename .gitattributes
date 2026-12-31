@@ -36,3 +36,34 @@
 *.tgz binary
 *.woff binary
 *.woff2 binary
+
+# Composer / git archive exclusions (keep only dist, src, palettes, themes, composer.json, LICENSE, README.md, THIRD-PARTY-NOTICES.md, CHANGELOG.md, wakuframe.config.json)
+/.github export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/.nojekyll export-ignore
+/404.html export-ignore
+/about export-ignore
+/assets export-ignore
+/blog export-ignore
+/budgets.json export-ignore
+/components.json export-ignore
+/DECISIONS.md export-ignore
+/demo export-ignore
+/docs export-ignore
+/extensions export-ignore
+/id export-ignore
+/index.html export-ignore
+/integrations export-ignore
+/KNOWN-ISSUES.md export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/pages export-ignore
+/python export-ignore
+/roadmap export-ignore
+/robots.txt export-ignore
+/scripts export-ignore
+/site export-ignore
+/sitemap.xml export-ignore
+/support export-ignore
+/tests export-ignore

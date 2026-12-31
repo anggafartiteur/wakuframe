@@ -70,7 +70,9 @@ Every `0.x` release is done only when all of the following pass:
 | **0.7.1** | Fixed color set (`palettes/colors.json`), 6 dual-mode themes (`pop`, `candy`, `acid`, `retro`, `forest`, `ocean`), opt-in color utilities, contrast fixes, and simplified theme panel | Released |
 | **0.7.2** | Explicit dropdown focus-ring `on-fill` tokens + matrix check, and swatch-based `docs/colors/` & `demo/start/colors/` pages generated from `palettes/colors.json` | Released |
 | **0.7.3** | Unslop polish pass: sentence-case defaults (manual `.wk-uppercase`), quieter hero actions & Ko-fi deduplication, neutral single-accent chart placeholder, restrained dashboard telemetry, standardized deltas, and refreshed `v0.7.3` screenshots | Released |
-| **0.8.0** | First public npm package preparation (metadata, tarball check, publish plan, drafted install docs; Packagist and PyPI planned) | In progress (npm prep) |
+| **0.8.0** | First public npm package (`wakuframe`) with manual first publish and GitHub Actions trusted publishing workflow | Released |
+| **0.8.1** | Packagist (`wakuteka/wakuframe`) and PyPI (`wakuframe`) packaging preparation with Composer `export-ignore`, Django/Flask static wheel builder, and PyPI trusted publishing workflow | In progress |
+| **Docs & Demo Overhaul** | Refresh documentation structure, guides, and live demo experience after `0.8.1` | Planned |
 
 ### Phase 3 — Core & Form Components
 
