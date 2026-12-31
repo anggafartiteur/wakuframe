@@ -1,4 +1,4 @@
-# Installing Wakuframe (`v0.8.0`)
+# Installing Wakuframe (`v0.8.1`)
 
 Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runtime dependencies. Choose the tier that matches your stack.
 
@@ -8,8 +8,8 @@ Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runti
 
 | Ecosystem | Tier | Recommended Install Method | Starter / Guide Link |
 | :--- | :--- | :--- | :--- |
-| **Plain HTML / Static (`file://`)** | Tier 1 | Download from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.8.0) (latest published tag `v0.8.0`) and copy `dist/wakuframe.min.css` + `dist/wakuframe.min.js` | [`integrations/plain-html/README.md`](../integrations/plain-html/README.md) · [`tests/stacks/static/`](../tests/stacks/static/README.md) |
-| **CDN (jsDelivr via GitHub)** | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.8.0/dist/...` (latest published tag) with `sha384` SRI integrity | [`integrations/cdn/README.md`](../integrations/cdn/README.md) |
+| **Plain HTML / Static (`file://`)** | Tier 1 | Download from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.8.1) (latest published tag `v0.8.1`) and copy `dist/wakuframe.min.css` + `dist/wakuframe.min.js` | [`integrations/plain-html/README.md`](../integrations/plain-html/README.md) · [`tests/stacks/static/`](../tests/stacks/static/README.md) |
+| **CDN (jsDelivr via GitHub)** | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.8.1/dist/...` (latest published tag) with `sha384` SRI integrity | [`integrations/cdn/README.md`](../integrations/cdn/README.md) |
 | **npm (Package Manager)** | Tier 1 | `npm install wakuframe` | [`integrations/npm/README.md`](../integrations/npm/README.md) |
 | **Vite (Node / JS)** | Tier 1 | `npm install wakuframe`, import `wakuframe/core.css/min` + components + theme | [`integrations/node-frameworks/vite/README.md`](../integrations/node-frameworks/vite/README.md) · [`tests/stacks/vite/`](../tests/stacks/vite/README.md) |
 | **Next.js, Nuxt, SvelteKit, Astro, Express** | Tier 1 | Copy `dist/` or install local tarball (`npm` coming soon) | [`integrations/node-frameworks/README.md`](../integrations/node-frameworks/README.md) |
@@ -74,17 +74,17 @@ import Wakuframe, { init, destroy, register, toast } from "wakuframe";
 
 ### CDN Setup (jsDelivr via GitHub)
 
-Load pinned `v0.8.0` assets directly from the GitHub repository via jsDelivr with Subresource Integrity (`integrity="sha384-..."`):
+Load pinned `v0.8.1` assets directly from the GitHub repository via jsDelivr with Subresource Integrity (`integrity="sha384-..."`):
 
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.8.0/dist/wakuframe.min.css"
+  href="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.8.1/dist/wakuframe.min.css"
   integrity="sha384-REPLACE_WITH_RELEASE_SHA384"
   crossorigin="anonymous"
 >
 <script
-  src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.8.0/dist/wakuframe.min.js"
+  src="https://cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.8.1/dist/wakuframe.min.js"
   integrity="sha384-REPLACE_WITH_RELEASE_SHA384"
   crossorigin="anonymous"
 ></script>
