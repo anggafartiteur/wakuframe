@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wakuframe"
+version = "__WAKUFRAME_VERSION__"
+description = "Neo-brutalist admin UI kit in plain HTML, CSS and JavaScript."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = [
+  "wakuframe",
+  "ui-kit",
+  "admin",
+  "dashboard",
+  "neo-brutalism",
+  "neo-brutalist",
+  "css",
+  "html",
+  "django",
+  "flask"
+]
+classifiers = [
+  "Environment :: Web Environment",
+  "Framework :: Django",
+  "Framework :: Flask",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet :: WWW/HTTP :: Dynamic Content"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://anggafartiteur.github.io/wakuframe/"
+Documentation = "https://anggafartiteur.github.io/wakuframe/docs/"
+Source = "https://github.com/anggafartiteur/wakuframe"
+Issues = "https://github.com/anggafartiteur/wakuframe/issues"
+
+[tool.setuptools.packages.find]
+include = ["wakuframe*"]
+
+[tool.setuptools.package-data]
+wakuframe = [
+  "static/wakuframe/*.css",
+  "static/wakuframe/*.js",
+  "static/wakuframe/*.d.ts",
+  "static/wakuframe/colors/*.css",
+  "static/wakuframe/components/*.css",
+  "static/wakuframe/components/*.js",
+  "static/wakuframe/themes/*.css"
+]
