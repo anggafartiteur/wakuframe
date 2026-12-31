@@ -1,57 +1,33 @@
-# Wakuframe — CodeIgniter 3 & 4 Integration
+# Wakuframe — CodeIgniter 4 Integration
 
-Use Wakuframe in both **CodeIgniter 4** and **CodeIgniter 3** with published static assets in `public/vendor/wakuframe/` (CI4) or `assets/vendor/wakuframe/` (CI3).
+Use Wakuframe in **CodeIgniter 4** by installing via Composer (`wakuteka/wakuframe`) and copying `dist/` into `public/vendor/wakuframe/`.
 
-## 1. Publish Assets
-
-### CodeIgniter 4
+## 1. Install with Composer
 
 ```bash
-vendor/bin/wakuframe-publish public/vendor/wakuframe
+composer require wakuteka/wakuframe
 ```
 
-### CodeIgniter 3
+## 2. Copy Assets to `public/vendor/wakuframe/`
+
+**Linux / macOS:**
 
 ```bash
-vendor/bin/wakuframe-publish assets/vendor/wakuframe
+mkdir -p public/vendor/wakuframe
+cp -r vendor/wakuteka/wakuframe/dist/. public/vendor/wakuframe/
 ```
 
-## 2. Install the Helper & Layout
+**Windows (PowerShell):**
 
-- Copy `wk_assets_helper.php` to:
-  - **CI4**: `app/Helpers/wk_assets_helper.php`
-  - **CI3**: `application/helpers/wk_assets_helper.php`
-- Copy `layout.php` to:
-  - **CI4**: `app/Views/layouts/wakuframe.php`
-  - **CI3**: `application/views/layouts/wakuframe.php`
-
-## 3. Usage in CodeIgniter 4
-
-Load the helper in your controller (`helper('wk_assets');`) and render a view using `extend()` or pass `$content` to `layouts/wakuframe`:
-
-```php
-// app/Controllers/Dashboard.php
-helper('wk_assets');
-
-return view('layouts/wakuframe', [
-    'title'   => 'Operations',
-    'theme'   => 'mint',
-    'content' => view('dashboard/index'),
-]);
+```powershell
+New-Item -ItemType Directory -Path public\vendor\wakuframe -Force | Out-Null
+Copy-Item -Path vendor\wakuteka\wakuframe\dist\* -Destination public\vendor\wakuframe -Recurse -Force
 ```
 
-## 4. Usage in CodeIgniter 3
-
-Ensure the URL helper and `wk_assets` helper are loaded (`$this->load->helper(['url', 'wk_assets']);`), and configure the base path if you placed files under `assets/vendor/wakuframe`:
+## 3. Include in Your Layout View
 
 ```php
-// application/controllers/Dashboard.php
-$this->load->helper(['url', 'wk_assets']);
-
-$this->load->view('layouts/wakuframe', [
-    'title'       => 'Operations',
-    'theme'       => 'default',
-    'assets_path' => 'assets/vendor/wakuframe',
-    'content'     => $this->load->view('dashboard/index', [], true),
-]);
+<link rel="stylesheet" href="<?= base_url('vendor/wakuframe/wakuframe.min.css') ?>">
+<link rel="stylesheet" href="<?= base_url('vendor/wakuframe/themes/palettes.min.css') ?>">
+<script src="<?= base_url('vendor/wakuframe/wakuframe.min.js') ?>" defer></script>
 ```
