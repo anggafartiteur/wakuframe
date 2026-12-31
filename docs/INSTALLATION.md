@@ -12,11 +12,11 @@ Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runti
 | **CDN (jsDelivr via GitHub)** | Tier 1 | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.8.1/dist/...` (latest published tag) with `sha384` SRI integrity | [`integrations/cdn/README.md`](../integrations/cdn/README.md) |
 | **npm (Package Manager)** | Tier 1 | `npm install wakuframe` | [`integrations/npm/README.md`](../integrations/npm/README.md) |
 | **Vite (Node / JS)** | Tier 1 | `npm install wakuframe`, import `wakuframe/core.css/min` + components + theme | [`integrations/node-frameworks/vite/README.md`](../integrations/node-frameworks/vite/README.md) · [`tests/stacks/vite/`](../tests/stacks/vite/README.md) |
-| **Next.js, Nuxt, SvelteKit, Astro, Express** | Tier 1 | Copy `dist/` or install local tarball (`npm` coming soon) | [`integrations/node-frameworks/README.md`](../integrations/node-frameworks/README.md) |
-| **PHP / Laravel** | Tier 1 | Copy `dist/` or use `wakuframe-publish` / Composer path repo | [`integrations/php/laravel/README.md`](../integrations/php/laravel/README.md) · [`tests/stacks/laravel/`](../tests/stacks/laravel/README.md) |
+| **Next.js, Nuxt, SvelteKit, Astro, Express** | Tier 1 | `npm install wakuframe` or copy `dist/` | [`integrations/node-frameworks/README.md`](../integrations/node-frameworks/README.md) |
+| **PHP / Laravel** | Tier 1 | `composer require wakuteka/wakuframe` and copy `vendor/wakuteka/wakuframe/dist/` to `public/vendor/wakuframe/` | [`integrations/php/laravel/README.md`](../integrations/php/laravel/README.md) · [`tests/stacks/laravel/`](../tests/stacks/laravel/README.md) |
 | **PHP / CodeIgniter 3 & 4** | Tier 1 | Copy `dist/` or use Composer path repo + CI view helper | [`integrations/php/codeigniter/README.md`](../integrations/php/codeigniter/README.md) |
-| **Python / Django** | Tier 2 | Point `STATICFILES_DIRS` to `dist/`, run `collectstatic`, or local `pip install` | [`integrations/python/README.md`](../integrations/python/README.md) · [`tests/stacks/django/`](../tests/stacks/django/README.md) |
-| **Python (Flask / FastAPI)** | Tier 2 | Copy `dist/` into `static/wakuframe/` | [`integrations/python/README.md`](../integrations/python/README.md) |
+| **Python / Django** | Tier 2 | `pip install wakuframe`, add `"wakuframe"` to `INSTALLED_APPS`, run `collectstatic` | [`integrations/python/README.md`](../integrations/python/README.md) · [`tests/stacks/django/`](../tests/stacks/django/README.md) |
+| **Python (Flask / FastAPI)** | Tier 2 | `pip install wakuframe`, locate assets via `wakuframe.get_assets_dir()` | [`integrations/python/README.md`](../integrations/python/README.md) |
 | **Ruby on Rails** | Tier 2 | Propshaft / Sprockets / Importmap + `wakuframe_turbo.js` | [`integrations/rails/`](../integrations/rails/README.md) |
 | **Go (`embed.FS` + `html/template`)** | Tier 2 | Copy `dist/` to `static/wakuframe/` + `//go:embed` | [`integrations/go/`](../integrations/go/README.md) |
 | **Java / Spring Boot (Thymeleaf)** | Tier 2 | `static/wakuframe/` or WebJar `META-INF/resources` | [`integrations/java-spring/`](../integrations/java-spring/README.md) |
