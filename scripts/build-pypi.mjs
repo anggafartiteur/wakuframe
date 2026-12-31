@@ -53,7 +53,7 @@ function main() {
 
     fs.writeFileSync(path.join(stageDir, 'pyproject.toml'), pyproject, 'utf8');
     fs.writeFileSync(path.join(pkgDir, '__init__.py'), initPy, 'utf8');
-    fs.copyFileSync(path.join(ROOT_DIR, 'README.md'), path.join(stageDir, 'README.md'));
+    fs.copyFileSync(path.join(ROOT_DIR, 'python', 'README.md'), path.join(stageDir, 'README.md'));
     fs.copyFileSync(path.join(ROOT_DIR, 'LICENSE'), path.join(stageDir, 'LICENSE'));
     fs.cpSync(distDir, staticDest, { recursive: true });
 
