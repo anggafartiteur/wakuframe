@@ -16,7 +16,7 @@ Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runti
 | **Release Download** | Download the archive from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.8.0) and copy `dist/` | [Quick Start]({{root}}docs/quick-start/index.html) |
 | **Plain HTML** | Copy `dist/wakuframe.min.css` and `dist/wakuframe.min.js` into your project folder | [integrations/plain-html/README.md]({{root}}integrations/plain-html/README.md) |
 | **Laravel (PHP)** | Copy `dist/` into `public/vendor/wakuframe/` or use `wakuframe-publish` | [integrations/php/laravel/README.md]({{root}}integrations/php/laravel/README.md) |
-| **Vite (JavaScript)** | Install `github:anggafartiteur/wakuframe#v0.8.0` or copy `dist/` (`npm` coming soon) | [integrations/node-frameworks/vite/README.md]({{root}}integrations/node-frameworks/vite/README.md) |
+| **Vite (JavaScript)** | `npm install wakuframe` | [integrations/node-frameworks/vite/README.md]({{root}}integrations/node-frameworks/vite/README.md) |
 | **Django (Python)** | Point `STATICFILES_DIRS` to `dist/` and run `collectstatic` | [integrations/python/README.md]({{root}}integrations/python/README.md) |
 
 ## What Is Inside `dist/`
@@ -29,22 +29,18 @@ Running `node scripts/build.mjs` compiles all source stylesheets and scripts int
 - **Standalone component CSS/JS:** `dist/components/forms.min.css`, `dist/components/data-display.min.css`, `dist/components/feedback.min.css`, `dist/components/bottom-nav.min.css`, `dist/components/theme-panel.min.css`, and individual JS modules (`config.js`, `icons.js`, `sidebar.js`, `dropdown.js`, `modal.js`, `tabs.js`, `toast.js`, `theme-init.js`, `theme.js`, `theme-panel.js`, `index.js`).
 - **Compiled palettes & themes:** `dist/themes/palettes.min.css`, `dist/themes/pop.min.css`, `dist/themes/candy.min.css`, `dist/themes/acid.min.css`, and legacy `default.min.css`, `dark.min.css`, `mint.min.css`.
 
-## Vite & Local Tarball Setup
-
-Until `wakuframe` is published to npm, install directly from the GitHub tag (`github:anggafartiteur/wakuframe#v0.8.0`) or generate a local tarball from a cloned repository:
+## npm & Vite Setup
 
 ```sh
-git clone https://github.com/anggafartiteur/wakuframe.git
-cd wakuframe
-npm pack
+npm install wakuframe
 ```
 
 In a Vite or TypeScript project:
 
 ```ts
 import "wakuframe/css/min";
-// Optional theme override:
-// import "wakuframe/themes/palettes.min.css";
+import "wakuframe/themes/palettes.min.css"; // Optional: 6 dual-mode themes
+// import "wakuframe/colors/utilities.min.css"; // Optional: fixed color utilities
 
 import Wakuframe, { init, destroy, register, toast } from "wakuframe";
 ```
