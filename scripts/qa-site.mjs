@@ -838,8 +838,8 @@ function runStaticChecks() {
         : `<img> missing numeric width/height: ${missingImgDims.join(', ')}`
     );
 
-    const hasUntaggedInstallRef = /(?:cdn\.jsdelivr\.net\/gh\/anggafartiteur\/wakuframe@v0\.(?:2\.0|3\.[12]|4\.0|5\.0|6\.[0123456]|7\.[012])|releases\/tag\/v0\.(?:2\.0|3\.[12]|4\.0|5\.0|6\.[0123456]|7\.[012]))/.test(html);
-    assert(!hasUntaggedInstallRef, rel, 'Install URLs reference only latest published v0.7.3 release tag (no stale @v0.2.0/@v0.3.x/@v0.4.0/@v0.5.0/@v0.6.x/@v0.7.0/@v0.7.1/@v0.7.2)');
+    const hasUntaggedInstallRef = /(?:cdn\.jsdelivr\.net\/gh\/anggafartiteur\/wakuframe@v0\.(?:2\.0|3\.[12]|4\.0|5\.0|6\.[0123456]|7\.[0123])|releases\/tag\/v0\.(?:2\.0|3\.[12]|4\.0|5\.0|6\.[0123456]|7\.[0123]))/.test(html);
+    assert(!hasUntaggedInstallRef, rel, 'Install URLs reference only latest published v0.8.0 release tag (no stale @v0.2.0/@v0.3.x/@v0.4.0/@v0.5.0/@v0.6.x/@v0.7.x)');
 
     const hasLegacyDataWkVersion = /<[^>]*\bdata-wk-version\b[^>]*>/i.test(html);
     const siteVerSpans = [...html.matchAll(/<span\b[^>]*\bdata-wk-site-version\b[^>]*>([\s\S]*?)<\/span>/gi)]
