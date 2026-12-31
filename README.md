@@ -9,6 +9,19 @@ Neo-brutalist admin UI kit in plain HTML, CSS and JavaScript. Built with `@layer
 
 ## Quick Start
 
+### npm
+
+```sh
+npm install wakuframe
+```
+
+```js
+import 'wakuframe/css';
+import 'wakuframe/themes/palettes.min.css';
+import { init } from 'wakuframe';
+init();
+```
+
 ### Plain HTML (`file://` or Static Host)
 
 Download the latest archive from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/latest) and copy `dist/wakuframe.min.css` and `dist/wakuframe.min.js`:
