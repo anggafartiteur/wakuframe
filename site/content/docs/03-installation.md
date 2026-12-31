@@ -15,9 +15,9 @@ Wakuframe ships as prebuilt CSS and JavaScript bundles (`dist/`) with zero runti
 | **CDN (jsDelivr via GitHub)** | `cdn.jsdelivr.net/gh/anggafartiteur/wakuframe@v0.7.3/dist/...` (latest published tag) | [integrations/cdn/README.md]({{root}}integrations/cdn/README.md) |
 | **Release Download** | Download the archive from [GitHub Releases](https://github.com/anggafartiteur/wakuframe/releases/tag/v0.7.3) and copy `dist/` | [Quick Start]({{root}}docs/quick-start/index.html) |
 | **Plain HTML** | Copy `dist/wakuframe.min.css` and `dist/wakuframe.min.js` into your project folder | [integrations/plain-html/README.md]({{root}}integrations/plain-html/README.md) |
-| **Laravel (PHP)** | Copy `dist/` into `public/vendor/wakuframe/` or use `wakuframe-publish` (`Packagist` coming soon) | [integrations/php/laravel/README.md]({{root}}integrations/php/laravel/README.md) |
+| **Laravel (PHP)** | Copy `dist/` into `public/vendor/wakuframe/` or use `wakuframe-publish` | [integrations/php/laravel/README.md]({{root}}integrations/php/laravel/README.md) |
 | **Vite (JavaScript)** | Install `github:anggafartiteur/wakuframe#v0.7.3` or copy `dist/` (`npm` coming soon) | [integrations/node-frameworks/vite/README.md]({{root}}integrations/node-frameworks/vite/README.md) |
-| **Django (Python)** | Point `STATICFILES_DIRS` to `dist/` and run `collectstatic` (`PyPI` coming soon) | [integrations/python/README.md]({{root}}integrations/python/README.md) |
+| **Django (Python)** | Point `STATICFILES_DIRS` to `dist/` and run `collectstatic` | [integrations/python/README.md]({{root}}integrations/python/README.md) |
 
 ## What Is Inside `dist/`
 

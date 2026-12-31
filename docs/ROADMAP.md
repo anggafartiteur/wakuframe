@@ -69,8 +69,8 @@ Every `0.x` release is done only when all of the following pass:
 | **0.7.0** | Typography (`System` default + 6 curated fonts with allowlisted on-demand loading & `data-wk-font-load="off"` opt-out), corner radius presets (`0`/`4`/`8`/`12px` + `--wk-radius-inner`), and unified `wk-theme-prefs` persistence | Released |
 | **0.7.1** | Fixed color set (`palettes/colors.json`), 6 dual-mode themes (`pop`, `candy`, `acid`, `retro`, `forest`, `ocean`), opt-in color utilities, contrast fixes, and simplified theme panel | Released |
 | **0.7.2** | Explicit dropdown focus-ring `on-fill` tokens + matrix check, and swatch-based `docs/colors/` & `demo/start/colors/` pages generated from `palettes/colors.json` | Released |
-| **0.7.3** | Unslop polish pass: sentence-case defaults (manual `.wk-uppercase`), quieter hero actions & Ko-fi deduplication, neutral single-accent chart placeholder, restrained dashboard telemetry, standardized deltas, and refreshed `v0.7.3` screenshots | Ready to tag |
-| **0.8.0** | First public package releases on npm, Packagist, and PyPI with verified publish workflows | Planned |
+| **0.7.3** | Unslop polish pass: sentence-case defaults (manual `.wk-uppercase`), quieter hero actions & Ko-fi deduplication, neutral single-accent chart placeholder, restrained dashboard telemetry, standardized deltas, and refreshed `v0.7.3` screenshots | Released |
+| **0.8.0** | First public npm package preparation (metadata, tarball check, publish plan, drafted install docs; Packagist and PyPI planned) | In progress (npm prep) |
 
 ### Phase 3 — Core & Form Components
 

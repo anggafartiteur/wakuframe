@@ -34,11 +34,11 @@ Registers a custom plugin (replacing any existing entry with the same `name`). I
 
 ### `Wakuframe.theme` (`dist/components/theme.min.js`)
 
-Optional runtime helper for managing dual-mode palettes, hue overrides, fonts, and corner radii:
+Optional runtime helper for managing themes, modes, fonts, and corner radii:
 
-- `Wakuframe.theme.get()` — returns `{ palette, mode, resolvedMode, primary, secondary, font, radius }`.
-- `Wakuframe.theme.set({ palette, mode, primary, secondary, font, radius })` — updates `<html>` attributes, saves preferences inside `try/catch` to `localStorage` (`wk-theme-prefs`), injects or removes the allowlisted Google Fonts stylesheet when `font` changes, and dispatches `wk:theme-change`.
-- `Wakuframe.theme.reset()` — clears saved preference, removes any injected font stylesheet, and restores `palette: 'pop'`, `mode: 'light'`, `primary: null`, `secondary: null`, `font: 'system'`, `radius: '0'` (defaulting Pop Classic to `yellow` primary and `pink` secondary; Candy Pastel and Acid Mono keep their own role defaults when selected without an explicit hue override).
+- `Wakuframe.theme.get()` — returns `{ palette, mode, resolvedMode, font, radius }`.
+- `Wakuframe.theme.set({ palette, mode, font, radius })` — updates `<html>` attributes, saves preferences inside `try/catch` to `localStorage` (`wk-theme-prefs`), injects or removes the allowlisted Google Fonts stylesheet when `font` changes, and dispatches `wk:theme-change`.
+- `Wakuframe.theme.reset()` — clears saved preference, removes any injected font stylesheet, and restores `palette: 'pop'`, `mode: 'light'`, `font: 'system'`, `radius: '0'`.
 - `Wakuframe.theme.FONTS`, `Wakuframe.theme.RADII`, `Wakuframe.theme.FONT_URLS` — allowlisted preset arrays and exact Google Fonts CSS URLs.
 - Pair with synchronous `dist/components/theme-init.min.js` (`577 B` gzip) in `<head>` to apply saved choices before first paint. Old stored prefs without `font`/`radius` fall back safely to `'system'` and `'0'`, and invalid values are ignored.
 
@@ -48,8 +48,7 @@ Optional runtime helper for managing dual-mode palettes, hue overrides, fonts, a
 
 | Attribute | Purpose |
 | --- | --- |
-| `data-wk-palette`, `data-wk-mode` | Placed on `<html>` (`pop \| candy \| acid` and `light \| dark \| system`) |
-| `data-wk-primary`, `data-wk-secondary` | Optional hue name (`blue`..`cyan`) overriding primary/secondary roles |
+| `data-wk-palette`, `data-wk-mode` | Placed on `<html>` (`pop \| candy \| acid \| retro \| forest \| ocean` and `light \| dark \| system`) |
 | `data-wk-font`, `data-wk-radius` | Optional font preset (`space-grotesk`..`jetbrains-mono`) and radius (`0 \| 4 \| 8 \| 12`) |
 | `data-wk-font-load="off"` | Placed on `<html>` to skip automatic Google Fonts `<link>` injection |
 | `data-wk-palette-set`, `data-wk-mode-set`, `data-wk-theme-reset` | Declarative button triggers handled by `dist/components/theme.min.js` |

@@ -2,6 +2,12 @@
 
 All notable changes to Wakuframe are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [0.8.0] - 2026-12-30
+
+### Changed
+- **npm Package Preparation:** Updated `package.json` metadata (`version: 0.8.0`, `description`, `keywords`, `homepage`, `repository`, `bugs`, and `sideEffects` covering `./dist/**/*.js`) and removed `budgets.json` from `files` in preparation for first manual publish to npm.
+- **Public Registry Copy Cleanup:** Removed Packagist and PyPI `"coming soon"` wording from public site pages (`scripts/site.mjs`, `site/content/docs/01-introduction.md`, `site/content/docs/02-quick-start.md`, `site/content/docs/03-installation.md`, `docs/INSTALLATION.md`).
+
 ## [0.7.3] - 2026-12-29
 
 ### Changed
